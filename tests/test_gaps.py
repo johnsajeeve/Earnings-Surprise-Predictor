@@ -231,23 +231,42 @@ def test_running_the_transcript_event_price_and_gate_stages_again_changes_no_tab
     assert hashes() == first
 
 
-# labelled events only. AE-01-AC1 says every event, and unlabelled ones can lack an EPS filing
-@pytest.mark.req("AE-01")
-@pytest.mark.code("src/earnings/validation.py")
-def test_every_labelled_event_has_its_document_announcement_date_and_eps_filing(
-    engine, monkeypatch
-):
+@pytest.mark.req("AE-01-AC1", "AE-01-AC2")
+@pytest.mark.code("src/earnings/validation.py", "src/earnings/label.py", "src/earnings/events.py")
+def test_every_event_with_an_announced_quarter_keeps_the_filing_of_its_eps(engine, monkeypatch):
     _eps(engine, CO)
+    _eps(engine, CO2, count=6)  # too short a history for a label; the announced quarter is known
     announce = ENDS[12] + timedelta(days=25)
+    late = announce + timedelta(days=400)  # no quarter ends near this one
     _transcript(engine, CO, 1, announce, "rel-1")
-    _fake_releases(monkeypatch, {CO: [_release(announce, "rel-1")]})
+    _transcript(engine, CO2, 2, announce, "rel-2")
+    _transcript(engine, CO, 3, late, "rel-3")
+    _fake_releases(
+        monkeypatch,
+        {CO: [_release(announce, "rel-1"), _release(late, "rel-3")],
+         CO2: [_release(announce, "rel-2")]},
+    )  # fmt: skip
     ev.build_events(engine)
     assert val.event_documents(engine) == {
-        "labelled_events": 1, "no_document": 0, "no_announcement_date": 0, "no_eps_filing": 0,
+        "events": 3, "labelled_events": 1, "no_document": 0, "no_announcement_date": 0,
+        "with_announced_quarter": 2, "no_eps_filing": 0,
     }  # fmt: skip
-    with engine.begin() as conn:  # a planted event whose quarter has no EPS filing is counted
-        conn.execute(text("UPDATE earnings_event SET period_end = '1999-01-01'"))
-    assert val.event_documents(engine)["no_eps_filing"] == 1
+    with engine.connect() as conn:
+        rows = conn.execute(
+            text("SELECT release_accession, sue, sue_reason, period_end, eps_accession, "
+                 "eps_filed_at FROM earnings_event ORDER BY release_accession")
+        ).all()  # fmt: skip
+    short = rows[1]
+    assert short.sue is None and short.sue_reason == "fewer than 6 prior seasonal differences"
+    assert short.eps_accession == f"a-{ENDS[12]}"
+    assert short.eps_filed_at == ENDS[12] + timedelta(days=30)
+    assert rows[2].period_end is None and rows[2].eps_filed_at is None  # no announced quarter
+    for planted in ("eps_filed_at = NULL", "eps_accession = ''"):
+        with engine.begin() as conn:
+            conn.execute(
+                text(f"UPDATE earnings_event SET {planted} WHERE release_accession = 'rel-2'")
+            )
+        assert val.event_documents(engine)["no_eps_filing"] == 1, planted
 
 
 @pytest.mark.req("LB-03-AC2", "TH-12")

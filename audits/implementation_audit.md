@@ -128,6 +128,8 @@ Each row is something where code, a test, a document or the plan does not agree 
 | 23 Nov 2026 | An early draft of the gap table said the plan cited "385 of 480" IDs | The check I ran counted 95 uncited Must requirements among 414 parsed rows. 385 was subtraction I had not measured | Re-ran the check, replaced the sentence |
 | 28 Nov 2026 | In the Wave 2.1 report I gave 291 passing tests and called the wave tested | finbert.py had 62% line coverage, below the EQ-09 floor: the download check, the command line and the speed report had no test, and one planted fault passed. Ten placeholders still said not implemented | Coverage run and planted faults, 27 and 28 Nov 2026 |
 | 28 Nov 2026 | I committed 849f5ce after saying the checks were clean | `test_matrix.py verify` had failed: TH-06-AC1 had no test. I displayed only the last output line. CI failed on that commit | CI run for 849f5ce |
+| 28 Nov 2026 | I told John 166 unlabelled events had no EPS filing date and proposed rewording AE-01 around that | For 70 of them the announced quarter and its filing were known and my label code dropped them. After the fix 96 events have none, all without an announced quarter by the label rule | Read of compute_sue and a rebuild compared field by field |
+| 28 Nov 2026 | The test matrix counted LC-03-AC1 and LC-11-AC1 as having a real passing check | Both are not met. A test that records the gap carried the check. Found by the audit John pasted | audits/evidence/audit-reply-2026-11-28.md |
 
 ## 7. Wave ledger
 
@@ -147,7 +149,7 @@ One row per wave in the plan. The checker fails if a wave is missing, if a statu
 | W1.7 | Dataset validation and sign-off | PARTIAL | audits/evidence/wave-1.7.md |
 | W1.8 | Prices | PARTIAL | audits/evidence/wave-1.8.md |
 | W2.1 | Sentences and FinBERT | PARTIAL | audits/evidence/wave-2.1.md |
-| W2.2 | Linguistic features | NOT STARTED | - |
+| W2.2 | Linguistic features | PARTIAL | audits/evidence/wave-2.2.md |
 | W2.3 | Tabular features | NOT STARTED | - |
 | W2.4 | Matrix, registry and versioning | NOT STARTED | - |
 | W2.5 | EDA and feature report | NOT STARTED | - |

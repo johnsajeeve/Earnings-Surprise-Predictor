@@ -524,38 +524,6 @@ def test_fr_12_ac1_srs_01_to_srs_14_pass():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("FR-17-AC1")
-def test_fr_17_ac1_given_a_fixture_transcript_with_a_known():
-    """FR-17-AC1: Given a fixture transcript with a known hedge-word count, then the
-    uncertainty score equals hedge count divided by word count to four decimal places.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-17-AC2")
-def test_fr_17_ac2_given_a_transcript_with_zero_words_then():
-    """FR-17-AC2: Given a transcript with zero words, then the feature is stored as
-    unavailable and no division is attempted.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-18-AC1")
-def test_fr_18_ac1_given_four_prior_quarters_of_scores_then():
-    """FR-18-AC1: Given four prior quarters of scores, then the z-score equals (current
-    minus the mean of the four) divided by their standard deviation.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-18-AC2")
-def test_fr_18_ac2_given_the_standard_deviation_of_the_four():
-    """FR-18-AC2: Given the standard deviation of the four prior quarters is zero, then the
-    feature is stored as unavailable, not as infinity.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FR-18-AC3")
 def test_fr_18_ac3_given_the_call_being_scored_and_fewer():
     """FR-18-AC3: Given the call being scored and fewer than four calls before it, then the
@@ -930,7 +898,8 @@ EXPECTED_SCHEMA = {
     "transcript_section": ["section_id", "transcript_id", "kind", "text"],
     "transcript_sentence": ["sentence_id", "transcript_id", "section_id", "position", "text",
                             "speaker", "role", "analytic", "truncated", "finbert_positive",
-                            "finbert_negative", "finbert_neutral", "model_revision"],
+                            "finbert_negative", "finbert_neutral", "model_revision",
+                            "hedge_count", "negation_count", "word_count", "forward_guidance"],
 }  # fmt: skip
 
 

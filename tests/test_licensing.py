@@ -71,7 +71,8 @@ def test_every_dataset_the_project_imports_may_be_deployed():
     assert lic.not_deployable_datasets() == {}
 
 
-@pytest.mark.req("LC-03-AC1")
+# records the gap; the check itself is the strict expected failure beside it
+@pytest.mark.req("LC-03")
 @pytest.mark.code("src/earnings/licensing.py", "src/earnings/source_register.csv")
 def test_the_gap_in_dataset_licences_is_exactly_the_one_recorded():
     # pins today's gap, so a new source that may not be deployed cannot arrive unnoticed
@@ -216,7 +217,8 @@ def test_every_library_and_image_in_use_may_be_used_in_a_deployed_system():
     assert lic.software_exceptions() == {}
 
 
-@pytest.mark.req("LC-11-AC1")
+# records the gap; the check itself is the strict expected failure beside it
+@pytest.mark.req("LC-11")
 @pytest.mark.code("src/earnings/licensing.py", "src/earnings/third_party_register.csv")
 def test_the_software_exceptions_are_exactly_the_ones_recorded():
     assert lic.software_exceptions() == {"python": "unclear"}

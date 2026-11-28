@@ -68,7 +68,8 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 849f5ce | 28 Nov 2026 | Wave 2.1 gate and self-audit; second-audit findings 8 to 11; survivorship investigation |
 | 8401e3d | 28 Nov 2026 | Give TH-06-AC1 its test again; ignore the D-34 examples file |
 | 90f2eda | 28 Nov 2026 | Wave 2.2 task brief with the D-34 lists |
-| Next commit | 28 Nov 2026 | Log book: commit register filled and status summary |
+| 67a8ec9 | 28 Nov 2026 | Log book: commit register filled and status summary |
+| Next commit | 28 Nov 2026 | Wave 2.2, the six approvals and the pasted audit |
 
 ## Entries
 
@@ -515,22 +516,31 @@ This is a record of what was done and when, with the commit messages. It is not 
 - Brief written (`audits/evidence/wave-2.2-task-brief.md`), nothing built. The D-34 lists are shown, with counts on 150 training-window calls. Found a conflict: FE-10 puts the Loughran and McDonald file in the public repository, and its page does not allow or mention redistribution.
 - Work by Claude.
 
+### 28 Nov 2026: six approvals applied (C-69), pasted audit checked, Wave 2.2 built
+
+- John approved all six questions and pasted an audit of 849f5ce to analyse. Decisions by John, work by Claude.
+- Audit: its findings hold, with two clarifications; one was worse than reported (two unmet licence checks counted as passing). Fixed, with real tests for the coverage report and the public-source client, and a guard against a check having both a real test and a stand-in (`audits/evidence/audit-reply-2026-11-28.md`).
+- Correction: I had said 166 unlabelled events lacked an EPS filing date. For 70 the label code had dropped a known filing. Fixed and the events rebuilt after a backup: only those 70 filing fields and one status changed. Usable events 3,167.
+- Database: migration 0013 (four count columns), 0014 (a quarter filed under dates within 7 days is one period). On real data no read returns such a pair.
+- Wave 2.2 built (`audits/evidence/wave-2.2.md`): word list in the data volume only, counts on 524 calls with an independent recount that agrees, 29 planted faults all caught after two tests were added. PARTIAL. Four readings and one missing column are in D-53.
+- Not audited by a fresh agent.
+
 ## Where the project stands (28 November 2026)
 
-**Waves** (39 in the plan): 10 partly done, 2 in progress, 27 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
+**Waves** (39 in the plan): 11 partly done, 2 in progress, 26 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
 
 | Phase | What exists | What keeps it from passing |
 |---|---|---|
 | 0, foundations | Docker stack, database, CI with seven jobs, source register | Spot-check by John; the daily consensus capture is paused (C-61), so SR-10 is not met |
 | 1, data | SEC earnings and filings, transcripts, events and labels, validation, prices | Transcript coverage 88.2% against 90%; the press-release comparison agreed for 89 of 200; hand labels, reviewer and sign-off not done; survivorship gap investigated, cause not established; the cleaned-up data has not had a fresh independent audit |
-| 2, features | Wave 2.1: sentences and FinBERT scoring built; scoring of all calls running. Wave 2.2: brief only | Safe-harbour examples not reviewed; later waves not built |
+| 2, features | Wave 2.1: sentences and FinBERT scoring built; scoring of all calls running. Wave 2.2: linguistic features built; counting of all calls waits for scoring | Safe-harbour examples not reviewed; later waves not built |
 | 3 to 8 | Nothing yet (models, API, explanation agent, dashboard, hardening, evidence and report) | Not started |
 
-**Data now:** 100 companies in the universe, 93 with transcripts. 3,394 earnings events, 3,228 labelled, 3,168 usable, 1,859 of them from 2015 to 2021.
+**Data now:** 100 companies in the universe, 93 with transcripts. 3,394 earnings events, 3,228 labelled, 3,167 usable, 1,859 of them from 2015 to 2021.
 
-**Tests** (whole repository, 28 November): 297 passed, 477 skipped, 5 expected failures, 0 failed. A skip is a check not yet tested, never a pass. All seven CI jobs passed on 8401e3d.
+**Tests** (whole repository, 28 November): 328 passed, 454 skipped, 5 expected failures, 0 failed. A skip is a check not yet tested, never a pass.
 
-**Requirement assessments:** 29 of 502 assessed in `audits/requirements_traceability.md`; the rest read UNVERIFIED.
+**Requirement assessments:** 42 of 502 assessed in `audits/requirements_traceability.md`; the rest read UNVERIFIED.
 
 **Schedule risk:** the aim is to have the pipeline, models, API, agent and evaluation done by the end of December (C-06). No model has been trained, and DR-03 records that this is at risk.
 
@@ -540,9 +550,7 @@ As of 28 November 2026.
 
 **Reminder (asked by you):** email Finnhub, using `docs/finnhub-enquiry-draft.md`.
 
-**D-52** (database functions for quarters, the reading of AE-01, the PepsiCo call with no speech).
-
-**Before Wave 2.2 code:** the three questions in `audits/evidence/wave-2.2-task-brief.md` (the lists; keeping the word list out of the repository and rewording FE-10; four new columns). Verdicts on `audits/evidence/wave-2.1/safe_harbour_examples.md` when you can.
+**D-53** (the Wave 2.2 readings, and one more column for the rule version), before Wave 2.4. Verdicts on `audits/evidence/wave-2.1/safe_harbour_examples.md` when you can.
 
 **Soon (by mid-December):** D-50, what replaces Yahoo: send the Finnhub question, and register for WRDS and read the CRSP terms.
 

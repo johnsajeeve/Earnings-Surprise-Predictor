@@ -41,6 +41,13 @@ docker compose run -d --name earnings-scoring worker python -m earnings.finbert 
 docker logs --tail 3 earnings-scoring
 ```
 
+After scoring, count the words, hedge words, negations and forward guidance of each sentence. The Loughran and McDonald word list is free for academic research; it is downloaded to the data volume and never committed:
+
+```bash
+docker compose exec worker python -m earnings.linguistic download
+docker compose exec worker python -m earnings.linguistic count
+```
+
 The tests that call the live services need the stack running (`docker compose up -d --wait`).
 
 ### Requirement, test and code matrix

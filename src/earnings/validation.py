@@ -276,20 +276,23 @@ def capture_gap_events(engine: Engine, today: date | None = None) -> list[int]:
 
 
 def event_documents(engine: Engine) -> dict[str, int]:
-    """AE-01: each labelled event has a document identifier, an announcement date and a filing date
-    for the quarter's EPS. Counts what is missing."""
+    """AE-01: every event has a document identifier and an announcement date, and every event whose
+    announced quarter has an EPS value has that value's filing and filing date (decision C-69).
+    Counts what is missing."""
     with engine.connect() as conn:
         row = conn.execute(
             text(
-                "SELECT count(*), count(*) FILTER (WHERE release_accession = ''), "
+                "SELECT count(*), count(*) FILTER (WHERE sue IS NOT NULL), "
+                "count(*) FILTER (WHERE release_accession = ''), "
                 "count(*) FILTER (WHERE announcement_date IS NULL), "
-                "count(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM eps_history h WHERE "
-                "h.company_id = e.company_id AND h.period_end = e.period_end "
-                "AND h.filed_at IS NOT NULL AND h.accession <> '')) "
-                "FROM earnings_event e WHERE sue IS NOT NULL"
+                "count(*) FILTER (WHERE period_end IS NOT NULL), "
+                "count(*) FILTER (WHERE period_end IS NOT NULL AND "
+                "(eps_filed_at IS NULL OR coalesce(eps_accession, '') = '')) "
+                "FROM earnings_event"
             )
         ).one()
-    keys = ("labelled_events", "no_document", "no_announcement_date", "no_eps_filing")
+    keys = ("events", "labelled_events", "no_document", "no_announcement_date",
+            "with_announced_quarter", "no_eps_filing")  # fmt: skip
     return dict(zip(keys, row, strict=True))
 
 

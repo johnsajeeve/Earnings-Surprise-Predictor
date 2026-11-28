@@ -13,104 +13,16 @@ from requirement_support import not_tested
 
 # Placeholders written by scripts/requirement_tests.py scaffold. Replace the call to
 # not_tested() with a real check when the code this test exercises is built.
-@pytest.mark.req("FE-02-AC1")
-def test_fe_02_ac1_a_fixture_call_with_a_safe_harbour():
-    """FE-02-AC1: A fixture call with a safe-harbour paragraph has the same hedge count with
-    and without that paragraph.
-    """
-    not_tested("NOT IMPLEMENTED", "needs the hedge count, Wave 2.2")
-
-
-@pytest.mark.req("FE-04-AC1")
-def test_fe_04_ac1_fixture_without_roles_q_a_sentiment_delta():
-    """FE-04-AC1: Fixture without roles: Q&A sentiment delta is unavailable, mean sentiment
-    is present.
-    """
-    not_tested("NOT IMPLEMENTED", "needs the Q&A sentiment delta, Wave 2.2")
-
-
 @pytest.mark.req("FE-06-AC2")
 def test_fe_06_ac2_the_truncated_share_is_in_the_feature():
     """FE-06-AC2: The truncated share is in the feature report."""
     not_tested("NOT IMPLEMENTED", "needs the feature report (FE-31), Wave 2.5")
 
 
-@pytest.mark.req("FE-08-AC1")
-def test_fe_08_ac1_hand_calculated_fixture_matches():
-    """FE-08-AC1: Hand-calculated fixture matches."""
-    not_tested("NOT IMPLEMENTED", "decided (D-36 is closed); built with the features, Wave 2")
-
-
-@pytest.mark.req("FE-08-AC2")
-def test_fe_08_ac2_fixture_with_3_sentences_is_unavailable():
-    """FE-08-AC2: Fixture with 3 sentences is unavailable."""
-    not_tested("NOT IMPLEMENTED", "decided (D-36 is closed); built with the features, Wave 2")
-
-
-@pytest.mark.req("FE-10-AC1")
-def test_fe_10_ac1_fixture_sentences_with_known_hedge_counts_match():
-    """FE-10-AC1: Fixture sentences with known hedge counts match."""
-    not_tested("NOT IMPLEMENTED", "decided (D-34 is closed); built with the features, Wave 2")
-
-
 @pytest.mark.req("FE-10-AC2")
 def test_fe_10_ac2_list_version_is_in_the_feature_set():
     """FE-10-AC2: List version is in the feature-set version."""
     not_tested("NOT IMPLEMENTED", "decided (D-34 is closed); built with the features, Wave 2")
-
-
-@pytest.mark.req("FE-11-AC1")
-def test_fe_11_ac1_register_entry_exists():
-    """FE-11-AC1: Register entry exists."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FE-12-AC1")
-def test_fe_12_ac1_fixture_with_a_known_word_count():
-    """FE-12-AC1: Fixture with a known word count."""
-    not_tested("NOT IMPLEMENTED", "decided (D-36 is closed); built with the features, Wave 2")
-
-
-@pytest.mark.req("FE-13-AC1")
-def test_fe_13_ac1_fixture_sentences_with_known_negation_counts_match():
-    """FE-13-AC1: Fixture sentences with known negation counts match."""
-    not_tested("NOT IMPLEMENTED", "decided (D-34 is closed); built with the features, Wave 2")
-
-
-@pytest.mark.req("FE-14-AC1")
-def test_fe_14_ac1_fixture_with_4_flagged_of_20_gives():
-    """FE-14-AC1: Fixture with 4 flagged of 20 gives 0.2000."""
-    not_tested("NOT IMPLEMENTED", "decided (D-34 is closed); built with the features, Wave 2")
-
-
-@pytest.mark.req("FE-15-AC1")
-def test_fe_15_ac1_fixture_q_a_with_5_questions_gives():
-    """FE-15-AC1: Fixture Q&A with 5 questions gives 5."""
-    not_tested("NOT IMPLEMENTED", "decided (D-36 is closed); built with the features, Wave 2")
-
-
-@pytest.mark.req("FE-16-AC1")
-def test_fe_16_ac1_fixture_matches_a_hand_calculation():
-    """FE-16-AC1: Fixture matches a hand calculation."""
-    not_tested("NOT IMPLEMENTED", "decided (D-36 is closed); built with the features, Wave 2")
-
-
-@pytest.mark.req("FE-17-AC1")
-def test_fe_17_ac1_fixture_matches():
-    """FE-17-AC1: Fixture matches."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FE-17-AC2")
-def test_fe_17_ac2_fixture_with_no_analyst_turns_is_unavailable():
-    """FE-17-AC2: Fixture with no analyst turns is unavailable."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FE-18-AC1")
-def test_fe_18_ac1_hand_calculated_fixture_matches():
-    """FE-18-AC1: Hand-calculated fixture matches."""
-    not_tested("NOT IMPLEMENTED", "decided (D-36 is closed); built with the features, Wave 2")
 
 
 @pytest.mark.req("FE-19-AC1")
@@ -204,7 +116,10 @@ def test_fe_28_ac2_two_runs_are_identical():
 @pytest.mark.req("FE-29-AC1")
 def test_fe_29_ac1_re_running_a_batch_leaves_the_row():
     """FE-29-AC1: Re-running a batch leaves the row count unchanged."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
+    not_tested(
+        "NOT IMPLEMENTED",
+        "feature rows arrive in Wave 2.4; sentence rows are tested under FE-29",
+    )
 
 
 @pytest.mark.req("FE-30-AC1")

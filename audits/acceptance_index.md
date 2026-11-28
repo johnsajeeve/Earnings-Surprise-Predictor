@@ -207,7 +207,8 @@ Every check of every requirement has a reference `ID-ACn`, numbered in the order
 
 | Reference | Check |
 |---|---|
-| AE-01-AC1 | Every event has a document identifier, an announcement date and an EPS filing date. |
+| AE-01-AC1 | Every event has a document identifier and an announcement date. |
+| AE-01-AC2 | Every event whose announced quarter has an EPS value, as the label rule identifies it (LB-01), also has that value's filing and filing date. |
 | AE-02-AC1 | At least 98% agreement on a sample of 200 events. |
 | AE-03-AC1 | Basis field is populated and has one value per dataset. |
 | AE-03-AC2 | Test in VL-07. |

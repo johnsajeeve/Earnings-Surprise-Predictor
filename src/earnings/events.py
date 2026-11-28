@@ -44,6 +44,26 @@ def _splits(engine: Engine, company_id: str) -> list[label.Split]:
     return fin.company_splits(engine, company_id)
 
 
+NO_SPEECH = "the transcript holds no speech, only name lists and operator lines"
+
+
+def has_speech(turns: list[dict[str, Any]]) -> bool:
+    """Whether anyone but the operator says something. A list of who is on the call is not
+    speech."""
+    return any(
+        t.get("role") != "operator" and not tr.is_participant_list(t["speaker"]) for t in turns
+    )
+
+
+def _calls_with_speech(engine: Engine, company_id: str) -> set[int]:
+    with engine.connect() as conn:
+        rows = conn.execute(
+            text("SELECT transcript_id, turns FROM transcript WHERE company_id = :c"),
+            {"c": company_id},
+        ).all()
+    return {r.transcript_id for r in rows if has_speech(r.turns)}
+
+
 def build_events(engine: Engine, company_ids: list[str] | None = None) -> dict[str, Any]:
     """Create or refresh the event row of every kept transcript. Returns counts per outcome."""
     report: dict[str, Any] = {
@@ -76,6 +96,7 @@ def build_events(engine: Engine, company_ids: list[str] | None = None) -> dict[s
                     ),
                     {"c": cid},
                 ).all()
+            spoken = _calls_with_speech(engine, cid)
             for tid, call_date, accession, fy, fq in transcripts:
                 _write_event(
                     engine,
@@ -88,13 +109,16 @@ def build_events(engine: Engine, company_ids: list[str] | None = None) -> dict[s
                     fy,
                     fq,
                     report,
+                    tid in spoken,
                 )
             run.rows_written = report["events"]
     report["sue_unavailable"] = dict(report["sue_unavailable"])
     return report
 
 
-def _write_event(engine, cid, tid, call_date, release, versions, splits, fy, fq, report):  # type: ignore[no-untyped-def]
+def _write_event(  # type: ignore[no-untyped-def]
+    engine, cid, tid, call_date, release, versions, splits, fy, fq, report, has_speech=True
+):
     announcement = release.announced if release else None
     result = (
         label.compute_sue(versions, announcement, splits)
@@ -102,6 +126,8 @@ def _write_event(engine, cid, tid, call_date, release, versions, splits, fy, fq,
         else label.SueResult(None, None, "release not found", 0, None)
     )
     reasons = []
+    if not has_speech:
+        reasons.append(NO_SPEECH)  # decision C-69
     if release is not None:
         gap = tr.trading_days_between(release.announced, call_date)
         if gap > 1:

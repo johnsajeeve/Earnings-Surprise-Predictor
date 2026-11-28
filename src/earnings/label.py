@@ -193,8 +193,14 @@ def compute_sue(
     known = [s for s in splits if s.effective < announcement]  # known before D (LB-05)
     known_splits = [s for s in known if not s.ambiguous]
     chain = _chain({**history, q_end: q_first}, q_end)
+
+    def unavailable(reason: str, differences: int) -> SueResult:
+        """The announced quarter is known, so the filing of its EPS is kept (AE-01)."""
+        return SueResult(q_end, None, reason, differences, None, target_filed=q_first.filed,
+                         target_accession=q_first.accession)  # fmt: skip
+
     if len(chain) < 5:
-        return SueResult(q_end, None, "fewer than 6 prior seasonal differences", 0, None)
+        return unavailable("fewer than 6 prior seasonal differences", 0)
 
     def val(end: date) -> tuple[Decimal, int]:
         v = q_first if end == q_end else history[end]
@@ -210,11 +216,11 @@ def compute_sue(
         applied += na + nb
         used += [chain[k], chain[k + 4]]
     if len(diffs) < MIN_DIFFERENCES:
-        return SueResult(q_end, None, "fewer than 6 prior seasonal differences", len(diffs), None)
+        return unavailable("fewer than 6 prior seasonal differences", len(diffs))
     cur, prev = val(chain[0])[0], val(chain[4])[0]
     oldest = min(history[e].filed for e in set(used))
     if any(s.ambiguous and s.effective > oldest for s in known):
-        return SueResult(q_end, None, "the share basis in the window is unknown", len(diffs), None)
+        return unavailable("the share basis in the window is unknown", len(diffs))
     info = max(history[e].filed for e in set(used))
     typical = median(abs(v.value) for v in everything.values())
     raw = [abs(q_first.value if e == q_end else history[e].value) for e in {chain[0], *used}]

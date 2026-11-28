@@ -123,4 +123,4 @@ A licence class records what the source's pages said when checked. It is not leg
 - python 3.12.16-slim (container-image): PSF-2.0 with Debian packages under their own licences
 - ProsusAI/finbert 0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031 (model): CC BY-NC-SA 4.0
 - en_core_web_sm 3.8.0 (model): MIT
-- Loughran-McDonald master dictionary not yet downloaded (word-list): free for academic research; commercial licence from the authors
+- Loughran-McDonald master dictionary 1993-2025 (word-list): free for use in academic research; commercial licences from the authors; redistribution not stated

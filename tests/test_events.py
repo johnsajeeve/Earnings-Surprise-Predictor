@@ -4,6 +4,7 @@
 Rows written here are SYNTHETIC. Each test says so where a value stands for a real one.
 """
 
+import json
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 
@@ -14,6 +15,7 @@ from earnings import events as ev
 from earnings import financials as fin
 from earnings import label
 from earnings import transcripts as tr
+from requirement_support import repo_path
 
 CO = "0000000001"
 CO2 = "0000000002"
@@ -59,17 +61,30 @@ def _eps(engine, company, count=13, planted=None):
             )  # fmt: skip
 
 
-def _transcript(engine, company, n, call_date, accession):
+SPEECH = [  # SYNTHETIC: one person saying something, so that the call counts as a call
+    {"speaker": "Max Poe", "role": "management", "section": "prepared", "text": "We met."}
+]
+
+
+def _transcript(engine, company, n, call_date, accession, turns=None):
     with engine.begin() as conn:
         return conn.execute(
             text(
                 "INSERT INTO transcript (company_id, ticker, call_date, source, source_ref, "
                 "release_accession, release_accepted_at, raw_text, raw_hash, cleaned_text, "
                 "cleaning_rules_version, turns, segmentation_status, boundary_turn) VALUES "
-                "(:c, 'SYN', :d, 's', :r, :a, now(), 'text', :h, 'x', '1', '[]', 'ok', 1) "
+                "(:c, 'SYN', :d, 's', :r, :a, now(), 'text', :h, 'x', '1', CAST(:turns AS jsonb), "
+                "'ok', 1) "
                 "RETURNING transcript_id"
             ),
-            {"c": company, "d": call_date, "r": f"r{n}", "a": accession, "h": "a" * 64},
+            {
+                "c": company,
+                "d": call_date,
+                "r": f"r{n}",
+                "a": accession,
+                "h": "a" * 64,
+                "turns": json.dumps(SPEECH if turns is None else turns),
+            },  # fmt: skip
         ).scalar_one()
 
 
@@ -279,6 +294,11 @@ def test_the_size_report_keeps_measured_and_estimated_figures_apart(engines):
     assert report["estimated"]["database_bytes"] == int(report["measured"]["database_bytes"] * 5)
     assert "ESTIMATE" in report["estimated"]["method"]
     assert "estimated" not in report["measured"]
+    # the report itself exists, from the real run
+    stored = json.loads(
+        repo_path("audits/evidence/wave-1.6/wave-1.6-report.json").read_text("utf-8")
+    )["size"]
+    assert stored["measured"]["database_bytes"] > 0 and "ESTIMATE" in stored["estimated"]["method"]
 
 
 @pytest.mark.req("FR-14-AC1")
@@ -376,3 +396,58 @@ def test_an_event_whose_eps_was_filed_before_the_release_is_excluded_from_traini
         row = conn.execute(text("SELECT status, exclusion_reason, sue FROM earnings_event")).one()
     assert row[0] == "excluded" and "EPS was filed before the earnings release" in row[1]
     assert row[2] is not None
+
+
+@pytest.mark.req("TX-01", "IG-14")
+@pytest.mark.code("src/earnings/events.py")
+def test_a_call_that_holds_only_name_lists_and_operator_lines_is_excluded(engines, monkeypatch):
+    worker, _ = engines
+    _eps(worker, CO)
+    announce = ENDS[12] + timedelta(days=25)
+    listed = [  # SYNTHETIC, shaped like the one real case (decision C-69)
+        {"speaker": "Executives", "role": "management", "section": "prepared", "text": "A, B."},
+        {"speaker": "Analysts", "role": "analyst", "section": "prepared", "text": "C, D."},
+        {"speaker": "Operator", "role": "operator", "section": "qa", "text": "Welcome."},
+    ]
+    _transcript(worker, CO, 1, announce, "rel-1", listed)
+    _fake_releases(monkeypatch, {CO: [_release(announce, "rel-1")]})
+    assert ev.build_events(worker)["excluded"] == 1
+    with worker.connect() as conn:
+        row = conn.execute(text("SELECT status, exclusion_reason, sue FROM earnings_event")).one()
+    assert row.status == "excluded" and row.exclusion_reason == ev.NO_SPEECH
+    assert row.sue is not None  # the label is still computed and stored; only the event is left out
+    assert ev.has_speech(listed) is False and ev.has_speech(SPEECH) is True
+
+
+@pytest.mark.req("TX-04-AC1", "TX-07-AC1", "IG-22")
+@pytest.mark.code("src/earnings/events.py")
+def test_the_coverage_report_lists_every_missing_release_and_counts_leavers_apart(
+    engines, monkeypatch, tmp_path
+):
+    worker, _ = engines
+    days = [date(2019, m, 15) for m in (1, 4, 7)]  # three releases each, one a quarter
+    with worker.begin() as conn:
+        for company, name, left in ((CO, "Stays", None), (CO2, "Leaves", date(2020, 1, 1))):
+            conn.execute(text("INSERT INTO company VALUES (:c, :n)"), {"c": company, "n": name})
+            conn.execute(
+                text("INSERT INTO index_membership (company_id, valid_from, valid_to) "
+                     "VALUES (:c, '2010-01-01', :e)"), {"c": company, "e": left},
+            )  # fmt: skip
+    _transcript(worker, CO, 1, days[0], "s-0")
+    _transcript(worker, CO, 2, days[1], "s-1")
+    _transcript(worker, CO2, 3, days[0], "l-0")
+    _fake_releases(
+        monkeypatch,
+        {CO: [_release(d, f"s-{i}") for i, d in enumerate(days)],
+         CO2: [_release(d, f"l-{i}") for i, d in enumerate(days)]},
+    )  # fmt: skip
+    report = ev.coverage_report(worker, tmp_path)
+    assert report["by_year_and_group"] == {
+        "2019 still in the index": {"releases": 3, "with_transcript": 2},
+        "2019 left the index": {"releases": 3, "with_transcript": 1},
+    }
+    assert report["shortfall_by_company_and_year"] == {"Leaves": {"2019": 2}, "Stays": {"2019": 1}}
+    listed = (tmp_path / "coverage_missing.csv").read_text("utf-8").splitlines()[1:]
+    assert sorted(listed) == sorted(
+        [f"{CO},Stays,{days[2]}", f"{CO2},Leaves,{days[1]}", f"{CO2},Leaves,{days[2]}"]
+    )

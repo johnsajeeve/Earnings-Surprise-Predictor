@@ -169,7 +169,7 @@ def test_new_marking_rules_reach_stored_calls_without_scoring_anything(worker):
     assert rows(worker) == right
 
 
-@pytest.mark.req("FE-29-AC1", "FR-16-AC1", "FE-05-AC1")
+@pytest.mark.req("FE-29", "FR-16-AC1", "FE-05-AC1")
 @pytest.mark.code("src/earnings/finbert.py", "src/earnings/migrations/versions")
 def test_scoring_twice_writes_nothing_and_scores_no_sentence_again(worker):
     tid = store(worker, TURNS)
@@ -299,7 +299,7 @@ def test_the_cut_flag_of_a_sentence_is_stored(worker):
     assert [r.truncated for r in rows(worker)] == [True, False]
 
 
-@pytest.mark.req("FE-29-AC1")
+@pytest.mark.req("FE-29")
 @pytest.mark.code("src/earnings/tasks.py")
 def test_the_scoring_task_run_twice_leaves_the_same_rows(worker, monkeypatch):
     from earnings import tasks

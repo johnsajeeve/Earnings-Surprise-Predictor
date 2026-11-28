@@ -244,12 +244,6 @@ def test_db_14_ac1_explain_output_for_each_named_query_is():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("DB-15-AC1")
-def test_db_15_ac1_size_report_exists():
-    """DB-15-AC1: Size report exists."""
-    not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
-
-
 @pytest.mark.req("DB-16")
 @pytest.mark.code("src/earnings/migrate.py")
 def test_the_functions_that_drop_or_empty_a_database_refuse_a_project_database_name():

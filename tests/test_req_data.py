@@ -234,14 +234,6 @@ def test_sr_10_ac1_job_log_shows_a_successful_daily_run():
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
 
 
-@pytest.mark.req("SR-10-AC2")
-def test_sr_10_ac2_a_gap_of_more_than_3_consecutive():
-    """SR-10-AC2: A gap of more than 3 consecutive days is reported and the affected events
-    are flagged.
-    """
-    not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
-
-
 @pytest.mark.req("SR-11-AC1")
 def test_sr_11_ac1_a_test_fails_any_displayed_excerpt_longer():
     """SR-11-AC1: A test fails any displayed excerpt longer than the recorded limit."""
@@ -318,23 +310,9 @@ def test_tx_03_ac1_on_a_hand_labelled_sample_of_50():
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
 
 
-@pytest.mark.req("TX-04-AC1")
-def test_tx_04_ac1_coverage_report_lists_every_missing_company_and():
-    """TX-04-AC1: Coverage report lists every missing company and quarter."""
-    not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
-
-
 @pytest.mark.req("TX-06-AC1")
 def test_tx_06_ac1_sample_of_20_transcripts_has_labels_on():
     """TX-06-AC1: Sample of 20 transcripts has labels on every turn."""
-    not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
-
-
-@pytest.mark.req("TX-07-AC1")
-def test_tx_07_ac1_coverage_table_by_year_survivor_status_and():
-    """TX-07-AC1: Coverage table by year, survivor status and, where sector history exists,
-    sector exists.
-    """
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
 
 
@@ -362,30 +340,10 @@ def test_vl_04_ac1_counts_and_date_ranges_match_the_definitions():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("AE-01-AC1")
-def test_ae_01_ac1_every_event_has_a_document_an_announcement_date():
-    """AE-01-AC1: Every event has a document identifier, an announcement date and an EPS filing
-    date.
-    """
-    not_tested(
-        "NEEDS PERSON",
-        "on 28 November 2026, 166 unlabelled events had no EPS filing date; the owner decides "
-        "whether the check covers events with no label",
-    )
-
-
 @pytest.mark.req("VL-05-AC1")
 def test_vl_05_ac1_a_persistent_gap_above_a_threshold_set():
     """VL-05-AC1: A persistent gap above a threshold set in Section 11 is investigated and
     recorded.
-    """
-    not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
-
-
-@pytest.mark.req("VL-05-AC2")
-def test_vl_05_ac2_th_06_is_set_from_the_first():
-    """VL-05-AC2: TH-06 is set from the first comparison run and recorded in the decision
-    log before the validation set is read.
     """
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
 
@@ -467,7 +425,10 @@ def test_vl_12_ac1_at_least_28_of_30_estimates_agree():
     """VL-12-AC1: At least 28 of 30 estimates agree within 1 cent or 1%, and none is a value
     revised after the announcement.
     """
-    not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
+    not_tested(
+        "NEEDS PERSON",
+        "applies only if a vendor estimate source is adopted; none is",
+    )
 
 
 @pytest.mark.req("VL-12-AC2")

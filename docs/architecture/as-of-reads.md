@@ -8,6 +8,7 @@ A prediction for an event announced at time D may use only what was known strict
 
 - Each versioned fact table has one function named `<table>_as_of(entity, as_of_time)` that returns, for the entity, the latest version whose knowledge time is strictly before `as_of_time`.
 - Feature code reads a versioned table only through that function. A test scans the feature code for a direct `FROM` or `JOIN` of such a table (`earnings.schema.AS_OF_FUNCTIONS` lists them).
+- For `eps_history` and `fundamentals_filing`, versions whose start and end dates are each within seven days belong to one period, the one of the earliest-filed version known on the day (migration 0014, decision C-69). Dates further apart stay separate.
 - "Strictly before" is deliberate: a row stamped exactly at D is not known before D.
 
 ## Instances

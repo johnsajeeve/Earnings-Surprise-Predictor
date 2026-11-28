@@ -8,7 +8,7 @@ Evidence points to two reports:
   - "remediation N"  = audits/remediation_2026-11-17.md (re-verification after fixes), section N.
 A requirement with no entry here is reported UNVERIFIED (not assessed). Assessed so far: those the
 Docker skeleton touches (17 Nov 2026), and on 28 Nov 2026 the Wave 2.1 requirements and the pipeline
-checks, by Claude and not by an independent agent. Other built requirements are still to be assessed.
+checks, and the Wave 2.2 requirements and AE-01, by Claude and not by an independent agent. Other built requirements are still to be assessed.
 """
 
 ASSESSED = {
@@ -135,8 +135,8 @@ ASSESSED = {
     "FE-02": (
         "PARTIAL",
         "src/earnings/sentences.py",
-        "tests/test_sentence_scores.py",
-        "Rule version 2 and the participant lists (C-67, C-68) are built and tested; on the 230 calls scored by 28 Nov no operator or list sentence counts and no safe-harbour run exceeds 13. The check compares hedge counts, which are not built. The 20 example matches have no verdicts. The requirement text still says the rule is pending D-36.",
+        "tests/test_sentence_scores.py; tests/test_linguistic.py",
+        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. Rule version 2 and the participant lists are built; the hedge count is the same with and without the passage. The 20 example matches have no verdicts. The requirement text still says the rule is pending D-36.",
     ),
     "FE-03": (
         "PASS",
@@ -145,10 +145,10 @@ ASSESSED = {
         "All 1,675,517 sentences of 3,394 calls were found in the cleaned text by exact match (27 Nov); every stored row on 28 Nov also. Cleaning rules are listed and versioned. audits/evidence/wave-2.1.md, audit of 28 November 2026",
     ),
     "FE-04": (
-        "PARTIAL",
-        "src/earnings/finbert.py; src/earnings/sentences.py",
-        "tests/test_sentence_scores.py",
-        "Unknown roles are stored and call means are still computed. The check also needs the Q&A sentiment delta, which is not built.",
+        "PASS",
+        "src/earnings/linguistic.py; src/earnings/finbert.py",
+        "tests/test_linguistic.py",
+        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. Without roles the delta is unavailable with the reason, and mean sentiment is present.",
     ),
     "FE-05": (
         "PASS",
@@ -185,5 +185,83 @@ ASSESSED = {
         "src/earnings/finbert.py; src/earnings/migrations/versions/0012_transcript_sentence.py",
         "tests/test_sentence_scores.py; tests/test_finbert_wrapper.py",
         "Both checks pass. Not covered: a changed transcript with fewer sentences than stored stops with an error, because the worker may not delete rows (DB-02). Scoring of all calls was still running on 28 Nov.",
+    ),
+    "FE-08": (
+        "PASS",
+        "src/earnings/linguistic.py",
+        "tests/test_linguistic.py",
+        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. Hand-calculated fixtures match; three sentences give unavailable. Computed on 524 real calls; values are not stored (Wave 2.4).",
+    ),
+    "FE-10": (
+        "PARTIAL",
+        "src/earnings/linguistic.py",
+        "tests/test_linguistic.py; tests/test_sentence_models.py",
+        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. Pinned list, matched on the token because it holds inflected forms; never committed. The version in a feature-set version is not built.",
+    ),
+    "FE-11": (
+        "PASS",
+        "src/earnings/third_party_register.csv",
+        "tests/test_linguistic.py",
+        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. The licence page was read and the register row written; the file is not in the repository.",
+    ),
+    "FE-12": (
+        "PASS",
+        "src/earnings/linguistic.py",
+        "tests/test_linguistic.py; tests/test_sentence_models.py",
+        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. Known fixture counts, with a stand-in and with the real parser; a separate recount of 3,758 real sentences agreed.",
+    ),
+    "FE-13": (
+        "PARTIAL",
+        "src/earnings/linguistic.py",
+        "tests/test_sentence_models.py",
+        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. The approved rule gives the known counts with the real parser. The count is not stored with a rule version: no column exists (D-53).",
+    ),
+    "FE-14": (
+        "PARTIAL",
+        "src/earnings/linguistic.py",
+        "tests/test_linguistic.py",
+        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. Flag and ratio match the fixtures. Whether the call's own fiscal year counts is a reading John has not confirmed (D-53). Not yet counted on all calls.",
+    ),
+    "FE-15": (
+        "PASS",
+        "src/earnings/linguistic.py",
+        "tests/test_linguistic.py",
+        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. Five questions give five; without roles the value is flagged.",
+    ),
+    "FE-16": (
+        "PASS",
+        "src/earnings/linguistic.py",
+        "tests/test_linguistic.py",
+        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. Matches a hand calculation over the whole Q&A section; net sentiment is my reading (D-53).",
+    ),
+    "FE-17": (
+        "PASS",
+        "src/earnings/linguistic.py",
+        "tests/test_linguistic.py",
+        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. Matches, and unavailable with no analyst or no management sentences. Question sentences are those ending in a question mark (D-53).",
+    ),
+    "FE-18": (
+        "PARTIAL",
+        "src/earnings/linguistic.py",
+        "tests/test_linguistic.py",
+        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. Sample standard deviation, four prior calls before the cutoff, and a planted later call changes nothing. The T0 reader is built; there is no T1 reader.",
+    ),
+    "FR-17": (
+        "PARTIAL",
+        "src/earnings/linguistic.py",
+        "tests/test_linguistic.py",
+        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. Both checks pass. The word lists are not yet part of a feature-set version.",
+    ),
+    "FR-18": (
+        "PARTIAL",
+        "src/earnings/linguistic.py",
+        "tests/test_linguistic.py",
+        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. The first two checks pass. The Limited history label is not built.",
+    ),
+    "AE-01": (
+        "PASS",
+        "src/earnings/label.py; src/earnings/events.py; src/earnings/validation.py",
+        "tests/test_gaps.py",
+        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. On the rebuilt data, 3,394 events all have a document and an announcement date, and all 3,298 with an announced quarter have its EPS filing. 96 have no announced quarter by the label rule: 56 with no quarter ending in the window and 40 whose EPS was first filed more than 100 days later.",
     ),
 }

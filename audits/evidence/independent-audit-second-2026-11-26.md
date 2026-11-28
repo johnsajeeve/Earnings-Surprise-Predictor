@@ -35,10 +35,10 @@ Disclosure by the auditor: its test containers first inherited the SEC contact s
 | 5 | Fixed | All 8 planted faults are caught by new tests (rerun by Claude) |
 | 6 | Partly | D-11 and D-12 reopened; D-34 lists to be shown before use (C-66) |
 | 7 | Partly (28 Nov) | The Wave 2.1 and pipeline-check requirements are assessed; most others are still unassessed |
-| 8 | Confirmed, not fixed (28 Nov) | 131 quarters are stored under two date ranges and the SQL functions return both. Only tests call them. The fix replaces database functions, which needs John (D-52) |
-| 9 | Fixed in part (28 Nov) | The event hash now includes the EPS filing columns, with a test. The VL-05-AC1 and AE-01-AC1 claims are withdrawn: the survivorship investigation is now written up, and 166 unlabelled events have no EPS filing date. CE-01: the gate reads through the same date filter it checks, so it can only catch a broken filter. Unchanged, stated here |
+| 8 | Fixed (28 Nov, C-69) | Migration 0014: versions within 7 days are one period. On the real data no read returns two rows within 7 days. Three EPS and four fundamentals pairs further apart stay separate |
+| 9 | Fixed in part (28 Nov) | The event hash now includes the EPS filing columns, with a test. The VL-05-AC1 and AE-01-AC1 claims are withdrawn: the survivorship investigation is now written up, and unlabelled events lacked an EPS filing date. Later the same day (C-69): AE-01 reworded, and the label code fixed, which had dropped the filing of 70 events; none with an announced quarter now lacks it. CE-01: the gate reads through the same date filter it checks, so it can only catch a broken filter. Unchanged, stated here |
 | 10 | Confirmed, no effect now (28 Nov) | 13 periods of 15 to 17 weeks are filed directly; 4 have a stored quarter ending then. The other 9 are Whole Foods, which has no transcript and no event. Not changed |
-| 11 | Confirmed (28 Nov) | One call has no speech (PepsiCo, 14 February 2013): two name lists and empty turns. With C-68 it has no sentence that counts, so its text features are unavailable. Whether to drop its event is in D-52 |
+| 11 | Confirmed (28 Nov) | One call has no speech (PepsiCo, 14 February 2013): two name lists and empty turns. With C-68 it has no sentence that counts, so its text features are unavailable. Its event is now excluded (C-69) |
 
 The auditor's scripts were lost when the temporary folder was cleared, so its full recomputation was **not** rerun on the rebuilt data.
 

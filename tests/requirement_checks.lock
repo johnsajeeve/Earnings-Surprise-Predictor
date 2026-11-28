@@ -2,7 +2,8 @@
 # One line per check: reference, then the first 12 hex digits of sha256 of the check text.
 # scripts/test_matrix.py verify fails if a check changed, appeared or disappeared.
 # After reviewing the tests that name a check, run: scripts/test_matrix.py accept ID
-AE-01-AC1 fb4b2f747639
+AE-01-AC1 679450279508
+AE-01-AC2 4b22f1baf91f
 AE-02-AC1 67029a648cb3
 AE-03-AC1 dbeb5c043a20
 AE-03-AC2 fca92b3ec644

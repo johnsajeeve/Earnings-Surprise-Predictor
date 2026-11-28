@@ -255,7 +255,7 @@ def test_a_planted_snapshot_captured_after_the_announcement_never_reaches_an_eve
     assert [s["period_label"] for s in ev.event_snapshots(worker, event_id)] == ["before"]
 
 
-@pytest.mark.req("TX-04-AC1", "TH-01-AC1", "TX-07-AC1")
+@pytest.mark.req("TX-04", "TH-01-AC1", "TX-07")
 @pytest.mark.code("src/earnings/validation.py")
 def test_the_coverage_gate_reports_a_miss_and_keeps_the_threshold(engines):
     cov = {  # SYNTHETIC coverage table

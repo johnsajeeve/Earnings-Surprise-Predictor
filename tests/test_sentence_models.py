@@ -1,4 +1,5 @@
-"""The real spaCy model and the real FinBERT weights (Feature Engineering FE-01, FE-03, FE-06).
+"""The real spaCy model, FinBERT weights and word list (Feature Engineering FE-01, FE-03, FE-06,
+FE-10, FE-12, FE-13).
 
 The text is SYNTHETIC. These run in the worker image only. The FinBERT tests also need the weights
 in the data volume, so they run on the owner's machine and are skipped in continuous integration.
@@ -87,3 +88,39 @@ def test_the_three_scores_come_out_under_the_right_names_and_in_the_order_asked(
     assert good.positive > 0.5 and bad.negative > 0.5 and flat.neutral > 0.5
     for s in (good, bad, flat):
         assert abs(s.positive + s.negative + s.neutral - 1) < 1e-5
+
+
+@pytest.mark.req("FE-13-AC1", "FE-12", "FE-10")
+@pytest.mark.code("src/earnings/linguistic.py")
+def test_the_real_parser_gives_the_known_negation_and_word_counts():
+    need_spacy()
+    from earnings import linguistic as lg
+
+    # SYNTHETIC sentences. spaCy splits "cannot" into "can" and "not", and "isn't" into "is" "n't"
+    cases = [
+        ("We cannot say.", 1, 4),
+        ("It isn't clear.", 1, 4),
+        ("We did not see it, and neither did they.", 2, 9),
+        ("There was no change without cause.", 2, 6),
+        ("Sales grew.", 0, 2),
+    ]
+    for (sentence, negations, words), parsed in zip(
+        cases, lg.spacy_parse([c[0] for c in cases]), strict=True
+    ):
+        got = lg.count_sentence(parsed, sentence, frozenset(), None)
+        assert (got.negations, got.words) == (negations, words), sentence
+
+
+@pytest.mark.req("FE-10")
+@pytest.mark.code("src/earnings/linguistic.py")
+def test_the_downloaded_word_list_is_the_pinned_one():
+    from earnings import linguistic as lg
+
+    try:
+        words = lg.load_words(lg.list_path())
+    except (FileNotFoundError, ImportError):
+        not_tested("NEEDS MEASUREMENT", "the word list is not in this environment")
+    except Exception as exc:  # noqa: BLE001  no settings outside the stack
+        not_tested("NEEDS MEASUREMENT", f"the word list is not in this environment ({exc})")
+    assert len(words) == lg.UNCERTAINTY_WORDS
+    assert {"may", "could", "might", "believe", "believes", "uncertain"} <= words

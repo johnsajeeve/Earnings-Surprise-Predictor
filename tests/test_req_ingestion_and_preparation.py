@@ -40,7 +40,10 @@ def test_ig_07_ac1_test_with_a_mocked_clock_shows_no_more():
     """IG-07-AC1: Test with a mocked clock shows no more than 10 EDGAR requests in any second and
     no more than 25 Alpha Vantage requests in a day.
     """
-    not_tested("NOT IMPLEMENTED", "the Alpha Vantage client and its counter wait for a key (C-45)")
+    not_tested(
+        "NOT IMPLEMENTED",
+        "there is no Alpha Vantage client; the EDGAR half is tested under IG-07",
+    )
 
 
 @pytest.mark.req("IG-09-AC1")

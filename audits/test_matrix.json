@@ -18,9 +18,13 @@
     },
     ".gitignore": {
       "requirements": [
-        "DP-10-AC1"
+        "DP-10-AC1",
+        "ET-03",
+        "FE-10",
+        "FE-11-AC1"
       ],
       "tests": [
+        "tests/test_linguistic.py::test_the_word_list_is_registered_pinned_and_never_committed",
         "tests/test_req_deployment_and_operations.py::test_dp_10_ac1_no_private_file_is_tracked_by_git"
       ]
     },
@@ -332,6 +336,17 @@
         "tests/test_transcripts.py::test_the_download_is_refused_when_the_size_or_checksum_does_not_match"
       ]
     },
+    "src/earnings/clients/public.py": {
+      "requirements": [
+        "IG-10",
+        "SP-06"
+      ],
+      "tests": [
+        "tests/test_public_client.py::test_a_failed_answer_is_an_error_and_not_a_payload",
+        "tests/test_public_client.py::test_it_calls_only_its_own_hosts_over_https_and_sends_no_personal_contact",
+        "tests/test_public_client.py::test_it_returns_the_payload_as_received_with_its_origin"
+      ]
+    },
     "src/earnings/clients/yahoo.py": {
       "requirements": [
         "LC-08-AC1"
@@ -420,6 +435,8 @@
     "src/earnings/events.py": {
       "requirements": [
         "AE-01",
+        "AE-01-AC1",
+        "AE-01-AC2",
         "CE-01-AC1",
         "CE-02-AC1",
         "CE-05",
@@ -435,30 +452,37 @@
         "FR-14",
         "FR-14-AC2",
         "IG-01-AC2",
+        "IG-14",
         "IG-15",
         "IG-19-AC1",
+        "IG-22",
         "IG-22-AC1",
         "LB-04-AC1",
         "LB-05-AC1",
         "PL-04-AC1",
         "PX-02",
         "TX-01",
+        "TX-04-AC1",
         "TX-07",
+        "TX-07-AC1",
         "VL-01-AC1",
         "VL-01-AC2"
       ],
       "tests": [
         "tests/test_audit_fixes.py::test_a_call_before_the_filing_moves_the_cutoff_for_snapshots_and_prices",
         "tests/test_audit_fixes.py::test_a_transcript_has_a_call_type_and_an_event_keeps_its_eps_filing",
+        "tests/test_events.py::test_a_call_that_holds_only_name_lists_and_operator_lines_is_excluded",
         "tests/test_events.py::test_a_snapshot_captured_on_or_after_the_announcement_is_not_an_input",
         "tests/test_events.py::test_an_event_whose_eps_was_filed_before_the_release_is_excluded_from_training",
         "tests/test_events.py::test_events_carry_three_dates_and_a_route_and_a_late_transcript_is_excluded",
         "tests/test_events.py::test_short_history_is_rejected_with_its_reason_and_a_failed_build_leaves_whole_events_only",
         "tests/test_events.py::test_the_announcement_date_is_the_new_york_day_of_acceptance_not_the_sec_filing_day",
+        "tests/test_events.py::test_the_coverage_report_lists_every_missing_release_and_counts_leavers_apart",
         "tests/test_events.py::test_the_coverage_report_matches_a_hand_count_and_lists_what_is_missing",
         "tests/test_events.py::test_the_label_agrees_with_the_database_as_of_rule_and_ignores_a_later_restatement",
         "tests/test_events.py::test_the_size_report_keeps_measured_and_estimated_figures_apart",
         "tests/test_gaps.py::test_a_task_killed_halfway_and_run_again_gives_the_row_count_of_a_clean_run",
+        "tests/test_gaps.py::test_every_event_with_an_announced_quarter_keeps_the_filing_of_its_eps",
         "tests/test_gaps.py::test_running_the_transcript_event_price_and_gate_stages_again_changes_no_table",
         "tests/test_prices.py::test_labels_use_the_price_sources_dated_share_splits_and_ignore_spin_off_ratios",
         "tests/test_validation.py::test_a_planted_snapshot_captured_after_the_announcement_never_reaches_an_event",
@@ -531,7 +555,6 @@
         "FE-07-AC1",
         "FE-09-AC1",
         "FE-29",
-        "FE-29-AC1",
         "FR-16",
         "FR-16-AC1",
         "FR-16-AC2",
@@ -564,6 +587,8 @@
     },
     "src/earnings/label.py": {
       "requirements": [
+        "AE-01-AC1",
+        "AE-01-AC2",
         "AE-03",
         "CE-01",
         "CE-05-AC2",
@@ -597,6 +622,7 @@
         "tests/test_audit_fixes.py::test_each_gate_counts_a_planted_fault",
         "tests/test_audit_fixes.py::test_the_ten_day_and_twenty_day_limits_are_where_they_were_approved",
         "tests/test_events.py::test_the_label_agrees_with_the_database_as_of_rule_and_ignores_a_later_restatement",
+        "tests/test_gaps.py::test_every_event_with_an_announced_quarter_keeps_the_filing_of_its_eps",
         "tests/test_label.py::test_a_label_whose_inputs_hold_a_scale_error_is_marked",
         "tests/test_label.py::test_a_planted_restatement_or_future_filing_does_not_change_the_label",
         "tests/test_label.py::test_a_quarter_refiled_with_a_shifted_start_date_is_still_the_same_quarter",
@@ -615,13 +641,13 @@
         "DP-13",
         "LC-01-AC1",
         "LC-02-AC1",
-        "LC-03-AC1",
+        "LC-03",
         "LC-04-AC1",
         "LC-05-AC1",
         "LC-07-AC1",
         "LC-08-AC1",
         "LC-10-AC1",
-        "LC-11-AC1",
+        "LC-11",
         "SR-01",
         "SR-03"
       ],
@@ -644,6 +670,60 @@
       "tests": [
         "tests/test_edgar_client.py::test_edgar_requests_never_exceed_the_limit_in_any_second_with_a_mocked_clock",
         "tests/test_edgar_client.py::test_two_worker_processes_together_stay_under_the_limit_through_redis"
+      ]
+    },
+    "src/earnings/linguistic.py": {
+      "requirements": [
+        "ET-03",
+        "FE-02-AC1",
+        "FE-04-AC1",
+        "FE-08-AC1",
+        "FE-08-AC2",
+        "FE-10",
+        "FE-10-AC1",
+        "FE-11-AC1",
+        "FE-12",
+        "FE-12-AC1",
+        "FE-13",
+        "FE-13-AC1",
+        "FE-14",
+        "FE-14-AC1",
+        "FE-15-AC1",
+        "FE-16-AC1",
+        "FE-17-AC1",
+        "FE-17-AC2",
+        "FE-18",
+        "FE-18-AC1",
+        "FE-26",
+        "FE-29",
+        "FR-17-AC1",
+        "FR-17-AC2",
+        "FR-18-AC1",
+        "FR-18-AC2"
+      ],
+      "tests": [
+        "tests/test_linguistic.py::test_a_call_with_no_words_has_no_score_and_nothing_is_divided",
+        "tests/test_linguistic.py::test_a_known_sentence_gives_its_known_word_count",
+        "tests/test_linguistic.py::test_a_later_call_planted_after_the_cutoff_changes_nothing",
+        "tests/test_linguistic.py::test_a_listed_phrase_or_a_later_period_counts_as_forward_guidance",
+        "tests/test_linguistic.py::test_a_negation_is_the_parser_label_or_a_listed_word_counted_once",
+        "tests/test_linguistic.py::test_a_section_with_no_analyst_turns_has_no_delta",
+        "tests/test_linguistic.py::test_counting_twice_writes_nothing_and_an_uncounted_sentence_is_never_read_as_zero",
+        "tests/test_linguistic.py::test_five_analyst_questions_are_counted_as_five",
+        "tests/test_linguistic.py::test_four_equal_earlier_calls_make_the_surprise_unavailable_not_infinite",
+        "tests/test_linguistic.py::test_four_flagged_of_twenty_sentences_give_a_fifth",
+        "tests/test_linguistic.py::test_known_sentences_give_their_known_hedge_counts",
+        "tests/test_linguistic.py::test_question_and_answer_sentiment_and_hedge_rate_use_the_whole_section",
+        "tests/test_linguistic.py::test_the_delta_is_analyst_questions_minus_management_answers",
+        "tests/test_linguistic.py::test_the_hedge_count_is_the_same_with_and_without_the_safe_harbour_passage",
+        "tests/test_linguistic.py::test_the_surprise_is_the_distance_from_the_four_earlier_calls_in_their_standard_deviation",
+        "tests/test_linguistic.py::test_the_trajectory_is_the_second_half_minus_the_first",
+        "tests/test_linguistic.py::test_the_uncertainty_score_is_hedge_words_over_words",
+        "tests/test_linguistic.py::test_the_word_list_is_registered_pinned_and_never_committed",
+        "tests/test_linguistic.py::test_three_sentences_have_no_trajectory",
+        "tests/test_linguistic.py::test_without_speaker_roles_there_is_no_delta_and_mean_sentiment_is_still_there",
+        "tests/test_sentence_models.py::test_the_downloaded_word_list_is_the_pinned_one",
+        "tests/test_sentence_models.py::test_the_real_parser_gives_the_known_negation_and_word_counts"
       ]
     },
     "src/earnings/membership.py": {
@@ -706,7 +786,7 @@
         "FD-03",
         "FD-03-AC1",
         "FE-05-AC1",
-        "FE-29-AC1",
+        "FE-29",
         "FR-02-AC1",
         "FR-02-AC2",
         "FR-13-AC1",
@@ -768,6 +848,18 @@
         "tests/test_universe.py::test_join_on_company_id_across_ten_renames_gives_one_continuous_history",
         "tests/test_validation.py::test_an_event_is_unique_on_company_quarter_and_announcement_date",
         "tests/test_validation.py::test_the_plans_of_the_ticker_and_event_lookups_use_an_index"
+      ]
+    },
+    "src/earnings/migrations/versions/0014_one_quarter_in_the_as_of_reads.py": {
+      "requirements": [
+        "DB-09",
+        "FD-03",
+        "LB-04"
+      ],
+      "tests": [
+        "tests/test_as_of_periods.py::test_a_later_filing_cannot_change_how_earlier_ones_are_grouped",
+        "tests/test_as_of_periods.py::test_a_quarter_refiled_with_shifted_dates_is_returned_once",
+        "tests/test_as_of_periods.py::test_another_company_and_the_other_kind_of_value_never_join_two_periods"
       ]
     },
     "src/earnings/parsing.py": {
@@ -892,11 +984,13 @@
         "FE-01-AC1",
         "FE-01-AC2",
         "FE-02",
+        "FE-02-AC1",
         "FE-03-AC1",
         "FE-04",
         "TX-06"
       ],
       "tests": [
+        "tests/test_linguistic.py::test_the_hedge_count_is_the_same_with_and_without_the_safe_harbour_passage",
         "tests/test_sentence_models.py::test_a_known_text_gives_the_known_number_of_sentences_every_time",
         "tests/test_sentence_models.py::test_every_sentence_is_found_in_the_cleaned_text_by_exact_match",
         "tests/test_sentence_scores.py::test_a_call_without_speaker_roles_still_gets_scores_and_says_the_roles_are_unknown",
@@ -907,6 +1001,7 @@
     },
     "src/earnings/source_register.csv": {
       "requirements": [
+        "LC-03",
         "LC-03-AC1",
         "OR-02-AC1",
         "SR-01",
@@ -954,7 +1049,7 @@
       "requirements": [
         "EQ-07",
         "EQ-07-AC1",
-        "FE-29-AC1",
+        "FE-29",
         "IG-01",
         "IG-01-AC1",
         "IG-03",
@@ -995,8 +1090,11 @@
         "ET-03",
         "FE-05",
         "FE-05-AC2",
+        "FE-10",
+        "FE-11-AC1",
         "LC-01-AC1",
         "LC-09-AC1",
+        "LC-11",
         "LC-11-AC1"
       ],
       "tests": [
@@ -1004,6 +1102,7 @@
         "tests/test_licensing.py::test_every_locked_package_and_container_image_has_a_licence_row",
         "tests/test_licensing.py::test_every_model_row_names_the_licence_of_its_training_data",
         "tests/test_licensing.py::test_the_software_exceptions_are_exactly_the_ones_recorded",
+        "tests/test_linguistic.py::test_the_word_list_is_registered_pinned_and_never_committed",
         "tests/test_sentence_scores.py::test_the_checkpoint_in_the_code_is_the_one_in_the_register_with_its_licence"
       ]
     },
@@ -1114,7 +1213,8 @@
     },
     "src/earnings/validation.py": {
       "requirements": [
-        "AE-01",
+        "AE-01-AC1",
+        "AE-01-AC2",
         "AE-03",
         "AE-03-AC1",
         "CE-01",
@@ -1142,9 +1242,9 @@
         "TH-06",
         "TH-06-AC1",
         "TH-15-AC1",
-        "TX-04-AC1",
+        "TX-04",
         "TX-05-AC2",
-        "TX-07-AC1",
+        "TX-07",
         "VL-01",
         "VL-01-AC1",
         "VL-01-AC2",
@@ -1157,7 +1257,7 @@
         "tests/test_audit_fixes.py::test_the_checks_put_events_in_a_capture_gap_into_quarantine",
         "tests/test_gaps.py::test_a_four_day_capture_gap_is_reported_and_the_events_in_it_are_flagged",
         "tests/test_gaps.py::test_a_mean_gap_above_the_threshold_is_marked_for_investigation",
-        "tests/test_gaps.py::test_every_labelled_event_has_its_document_announcement_date_and_eps_filing",
+        "tests/test_gaps.py::test_every_event_with_an_announced_quarter_keeps_the_filing_of_its_eps",
         "tests/test_gaps.py::test_the_data_gates_run_twice_leave_the_same_rows",
         "tests/test_gaps.py::test_the_threshold_in_the_code_is_the_one_recorded_in_the_decision_log",
         "tests/test_validation.py::test_a_planted_snapshot_captured_after_the_announcement_never_reaches_an_event",
@@ -1171,6 +1271,14 @@
         "tests/test_validation.py::test_the_dataset_has_one_eps_basis",
         "tests/test_validation.py::test_the_hand_audit_sheet_draws_the_same_events_every_time_without_repeats",
         "tests/test_validation.py::test_the_three_date_fields_have_no_nulls_in_usable_events_and_gaps_are_counted_apart"
+      ]
+    },
+    "tests": {
+      "requirements": [
+        "DO-03"
+      ],
+      "tests": [
+        "tests/test_matrix_guard.py::test_no_check_has_a_real_test_beside_a_placeholder_or_an_expected_failure"
       ]
     },
     "tests/conftest.py": {
@@ -1242,18 +1350,25 @@
     "AE-01": {
       "checks": [
         {
-          "fingerprint": "fb4b2f747639",
+          "fingerprint": "679450279508",
           "ref": "AE-01-AC1",
           "tests": [
-            "tests/test_req_data.py::test_ae_01_ac1_every_event_has_a_document_an_announcement_date"
+            "tests/test_gaps.py::test_every_event_with_an_announced_quarter_keeps_the_filing_of_its_eps"
           ],
-          "text": "Every event has a document identifier, an announcement date and an EPS filing date."
+          "text": "Every event has a document identifier and an announcement date."
+        },
+        {
+          "fingerprint": "4b22f1baf91f",
+          "ref": "AE-01-AC2",
+          "tests": [
+            "tests/test_gaps.py::test_every_event_with_an_announced_quarter_keeps_the_filing_of_its_eps"
+          ],
+          "text": "Every event whose announced quarter has an EPS value, as the label rule identifies it (LB-01), also has that value's filing and filing date."
         }
       ],
       "document": "data-requirements.md",
       "id_level_tests": [
-        "tests/test_audit_fixes.py::test_a_transcript_has_a_call_type_and_an_event_keeps_its_eps_filing",
-        "tests/test_gaps.py::test_every_labelled_event_has_its_document_announcement_date_and_eps_filing"
+        "tests/test_audit_fixes.py::test_a_transcript_has_a_call_type_and_an_event_keeps_its_eps_filing"
       ]
     },
     "AE-02": {
@@ -2297,6 +2412,9 @@
       ],
       "document": "database-requirements.md",
       "id_level_tests": [
+        "tests/test_as_of_periods.py::test_a_later_filing_cannot_change_how_earlier_ones_are_grouped",
+        "tests/test_as_of_periods.py::test_a_quarter_refiled_with_shifted_dates_is_returned_once",
+        "tests/test_as_of_periods.py::test_another_company_and_the_other_kind_of_value_never_join_two_periods",
         "tests/test_events.py::test_the_label_agrees_with_the_database_as_of_rule_and_ignores_a_later_restatement",
         "tests/test_storage_rules.py::test_the_as_of_read_returns_one_latest_row_per_source_and_period"
       ]
@@ -2400,8 +2518,7 @@
           "fingerprint": "1333b5197f76",
           "ref": "DB-15-AC1",
           "tests": [
-            "tests/test_events.py::test_the_size_report_keeps_measured_and_estimated_figures_apart",
-            "tests/test_req_database.py::test_db_15_ac1_size_report_exists"
+            "tests/test_events.py::test_the_size_report_keeps_measured_and_estimated_figures_apart"
           ],
           "text": "Size report exists."
         }
@@ -2480,6 +2597,7 @@
       ],
       "document": "project-wide-requirements.md",
       "id_level_tests": [
+        "tests/test_matrix_guard.py::test_no_check_has_a_real_test_beside_a_placeholder_or_an_expected_failure",
         "tests/test_req_project_wide.py::test_do_03_a_check_fingerprint_ignores_spacing_but_not_wording",
         "tests/test_req_project_wide.py::test_do_03_coverage_contexts_map_each_test_to_the_files_it_executed",
         "tests/test_req_project_wide.py::test_do_03_every_check_matches_the_text_its_tests_were_reviewed_against",
@@ -3633,6 +3751,7 @@
       ],
       "document": "project-wide-requirements.md",
       "id_level_tests": [
+        "tests/test_linguistic.py::test_the_word_list_is_registered_pinned_and_never_committed",
         "tests/test_sentence_scores.py::test_the_checkpoint_in_the_code_is_the_one_in_the_register_with_its_licence"
       ]
     },
@@ -3794,6 +3913,7 @@
       ],
       "document": "data-requirements.md",
       "id_level_tests": [
+        "tests/test_as_of_periods.py::test_a_quarter_refiled_with_shifted_dates_is_returned_once",
         "tests/test_audit_fixes.py::test_a_reported_value_beats_a_derived_one_filed_the_same_day_and_fundamentals_follow_dates",
         "tests/test_financials.py::test_the_same_filing_cannot_be_stored_twice_but_a_later_filing_adds_a_version"
       ]
@@ -3840,7 +3960,7 @@
           "fingerprint": "1d7eeaa1ae14",
           "ref": "FE-02-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_02_ac1_a_fixture_call_with_a_safe_harbour"
+            "tests/test_linguistic.py::test_the_hedge_count_is_the_same_with_and_without_the_safe_harbour_passage"
           ],
           "text": "A fixture call with a safe-harbour paragraph has the same hedge count with and without that paragraph."
         }
@@ -3873,7 +3993,7 @@
           "fingerprint": "d8f434d98ae5",
           "ref": "FE-04-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_04_ac1_fixture_without_roles_q_a_sentiment_delta"
+            "tests/test_linguistic.py::test_without_speaker_roles_there_is_no_delta_and_mean_sentiment_is_still_there"
           ],
           "text": "Fixture without roles: Q&A sentiment delta is unavailable, mean sentiment is present."
         }
@@ -3957,7 +4077,7 @@
           "fingerprint": "2bbe8955ceec",
           "ref": "FE-08-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_08_ac1_hand_calculated_fixture_matches"
+            "tests/test_linguistic.py::test_the_trajectory_is_the_second_half_minus_the_first"
           ],
           "text": "Hand-calculated fixture matches."
         },
@@ -3965,7 +4085,7 @@
           "fingerprint": "a6c24f3f93fa",
           "ref": "FE-08-AC2",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_08_ac2_fixture_with_3_sentences_is_unavailable"
+            "tests/test_linguistic.py::test_three_sentences_have_no_trajectory"
           ],
           "text": "Fixture with 3 sentences is unavailable."
         }
@@ -3994,7 +4114,7 @@
           "fingerprint": "3f0b8932d058",
           "ref": "FE-10-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_10_ac1_fixture_sentences_with_known_hedge_counts_match"
+            "tests/test_linguistic.py::test_known_sentences_give_their_known_hedge_counts"
           ],
           "text": "Fixture sentences with known hedge counts match."
         },
@@ -4008,7 +4128,11 @@
         }
       ],
       "document": "feature-engineering-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_linguistic.py::test_the_word_list_is_registered_pinned_and_never_committed",
+        "tests/test_sentence_models.py::test_the_downloaded_word_list_is_the_pinned_one",
+        "tests/test_sentence_models.py::test_the_real_parser_gives_the_known_negation_and_word_counts"
+      ]
     },
     "FE-11": {
       "checks": [
@@ -4016,7 +4140,7 @@
           "fingerprint": "eaa1d569ee77",
           "ref": "FE-11-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_11_ac1_register_entry_exists"
+            "tests/test_linguistic.py::test_the_word_list_is_registered_pinned_and_never_committed"
           ],
           "text": "Register entry exists."
         }
@@ -4030,13 +4154,15 @@
           "fingerprint": "a9420d23a058",
           "ref": "FE-12-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_12_ac1_fixture_with_a_known_word_count"
+            "tests/test_linguistic.py::test_a_known_sentence_gives_its_known_word_count"
           ],
           "text": "Fixture with a known word count."
         }
       ],
       "document": "feature-engineering-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_sentence_models.py::test_the_real_parser_gives_the_known_negation_and_word_counts"
+      ]
     },
     "FE-13": {
       "checks": [
@@ -4044,13 +4170,16 @@
           "fingerprint": "86b55e535aa0",
           "ref": "FE-13-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_13_ac1_fixture_sentences_with_known_negation_counts_match"
+            "tests/test_sentence_models.py::test_the_real_parser_gives_the_known_negation_and_word_counts"
           ],
           "text": "Fixture sentences with known negation counts match."
         }
       ],
       "document": "feature-engineering-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_linguistic.py::test_a_negation_is_the_parser_label_or_a_listed_word_counted_once",
+        "tests/test_linguistic.py::test_counting_twice_writes_nothing_and_an_uncounted_sentence_is_never_read_as_zero"
+      ]
     },
     "FE-14": {
       "checks": [
@@ -4058,13 +4187,15 @@
           "fingerprint": "4804b2b37799",
           "ref": "FE-14-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_14_ac1_fixture_with_4_flagged_of_20_gives"
+            "tests/test_linguistic.py::test_four_flagged_of_twenty_sentences_give_a_fifth"
           ],
           "text": "Fixture with 4 flagged of 20 gives 0.2000."
         }
       ],
       "document": "feature-engineering-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_linguistic.py::test_a_listed_phrase_or_a_later_period_counts_as_forward_guidance"
+      ]
     },
     "FE-15": {
       "checks": [
@@ -4072,7 +4203,7 @@
           "fingerprint": "ee277e360c0c",
           "ref": "FE-15-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_15_ac1_fixture_q_a_with_5_questions_gives"
+            "tests/test_linguistic.py::test_five_analyst_questions_are_counted_as_five"
           ],
           "text": "Fixture Q&A with 5 questions gives 5."
         }
@@ -4086,7 +4217,7 @@
           "fingerprint": "5235f241f8a0",
           "ref": "FE-16-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_16_ac1_fixture_matches_a_hand_calculation"
+            "tests/test_linguistic.py::test_question_and_answer_sentiment_and_hedge_rate_use_the_whole_section"
           ],
           "text": "Fixture matches a hand calculation."
         }
@@ -4100,7 +4231,7 @@
           "fingerprint": "119655cb47ec",
           "ref": "FE-17-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_17_ac1_fixture_matches"
+            "tests/test_linguistic.py::test_the_delta_is_analyst_questions_minus_management_answers"
           ],
           "text": "Fixture matches."
         },
@@ -4108,7 +4239,7 @@
           "fingerprint": "0b0e2492d592",
           "ref": "FE-17-AC2",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_17_ac2_fixture_with_no_analyst_turns_is_unavailable"
+            "tests/test_linguistic.py::test_a_section_with_no_analyst_turns_has_no_delta"
           ],
           "text": "Fixture with no analyst turns is unavailable."
         }
@@ -4122,13 +4253,15 @@
           "fingerprint": "2bbe8955ceec",
           "ref": "FE-18-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_18_ac1_hand_calculated_fixture_matches"
+            "tests/test_linguistic.py::test_the_surprise_is_the_distance_from_the_four_earlier_calls_in_their_standard_deviation"
           ],
           "text": "Hand-calculated fixture matches."
         }
       ],
       "document": "feature-engineering-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_linguistic.py::test_a_later_call_planted_after_the_cutoff_changes_nothing"
+      ]
     },
     "FE-19": {
       "checks": [
@@ -4266,7 +4399,9 @@
         }
       ],
       "document": "feature-engineering-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_linguistic.py::test_a_later_call_planted_after_the_cutoff_changes_nothing"
+      ]
     },
     "FE-27": {
       "checks": [
@@ -4310,9 +4445,7 @@
           "fingerprint": "5f1f69541829",
           "ref": "FE-29-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_29_ac1_re_running_a_batch_leaves_the_row",
-            "tests/test_sentence_scores.py::test_scoring_twice_writes_nothing_and_scores_no_sentence_again",
-            "tests/test_sentence_scores.py::test_the_scoring_task_run_twice_leaves_the_same_rows"
+            "tests/test_req_feature_engineering.py::test_fe_29_ac1_re_running_a_batch_leaves_the_row"
           ],
           "text": "Re-running a batch leaves the row count unchanged."
         }
@@ -4320,8 +4453,11 @@
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
         "tests/test_finbert_wrapper.py::test_the_score_command_takes_up_where_it_stopped_and_records_speed_and_hardware",
+        "tests/test_linguistic.py::test_counting_twice_writes_nothing_and_an_uncounted_sentence_is_never_read_as_zero",
         "tests/test_sentence_scores.py::test_a_failing_transcript_stores_nothing_and_the_others_are_still_scored",
-        "tests/test_sentence_scores.py::test_changed_marks_are_updated_without_rescoring_and_changed_text_is_rescored"
+        "tests/test_sentence_scores.py::test_changed_marks_are_updated_without_rescoring_and_changed_text_is_rescored",
+        "tests/test_sentence_scores.py::test_scoring_twice_writes_nothing_and_scores_no_sentence_again",
+        "tests/test_sentence_scores.py::test_the_scoring_task_run_twice_leaves_the_same_rows"
       ]
     },
     "FE-30": {
@@ -4744,7 +4880,7 @@
           "fingerprint": "e0d35e3c81a6",
           "ref": "FR-17-AC1",
           "tests": [
-            "tests/test_req_product.py::test_fr_17_ac1_given_a_fixture_transcript_with_a_known"
+            "tests/test_linguistic.py::test_the_uncertainty_score_is_hedge_words_over_words"
           ],
           "text": "Given a fixture transcript with a known hedge-word count, then the uncertainty score equals hedge count divided by word count to four decimal places."
         },
@@ -4752,7 +4888,7 @@
           "fingerprint": "86db92f13cb9",
           "ref": "FR-17-AC2",
           "tests": [
-            "tests/test_req_product.py::test_fr_17_ac2_given_a_transcript_with_zero_words_then"
+            "tests/test_linguistic.py::test_a_call_with_no_words_has_no_score_and_nothing_is_divided"
           ],
           "text": "Given a transcript with zero words, then the feature is stored as unavailable and no division is attempted."
         }
@@ -4766,7 +4902,7 @@
           "fingerprint": "bc92e169cf93",
           "ref": "FR-18-AC1",
           "tests": [
-            "tests/test_req_product.py::test_fr_18_ac1_given_four_prior_quarters_of_scores_then"
+            "tests/test_linguistic.py::test_the_surprise_is_the_distance_from_the_four_earlier_calls_in_their_standard_deviation"
           ],
           "text": "Given four prior quarters of scores, then the z-score equals (current minus the mean of the four) divided by their standard deviation."
         },
@@ -4774,7 +4910,7 @@
           "fingerprint": "20050ca778aa",
           "ref": "FR-18-AC2",
           "tests": [
-            "tests/test_req_product.py::test_fr_18_ac2_given_the_standard_deviation_of_the_four"
+            "tests/test_linguistic.py::test_four_equal_earlier_calls_make_the_surprise_unavailable_not_infinite"
           ],
           "text": "Given the standard deviation of the four prior quarters is zero, then the feature is stored as unavailable, not as infinity."
         },
@@ -5257,7 +5393,10 @@
         "tests/test_audit_fixes.py::test_a_release_that_rolls_off_the_newest_filing_list_is_still_known",
         "tests/test_audit_fixes.py::test_the_per_share_unit_is_read_even_when_another_unit_comes_first",
         "tests/test_edgar_client.py::test_a_payload_is_stored_as_received_and_parsed_from_the_database_offline",
-        "tests/test_edgar_client.py::test_the_recorded_edgar_response_states_its_origin_and_parses_with_no_network"
+        "tests/test_edgar_client.py::test_the_recorded_edgar_response_states_its_origin_and_parses_with_no_network",
+        "tests/test_public_client.py::test_a_failed_answer_is_an_error_and_not_a_payload",
+        "tests/test_public_client.py::test_it_calls_only_its_own_hosts_over_https_and_sends_no_personal_contact",
+        "tests/test_public_client.py::test_it_returns_the_payload_as_received_with_its_origin"
       ]
     },
     "IG-11": {
@@ -5351,6 +5490,7 @@
       "document": "ingestion-and-preparation-requirements.md",
       "id_level_tests": [
         "tests/test_audit_fixes.py::test_a_call_filed_under_the_current_ticker_before_a_rename_is_matched",
+        "tests/test_events.py::test_a_call_that_holds_only_name_lists_and_operator_lines_is_excluded",
         "tests/test_speaker_check.py::test_a_call_is_the_companys_when_its_opening_names_it_not_when_another_does",
         "tests/test_speaker_check.py::test_a_call_that_never_says_the_name_needs_two_of_the_companys_own_managers"
       ]
@@ -5501,7 +5641,9 @@
         }
       ],
       "document": "ingestion-and-preparation-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_events.py::test_the_coverage_report_lists_every_missing_release_and_counts_leavers_apart"
+      ]
     },
     "IM-01": {
       "checks": [
@@ -5654,6 +5796,9 @@
       ],
       "document": "data-requirements.md",
       "id_level_tests": [
+        "tests/test_as_of_periods.py::test_a_later_filing_cannot_change_how_earlier_ones_are_grouped",
+        "tests/test_as_of_periods.py::test_a_quarter_refiled_with_shifted_dates_is_returned_once",
+        "tests/test_as_of_periods.py::test_another_company_and_the_other_kind_of_value_never_join_two_periods",
         "tests/test_audit_fixes.py::test_a_later_cumulative_result_does_not_hide_what_the_three_quarters_gave_earlier",
         "tests/test_audit_fixes.py::test_a_later_direct_quarter_does_not_erase_the_value_derivable_earlier",
         "tests/test_audit_fixes.py::test_a_quarter_refiled_with_a_shifted_end_date_is_still_the_same_quarter",
@@ -5779,14 +5924,15 @@
           "fingerprint": "32aa8cc33924",
           "ref": "LC-03-AC1",
           "tests": [
-            "tests/test_licensing.py::test_every_dataset_the_project_imports_may_be_deployed",
-            "tests/test_licensing.py::test_the_gap_in_dataset_licences_is_exactly_the_one_recorded"
+            "tests/test_licensing.py::test_every_dataset_the_project_imports_may_be_deployed"
           ],
           "text": "No dataset in the source register has a class that may not be deployed."
         }
       ],
       "document": "licensing-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_licensing.py::test_the_gap_in_dataset_licences_is_exactly_the_one_recorded"
+      ]
     },
     "LC-04": {
       "checks": [
@@ -5894,14 +6040,15 @@
           "fingerprint": "125555a8ceab",
           "ref": "LC-11-AC1",
           "tests": [
-            "tests/test_licensing.py::test_every_library_and_image_in_use_may_be_used_in_a_deployed_system",
-            "tests/test_licensing.py::test_the_software_exceptions_are_exactly_the_ones_recorded"
+            "tests/test_licensing.py::test_every_library_and_image_in_use_may_be_used_in_a_deployed_system"
           ],
           "text": "No library or image in use has any other class."
         }
       ],
       "document": "licensing-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_licensing.py::test_the_software_exceptions_are_exactly_the_ones_recorded"
+      ]
     },
     "MD-01": {
       "checks": [
@@ -7505,7 +7652,8 @@
         "tests/test_config.py::test_sec_user_agent_is_optional",
         "tests/test_edgar_client.py::test_the_contact_goes_only_to_sec_gov_hosts",
         "tests/test_health_unit.py::test_sec_user_agent_unset_is_reported_false",
-        "tests/test_health_unit.py::test_sec_user_agent_value_is_never_returned"
+        "tests/test_health_unit.py::test_sec_user_agent_value_is_never_returned",
+        "tests/test_public_client.py::test_it_calls_only_its_own_hosts_over_https_and_sends_no_personal_contact"
       ]
     },
     "SR-01": {
@@ -7680,8 +7828,7 @@
           "fingerprint": "38c8241fdd26",
           "ref": "SR-10-AC2",
           "tests": [
-            "tests/test_gaps.py::test_a_four_day_capture_gap_is_reported_and_the_events_in_it_are_flagged",
-            "tests/test_req_data.py::test_sr_10_ac2_a_gap_of_more_than_3_consecutive"
+            "tests/test_gaps.py::test_a_four_day_capture_gap_is_reported_and_the_events_in_it_are_flagged"
           ],
           "text": "A gap of more than 3 consecutive days is reported and the affected events are flagged."
         }
@@ -8641,6 +8788,7 @@
       "id_level_tests": [
         "tests/test_audit_fixes.py::test_a_call_filed_under_the_current_ticker_before_a_rename_is_matched",
         "tests/test_audit_fixes.py::test_a_transcript_has_a_call_type_and_an_event_keeps_its_eps_filing",
+        "tests/test_events.py::test_a_call_that_holds_only_name_lists_and_operator_lines_is_excluded",
         "tests/test_speaker_check.py::test_a_call_is_the_companys_when_its_opening_names_it_not_when_another_does",
         "tests/test_speaker_check.py::test_a_call_that_never_says_the_name_needs_two_of_the_companys_own_managers"
       ]
@@ -8681,15 +8829,15 @@
           "fingerprint": "6ae1cd3d4c97",
           "ref": "TX-04-AC1",
           "tests": [
-            "tests/test_req_data.py::test_tx_04_ac1_coverage_report_lists_every_missing_company_and",
-            "tests/test_validation.py::test_the_coverage_gate_reports_a_miss_and_keeps_the_threshold"
+            "tests/test_events.py::test_the_coverage_report_lists_every_missing_release_and_counts_leavers_apart"
           ],
           "text": "Coverage report lists every missing company and quarter."
         }
       ],
       "document": "data-requirements.md",
       "id_level_tests": [
-        "tests/test_audit_fixes.py::test_a_call_filed_under_the_current_ticker_before_a_rename_is_matched"
+        "tests/test_audit_fixes.py::test_a_call_filed_under_the_current_ticker_before_a_rename_is_matched",
+        "tests/test_validation.py::test_the_coverage_gate_reports_a_miss_and_keeps_the_threshold"
       ]
     },
     "TX-05": {
@@ -8739,15 +8887,15 @@
           "fingerprint": "d3cb76f2f6a3",
           "ref": "TX-07-AC1",
           "tests": [
-            "tests/test_req_data.py::test_tx_07_ac1_coverage_table_by_year_survivor_status_and",
-            "tests/test_validation.py::test_the_coverage_gate_reports_a_miss_and_keeps_the_threshold"
+            "tests/test_events.py::test_the_coverage_report_lists_every_missing_release_and_counts_leavers_apart"
           ],
           "text": "Coverage table by year, survivor status and, where sector history exists, sector exists."
         }
       ],
       "document": "data-requirements.md",
       "id_level_tests": [
-        "tests/test_events.py::test_the_coverage_report_matches_a_hand_count_and_lists_what_is_missing"
+        "tests/test_events.py::test_the_coverage_report_matches_a_hand_count_and_lists_what_is_missing",
+        "tests/test_validation.py::test_the_coverage_gate_reports_a_miss_and_keeps_the_threshold"
       ]
     },
     "UI-01": {
@@ -9106,8 +9254,7 @@
           "fingerprint": "4fbb076d889d",
           "ref": "VL-05-AC2",
           "tests": [
-            "tests/test_gaps.py::test_the_threshold_in_the_code_is_the_one_recorded_in_the_decision_log",
-            "tests/test_req_data.py::test_vl_05_ac2_th_06_is_set_from_the_first"
+            "tests/test_gaps.py::test_the_threshold_in_the_code_is_the_one_recorded_in_the_decision_log"
           ],
           "text": "TH-06 is set from the first comparison run and recorded in the decision log before the validation set is read."
         }
@@ -9271,6 +9418,37 @@
     }
   },
   "tests": {
+    "tests/test_as_of_periods.py::test_a_later_filing_cannot_change_how_earlier_ones_are_grouped": {
+      "code": [
+        "src/earnings/migrations/versions/0014_one_quarter_in_the_as_of_reads.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DB-09",
+        "LB-04"
+      ]
+    },
+    "tests/test_as_of_periods.py::test_a_quarter_refiled_with_shifted_dates_is_returned_once": {
+      "code": [
+        "src/earnings/migrations/versions/0014_one_quarter_in_the_as_of_reads.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DB-09",
+        "FD-03",
+        "LB-04"
+      ]
+    },
+    "tests/test_as_of_periods.py::test_another_company_and_the_other_kind_of_value_never_join_two_periods": {
+      "code": [
+        "src/earnings/migrations/versions/0014_one_quarter_in_the_as_of_reads.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DB-09",
+        "LB-04"
+      ]
+    },
     "tests/test_audit_fixes.py::test_a_call_before_the_filing_moves_the_cutoff_for_snapshots_and_prices": {
       "code": [
         "src/earnings/events.py",
@@ -9826,6 +10004,16 @@
         "IG-08-AC1"
       ]
     },
+    "tests/test_events.py::test_a_call_that_holds_only_name_lists_and_operator_lines_is_excluded": {
+      "code": [
+        "src/earnings/events.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "IG-14",
+        "TX-01"
+      ]
+    },
     "tests/test_events.py::test_a_new_snapshot_is_a_new_row_and_the_earlier_one_is_unchanged": {
       "code": [
         "src/earnings/migrations/versions"
@@ -9885,6 +10073,17 @@
       "kind": "real check",
       "requirements": [
         "FR-02"
+      ]
+    },
+    "tests/test_events.py::test_the_coverage_report_lists_every_missing_release_and_counts_leavers_apart": {
+      "code": [
+        "src/earnings/events.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "IG-22",
+        "TX-04-AC1",
+        "TX-07-AC1"
       ]
     },
     "tests/test_events.py::test_the_coverage_report_matches_a_hand_count_and_lists_what_is_missing": {
@@ -10144,13 +10343,16 @@
         "IG-01-AC2"
       ]
     },
-    "tests/test_gaps.py::test_every_labelled_event_has_its_document_announcement_date_and_eps_filing": {
+    "tests/test_gaps.py::test_every_event_with_an_announced_quarter_keeps_the_filing_of_its_eps": {
       "code": [
+        "src/earnings/events.py",
+        "src/earnings/label.py",
         "src/earnings/validation.py"
       ],
       "kind": "real check",
       "requirements": [
-        "AE-01"
+        "AE-01-AC1",
+        "AE-01-AC2"
       ]
     },
     "tests/test_gaps.py::test_running_the_transcript_event_price_and_gate_stages_again_changes_no_table": {
@@ -10638,7 +10840,7 @@
       ],
       "kind": "real check",
       "requirements": [
-        "LC-03-AC1"
+        "LC-03"
       ]
     },
     "tests/test_licensing.py::test_the_software_exceptions_are_exactly_the_ones_recorded": {
@@ -10648,7 +10850,204 @@
       ],
       "kind": "real check",
       "requirements": [
-        "LC-11-AC1"
+        "LC-11"
+      ]
+    },
+    "tests/test_linguistic.py::test_a_call_with_no_words_has_no_score_and_nothing_is_divided": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FR-17-AC2"
+      ]
+    },
+    "tests/test_linguistic.py::test_a_known_sentence_gives_its_known_word_count": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-12-AC1"
+      ]
+    },
+    "tests/test_linguistic.py::test_a_later_call_planted_after_the_cutoff_changes_nothing": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-18",
+        "FE-26"
+      ]
+    },
+    "tests/test_linguistic.py::test_a_listed_phrase_or_a_later_period_counts_as_forward_guidance": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-14"
+      ]
+    },
+    "tests/test_linguistic.py::test_a_negation_is_the_parser_label_or_a_listed_word_counted_once": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-13"
+      ]
+    },
+    "tests/test_linguistic.py::test_a_section_with_no_analyst_turns_has_no_delta": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-17-AC2"
+      ]
+    },
+    "tests/test_linguistic.py::test_counting_twice_writes_nothing_and_an_uncounted_sentence_is_never_read_as_zero": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-13",
+        "FE-29"
+      ]
+    },
+    "tests/test_linguistic.py::test_five_analyst_questions_are_counted_as_five": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-15-AC1"
+      ]
+    },
+    "tests/test_linguistic.py::test_four_equal_earlier_calls_make_the_surprise_unavailable_not_infinite": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FR-18-AC2"
+      ]
+    },
+    "tests/test_linguistic.py::test_four_flagged_of_twenty_sentences_give_a_fifth": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-14-AC1"
+      ]
+    },
+    "tests/test_linguistic.py::test_known_sentences_give_their_known_hedge_counts": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-10-AC1"
+      ]
+    },
+    "tests/test_linguistic.py::test_question_and_answer_sentiment_and_hedge_rate_use_the_whole_section": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-16-AC1"
+      ]
+    },
+    "tests/test_linguistic.py::test_the_delta_is_analyst_questions_minus_management_answers": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-17-AC1"
+      ]
+    },
+    "tests/test_linguistic.py::test_the_hedge_count_is_the_same_with_and_without_the_safe_harbour_passage": {
+      "code": [
+        "src/earnings/linguistic.py",
+        "src/earnings/sentences.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-02-AC1"
+      ]
+    },
+    "tests/test_linguistic.py::test_the_surprise_is_the_distance_from_the_four_earlier_calls_in_their_standard_deviation": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-18-AC1",
+        "FR-18-AC1"
+      ]
+    },
+    "tests/test_linguistic.py::test_the_trajectory_is_the_second_half_minus_the_first": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-08-AC1"
+      ]
+    },
+    "tests/test_linguistic.py::test_the_uncertainty_score_is_hedge_words_over_words": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FR-17-AC1"
+      ]
+    },
+    "tests/test_linguistic.py::test_the_word_list_is_registered_pinned_and_never_committed": {
+      "code": [
+        ".gitignore",
+        "src/earnings/linguistic.py",
+        "src/earnings/third_party_register.csv"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ET-03",
+        "FE-10",
+        "FE-11-AC1"
+      ]
+    },
+    "tests/test_linguistic.py::test_three_sentences_have_no_trajectory": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-08-AC2"
+      ]
+    },
+    "tests/test_linguistic.py::test_without_speaker_roles_there_is_no_delta_and_mean_sentiment_is_still_there": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-04-AC1"
+      ]
+    },
+    "tests/test_matrix_guard.py::test_no_check_has_a_real_test_beside_a_placeholder_or_an_expected_failure": {
+      "code": [
+        "tests"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DO-03"
       ]
     },
     "tests/test_pressrelease.py::test_a_filing_is_fetched_once_stored_and_then_read_from_the_stored_copy": {
@@ -10810,6 +11209,34 @@
       "requirements": [
         "PX-01",
         "VL-05"
+      ]
+    },
+    "tests/test_public_client.py::test_a_failed_answer_is_an_error_and_not_a_payload": {
+      "code": [
+        "src/earnings/clients/public.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "IG-10"
+      ]
+    },
+    "tests/test_public_client.py::test_it_calls_only_its_own_hosts_over_https_and_sends_no_personal_contact": {
+      "code": [
+        "src/earnings/clients/public.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "IG-10",
+        "SP-06"
+      ]
+    },
+    "tests/test_public_client.py::test_it_returns_the_payload_as_received_with_its_origin": {
+      "code": [
+        "src/earnings/clients/public.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "IG-10"
       ]
     },
     "tests/test_req_api_and_serving.py::test_sv_01_ac1_the_api_code_imports_no_model_package": {
@@ -11009,13 +11436,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "SV-16-AC2"
-      ]
-    },
-    "tests/test_req_data.py::test_ae_01_ac1_every_event_has_a_document_an_announcement_date": {
-      "code": [],
-      "kind": "not tested (NEEDS PERSON)",
-      "requirements": [
-        "AE-01-AC1"
       ]
     },
     "tests/test_req_data.py::test_ae_02_ac1_at_least_98_agreement_on_a_sample": {
@@ -11244,13 +11664,6 @@
         "SR-10-AC1"
       ]
     },
-    "tests/test_req_data.py::test_sr_10_ac2_a_gap_of_more_than_3_consecutive": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "SR-10-AC2"
-      ]
-    },
     "tests/test_req_data.py::test_sr_11_ac1_a_test_fails_any_displayed_excerpt_longer": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -11337,25 +11750,11 @@
         "TX-03-AC1"
       ]
     },
-    "tests/test_req_data.py::test_tx_04_ac1_coverage_report_lists_every_missing_company_and": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "TX-04-AC1"
-      ]
-    },
     "tests/test_req_data.py::test_tx_06_ac1_sample_of_20_transcripts_has_labels_on": {
       "code": [],
       "kind": "not tested (NEEDS MEASUREMENT)",
       "requirements": [
         "TX-06-AC1"
-      ]
-    },
-    "tests/test_req_data.py::test_tx_07_ac1_coverage_table_by_year_survivor_status_and": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "TX-07-AC1"
       ]
     },
     "tests/test_req_data.py::test_vl_02_ac1_rebuilt_vectors_match_stored_vectors": {
@@ -11391,13 +11790,6 @@
       "kind": "not tested (NEEDS MEASUREMENT)",
       "requirements": [
         "VL-05-AC1"
-      ]
-    },
-    "tests/test_req_data.py::test_vl_05_ac2_th_06_is_set_from_the_first": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "VL-05-AC2"
       ]
     },
     "tests/test_req_data.py::test_vl_06_ac1_no_class_is_below_10_in_any": {
@@ -11479,7 +11871,7 @@
     },
     "tests/test_req_data.py::test_vl_12_ac1_at_least_28_of_30_estimates_agree": {
       "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
+      "kind": "not tested (NEEDS PERSON)",
       "requirements": [
         "VL-12-AC1"
       ]
@@ -11603,13 +11995,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "DB-14-AC1"
-      ]
-    },
-    "tests/test_req_database.py::test_db_15_ac1_size_report_exists": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "DB-15-AC1"
       ]
     },
     "tests/test_req_database.py::test_db_16_ac1_the_test_configuration_refuses_to_start_against": {
@@ -12116,20 +12501,6 @@
         "AG-26-AC1"
       ]
     },
-    "tests/test_req_feature_engineering.py::test_fe_02_ac1_a_fixture_call_with_a_safe_harbour": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-02-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_04_ac1_fixture_without_roles_q_a_sentiment_delta": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-04-AC1"
-      ]
-    },
     "tests/test_req_feature_engineering.py::test_fe_06_ac2_the_truncated_share_is_in_the_feature": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -12137,95 +12508,11 @@
         "FE-06-AC2"
       ]
     },
-    "tests/test_req_feature_engineering.py::test_fe_08_ac1_hand_calculated_fixture_matches": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-08-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_08_ac2_fixture_with_3_sentences_is_unavailable": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-08-AC2"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_10_ac1_fixture_sentences_with_known_hedge_counts_match": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-10-AC1"
-      ]
-    },
     "tests/test_req_feature_engineering.py::test_fe_10_ac2_list_version_is_in_the_feature_set": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FE-10-AC2"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_11_ac1_register_entry_exists": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-11-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_12_ac1_fixture_with_a_known_word_count": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-12-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_13_ac1_fixture_sentences_with_known_negation_counts_match": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-13-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_14_ac1_fixture_with_4_flagged_of_20_gives": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-14-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_15_ac1_fixture_q_a_with_5_questions_gives": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-15-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_16_ac1_fixture_matches_a_hand_calculation": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-16-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_17_ac1_fixture_matches": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-17-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_17_ac2_fixture_with_no_analyst_turns_is_unavailable": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-17-AC2"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_18_ac1_hand_calculated_fixture_matches": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-18-AC1"
       ]
     },
     "tests/test_req_feature_engineering.py::test_fe_19_ac1_fixture_matches": {
@@ -13257,34 +13544,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FR-12-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_17_ac1_given_a_fixture_transcript_with_a_known": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-17-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_17_ac2_given_a_transcript_with_zero_words_then": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-17-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_18_ac1_given_four_prior_quarters_of_scores_then": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-18-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_18_ac2_given_the_standard_deviation_of_the_four": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-18-AC2"
       ]
     },
     "tests/test_req_product.py::test_fr_18_ac3_given_the_call_being_scored_and_fewer": {
@@ -14623,6 +14882,26 @@
         "FE-03-AC1"
       ]
     },
+    "tests/test_sentence_models.py::test_the_downloaded_word_list_is_the_pinned_one": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "not tested (NEEDS MEASUREMENT)",
+      "requirements": [
+        "FE-10"
+      ]
+    },
+    "tests/test_sentence_models.py::test_the_real_parser_gives_the_known_negation_and_word_counts": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-10",
+        "FE-12",
+        "FE-13-AC1"
+      ]
+    },
     "tests/test_sentence_models.py::test_the_three_scores_come_out_under_the_right_names_and_in_the_order_asked": {
       "code": [
         "src/earnings/finbert.py"
@@ -14718,7 +14997,7 @@
       "kind": "real check",
       "requirements": [
         "FE-05-AC1",
-        "FE-29-AC1",
+        "FE-29",
         "FR-16-AC1"
       ]
     },
@@ -14766,7 +15045,7 @@
       ],
       "kind": "real check",
       "requirements": [
-        "FE-29-AC1"
+        "FE-29"
       ]
     },
     "tests/test_speaker_check.py::test_a_call_is_the_companys_when_its_opening_names_it_not_when_another_does": {
@@ -15348,8 +15627,8 @@
       "kind": "real check",
       "requirements": [
         "TH-01-AC1",
-        "TX-04-AC1",
-        "TX-07-AC1"
+        "TX-04",
+        "TX-07"
       ]
     },
     "tests/test_validation.py::test_the_data_card_states_coverage_sources_gaps_and_that_it_is_not_signed_off": {

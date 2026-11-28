@@ -45,7 +45,8 @@ A rerun of the same 10 calls with a scorer that raises if called: nothing scored
 | FE-05-AC1, AC2 | PASS |
 | FE-06-AC1 | PASS with the real tokenizer (local run; skipped in CI, which has no weights) |
 | FE-06-AC2 | NOT TESTED: the feature report is FE-31, a later wave. The share is stored per row |
-| FE-07-AC1; FE-29-AC1; FR-16-AC1, AC2 | PASS on synthetic data |
+| FE-07-AC1; FR-16-AC1, AC2 | PASS on synthetic data |
+| FE-29-AC1 | NOT TESTED (corrected 28 November): the requirement is about feature rows, which do not exist yet. Sentence rows are tested under FE-29 |
 | FE-09-AC1 | PASS: the record above |
 
 ## Limits and differences from the brief
