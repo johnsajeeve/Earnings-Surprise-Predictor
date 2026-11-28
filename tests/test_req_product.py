@@ -524,22 +524,6 @@ def test_fr_12_ac1_srs_01_to_srs_14_pass():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("FR-16-AC1")
-def test_fr_16_ac1_given_a_transcript_is_already_scored_with():
-    """FR-16-AC1: Given a transcript is already scored with the current FinBERT version,
-    when the batch runs, then no sentence is rescored.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-16-AC2")
-def test_fr_16_ac2_given_the_finbert_version_changes_then_every():
-    """FR-16-AC2: Given the FinBERT version changes, then every affected transcript is
-    rescored and the old scores are retained with their version.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FR-17-AC1")
 def test_fr_17_ac1_given_a_fixture_transcript_with_a_known():
     """FR-17-AC1: Given a fixture transcript with a known hedge-word count, then the

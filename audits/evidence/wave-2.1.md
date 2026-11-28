@@ -31,7 +31,7 @@ The 20 examples John asked to see are in `audits/evidence/wave-2.1/safe_harbour_
 
 ## First scored calls (real data)
 
-10 calls, 4,246 sentences, 116.0 s: **36.6 sentences a second**, splitting included (FE-09). Hardware: Intel Core Ultra 7 256V, 6 logical CPUs, 9.7 GB for WSL. Projection for the 1,675,517 sentences: about 12.7 hours. A corpus of all index members would be about five times this set (a scaling, not a measurement). The 10 are the oldest calls, so the rate over the whole run may differ.
+10 calls, 4,246 sentences, 116.0 s: **36.6 sentences a second**, splitting included (FE-09). Hardware: Intel Core Ultra 7 256V, 6 logical CPUs, 9.7 GB for WSL. Projection for the 100-company set (1,675,517 sentences): about 12.7 hours. A corpus of all index members would be about five times this set, about 64 hours (a scaling, not a measurement). The 10 are the oldest calls, so the rate over the whole run may differ.
 
 A rerun of the same 10 calls with a scorer that raises if called: nothing scored, nothing updated, table hash unchanged (FE-29). Truncated sentences: 0 of 4,246. Rows not found in cleaned text: 0. Largest distance of the three scores from summing to 1: 1.3e-07.
 

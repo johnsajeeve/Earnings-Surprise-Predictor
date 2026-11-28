@@ -13,30 +13,12 @@ from requirement_support import not_tested
 
 # Placeholders written by scripts/requirement_tests.py scaffold. Replace the call to
 # not_tested() with a real check when the code this test exercises is built.
-@pytest.mark.req("FE-01-AC1")
-def test_fe_01_ac1_a_fixture_transcript_with_a_known_sentence():
-    """FE-01-AC1: A fixture transcript with a known sentence count gives that count."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FE-01-AC2")
-def test_fe_01_ac2_two_runs_give_identical_rows():
-    """FE-01-AC2: Two runs give identical rows."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FE-02-AC1")
 def test_fe_02_ac1_a_fixture_call_with_a_safe_harbour():
     """FE-02-AC1: A fixture call with a safe-harbour paragraph has the same hedge count with
     and without that paragraph.
     """
-    not_tested("NOT IMPLEMENTED", "decided (D-36 is closed); built with the features, Wave 2")
-
-
-@pytest.mark.req("FE-03-AC1")
-def test_fe_03_ac1_a_test_finds_each_sentence_in_the():
-    """FE-03-AC1: A test finds each sentence in the cleaned text by exact match."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
+    not_tested("NOT IMPLEMENTED", "needs the hedge count, Wave 2.2")
 
 
 @pytest.mark.req("FE-04-AC1")
@@ -44,37 +26,13 @@ def test_fe_04_ac1_fixture_without_roles_q_a_sentiment_delta():
     """FE-04-AC1: Fixture without roles: Q&A sentiment delta is unavailable, mean sentiment
     is present.
     """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FE-05-AC1")
-def test_fe_05_ac1_score_rows_have_a_non_null_model():
-    """FE-05-AC1: Score rows have a non-null model revision."""
-    not_tested("NOT IMPLEMENTED", "decided (D-35 is closed); built with the features, Wave 2")
-
-
-@pytest.mark.req("FE-05-AC2")
-def test_fe_05_ac2_register_entry_exists():
-    """FE-05-AC2: Register entry exists."""
-    not_tested("NOT IMPLEMENTED", "decided (D-35 is closed); built with the features, Wave 2")
-
-
-@pytest.mark.req("FE-06-AC1")
-def test_fe_06_ac1_a_fixture_sentence_over_the_limit_is():
-    """FE-06-AC1: A fixture sentence over the limit is flagged."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
+    not_tested("NOT IMPLEMENTED", "needs the Q&A sentiment delta, Wave 2.2")
 
 
 @pytest.mark.req("FE-06-AC2")
 def test_fe_06_ac2_the_truncated_share_is_in_the_feature():
     """FE-06-AC2: The truncated share is in the feature report."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FE-07-AC1")
-def test_fe_07_ac1_hand_calculated_fixture_matches_to_four_decimals():
-    """FE-07-AC1: Hand-calculated fixture matches to four decimals."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
+    not_tested("NOT IMPLEMENTED", "needs the feature report (FE-31), Wave 2.5")
 
 
 @pytest.mark.req("FE-08-AC1")
@@ -87,12 +45,6 @@ def test_fe_08_ac1_hand_calculated_fixture_matches():
 def test_fe_08_ac2_fixture_with_3_sentences_is_unavailable():
     """FE-08-AC2: Fixture with 3 sentences is unavailable."""
     not_tested("NOT IMPLEMENTED", "decided (D-36 is closed); built with the features, Wave 2")
-
-
-@pytest.mark.req("FE-09-AC1")
-def test_fe_09_ac1_benchmark_record_exists_with_the_hardware_stated():
-    """FE-09-AC1: Benchmark record exists with the hardware stated."""
-    not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
 
 
 @pytest.mark.req("FE-10-AC1")

@@ -42,6 +42,14 @@
         "tests/test_universe.py::test_the_real_year_end_company_counts_are_within_five_of_500"
       ]
     },
+    "audits/evidence/wave-2.1.md": {
+      "requirements": [
+        "FE-09-AC1"
+      ],
+      "tests": [
+        "tests/test_finbert_wrapper.py::test_the_speed_record_is_there_with_the_hardware_and_both_projections"
+      ]
+    },
     "audits/test_matrix.json": {
       "requirements": [
         "DO-03"
@@ -521,6 +529,7 @@
         "FE-06",
         "FE-06-AC1",
         "FE-07-AC1",
+        "FE-09-AC1",
         "FE-29",
         "FE-29-AC1",
         "FR-16",
@@ -529,6 +538,9 @@
         "TX-06"
       ],
       "tests": [
+        "tests/test_finbert_wrapper.py::test_a_download_that_differs_from_the_pinned_files_is_refused",
+        "tests/test_finbert_wrapper.py::test_batches_keep_each_score_with_its_sentence_and_read_the_label_order",
+        "tests/test_finbert_wrapper.py::test_the_score_command_takes_up_where_it_stopped_and_records_speed_and_hardware",
         "tests/test_sentence_models.py::test_a_sentence_longer_than_the_model_accepts_is_cut_and_flagged",
         "tests/test_sentence_models.py::test_the_three_scores_come_out_under_the_right_names_and_in_the_order_asked",
         "tests/test_sentence_scores.py::test_a_call_without_speaker_roles_still_gets_scores_and_says_the_roles_are_unknown",
@@ -3804,7 +3816,6 @@
           "fingerprint": "c00122e2c0ac",
           "ref": "FE-01-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_01_ac1_a_fixture_transcript_with_a_known_sentence",
             "tests/test_sentence_models.py::test_a_known_text_gives_the_known_number_of_sentences_every_time"
           ],
           "text": "A fixture transcript with a known sentence count gives that count."
@@ -3813,7 +3824,6 @@
           "fingerprint": "532878740b3d",
           "ref": "FE-01-AC2",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_01_ac2_two_runs_give_identical_rows",
             "tests/test_sentence_models.py::test_a_known_text_gives_the_known_number_of_sentences_every_time"
           ],
           "text": "Two runs give identical rows."
@@ -3847,7 +3857,6 @@
           "fingerprint": "98754ca5aefa",
           "ref": "FE-03-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_03_ac1_a_test_finds_each_sentence_in_the",
             "tests/test_sentence_models.py::test_every_sentence_is_found_in_the_cleaned_text_by_exact_match"
           ],
           "text": "A test finds each sentence in the cleaned text by exact match."
@@ -3878,7 +3887,6 @@
           "fingerprint": "bb79d1d5c2e1",
           "ref": "FE-05-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_05_ac1_score_rows_have_a_non_null_model",
             "tests/test_sentence_scores.py::test_scoring_twice_writes_nothing_and_scores_no_sentence_again",
             "tests/test_sentence_scores.py::test_the_database_refuses_a_score_without_a_model_revision"
           ],
@@ -3888,7 +3896,6 @@
           "fingerprint": "eaa1d569ee77",
           "ref": "FE-05-AC2",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_05_ac2_register_entry_exists",
             "tests/test_sentence_scores.py::test_the_checkpoint_in_the_code_is_the_one_in_the_register_with_its_licence"
           ],
           "text": "Register entry exists."
@@ -3896,6 +3903,8 @@
       ],
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
+        "tests/test_finbert_wrapper.py::test_a_download_that_differs_from_the_pinned_files_is_refused",
+        "tests/test_finbert_wrapper.py::test_batches_keep_each_score_with_its_sentence_and_read_the_label_order",
         "tests/test_licensing.py::test_every_model_row_names_the_licence_of_its_training_data",
         "tests/test_sentence_models.py::test_a_sentence_longer_than_the_model_accepts_is_cut_and_flagged",
         "tests/test_sentence_models.py::test_the_three_scores_come_out_under_the_right_names_and_in_the_order_asked"
@@ -3907,7 +3916,7 @@
           "fingerprint": "b2821ebf17f4",
           "ref": "FE-06-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_06_ac1_a_fixture_sentence_over_the_limit_is",
+            "tests/test_finbert_wrapper.py::test_batches_keep_each_score_with_its_sentence_and_read_the_label_order",
             "tests/test_sentence_models.py::test_a_sentence_longer_than_the_model_accepts_is_cut_and_flagged"
           ],
           "text": "A fixture sentence over the limit is flagged."
@@ -3932,7 +3941,6 @@
           "fingerprint": "d16aca682341",
           "ref": "FE-07-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_07_ac1_hand_calculated_fixture_matches_to_four_decimals",
             "tests/test_sentence_scores.py::test_call_scores_are_the_plain_mean_of_the_sentences_that_count"
           ],
           "text": "Hand-calculated fixture matches to four decimals."
@@ -3969,7 +3977,8 @@
           "fingerprint": "3dbaedec6185",
           "ref": "FE-09-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_09_ac1_benchmark_record_exists_with_the_hardware_stated"
+            "tests/test_finbert_wrapper.py::test_the_score_command_takes_up_where_it_stopped_and_records_speed_and_hardware",
+            "tests/test_finbert_wrapper.py::test_the_speed_record_is_there_with_the_hardware_and_both_projections"
           ],
           "text": "Benchmark record exists with the hardware stated."
         }
@@ -4308,6 +4317,7 @@
       ],
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
+        "tests/test_finbert_wrapper.py::test_the_score_command_takes_up_where_it_stopped_and_records_speed_and_hardware",
         "tests/test_sentence_scores.py::test_a_failing_transcript_stores_nothing_and_the_others_are_still_scored",
         "tests/test_sentence_scores.py::test_changed_marks_are_updated_without_rescoring_and_changed_text_is_rescored"
       ]
@@ -4705,7 +4715,6 @@
           "fingerprint": "250312e8235b",
           "ref": "FR-16-AC1",
           "tests": [
-            "tests/test_req_product.py::test_fr_16_ac1_given_a_transcript_is_already_scored_with",
             "tests/test_sentence_scores.py::test_scoring_twice_writes_nothing_and_scores_no_sentence_again"
           ],
           "text": "Given a transcript is already scored with the current FinBERT version, when the batch runs, then no sentence is rescored."
@@ -4714,7 +4723,6 @@
           "fingerprint": "ea930903f4fe",
           "ref": "FR-16-AC2",
           "tests": [
-            "tests/test_req_product.py::test_fr_16_ac2_given_the_finbert_version_changes_then_every",
             "tests/test_sentence_scores.py::test_a_new_model_revision_rescores_and_keeps_the_old_scores"
           ],
           "text": "Given the FinBERT version changes, then every affected transcript is rescored and the old scores are retained with their version."
@@ -4722,6 +4730,7 @@
       ],
       "document": "product-requirements.md",
       "id_level_tests": [
+        "tests/test_finbert_wrapper.py::test_batches_keep_each_score_with_its_sentence_and_read_the_label_order",
         "tests/test_sentence_models.py::test_the_three_scores_come_out_under_the_right_names_and_in_the_order_asked",
         "tests/test_sentence_scores.py::test_changed_marks_are_updated_without_rescoring_and_changed_text_is_rescored",
         "tests/test_sentence_scores.py::test_new_marking_rules_reach_stored_calls_without_scoring_anything"
@@ -10062,6 +10071,45 @@
         "FD-03"
       ]
     },
+    "tests/test_finbert_wrapper.py::test_a_download_that_differs_from_the_pinned_files_is_refused": {
+      "code": [
+        "src/earnings/finbert.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-05"
+      ]
+    },
+    "tests/test_finbert_wrapper.py::test_batches_keep_each_score_with_its_sentence_and_read_the_label_order": {
+      "code": [
+        "src/earnings/finbert.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-05",
+        "FE-06-AC1",
+        "FR-16"
+      ]
+    },
+    "tests/test_finbert_wrapper.py::test_the_score_command_takes_up_where_it_stopped_and_records_speed_and_hardware": {
+      "code": [
+        "src/earnings/finbert.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-09-AC1",
+        "FE-29"
+      ]
+    },
+    "tests/test_finbert_wrapper.py::test_the_speed_record_is_there_with_the_hardware_and_both_projections": {
+      "code": [
+        "audits/evidence/wave-2.1.md"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-09-AC1"
+      ]
+    },
     "tests/test_gaps.py::test_a_four_day_capture_gap_is_reported_and_the_events_in_it_are_flagged": {
       "code": [
         "src/earnings/consensus.py",
@@ -12056,32 +12104,11 @@
         "AG-26-AC1"
       ]
     },
-    "tests/test_req_feature_engineering.py::test_fe_01_ac1_a_fixture_transcript_with_a_known_sentence": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-01-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_01_ac2_two_runs_give_identical_rows": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-01-AC2"
-      ]
-    },
     "tests/test_req_feature_engineering.py::test_fe_02_ac1_a_fixture_call_with_a_safe_harbour": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FE-02-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_03_ac1_a_test_finds_each_sentence_in_the": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-03-AC1"
       ]
     },
     "tests/test_req_feature_engineering.py::test_fe_04_ac1_fixture_without_roles_q_a_sentiment_delta": {
@@ -12091,39 +12118,11 @@
         "FE-04-AC1"
       ]
     },
-    "tests/test_req_feature_engineering.py::test_fe_05_ac1_score_rows_have_a_non_null_model": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-05-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_05_ac2_register_entry_exists": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-05-AC2"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_06_ac1_a_fixture_sentence_over_the_limit_is": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-06-AC1"
-      ]
-    },
     "tests/test_req_feature_engineering.py::test_fe_06_ac2_the_truncated_share_is_in_the_feature": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FE-06-AC2"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_07_ac1_hand_calculated_fixture_matches_to_four_decimals": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-07-AC1"
       ]
     },
     "tests/test_req_feature_engineering.py::test_fe_08_ac1_hand_calculated_fixture_matches": {
@@ -12138,13 +12137,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FE-08-AC2"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_09_ac1_benchmark_record_exists_with_the_hardware_stated": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "FE-09-AC1"
       ]
     },
     "tests/test_req_feature_engineering.py::test_fe_10_ac1_fixture_sentences_with_known_hedge_counts_match": {
@@ -13253,20 +13245,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FR-12-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_16_ac1_given_a_transcript_is_already_scored_with": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-16-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_16_ac2_given_the_finbert_version_changes_then_every": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-16-AC2"
       ]
     },
     "tests/test_req_product.py::test_fr_17_ac1_given_a_fixture_transcript_with_a_known": {

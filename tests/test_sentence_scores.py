@@ -235,7 +235,10 @@ def test_changed_marks_are_updated_without_rescoring_and_changed_text_is_rescore
     update_turns(changed)
     assert fb.score_transcript(worker, tid, scorer, split_on_stops)["scored"] > 0
     stored = rows(worker)
-    assert [r.text for r in stored][-1] == "Sales fell." and stored[-1].finbert_negative == 0.7
+    last = stored[-1]
+    assert last.text == "Sales fell."
+    # all three scores are the new ones: "grew" scored 0.9, 0.05, 0.05 before
+    assert (last.finbert_positive, last.finbert_negative, last.finbert_neutral) == (0.1, 0.7, 0.2)
     assert "Sales grew." not in [r.text for r in stored]
     update_turns(changed[:-1])  # now one sentence fewer: nothing is deleted or half replaced
     with pytest.raises(fb.FewerSentences):
