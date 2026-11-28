@@ -6,8 +6,9 @@ Status values: PASS, PARTIAL, FAIL, BLOCKED, UNVERIFIED (Deterministic_audit.md 
 Evidence points to two reports:
   - "audit N"        = audits/audit_2026-11-17.md (initial audit), section N.
   - "remediation N"  = audits/remediation_2026-11-17.md (re-verification after fixes), section N.
-A requirement with no entry here is reported UNVERIFIED (not assessed). Only requirements the Docker
-skeleton touches are assessed. Last updated: 17 Nov 2026, after the F-01 to F-08 fixes.
+A requirement with no entry here is reported UNVERIFIED (not assessed). Assessed so far: those the
+Docker skeleton touches (17 Nov 2026), and on 28 Nov 2026 the Wave 2.1 requirements and the pipeline
+checks, by Claude and not by an independent agent. Other built requirements are still to be assessed.
 """
 
 ASSESSED = {
@@ -26,14 +27,14 @@ ASSESSED = {
     "EQ-01": (
         "PARTIAL",
         ".github/workflows/ci.yml; tests/",
-        "tests/test_config.py; tests/test_health_unit.py; tests/test_stack_integration.py",
-        "19 tests pass locally (remediation 5). A CI workflow runs them, and each of its commands was run locally, but the workflow has never run on GitHub. Merging into main requires the five CI checks (branch protection, 18 Nov 2026), but they have never run, and an administrator can bypass.",
+        "tests/",
+        "Tests run in CI on every pull request; the run for commit 683eb0c passed (read 28 Nov 2026). The test job is a required check on main (read back from GitHub). A planted failing test blocking a merge has not been demonstrated. The whole-repository job is not a required check.",
     ),
     "EQ-02": (
         "PARTIAL",
         "pyproject.toml; .github/workflows/ci.yml",
         "none",
-        "ruff check, ruff format --check and mypy are configured and pass locally (18 files formatted, 8 source files typed, exit 0; remediation 5). They are in the CI workflow, which has not run on GitHub. A planted style error failing the CI job was not demonstrated. Scope choices are in remediation 6.",
+        "The lint, format and type job runs in CI, is required on main and passed for 683eb0c; the same commands passed on a fresh clone on 27 Nov. A planted style error failing the CI job has not been demonstrated.",
     ),
     "EQ-03": (
         "PARTIAL",
@@ -43,9 +44,9 @@ ASSESSED = {
     ),
     "EQ-04": (
         "PASS",
-        "requirements.txt; requirements.lock; requirements-pending.txt; requirements-dev.txt; scripts/check_pins.py; Dockerfile; docker-compose.yml; README.md",
-        "none (verified by command, not by a test file)",
-        "Every line in the four requirements files is pinned with ==, and the Python, Postgres and Redis images use exact tags. The Dockerfile runs scripts/check_pins.py first: a planted 'requests>=2.0' failed the build (exit 1). A no-cache build from a fresh checkout using the README command succeeded and matched requirements.lock (39 of 39 packages), image 326 MB (remediation 3.1). Limits: tags rather than digests; the documented line chains two commands.",
+        "requirements.txt; requirements.lock; requirements-worker.txt; requirements-worker.lock; scripts/check_pins.py; Dockerfile; docker-compose.yml",
+        "tests/test_req_project_wide.py",
+        "A fresh clone of 1878329 built and every service became healthy with one documented command (27 Nov, separate project and ports). check_pins passes on all six requirement files; a planted unpinned line fails it (test). The spaCy model is installed from a release file checked by SHA-256.",
     ),
     "EQ-06": (
         "PARTIAL",
@@ -60,10 +61,10 @@ ASSESSED = {
         "The only task is a ping with no state. No ingestion task exists to test.",
     ),
     "EQ-08": (
-        "PARTIAL",
-        ".github/workflows/ci.yml; requirements-dev.txt",
-        "none",
-        "pip-audit 2.10.1 on requirements.lock reported 'No known vulnerabilities found' (remediation 3.5). The job is in the CI workflow, which has not run on GitHub.",
+        "PASS",
+        ".github/workflows/ci.yml",
+        "tests/test_req_project_wide.py",
+        "The pip-audit job runs on every pull request, covers both lock files (the CPU build of torch under its release number), is required on main and passed for 683eb0c. It fails on any known vulnerability, so high-severity ones block.",
     ),
     "SP-05": (
         "PARTIAL",
@@ -72,10 +73,10 @@ ASSESSED = {
         "Log lines carry timestamp, request id, method, path, status and latency only. The client address and the query string are not logged (remediation 3.3). No retention job exists and there is no log schema test.",
     ),
     "SP-06": (
-        "PARTIAL",
-        ".gitignore; .env.example; docker-compose.yml; src/earnings/config.py; .github/workflows/ci.yml",
-        "tests/test_health_unit.py::test_sec_user_agent_value_is_never_returned",
-        "No secrets in source: gitleaks 8.30.1 found no leaks in the git history (9 commits) or the working files, and a planted fake token in a scratch folder failed the scan (remediation 3.5). The SEC contact is passed from the shell and never returned by /health. The scan is in the CI workflow, which has not run on GitHub.",
+        "PASS",
+        ".gitignore; .env.example; .gitleaksignore; .github/workflows/ci.yml",
+        "tests/test_req_project_wide.py",
+        "The secret scan is a required CI job and passed for 683eb0c. It failed the job on commit b1ff4d9 for two findings, which were false positives on pinned file hashes and are ignored by exact fingerprint (C-68); a planted fake token failed the scan locally on 17 Nov.",
     ),
     "NFR-11": (
         "PASS",
@@ -112,5 +113,77 @@ ASSESSED = {
         "requirements-pending.txt (alembic listed, not installed)",
         "none",
         "Alembic is not installed (moved to requirements-pending.txt) and no migration or schema exists, so the migration check cannot be run.",
+    ),
+    "EQ-09": (
+        "PARTIAL",
+        "src/earnings/finbert.py; src/earnings/sentences.py",
+        "tests/test_sentence_scores.py; tests/test_finbert_wrapper.py",
+        "Measured on 28 Nov 2026: finbert.py 98%, sentences.py 91% line coverage in the full run (finbert.py was 62% before this audit). Continuous integration produces no coverage report, which the check asks for. Split logic and sector scoring are not built.",
+    ),
+    "DP-03": (
+        "PASS",
+        "Dockerfile; docker-compose.yml",
+        "none (verified by command)",
+        "Checked 28 Nov 2026: the API image has none of torch, transformers, spaCy, XGBoost, SHAP or the spaCy model, and is 857 MB, as recorded at the last build; the worker image is 2.62 GB. XGBoost and SHAP are not installed anywhere yet.",
+    ),
+    "FE-01": (
+        "PARTIAL",
+        "src/earnings/sentences.py",
+        "tests/test_sentence_models.py",
+        "Both checks pass with the real spaCy model on synthetic text, and 25 real calls split again gave identical sentences. The spaCy versions are recorded per run, not yet in a feature-set version (FE-28 is not built). audits/evidence/wave-2.1.md, audit of 28 November 2026",
+    ),
+    "FE-02": (
+        "PARTIAL",
+        "src/earnings/sentences.py",
+        "tests/test_sentence_scores.py",
+        "Rule version 2 and the participant lists (C-67, C-68) are built and tested; on the 230 calls scored by 28 Nov no operator or list sentence counts and no safe-harbour run exceeds 13. The check compares hedge counts, which are not built. The 20 example matches have no verdicts. The requirement text still says the rule is pending D-36.",
+    ),
+    "FE-03": (
+        "PASS",
+        "src/earnings/sentences.py; src/earnings/transcripts.py",
+        "tests/test_sentence_models.py",
+        "All 1,675,517 sentences of 3,394 calls were found in the cleaned text by exact match (27 Nov); every stored row on 28 Nov also. Cleaning rules are listed and versioned. audits/evidence/wave-2.1.md, audit of 28 November 2026",
+    ),
+    "FE-04": (
+        "PARTIAL",
+        "src/earnings/finbert.py; src/earnings/sentences.py",
+        "tests/test_sentence_scores.py",
+        "Unknown roles are stored and call means are still computed. The check also needs the Q&A sentiment delta, which is not built.",
+    ),
+    "FE-05": (
+        "PASS",
+        "src/earnings/finbert.py; src/earnings/third_party_register.csv",
+        "tests/test_sentence_scores.py; tests/test_finbert_wrapper.py",
+        "Every stored row carries the pinned revision and the database refuses an empty one; file hashes are checked on download; inference mode; not fine-tuned; licence and training data in the register. 400 stored scores recomputed one at a time with plain Transformers calls differed by at most 0.0000009 (28 Nov).",
+    ),
+    "FE-06": (
+        "PARTIAL",
+        "src/earnings/finbert.py",
+        "tests/test_sentence_models.py; tests/test_finbert_wrapper.py",
+        "A longer sentence is cut and flagged (stand-ins in CI, real tokenizer locally). No stored sentence was cut in the rows checked. The share in the feature report is not built (FE-31).",
+    ),
+    "FE-07": (
+        "PASS",
+        "src/earnings/finbert.py",
+        "tests/test_sentence_scores.py",
+        "The hand-calculated fixture matches to four decimals, and the means of all 230 calls scored by 28 Nov match a separate calculation from the rows. Product FR-24 reads analytic sentences.",
+    ),
+    "FE-09": (
+        "PASS",
+        "src/earnings/finbert.py",
+        "tests/test_finbert_wrapper.py",
+        "audits/evidence/wave-2.1.md records the measured speed, the hardware and the projected hours for the 100-company set; the figure for all index members is a scaling. Later runs were slower (about 20 sentences a second).",
+    ),
+    "FE-29": (
+        "PARTIAL",
+        "src/earnings/finbert.py; src/earnings/tasks.py",
+        "tests/test_sentence_scores.py",
+        "For sentence rows: a second run writes nothing (also on real rows), a failed call stores nothing and is listed. Feature rows per event and feature-set version are not built.",
+    ),
+    "FR-16": (
+        "PARTIAL",
+        "src/earnings/finbert.py; src/earnings/migrations/versions/0012_transcript_sentence.py",
+        "tests/test_sentence_scores.py; tests/test_finbert_wrapper.py",
+        "Both checks pass. Not covered: a changed transcript with fewer sentences than stored stops with an error, because the worker may not delete rows (DB-02). Scoring of all calls was still running on 28 Nov.",
     ),
 }

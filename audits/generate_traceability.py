@@ -48,7 +48,7 @@ DOCS = [
     ("licensing", "licensing-requirements.md", "Licensing"),
 ]
 PRIORITY = re.compile(r"^(Must if built|Must|Should|Could|Won't)\b")
-NOT_ASSESSED = "Not assessed in this audit (scope: Docker skeleton). No evidence either way."
+NOT_ASSESSED = "Not assessed yet. No evidence either way."
 
 
 def read(path):

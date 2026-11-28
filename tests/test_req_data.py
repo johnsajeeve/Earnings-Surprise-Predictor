@@ -362,6 +362,18 @@ def test_vl_04_ac1_counts_and_date_ranges_match_the_definitions():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
+@pytest.mark.req("AE-01-AC1")
+def test_ae_01_ac1_every_event_has_a_document_an_announcement_date():
+    """AE-01-AC1: Every event has a document identifier, an announcement date and an EPS filing
+    date.
+    """
+    not_tested(
+        "NEEDS PERSON",
+        "on 28 November 2026, 166 unlabelled events had no EPS filing date; the owner decides "
+        "whether the check covers events with no label",
+    )
+
+
 @pytest.mark.req("VL-05-AC1")
 def test_vl_05_ac1_a_persistent_gap_above_a_threshold_set():
     """VL-05-AC1: A persistent gap above a threshold set in Section 11 is investigated and

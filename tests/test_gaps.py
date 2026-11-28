@@ -231,7 +231,8 @@ def test_running_the_transcript_event_price_and_gate_stages_again_changes_no_tab
     assert hashes() == first
 
 
-@pytest.mark.req("AE-01-AC1")
+# labelled events only. AE-01-AC1 says every event, and unlabelled ones can lack an EPS filing
+@pytest.mark.req("AE-01")
 @pytest.mark.code("src/earnings/validation.py")
 def test_every_labelled_event_has_its_document_announcement_date_and_eps_filing(
     engine, monkeypatch
@@ -262,7 +263,8 @@ def test_the_derived_quarter_comparison_lists_every_difference_above_one_percent
     assert pr.summary([record("1.00", "1.01")])["differences_above_1pct"] == []  # exactly 1%
 
 
-@pytest.mark.req("TH-06-AC1", "VL-05-AC1")
+# the flag only: the investigation VL-05-AC1 asks for is a record, not something this test shows
+@pytest.mark.req("TH-06", "VL-05")
 @pytest.mark.code("src/earnings/validation.py")
 def test_a_mean_gap_above_the_threshold_is_marked_for_investigation():
     def years(*gaps):  # SYNTHETIC yearly gaps

@@ -463,11 +463,20 @@ This is a record of what was done and when, with the commit messages. It is not 
 - John asked to be reminded to email Finnhub later; draft saved in `docs/finnhub-enquiry-draft.md`.
 - Work by Claude. Decisions by John.
 
+### 28 Nov 2026: Wave 2.1 audit finished; second-audit leftovers
+
+- The PC restarted and stopped the full scoring run; it was resumed from the stored calls (about 20 sentences a second, about 20 hours left at 14:25 UTC, estimate).
+- Self-audit of Wave 2.1 with the 14 gate checks, an independent recalculation of stored scores and 17 planted faults (`audits/evidence/wave-2.1.md`). Found and fixed: finbert.py was under the 80% coverage floor (62%, now 98%), one planted fault passed, ten stale placeholders. Correction to my 27 November report recorded in the audit file. Not an independent audit.
+- Second-audit findings 8 to 11 checked. Fixed: event hash columns; two test claims withdrawn. Survivorship investigation written up: gap 3.29 points, cause not established. Traceability: 29 requirements assessed (was 17). New: D-52, DR-41.
+- Work by Claude.
+
 ## Waiting on John
 
 As of 27 November 2026.
 
 **Reminder (asked by you):** email Finnhub, using `docs/finnhub-enquiry-draft.md`.
+
+**D-52** (database functions for quarters, the reading of AE-01, the PepsiCo call with no speech).
 
 **Before Wave 2.2 code:** the D-34 phrase lists and the Wave 2.2 brief. Verdicts on `audits/evidence/wave-2.1/safe_harbour_examples.md` when you can.
 

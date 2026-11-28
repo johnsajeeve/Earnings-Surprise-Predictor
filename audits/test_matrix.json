@@ -1114,7 +1114,7 @@
     },
     "src/earnings/validation.py": {
       "requirements": [
-        "AE-01-AC1",
+        "AE-01",
         "AE-03",
         "AE-03-AC1",
         "CE-01",
@@ -1139,7 +1139,7 @@
         "SR-10",
         "SR-10-AC2",
         "TH-01-AC1",
-        "TH-06-AC1",
+        "TH-06",
         "TH-15-AC1",
         "TX-04-AC1",
         "TX-05-AC2",
@@ -1147,7 +1147,7 @@
         "VL-01",
         "VL-01-AC1",
         "VL-01-AC2",
-        "VL-05-AC1",
+        "VL-05",
         "VL-05-AC2",
         "VL-09"
       ],
@@ -1244,14 +1244,15 @@
           "fingerprint": "fb4b2f747639",
           "ref": "AE-01-AC1",
           "tests": [
-            "tests/test_gaps.py::test_every_labelled_event_has_its_document_announcement_date_and_eps_filing"
+            "tests/test_req_data.py::test_ae_01_ac1_every_event_has_a_document_an_announcement_date"
           ],
           "text": "Every event has a document identifier, an announcement date and an EPS filing date."
         }
       ],
       "document": "data-requirements.md",
       "id_level_tests": [
-        "tests/test_audit_fixes.py::test_a_transcript_has_a_call_type_and_an_event_keeps_its_eps_filing"
+        "tests/test_audit_fixes.py::test_a_transcript_has_a_call_type_and_an_event_keeps_its_eps_filing",
+        "tests/test_gaps.py::test_every_labelled_event_has_its_document_announcement_date_and_eps_filing"
       ]
     },
     "AE-02": {
@@ -8405,14 +8406,14 @@
         {
           "fingerprint": "d02a023dab4f",
           "ref": "TH-06-AC1",
-          "tests": [
-            "tests/test_gaps.py::test_a_mean_gap_above_the_threshold_is_marked_for_investigation"
-          ],
+          "tests": [],
           "text": "To be set after the first comparison run"
         }
       ],
       "document": "data-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_gaps.py::test_a_mean_gap_above_the_threshold_is_marked_for_investigation"
+      ]
     },
     "TH-07": {
       "checks": [
@@ -9094,7 +9095,6 @@
           "fingerprint": "fe4f49b44987",
           "ref": "VL-05-AC1",
           "tests": [
-            "tests/test_gaps.py::test_a_mean_gap_above_the_threshold_is_marked_for_investigation",
             "tests/test_req_data.py::test_vl_05_ac1_a_persistent_gap_above_a_threshold_set"
           ],
           "text": "A persistent gap above a threshold set in Section 11 is investigated and recorded."
@@ -9112,6 +9112,7 @@
       "document": "data-requirements.md",
       "id_level_tests": [
         "tests/test_audit_fixes.py::test_price_coverage_has_its_stated_threshold_and_the_latest_factor_version_wins",
+        "tests/test_gaps.py::test_a_mean_gap_above_the_threshold_is_marked_for_investigation",
         "tests/test_prices.py::test_a_spin_off_the_source_lists_twice_is_counted_once",
         "tests/test_prices.py::test_the_equal_weight_universe_uses_only_the_members_of_the_day",
         "tests/test_prices.py::test_total_return_counts_a_split_and_a_dividend_and_not_a_false_fall"
@@ -10127,8 +10128,8 @@
       ],
       "kind": "real check",
       "requirements": [
-        "TH-06-AC1",
-        "VL-05-AC1"
+        "TH-06",
+        "VL-05"
       ]
     },
     "tests/test_gaps.py::test_a_task_killed_halfway_and_run_again_gives_the_row_count_of_a_clean_run": {
@@ -10146,7 +10147,7 @@
       ],
       "kind": "real check",
       "requirements": [
-        "AE-01-AC1"
+        "AE-01"
       ]
     },
     "tests/test_gaps.py::test_running_the_transcript_event_price_and_gate_stages_again_changes_no_table": {
@@ -11004,6 +11005,13 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "SV-16-AC2"
+      ]
+    },
+    "tests/test_req_data.py::test_ae_01_ac1_every_event_has_a_document_an_announcement_date": {
+      "code": [],
+      "kind": "not tested (NEEDS PERSON)",
+      "requirements": [
+        "AE-01-AC1"
       ]
     },
     "tests/test_req_data.py::test_ae_02_ac1_at_least_98_agreement_on_a_sample": {

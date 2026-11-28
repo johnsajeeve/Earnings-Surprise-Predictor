@@ -220,6 +220,15 @@ def test_building_events_twice_from_the_same_rows_gives_the_same_table_hash(
     with worker.begin() as conn:
         conn.execute(text("UPDATE earnings_event SET sue = sue + 1"))
     assert val.events_hash(worker) != first  # the hash does notice a change
+    with worker.begin() as conn:
+        conn.execute(text("UPDATE earnings_event SET sue = sue - 1"))
+    assert val.events_hash(worker) == first
+    for change in ("eps_filed_at = eps_filed_at + 1", "eps_accession = eps_accession || 'x'"):
+        with worker.begin() as conn:  # the EPS filing of an event is part of its content (AE-01)
+            conn.execute(text(f"UPDATE earnings_event SET {change}"))
+        changed = val.events_hash(worker)
+        assert changed != first, change
+        first = changed
 
 
 @pytest.mark.req("CE-01-AC1", "VL-01-AC1", "VL-01-AC2", "CE-02-AC1")

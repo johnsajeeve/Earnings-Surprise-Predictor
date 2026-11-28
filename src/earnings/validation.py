@@ -190,7 +190,7 @@ EVENT_HASH_COLUMNS = [
     "company_id", "period_end", "fiscal_period", "transcript_date", "information_date",
     "announcement_date", "announcement_time_utc", "release_accession", "eps_basis",
     "label_route", "sue", "sue_reason", "differences_used", "splits_applied", "incomplete",
-    "status", "exclusion_reason",
+    "status", "exclusion_reason", "eps_accession", "eps_filed_at",
 ]  # fmt: skip
 
 

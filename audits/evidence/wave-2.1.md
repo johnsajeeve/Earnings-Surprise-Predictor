@@ -60,3 +60,41 @@ A rerun of the same 10 calls with a scorer that raises if called: nothing scored
 - Calls already scored with version 1 were re-marked with `python -m earnings.finbert remark`: 92 calls, 358 marks updated, nothing rescored. Full scoring was restarted with version 2.
 - The secret scan ignores the two false positives. Product Section 11 lists the confirmed columns.
 - The 20 example calls were drawn with version 1. Of the rule's matches, version 2 changes only calls that lost more than 13 sentences.
+
+## Wave gate and self-audit, 27 and 28 November 2026
+
+By Claude. **Not an independent audit.** The gate is the 14 checks of `audits/implementation_audit.md` Section 2.
+
+### Gate
+
+| # | Check | Result |
+|---|---|---|
+| 1 | Stack from clean | PASS. A fresh clone of 1878329 with `.env.example`, as its own Compose project on other ports (so John's `.env` and data were not touched), built and became healthy. 27 Nov |
+| 2 | Tests as CI runs them | On that clone: tests job 269 passed, 511 skipped, 4 expected failures, 0 failed; worker step 2 passed, 2 skipped (no weights); whole repository 293, 486, 5, 0. Skips are NOT TESTED. After the audit fixes (28 Nov, whole repository): 297 passed, 477 skipped, 5 expected failures, 0 failed |
+| 3 | Regression | Compared test by test with 332f86a, the last commit before the wave (the first baseline kept no test names): of 278 tests that passed, one did not, the check that the test list is current, which passes after regeneration |
+| 4 | ruff, format, mypy | PASS |
+| 5 to 9 | Documents, generated files, matrix, references, commits, plan coverage | PASS; regeneration changed nothing on the clean clone |
+| 10 | Requirement results | Table above, and `audits/requirements_traceability.md` |
+| 11 | Coverage (EQ-09) | **First run FAILED the floor for finbert.py: 62%.** After new tests: finbert.py 98%, sentences.py 91%, all source 87%. CI makes no coverage report, so EQ-09 stays PARTIAL |
+| 12 | Run twice | `earnings.score_transcript` by test; on real rows nothing was scored again and the rows were unchanged |
+| 13 | Drift | Below |
+| 14 | Hours and checks | Hours were not recorded. Ten acceptance checks went from placeholder to a real test (FE-01-AC1, AC2, FE-03-AC1, FE-05-AC1, AC2, FE-06-AC1, FE-07-AC1, FE-09-AC1, FR-16-AC1, AC2) |
+
+### Checks of the stored data, independent of the scoring code (28 Nov)
+
+On the 230 calls scored by then (109,872 sentences): no violation of positions, section, exact match in the cleaned text and its section, operator or name-list sentences counted, answers left out without a reason, safe-harbour runs over 13, scores summing to 1, or call means against a separate calculation. 25 calls split again: identical. 400 sentences scored one at a time with plain Transformers calls: largest difference 8.3e-07, no wrong cut flag, no sentence cut.
+
+### Planted faults
+
+17 faults in the two new modules. First run: 16 caught, one passed (a rescored sentence keeping its old positive score). After the test was strengthened: 17 caught.
+
+### Found by this audit
+
+1. finbert.py below the coverage floor, including no test of the download check. Fixed.
+2. One planted fault passed. Fixed.
+3. Ten placeholders said "not implemented" for checks that had real tests. Removed. FE-02-AC1, FE-04-AC1 and FE-06-AC2 keep theirs with the real reason.
+4. A killed run stays `running` in `ingestion_run` (DR-41). Not fixed.
+5. FE-02's text still says its rule is pending D-36, although the rule is now decided (C-67, C-68). Requirement text is not changed without John.
+6. The full scoring run was stopped by a restart on 28 November (and had stood still for much of the night). It was started again and continued from the stored calls. Speed after the restart is about 20 sentences a second, against 36.6 in the trial, so about 20 hours remained at 14:25 UTC (estimate).
+
+Not done: an independent audit of the wave; John's verdicts on the 20 examples; the Phase 2 gate.
