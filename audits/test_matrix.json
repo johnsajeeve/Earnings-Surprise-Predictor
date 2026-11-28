@@ -1140,6 +1140,7 @@
         "SR-10-AC2",
         "TH-01-AC1",
         "TH-06",
+        "TH-06-AC1",
         "TH-15-AC1",
         "TX-04-AC1",
         "TX-05-AC2",
@@ -8406,7 +8407,9 @@
         {
           "fingerprint": "d02a023dab4f",
           "ref": "TH-06-AC1",
-          "tests": [],
+          "tests": [
+            "tests/test_gaps.py::test_the_threshold_in_the_code_is_the_one_recorded_in_the_decision_log"
+          ],
           "text": "To be set after the first comparison run"
         }
       ],
@@ -10219,6 +10222,7 @@
       ],
       "kind": "real check",
       "requirements": [
+        "TH-06-AC1",
         "VL-05-AC2"
       ]
     },

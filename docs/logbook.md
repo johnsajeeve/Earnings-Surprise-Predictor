@@ -470,6 +470,10 @@ This is a record of what was done and when, with the commit messages. It is not 
 - Second-audit findings 8 to 11 checked. Fixed: event hash columns; two test claims withdrawn. Survivorship investigation written up: gap 3.29 points, cause not established. Traceability: 29 requirements assessed (was 17). New: D-52, DR-41.
 - Work by Claude.
 
+### 28 Nov 2026: CI failed on 849f5ce, fixed
+
+- My mistake: moving a claim left check TH-06-AC1 with no test. The local check said FAIL, but I showed only its last line, which said OK. The claim now sits on the test of the recorded threshold. Document checks are now judged by exit code.
+
 ## Waiting on John
 
 As of 27 November 2026.

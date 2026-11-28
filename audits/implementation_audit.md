@@ -127,6 +127,7 @@ Each row is something where code, a test, a document or the plan does not agree 
 | 23 Nov 2026 | I cited 22:30 UTC in code and a test as approved by C-44 and D-45 | John did approve it, in an answer to a question that day, but I did not record it in the decision log, so the log did not support the claim (found by the Phase 0 independent audit). Recorded as C-46 | `docs/decision-log.md`, audit finding 2 |
 | 23 Nov 2026 | An early draft of the gap table said the plan cited "385 of 480" IDs | The check I ran counted 95 uncited Must requirements among 414 parsed rows. 385 was subtraction I had not measured | Re-ran the check, replaced the sentence |
 | 28 Nov 2026 | In the Wave 2.1 report I gave 291 passing tests and called the wave tested | finbert.py had 62% line coverage, below the EQ-09 floor: the download check, the command line and the speed report had no test, and one planted fault passed. Ten placeholders still said not implemented | Coverage run and planted faults, 27 and 28 Nov 2026 |
+| 28 Nov 2026 | I committed 849f5ce after saying the checks were clean | `test_matrix.py verify` had failed: TH-06-AC1 had no test. I displayed only the last output line. CI failed on that commit | CI run for 849f5ce |
 
 ## 7. Wave ledger
 

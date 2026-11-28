@@ -359,7 +359,7 @@ def test_the_data_gates_run_twice_leave_the_same_rows(engine, monkeypatch):
     assert _runs(engine, "data-gates") == ["succeeded", "succeeded"]
 
 
-@pytest.mark.req("VL-05-AC2")
+@pytest.mark.req("VL-05-AC2", "TH-06-AC1")
 @pytest.mark.code("src/earnings/validation.py")
 def test_the_threshold_in_the_code_is_the_one_recorded_in_the_decision_log():
     from requirement_support import repo_path
