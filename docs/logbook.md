@@ -474,6 +474,11 @@ This is a record of what was done and when, with the commit messages. It is not 
 
 - My mistake: moving a claim left check TH-06-AC1 with no test. The local check said FAIL, but I showed only its last line, which said OK. The claim now sits on the test of the recorded threshold. Document checks are now judged by exit code.
 
+### 28 Nov 2026: Wave 2.2 brief, with the D-34 lists
+
+- Brief written (`audits/evidence/wave-2.2-task-brief.md`), nothing built. The D-34 lists are shown, with counts on 150 training-window calls. Found a conflict: FE-10 puts the Loughran and McDonald file in the public repository, and its page does not allow or mention redistribution.
+- Work by Claude.
+
 ## Waiting on John
 
 As of 27 November 2026.
@@ -482,7 +487,7 @@ As of 27 November 2026.
 
 **D-52** (database functions for quarters, the reading of AE-01, the PepsiCo call with no speech).
 
-**Before Wave 2.2 code:** the D-34 phrase lists and the Wave 2.2 brief. Verdicts on `audits/evidence/wave-2.1/safe_harbour_examples.md` when you can.
+**Before Wave 2.2 code:** the three questions in `audits/evidence/wave-2.2-task-brief.md` (the lists; keeping the word list out of the repository and rewording FE-10; four new columns). Verdicts on `audits/evidence/wave-2.1/safe_harbour_examples.md` when you can.
 
 **Soon (by mid-December):** D-50, what replaces Yahoo: send the Finnhub question, and register for WRDS and read the CRSP terms.
 
