@@ -32,7 +32,43 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 173215e | 18 Nov 2026 | Requirements: ingestion, modelling, API and deployment documents; label route decision |
 | 46b2a82 | 18 Nov 2026 | Requirement: DO-03, DO-05, DP-07 (drift controls and numbered requirements for tests) |
 | f4503db | 19 Nov 2026 | Feasibility review fixes (C-27 to C-40) and a test for every acceptance check |
-| Next commit | 21 Nov 2026 | Reversible requirement, test and code matrix |
+| 1d0c46f | 21 Nov 2026 | Reversible requirement, test and code matrix |
+| ed44402 | 23 Nov 2026 | Wave 0.1: implementation plan, audit ledger, source register, ADR 0004, spikes |
+| bbee62e | 23 Nov 2026 | Wave 0.2: database roles, migrations, test database, company table |
+| 1f9fcf1 | 23 Nov 2026 | Wave 0.3: forward consensus capture job, first real snapshots |
+| 2909322 | 23 Nov 2026 | Wave 1.1: task framework, run records, dead letters, EDGAR client, request limits |
+| 76250a2 | 23 Nov 2026 | Wave 1.2: append-only registry, as-of read, validity periods, payload hash check |
+| 8b3c6d3 | 23 Nov 2026 | Phase 0 audit fixes: catch-up switch, tighter tests, gap logging, decision C-46 |
+| ae76eee | 23 Nov 2026 | Wave 1.3: company list, CIK matching, renames, 100-company selection, loader |
+| b3dab83 | 24 Nov 2026 | Wave 1.4: EPS history, fundamentals, derived quarters, release times; inspection |
+| add4e82 | 24 Nov 2026 | Phase 1 audit fixes: selection, reasons, superuser, fiscal labels, stronger tests |
+| 3bd426a | 25 Nov 2026 | Wave 1.5: transcripts loaded, cleaned, segmented and linked; review sheet drawn |
+| cea5e2d | 25 Nov 2026 | Wave 1.6 task brief and logbook entry |
+| 1aca117 | 25 Nov 2026 | Wave 1.6: time-series SUE, earnings events, coverage and size reports |
+| f718bad | 25 Nov 2026 | Wave 1.6 leftovers: FR-14-AC1 test, IG-22 hand count on five companies |
+| 1800788 | 25 Nov 2026 | Wave 1.6 leftovers: PL-04, DB-13, LB-02-AC2, CE-05-AC2, SC-07-AC2 checks |
+| 6e002ce | 25 Nov 2026 | Wave 1.7 task brief and logbook entry |
+| d28707c | 25 Nov 2026 | Logbook: correct the real-check count to 101 |
+| 5f1c748 | 26 Nov 2026 | Wave 1.7: dataset validation, trading calendar, press release comparisons, data card |
+| ff793ed | 26 Nov 2026 | Bug review: split factors from the SEC tag, wrong-quarter labels, announcement date, cutoffs, coverage window |
+| d25124a | 26 Nov 2026 | Open approvals with a recommendation and compliance standing for each |
+| 3286deb | 26 Nov 2026 | Wave 1.8: prices with dated factors, price windows, survivorship run, and the approved data fixes |
+| c5a9801 | 26 Nov 2026 | Tests: close connection pools between tests so the DB-03 limit check counts only its own |
+| a6c49b2 | 26 Nov 2026 | Delegated approvals (C-53 to C-57), three daily jobs, capture-gap flags and the missing checks |
+| 658a1f7 | 26 Nov 2026 | Fix the independent audit's findings: label corruption, dropped companies and calls, cutoff, gates and test claims |
+| 1479e7a | 26 Nov 2026 | Decision C-60: John approved the D-48 values |
+| e0ad085 | 26 Nov 2026 | Releases are read from every stored version of a filing list, so a newer list cannot erase one |
+| 4a0d5ed | 26 Nov 2026 | Licensing requirements and registers, hosting compliance and documentation requirements, second audit record |
+| 75ff551 | 27 Nov 2026 | Pause all collection from Yahoo (decision C-61) |
+| 20b26a4 | 27 Nov 2026 | Speaker check, participant lists, second EPS tag, synthetic fixtures, Valkey, Wave 2.1 brief |
+| 332f86a | 27 Nov 2026 | SSOT licensing row, Wave 2.1 approvals (C-67) and Finnhub calendar finding (D-50) |
+| b1ff4d9 | 27 Nov 2026 | Wave 2.1: sentences, safe-harbour rule, FinBERT scoring, separate worker image |
+| 1878329 | 27 Nov 2026 | Four approvals applied (C-68): scan exception, safe-harbour reach, participant lists, sentence columns |
+| 683eb0c | 28 Nov 2026 | Wave 2.1 audit fixes: tests for the untested code, stale placeholders removed |
+| 849f5ce | 28 Nov 2026 | Wave 2.1 gate and self-audit; second-audit findings 8 to 11; survivorship investigation |
+| 8401e3d | 28 Nov 2026 | Give TH-06-AC1 its test again; ignore the D-34 examples file |
+| 90f2eda | 28 Nov 2026 | Wave 2.2 task brief with the D-34 lists |
+| Next commit | 28 Nov 2026 | Log book: commit register filled and status summary |
 
 ## Entries
 
@@ -479,9 +515,28 @@ This is a record of what was done and when, with the commit messages. It is not 
 - Brief written (`audits/evidence/wave-2.2-task-brief.md`), nothing built. The D-34 lists are shown, with counts on 150 training-window calls. Found a conflict: FE-10 puts the Loughran and McDonald file in the public repository, and its page does not allow or mention redistribution.
 - Work by Claude.
 
+## Where the project stands (28 November 2026)
+
+**Waves** (39 in the plan): 10 partly done, 2 in progress, 27 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
+
+| Phase | What exists | What keeps it from passing |
+|---|---|---|
+| 0, foundations | Docker stack, database, CI with seven jobs, source register | Spot-check by John; the daily consensus capture is paused (C-61), so SR-10 is not met |
+| 1, data | SEC earnings and filings, transcripts, events and labels, validation, prices | Transcript coverage 88.2% against 90%; the press-release comparison agreed for 89 of 200; hand labels, reviewer and sign-off not done; survivorship gap investigated, cause not established; the cleaned-up data has not had a fresh independent audit |
+| 2, features | Wave 2.1: sentences and FinBERT scoring built; scoring of all calls running. Wave 2.2: brief only | Safe-harbour examples not reviewed; later waves not built |
+| 3 to 8 | Nothing yet (models, API, explanation agent, dashboard, hardening, evidence and report) | Not started |
+
+**Data now:** 100 companies in the universe, 93 with transcripts. 3,394 earnings events, 3,228 labelled, 3,168 usable, 1,859 of them from 2015 to 2021.
+
+**Tests** (whole repository, 28 November): 297 passed, 477 skipped, 5 expected failures, 0 failed. A skip is a check not yet tested, never a pass. All seven CI jobs passed on 8401e3d.
+
+**Requirement assessments:** 29 of 502 assessed in `audits/requirements_traceability.md`; the rest read UNVERIFIED.
+
+**Schedule risk:** the aim is to have the pipeline, models, API, agent and evaluation done by the end of December (C-06). No model has been trained, and DR-03 records that this is at risk.
+
 ## Waiting on John
 
-As of 27 November 2026.
+As of 28 November 2026.
 
 **Reminder (asked by you):** email Finnhub, using `docs/finnhub-enquiry-draft.md`.
 
