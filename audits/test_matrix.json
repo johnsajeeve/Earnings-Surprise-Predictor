@@ -712,6 +712,7 @@
         "tests/test_linguistic.py::test_a_negation_is_the_parser_label_or_a_listed_word_counted_once",
         "tests/test_linguistic.py::test_a_rescored_sentence_loses_the_counts_of_its_old_text",
         "tests/test_linguistic.py::test_a_section_with_no_analyst_turns_has_no_delta",
+        "tests/test_linguistic.py::test_counting_judges_later_periods_against_the_calls_own_fiscal_period",
         "tests/test_linguistic.py::test_counting_twice_writes_nothing_and_an_uncounted_sentence_is_never_read_as_zero",
         "tests/test_linguistic.py::test_each_count_is_stored_with_the_rules_that_made_it_and_old_rules_are_counted_again",
         "tests/test_linguistic.py::test_five_analyst_questions_are_counted_as_five",
@@ -722,6 +723,7 @@
         "tests/test_linguistic.py::test_the_delta_is_analyst_questions_minus_management_answers",
         "tests/test_linguistic.py::test_the_hedge_count_is_the_same_with_and_without_the_safe_harbour_passage",
         "tests/test_linguistic.py::test_the_surprise_is_the_distance_from_the_four_earlier_calls_in_their_standard_deviation",
+        "tests/test_linguistic.py::test_the_surprise_reads_one_model_revision_and_only_kept_calls",
         "tests/test_linguistic.py::test_the_trajectory_is_the_second_half_minus_the_first",
         "tests/test_linguistic.py::test_the_uncertainty_score_is_hedge_words_over_words",
         "tests/test_linguistic.py::test_the_word_list_is_registered_pinned_and_never_committed",
@@ -1035,7 +1037,8 @@
       ],
       "tests": [
         "tests/test_speaker_check.py::test_a_call_is_the_companys_when_its_opening_names_it_not_when_another_does",
-        "tests/test_speaker_check.py::test_a_call_that_never_says_the_name_needs_two_of_the_companys_own_managers"
+        "tests/test_speaker_check.py::test_a_call_that_never_says_the_name_needs_two_of_the_companys_own_managers",
+        "tests/test_transcripts.py::test_the_loader_rejects_another_companys_call_filed_under_the_ticker"
       ]
     },
     "src/earnings/tasking.py": {
@@ -1164,6 +1167,7 @@
         "tests/test_transcripts.py::test_sections_are_stored_apart_and_a_call_without_a_boundary_has_no_question_section",
         "tests/test_transcripts.py::test_the_boundary_is_the_first_operator_turn_after_two_other_turns_that_mentions_a_question",
         "tests/test_transcripts.py::test_the_cleaning_rules_have_a_version_and_only_touch_characters_and_spaces",
+        "tests/test_transcripts.py::test_the_loader_rejects_another_companys_call_filed_under_the_ticker",
         "tests/test_transcripts.py::test_the_raw_text_hash_is_identical_before_and_after_cleaning",
         "tests/test_transcripts.py::test_the_review_sheet_draws_the_same_calls_every_time_and_shows_the_boundary"
       ]
@@ -4203,7 +4207,8 @@
       ],
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
-        "tests/test_linguistic.py::test_a_listed_phrase_or_a_later_period_counts_as_forward_guidance"
+        "tests/test_linguistic.py::test_a_listed_phrase_or_a_later_period_counts_as_forward_guidance",
+        "tests/test_linguistic.py::test_counting_judges_later_periods_against_the_calls_own_fiscal_period"
       ]
     },
     "FE-15": {
@@ -4269,7 +4274,8 @@
       ],
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
-        "tests/test_linguistic.py::test_a_later_call_planted_after_the_cutoff_changes_nothing"
+        "tests/test_linguistic.py::test_a_later_call_planted_after_the_cutoff_changes_nothing",
+        "tests/test_linguistic.py::test_the_surprise_reads_one_model_revision_and_only_kept_calls"
       ]
     },
     "FE-19": {
@@ -4879,6 +4885,7 @@
       "id_level_tests": [
         "tests/test_finbert_wrapper.py::test_batches_keep_each_score_with_its_sentence_and_read_the_label_order",
         "tests/test_linguistic.py::test_a_rescored_sentence_loses_the_counts_of_its_old_text",
+        "tests/test_linguistic.py::test_the_surprise_reads_one_model_revision_and_only_kept_calls",
         "tests/test_sentence_models.py::test_the_three_scores_come_out_under_the_right_names_and_in_the_order_asked",
         "tests/test_sentence_scores.py::test_changed_marks_are_updated_without_rescoring_and_changed_text_is_rescored",
         "tests/test_sentence_scores.py::test_new_marking_rules_reach_stored_calls_without_scoring_anything"
@@ -5502,7 +5509,8 @@
         "tests/test_audit_fixes.py::test_a_call_filed_under_the_current_ticker_before_a_rename_is_matched",
         "tests/test_events.py::test_a_call_that_holds_only_name_lists_and_operator_lines_is_excluded",
         "tests/test_speaker_check.py::test_a_call_is_the_companys_when_its_opening_names_it_not_when_another_does",
-        "tests/test_speaker_check.py::test_a_call_that_never_says_the_name_needs_two_of_the_companys_own_managers"
+        "tests/test_speaker_check.py::test_a_call_that_never_says_the_name_needs_two_of_the_companys_own_managers",
+        "tests/test_transcripts.py::test_the_loader_rejects_another_companys_call_filed_under_the_ticker"
       ]
     },
     "IG-15": {
@@ -8800,7 +8808,8 @@
         "tests/test_audit_fixes.py::test_a_transcript_has_a_call_type_and_an_event_keeps_its_eps_filing",
         "tests/test_events.py::test_a_call_that_holds_only_name_lists_and_operator_lines_is_excluded",
         "tests/test_speaker_check.py::test_a_call_is_the_companys_when_its_opening_names_it_not_when_another_does",
-        "tests/test_speaker_check.py::test_a_call_that_never_says_the_name_needs_two_of_the_companys_own_managers"
+        "tests/test_speaker_check.py::test_a_call_that_never_says_the_name_needs_two_of_the_companys_own_managers",
+        "tests/test_transcripts.py::test_the_loader_rejects_another_companys_call_filed_under_the_ticker"
       ]
     },
     "TX-02": {
@@ -10929,6 +10938,15 @@
         "FE-17-AC2"
       ]
     },
+    "tests/test_linguistic.py::test_counting_judges_later_periods_against_the_calls_own_fiscal_period": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-14"
+      ]
+    },
     "tests/test_linguistic.py::test_counting_twice_writes_nothing_and_an_uncounted_sentence_is_never_read_as_zero": {
       "code": [
         "src/earnings/linguistic.py"
@@ -11021,6 +11039,16 @@
       "requirements": [
         "FE-18-AC1",
         "FR-18-AC1"
+      ]
+    },
+    "tests/test_linguistic.py::test_the_surprise_reads_one_model_revision_and_only_kept_calls": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-18",
+        "FR-16"
       ]
     },
     "tests/test_linguistic.py::test_the_trajectory_is_the_second_half_minus_the_first": {
@@ -15378,6 +15406,17 @@
       "kind": "real check",
       "requirements": [
         "IG-11"
+      ]
+    },
+    "tests/test_transcripts.py::test_the_loader_rejects_another_companys_call_filed_under_the_ticker": {
+      "code": [
+        "src/earnings/speaker.py",
+        "src/earnings/transcripts.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "IG-14",
+        "TX-01"
       ]
     },
     "tests/test_transcripts.py::test_the_raw_text_hash_is_identical_before_and_after_cleaning": {

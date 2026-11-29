@@ -70,7 +70,8 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 90f2eda | 28 Nov 2026 | Wave 2.2 task brief with the D-34 lists |
 | 67a8ec9 | 28 Nov 2026 | Log book: commit register filled and status summary |
 | b644d27 | 28 Nov 2026 | Wave 2.2, the six approvals and the pasted audit |
-| Next commit | 29 Nov 2026 | Rule version beside each count; stale counts cleared on rescoring |
+| 4bec424 | 29 Nov 2026 | Rule version beside each count; stale counts cleared on rescoring |
+| Next commit | 29 Nov 2026 | Third independent audit, its confirmed findings, and the Wave 2.3 brief |
 
 ## Entries
 
@@ -532,7 +533,16 @@ This is a record of what was done and when, with the commit messages. It is not 
 - Added the rule version to each sentence count (migration 0015) and recounted 2,419 calls. Found and fixed a bug of mine: a rescored sentence kept the counts of its old text. No real row had been rescored.
 - Work by Claude. Decisions by John.
 
-## Where the project stands (28 November 2026)
+### 29 Nov 2026: third independent audit, FAIL
+
+- A fresh agent audited the data and feature work on its own copy of the code and database (`audits/evidence/independent-audit-third-2026-11-29.md`). The core calculations agreed with its own: 3,223 labels, 1,540 FinBERT scores, 31,161 sentence counts. It failed the project on their inputs, unbuilt rules and weak tests.
+- Claude checked the main findings with separate queries. Confirmed: managers stored as analysts and questions stored as prepared remarks (approximate sizes), disclaimers counted, apostrophe years missed, 124 events outside index membership, surprise windows too long, no freeze gate, a database-read test that scanned nothing. Not established: whether 8 events use a late announcement date.
+- Fixed without a decision: that test, and tests for the five faults that survived. All five are now caught.
+- My errors, recorded: an approval claimed that was never asked (two-digit quarter years), and four PASS marks that were too generous.
+- Lower results entered in traceability: 103 of 502 requirements assessed. New: DR-42 to DR-50, D-54.
+- The computer restarted once; scoring was resumed from the saved calls. Wave 2.3: brief only.
+
+## Where the project stands (29 November 2026)
 
 **Waves** (39 in the plan): 11 partly done, 2 in progress, 26 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
 
@@ -540,22 +550,26 @@ This is a record of what was done and when, with the commit messages. It is not 
 |---|---|---|
 | 0, foundations | Docker stack, database, CI with seven jobs, source register | Spot-check by John; the daily consensus capture is paused (C-61), so SR-10 is not met |
 | 1, data | SEC earnings and filings, transcripts, events and labels, validation, prices | Transcript coverage 88.2% against 90%; the press-release comparison agreed for 89 of 200; hand labels, reviewer and sign-off not done; survivorship gap investigated, cause not established; the cleaned-up data has not had a fresh independent audit |
-| 2, features | Wave 2.1: sentences and FinBERT scoring built; scoring of all calls running. Wave 2.2: linguistic features built; counting of all calls waits for scoring | Safe-harbour examples not reviewed; later waves not built |
+| 2, features | Waves 2.1 and 2.2 built: sentences, FinBERT scores, linguistic features; scoring of all calls running. Wave 2.3: brief only | Third audit FAIL: speaker roles, Q&A start, disclaimer text and forward-guidance years are wrong in part (D-54); safe-harbour examples not reviewed |
 | 3 to 8 | Nothing yet (models, API, explanation agent, dashboard, hardening, evidence and report) | Not started |
 
 **Data now:** 100 companies in the universe, 93 with transcripts. 3,394 earnings events, 3,228 labelled, 3,167 usable, 1,859 of them from 2015 to 2021.
 
-**Tests** (whole repository, 28 November): 328 passed, 454 skipped, 5 expected failures, 0 failed. A skip is a check not yet tested, never a pass.
+**Tests** (whole repository, 29 November): 333 passed, 454 skipped, 5 expected failures, 0 failed. A skip is a check not yet tested, never a pass.
 
-**Requirement assessments:** 42 of 502 assessed in `audits/requirements_traceability.md`; the rest read UNVERIFIED.
+**Requirement assessments:** 103 of 502 assessed in `audits/requirements_traceability.md` (37 PASS, 40 PARTIAL, 11 FAIL, the rest of those assessed UNVERIFIED or BLOCKED); the others read UNVERIFIED because nobody has assessed them.
+
+**Audits:** three independent audits, all FAIL (26 November twice, 29 November). No model may be trained on this data or these features yet.
 
 **Schedule risk:** the aim is to have the pipeline, models, API, agent and evaluation done by the end of December (C-06). No model has been trained, and DR-03 records that this is at risk.
 
 ## Waiting on John
 
-As of 28 November 2026.
+As of 29 November 2026.
 
 **Reminder (asked by you):** email Finnhub, using `docs/finnhub-enquiry-draft.md`.
+
+**Now:** the five rules of the Wave 2.3 brief, and D-54 (a) to (h) from the third audit.
 
 Verdicts on `audits/evidence/wave-2.1/safe_harbour_examples.md` when you can.
 

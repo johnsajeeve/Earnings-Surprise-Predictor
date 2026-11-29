@@ -494,3 +494,37 @@ def test_one_trading_day_is_counted_with_exchange_holidays():
     assert tr.trading_days_between(date(2024, 1, 12), date(2024, 1, 16)) == 1
     assert tr.date_check(date(2024, 1, 16), release) is None
     assert "2 trading days after" in tr.date_check(date(2024, 1, 17), release)
+
+
+@pytest.mark.req("IG-14", "TX-01")
+@pytest.mark.code("src/earnings/transcripts.py", "src/earnings/speaker.py")
+def test_the_loader_rejects_another_companys_call_filed_under_the_ticker(
+    test_db, tmp_path, monkeypatch
+):
+    from earnings.db import get_engine
+
+    worker = get_engine("worker")
+    releases = fin.parse_earnings_releases([SUBMISSIONS])
+    monkeypatch.setattr(tr, "LAST_CALL_DATE", date(2026, 12, 31))
+    first, second = sorted({r.filed for r in releases})[-2:]
+    own = ROWS["boundary_after_four_turns"]
+    # SYNTHETIC: the same call retold by another company with other managers, under our ticker
+    text_ = json.dumps(own).replace("Northwind", "Contoso")
+    other = json.loads(text_)
+    other["structured_content"] = [
+        {**t, "speaker": t["speaker"] if t["speaker"] == "Operator" else "Zed " + t["speaker"]}
+        for t in other["structured_content"]
+    ]
+    rows_ = [
+        {**own, "symbol": "AAPL", "date": f"{first} 17:00:00", "year": 2024, "quarter": 1},
+        {**other, "symbol": "AAPL", "date": f"{second} 17:00:00", "year": 2024, "quarter": 2},
+    ]
+    _setup(worker, rows_)
+    monkeypatch.setattr(
+        hf, "manifest", lambda path, downloaded: {"revision": hf.REVISION, "bytes": 1}
+    )
+    report = tr.load_transcripts(worker, _parquet(tmp_path / "t.parquet", rows_), [AAPL])
+    assert report["rejected"] == {tr.NOT_OWN_CALL: 1}
+    with worker.connect() as conn:
+        stored = conn.execute(text("SELECT call_date FROM transcript")).scalars().all()
+    assert stored == [first]

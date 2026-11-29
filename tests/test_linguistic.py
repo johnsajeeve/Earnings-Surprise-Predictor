@@ -395,3 +395,43 @@ def test_a_rescored_sentence_loses_the_counts_of_its_old_text(worker):
         lg.stored_rows(worker, tid, "r1")
     lg.count_transcript(worker, tid, WORDS, parse)
     assert [r.hedges for r in lg.stored_rows(worker, tid, "r1")] == [0, 0]  # "may" is gone
+
+
+@pytest.mark.req("FE-14")
+@pytest.mark.code("src/earnings/linguistic.py")
+def test_counting_judges_later_periods_against_the_calls_own_fiscal_period(worker):
+    turns = [turn("Max Poe", "management", "prepared", "We guide fiscal 2021. We saw fiscal 2019.")]
+    tid = store(worker, turns)
+    with worker.begin() as conn:
+        conn.execute(
+            text("UPDATE transcript SET fiscal_year = 2020, fiscal_quarter = 2 "
+                 "WHERE transcript_id = :t"), {"t": tid},
+        )  # fmt: skip
+    fb.score_transcript(worker, tid, FakeScorer(), split_on_stops)
+    lg.count_transcript(worker, tid, WORDS, parse)
+    assert [r.forward_guidance for r in lg.stored_rows(worker, tid, "r1")] == [True, False]
+
+
+@pytest.mark.req("FE-18", "FR-16")
+@pytest.mark.code("src/earnings/linguistic.py")
+def test_the_surprise_reads_one_model_revision_and_only_kept_calls(worker):
+    sentences = ["Sales grew.", "Sales fell.", "We met.", "Sales grew.", "Sales fell."]
+    ids = [call_on(worker, date(2019, m, 1), s, f"k{m}")
+           for m, s in zip((1, 3, 5, 7, 9), sentences, strict=True)]  # fmt: skip
+    cutoff = date(2019, 12, 1)
+    expected = lg.surprise_before(worker, CID, cutoff, "r1")
+
+    class Other(FakeScorer):  # SYNTHETIC second revision with other scores
+        def score(self, texts):
+            return [fb.Score(0.05, 0.9, 0.05, False) for _ in texts]
+
+    fb.score_transcript(worker, ids[-1], Other("r2"), split_on_stops)
+    assert lg.surprise_before(worker, CID, cutoff, "r1") == expected
+    duplicate = call_on(worker, date(2019, 10, 1), "Sales grew.", "a-duplicate")
+    assert lg.surprise_before(worker, CID, cutoff, "r1") != expected  # while it is kept
+    with worker.begin() as conn:
+        conn.execute(
+            text("UPDATE transcript SET status = 'duplicate' WHERE transcript_id = :t"),
+            {"t": duplicate},
+        )
+    assert lg.surprise_before(worker, CID, cutoff, "r1") == expected

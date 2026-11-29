@@ -16,7 +16,7 @@ from db_support import find_direct_reads
 from earnings import consensus
 from earnings.clients.edgar import RawResponse
 from earnings.rawstore import store_payload, verify_hashes
-from earnings.schema import APPEND_ONLY_TABLES, AS_OF_FUNCTIONS
+from earnings.schema import APPEND_ONLY_TABLES, AS_OF_FUNCTIONS, FEATURE_MODULES
 
 ROOT = Path(__file__).resolve().parents[1]
 D1, D3 = consensus.CAPTURE_START + timedelta(hours=1), consensus.CAPTURE_START + timedelta(days=2)
@@ -147,11 +147,10 @@ def test_the_as_of_read_returns_one_latest_row_per_source_and_period(test_db):
 @pytest.mark.code("src/earnings", "tests/db_support.py")
 def test_no_feature_code_reads_a_versioned_table_directly():
     tables = list(AS_OF_FUNCTIONS)
-    features = ROOT / "src" / "earnings" / "features"
-    offenders = {
-        str(p.relative_to(ROOT)): find_direct_reads(p.read_text("utf-8"), tables)
-        for p in (features.rglob("*.py") if features.exists() else [])
-    }
+    sources = {name: (ROOT / "src" / "earnings" / name).read_text("utf-8")
+               for name in FEATURE_MODULES}  # fmt: skip
+    assert len(sources) >= 3 and "linguistic.py" in sources  # something is scanned
+    offenders = {name: find_direct_reads(source, tables) for name, source in sources.items()}
     assert {k: v for k, v in offenders.items() if v} == {}
     # The detector itself finds a direct read and ignores a read through the function.
     assert find_direct_reads("SELECT * FROM estimate_snapshot WHERE a", tables) == [

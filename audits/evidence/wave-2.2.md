@@ -10,7 +10,11 @@ Status: **PARTIAL**. Built and tested. Counted on the calls scored so far; the r
 
 Loughran and McDonald master dictionary 1993-2025, downloaded 28 November 2026 into the data volume (not committed; C-69, FE-10 reworded). SHA-256 `e2d1328682bab7d2187684fb9f5420bb730401c9eefc00daf835edd203f4859d`, pinned in the code. 297 uncertainty words. It holds inflected forms (`believe`, `believes`, `believed`), so matching is on the lower-cased token. `believe`, the proposal's example, is on it.
 
-## Readings where the requirement words leave room (confirmed by John, C-70)
+## Readings where the requirement words leave room
+
+John confirmed 1 to 3 (C-70). **Reading 4 was not put to him** (corrected 29 November after the third audit; asked in D-54).
+
+**Third audit, 29 November: FAIL** (`independent-audit-third-2026-11-29.md`). FE-04 and FE-15 to FE-17 are PARTIAL, whatever the table below says about their synthetic tests.
 
 1. A fiscal year counts as later only if it is a later year than the call's. "Fiscal 2020" in a fiscal 2020 call is not counted. On scored calls up to 2021 (236,725 sentences that count): 3,795 flagged, 3,401 by a phrase, 394 only by a later quarter or year; 307 unflagged sentences name the call's own fiscal year.
 2. "Analyst question sentences" (FE-17) are the analyst sentences ending in a question mark, the ones FE-15 counts. Other analyst sentences are not in the delta.

@@ -57,7 +57,7 @@ At the end of each phase, in this order:
 |---|---|---|---|---|
 | P0 | run (every wave commit) | run 23 Nov 2026, see audits/evidence/phase-0-independent.md | not run | PARTIAL |
 | P1 (Waves 1.1 to 1.4 so far) | run on every wave commit | run 24 Nov 2026, see audits/evidence/phase-1-independent.md | not run | PARTIAL |
-| P2 | not run | not run | not run | NOT STARTED |
+| P2 (Waves 2.1, 2.2) | run on every wave commit | run 29 Nov 2026 with the data waves, see audits/evidence/independent-audit-third-2026-11-29.md | not run | FAIL |
 | P3 | not run | not run | not run | NOT STARTED |
 | P4 | not run | not run | not run | NOT STARTED |
 | P5 | not run | not run | not run | NOT STARTED |
@@ -111,6 +111,15 @@ Each row is something where code, a test, a document or the plan does not agree 
 | DR-39 | 26 Nov 2026 | Product MR-01 to MR-06 | The Federal Reserve's SR 26-2 (April 2026) supersedes SR 11-7, which these requirements cite. The requirement text is unchanged | OPEN, a wording change needs John |
 | DR-40 | 27 Nov 2026 | Data SR-10, SR-08, VL-10 | The daily consensus capture is paused (C-61): SR-10 is not met from 27 November 2026, the gap cannot be backfilled, and the four-week snapshot trial (VL-10) cannot complete as written | OPEN until a source whose terms allow capture is found, or John accepts the gap or the risk |
 | DR-41 | 28 Nov 2026 | Ingestion IG-03, `src/earnings/runlog.py` | A run that is killed (a restart or power loss) stays `running` in `ingestion_run` for ever. Seen after the restart of 28 November: two `score-sentences` runs | OPEN. No fix chosen |
+| DR-42 | 29 Nov 2026 | Data TX-06, Product FR-15, FE-15, FE-17, decision C-48 | Company managers are stored as analysts: anyone first speaking after the Q&A boundary is labelled analyst. Third audit F1, confirmed, size approximate | OPEN, D-54 (d) |
+| DR-43 | 29 Nov 2026 | Ingestion IG-18, FE-15 to FE-17 | In some calls the first questions are stored as prepared remarks, and the calls are not flagged. F2, confirmed (at least 30 calls) | OPEN, D-54 (d) |
+| DR-44 | 29 Nov 2026 | FE-02, Product FR-17 | Disclaimer sentences count in text features: the approved passage rule misses many. F3, confirmed | OPEN, D-54 (c) |
+| DR-45 | 29 Nov 2026 | FE-14 | Later years written with an apostrophe, and later quarters with a two-digit year, are not flagged. F4, confirmed (898 and 35 sentences on calls to 2021) | OPEN, D-54 (b) |
+| DR-46 | 29 Nov 2026 | Data GATE-3, SSOT Section 4 | 124 labelled, included events of 2015 to 2024 fall on days when the company was not an index member. F5, confirmed | OPEN, D-54 (a) |
+| DR-47 | 29 Nov 2026 | Ingestion IG-19, Data LB-06, VL-06 | No refusal to label validation and test years before a threshold freeze; those labels are stored. F6, confirmed | OPEN, D-54 (f) |
+| DR-48 | 29 Nov 2026 | Product FR-02, Ingestion IG-14, Data GATE-2 | The linked 8-K may not be the first release: 8 events have an earlier Item 2.02 filing inside the window, one linked after the call began. A possible lookahead, not established | OPEN, D-54 (g) |
+| DR-49 | 29 Nov 2026 | Product FR-18, FE-18 | The surprise window is the last five calls whatever their dates: 83 span more than 460 days. F11, confirmed | OPEN, D-54 (e) |
+| DR-50 | 29 Nov 2026 | Data DV-06, GS-02 | The audit found 6 of 93 real companies with two periods in one calendar quarter, and a stored data card older than the data. Not re-checked | OPEN |
 | DR-05 | 23 Nov 2026 | decision-log D-38, Database DB-03 | D-38 lists pool and time-out values as "not approved" but gives none | CLOSED 23 Nov 2026 by decision C-44 (values proposed and approved) |
 | DR-11 | 23 Nov 2026 | `docker-compose.yml`, Database DB-02 | All role passwords were in every service's environment, with the superuser password | PARTLY FIXED 24 Nov 2026: the worker no longer gets the superuser password. The api service keeps it because the CI tests run inside it (a CI change John has not approved). Cloud must give each service only its own secret (DP-06) |
 | DR-04 | 23 Nov 2026 | `requirements-pending.txt`, `requirements.txt` | Alembic (needed for PL-05) is pinned but not installed. Moving it is a dependency change | OPEN. Shown in the Wave 0.2 brief |
@@ -130,6 +139,9 @@ Each row is something where code, a test, a document or the plan does not agree 
 | 28 Nov 2026 | I committed 849f5ce after saying the checks were clean | `test_matrix.py verify` had failed: TH-06-AC1 had no test. I displayed only the last output line. CI failed on that commit | CI run for 849f5ce |
 | 28 Nov 2026 | I told John 166 unlabelled events had no EPS filing date and proposed rewording AE-01 around that | For 70 of them the announced quarter and its filing were known and my label code dropped them. After the fix 96 events have none, all without an announced quarter by the label rule | Read of compute_sue and a rebuild compared field by field |
 | 28 Nov 2026 | The test matrix counted LC-03-AC1 and LC-11-AC1 as having a real passing check | Both are not met. A test that records the gap carried the check. Found by the audit John pasted | audits/evidence/audit-reply-2026-11-28.md |
+| 29 Nov 2026 | `wave-2.2.md` said John confirmed four readings (C-70) | C-70 covers three. The two-digit quarter-year reading was never asked | Third audit, and a read of C-70 |
+| 29 Nov 2026 | I marked FE-04, FE-15, FE-16 and FE-17 PASS | Their tests give them roles and states the real pipeline gets wrong or cannot produce: managers stored as analysts, questions stored as prepared remarks, and unknown roles only when there is no Q&A section at all | Third audit F1, F2, F13 |
+| 29 Nov 2026 | DB-09-AC2 had a passing test | It scanned a folder that does not exist. The Wave 1.2 note said so at the time; the claim on the check stayed after feature code was written elsewhere | Third audit F8 |
 
 ## 7. Wave ledger
 
