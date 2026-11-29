@@ -113,7 +113,7 @@ def test_the_safe_harbour_span_starts_and_ends_on_the_approved_phrases():
     assert sn.safe_harbour_span(["Safe harbor applies.", "No obligation to update."]) == range(0, 2)
     # a closing phrase alone starts nothing
     assert sn.safe_harbour_span(["Actual results beat the plan.", "Risk factors fell."]) == range(0)
-    assert sn.SAFE_HARBOUR_RULE_VERSION == "2"
+    assert sn.SAFE_HARBOUR_RULE_VERSION == "3"
     filler = [f"Point {i}." for i in range(20)]
     for distance, last in ((12, 12), (13, 0)):  # the closing phrase counts up to 12 sentences on
         texts = ["Safe harbor applies.", *filler]
@@ -322,3 +322,36 @@ def test_the_checkpoint_in_the_code_is_the_one_in_the_register_with_its_licence(
     row = next(r for r in lic.third_party() if r["component"] == fb.MODEL_ID)
     assert row["version"] == fb.REVISION and len(fb.REVISION) == 40
     assert row["licence"] == "CC BY-NC-SA 4.0" and row["training_data_licence"]
+
+
+@pytest.mark.req("FE-02")
+@pytest.mark.code("src/earnings/sentences.py")
+def test_a_single_disclaimer_sentence_does_not_count_wherever_it_stands_in_the_prepared_part():
+    out = [  # SYNTHETIC, one for each approved phrase
+        "These are forward looking statements.", "A forward-looking statement may be wrong.",
+        "See the Safe Harbor note.", "The safe harbour applies.",
+        "Actual results may differ.", "Actual results could materially differ.",
+        "Our actual results will likely vary.", "Actual results might vary.",
+        "We assume no obligation to update them.", "The company undertakes no obligation here.",
+        "We undertake no obligation.",
+    ]  # fmt: skip
+    kept = [
+        "Actual results were strong.",
+        "Actual results could not be better.",
+        "We look forward to growth.",
+        "Looking forward, sales may differ by region.",
+        "We have no obligation to our old lender.",
+        "Actual results were to vary little.",
+    ]
+    for sentence in out + kept:
+        turns = [turn("Max Poe", "management", "prepared", sentence)]
+        found = sn.sentences(turns, split_on_stops)
+        assert [f.analytic for f in found] == [sentence in kept], sentence
+        in_qa = sn.sentences([turn("Ann Lee", "analyst", "qa", sentence)], split_on_stops)
+        assert all(f.analytic for f in in_qa), sentence  # the rule is for prepared remarks
+    # a second mention far beyond the reach of the first passage is still left out
+    for mention in ("The safe harbour note again.", "The safe harbor note again."):
+        filler = " ".join(f"Point {i}." for i in range(sn.SAFE_HARBOUR_REACH + 3))
+        body = f"Safe harbor applies. {filler} {mention}"
+        found = sn.sentences([turn("Max Poe", "management", "prepared", body)], split_on_stops)
+        assert [f.text for f in found if not f.analytic] == ["Safe harbor applies.", mention]

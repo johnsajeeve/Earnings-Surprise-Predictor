@@ -41,6 +41,10 @@ def _eps(engine, company, count=13, planted=None):
     values = list(reversed(_values()))[-count:]
     with engine.begin() as conn:
         conn.execute(text("INSERT INTO company VALUES (:c, 'Synthetic')"), {"c": company})
+        conn.execute(  # an index member throughout, unless a test says otherwise
+            text("INSERT INTO index_membership (company_id, valid_from) VALUES (:c, '1990-01-01')"),
+            {"c": company},
+        )
         for end, value in zip(ENDS[13 - count : 13], values, strict=True):
             conn.execute(
                 text(
@@ -64,6 +68,18 @@ def _eps(engine, company, count=13, planted=None):
 SPEECH = [  # SYNTHETIC: one person saying something, so that the call counts as a call
     {"speaker": "Max Poe", "role": "management", "section": "prepared", "text": "We met."}
 ]
+
+
+def psycopg_admin(name):
+    """The test database as its owner, for setting up states the application cannot reach."""
+    import os
+
+    import psycopg
+
+    return psycopg.connect(
+        host=os.environ["POSTGRES_HOST"], user=os.environ["POSTGRES_USER"],
+        password=os.environ["POSTGRES_PASSWORD"], dbname=name, autocommit=True,
+    )  # fmt: skip
 
 
 def _transcript(engine, company, n, call_date, accession, turns=None):
@@ -451,3 +467,42 @@ def test_the_coverage_report_lists_every_missing_release_and_counts_leavers_apar
     assert sorted(listed) == sorted(
         [f"{CO},Stays,{days[2]}", f"{CO2},Leaves,{days[1]}", f"{CO2},Leaves,{days[2]}"]
     )
+
+
+@pytest.mark.req("IM-01")
+@pytest.mark.code("src/earnings/events.py")
+def test_an_event_announced_while_the_company_was_not_a_member_is_excluded(
+    engines, test_db, monkeypatch
+):
+    worker, _ = engines
+    _eps(worker, CO)
+    announce = ENDS[12] + timedelta(days=25)
+    _transcript(worker, CO, 1, announce, "rel-1")
+    _fake_releases(monkeypatch, {CO: [_release(announce, "rel-1")]})
+
+    def outcome(*periods):
+        with psycopg_admin(test_db) as admin:
+            admin.execute("DELETE FROM index_membership")
+        with worker.begin() as conn:
+            for start, end in periods:
+                conn.execute(
+                    text("INSERT INTO index_membership (company_id, valid_from, valid_to) "
+                         "VALUES (:c, :s, :e)"), {"c": CO, "s": start, "e": end},
+                )  # fmt: skip
+        ev.build_events(worker)
+        with worker.connect() as conn:
+            return tuple(
+                conn.execute(
+                    text("SELECT status, exclusion_reason, sue IS NOT NULL FROM earnings_event")
+                ).one()  # fmt: skip
+            )
+
+    day = timedelta(days=1)
+    kept = ("included", None, True)
+    left_out = ("excluded", ev.NOT_MEMBER, True)  # the label is still computed and stored
+    assert outcome((announce, None)) == kept  # the first day of membership counts
+    assert outcome((announce + day, None)) == left_out  # joined the day after
+    assert outcome((date(1990, 1, 1), announce)) == left_out  # the end day is not in the period
+    assert outcome((date(1990, 1, 1), announce + day)) == kept
+    assert outcome((date(1990, 1, 1), announce - day), (announce + day, None)) == left_out
+    assert outcome() == left_out  # no membership stored: not shown to be a member

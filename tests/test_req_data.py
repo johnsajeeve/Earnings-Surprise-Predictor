@@ -159,18 +159,6 @@ def test_every_source_the_code_fetches_from_has_a_register_row():
     assert "hugging face" in text_  # the transcripts are read from it from Wave 1.5
 
 
-@pytest.mark.req("SR-02-AC1")
-def test_sr_02_ac1_every_feature_column_carries_a_source_tag():
-    """SR-02-AC1: Every feature column carries a source tag."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SR-02-AC2")
-def test_sr_02_ac2_an_untagged_column_fails_the_build():
-    """SR-02-AC2: An untagged column fails the build."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("SR-03-AC1")
 def test_sr_03_ac1_demo_bundle_manifest_lists_each_source_and():
     """SR-03-AC1: Demo bundle manifest lists each source and its licence."""

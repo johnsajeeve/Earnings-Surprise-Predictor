@@ -45,7 +45,7 @@ UNCERTAINTY_WORDS = 297
 
 NEGATION_RULE_VERSION = "1"
 NEGATION_WORDS = frozenset({"no", "none", "neither", "nor", "without", "cannot"})
-GUIDANCE_RULE_VERSION = "1"
+GUIDANCE_RULE_VERSION = "2"  # apostrophe and two-digit years (decision C-71 b)
 GUIDANCE_PHRASES = (
     "next quarter", "coming quarter", "upcoming quarter", "next fiscal year", "next year",
     "second half", "rest of the year", "remainder of the year",
@@ -54,15 +54,21 @@ _PHRASE = re.compile(
     r"\b(?:" + "|".join(p.replace(" ", r"\s+") for p in GUIDANCE_PHRASES) + r")\b", re.IGNORECASE
 )
 _ORDINAL = {"first": 1, "second": 2, "third": 3, "fourth": 4}
-# a quarter with a four-digit year, optionally after "of", "fiscal" or "FY"
+# a quarter with its year, optionally after "of": a four-digit year, alone or after "fiscal" or
+# "FY"; or a two-digit year after "fiscal" or "FY", or written with an apostrophe
 _QUARTER_REF = re.compile(
     r"\b(?:q([1-4])|(first|second|third|fourth)[\s-]+quarter)"
-    r"(?:\s+of)?(?:\s+(?:fiscal(?:\s+year)?|fy))?\s*(20\d\d)\b",
+    r"(?:\s+of)?"
+    r"(?:(?:\s+(?:fiscal(?:\s+year)?|fy))?\s*(?:(20\d\d)|'\s?(\d\d))"
+    r"|\s+(?:fiscal(?:\s+year)?|fy)\s*(\d\d))"
+    r"\b(?!\s*(?:%|percent)|[.,]\d)",
     re.IGNORECASE,
 )
-# "fiscal", "fiscal year" or "FY" with a two or four digit year, not a percentage or a decimal
+# "fiscal", "fiscal year" or "FY" with a two or four digit year, with or without an apostrophe,
+# not a percentage or a decimal
 _YEAR_REF = re.compile(
-    r"\b(?:fiscal(?:\s+year)?|fy)\s*(20\d\d|\d\d)\b(?!\s*(?:%|percent)|[.,]\d)", re.IGNORECASE
+    r"\b(?:fiscal(?:\s+year)?|fy)\s*'?\s?(20\d\d|\d\d)\b(?!\s*(?:%|percent)|[.,]\d)",
+    re.IGNORECASE,
 )
 
 
@@ -127,6 +133,10 @@ def is_word(token: Any) -> bool:
     return not (token.is_punct or token.is_space)
 
 
+def _full_year(year: str) -> int:
+    return int(year) if len(year) == 4 else 2000 + int(year)
+
+
 def speaks_of_a_later_period(sentence: str, period: tuple[int, int] | None) -> bool:
     """A listed forward-period phrase, or a quarter or fiscal year later than the call's own
     (fiscal year, quarter). A fiscal year counts only when it is a later year than the call's.
@@ -135,13 +145,11 @@ def speaks_of_a_later_period(sentence: str, period: tuple[int, int] | None) -> b
         return True
     if period is None:
         return False
-    for number, ordinal, year in _QUARTER_REF.findall(sentence):
+    for number, ordinal, *years in _QUARTER_REF.findall(sentence):
         quarter = int(number) if number else _ORDINAL[ordinal.lower()]
-        if (int(year), quarter) > period:
+        if (_full_year(next(y for y in years if y)), quarter) > period:
             return True
-    return any(
-        (int(y) if len(y) == 4 else 2000 + int(y)) > period[0] for y in _YEAR_REF.findall(sentence)
-    )
+    return any(_full_year(y) > period[0] for y in _YEAR_REF.findall(sentence))
 
 
 def count_sentence(
@@ -346,6 +354,10 @@ def stored_rows(engine: Engine, transcript_id: int, revision: str = fb.REVISION)
 
 PRIOR_CALLS = 4  # Product FR-18
 LIMITED = "fewer than four earlier calls"
+# the five calls of a surprise may span at most this long (decision C-71 e): "the trailing four
+# quarters" of FR-18 does not stretch over missing calls
+MAX_SURPRISE_SPAN_DAYS = 460
+TOO_WIDE = "the five calls span more than 460 days"
 
 
 def surprise(current: float, earlier: Sequence[float]) -> Value:
@@ -376,21 +388,48 @@ def surprise_before(
     (FE-18, FE-23). Returns the value and the call it is taken from. A call among the five that has
     no sentiment makes the value unavailable: an older call never stands in for it."""
     with engine.connect() as conn:
-        ids = list(
-            conn.execute(
-                text("SELECT transcript_id FROM transcript WHERE company_id = :c AND "
-                     "status = 'kept' AND call_date < :d "
-                     "ORDER BY call_date DESC, transcript_id DESC LIMIT :n"),
-                {"c": company_id, "d": cutoff, "n": PRIOR_CALLS + 1},
-            ).scalars()
-        )  # fmt: skip
+        found = conn.execute(
+            text("SELECT transcript_id, call_date FROM transcript WHERE company_id = :c AND "
+                 "status = 'kept' AND call_date < :d "
+                 "ORDER BY call_date DESC, transcript_id DESC LIMIT :n"),
+            {"c": company_id, "d": cutoff, "n": PRIOR_CALLS + 1},
+        ).all()  # fmt: skip
+    ids = [r.transcript_id for r in found]
     if len(ids) < PRIOR_CALLS + 1:
         return Value(None, LIMITED), ids[0] if ids else None
+    if (found[0].call_date - found[-1].call_date).days > MAX_SURPRISE_SPAN_DAYS:
+        return Value(None, TOO_WIDE), ids[0]
     nets = [_net_of_call(engine, i, revision) for i in reversed(ids)]
     if any(n is None for n in nets):
         return Value(None, "a call among the five has no sentiment"), ids[0]
     known = [n for n in nets if n is not None]
     return surprise(known[-1], known[:-1]), ids[0]
+
+
+def surprise_for(engine: Engine, transcript_id: int, revision: str = fb.REVISION) -> Value:
+    """The T1 value: the call itself against the four calls of the company dated before it
+    (FE-18). The same window rule as at T0 applies."""
+    with engine.connect() as conn:
+        found = conn.execute(
+            text("SELECT t.transcript_id, t.call_date FROM transcript t JOIN transcript own "
+                 "ON own.transcript_id = :t AND t.company_id = own.company_id "
+                 "WHERE t.status = 'kept' AND t.call_date < own.call_date "
+                 "ORDER BY t.call_date DESC, t.transcript_id DESC LIMIT :n"),
+            {"t": transcript_id, "n": PRIOR_CALLS},
+        ).all()  # fmt: skip
+        called = conn.execute(
+            text("SELECT call_date FROM transcript WHERE transcript_id = :t"), {"t": transcript_id}
+        ).scalar_one()
+    if len(found) < PRIOR_CALLS:
+        return Value(None, LIMITED)
+    if (called - found[-1].call_date).days > MAX_SURPRISE_SPAN_DAYS:
+        return Value(None, TOO_WIDE)
+    current = _net_of_call(engine, transcript_id, revision)
+    earlier = [_net_of_call(engine, r.transcript_id, revision) for r in reversed(found)]
+    known = [n for n in earlier if n is not None]
+    if current is None or len(known) < len(earlier):
+        return Value(None, "a call among the five has no sentiment")
+    return surprise(current, known)
 
 
 def main(argv: list[str]) -> int:

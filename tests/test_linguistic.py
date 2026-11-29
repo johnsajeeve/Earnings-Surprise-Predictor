@@ -10,7 +10,7 @@ import json
 import math
 import re
 from dataclasses import dataclass, replace
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 from sqlalchemy import text
@@ -135,6 +135,20 @@ def test_a_listed_phrase_or_a_later_period_counts_as_forward_guidance():
     assert lg.speaks_of_a_later_period("Next year looks good.", None)
     assert not lg.speaks_of_a_later_period("Fiscal 2031 looks good.", None)
     assert len(lg.GUIDANCE_PHRASES) == 8
+    # rule version 2: apostrophe years, and quarters with a two-digit year (decision C-71 b)
+    later = [
+        "We guide FY '21 higher.", "Our fiscal '21 plan.", "FY'21 looks good.",
+        "Q4 FY20 will be strong.", "In the third quarter of fiscal '20.", "By Q1 '21.",
+        "The fourth quarter FY 20 outlook.", "Q3 FY'20 is next.",
+    ]  # fmt: skip
+    not_later = [
+        "Q1 FY20 was strong.", "In Q2 FY '20 we grew.", "The first quarter of fiscal '20.",
+        "Q4 FY19 was a record.", "Fiscal '20 is on track.", "FY '19 was a record.",
+        "Q4 21 stores opened.", "The '21 vintage sold.", "Q3 FY 25% growth.",
+    ]  # fmt: skip
+    assert [s for s in later if not lg.speaks_of_a_later_period(s, now)] == []
+    assert [s for s in not_later if lg.speaks_of_a_later_period(s, now)] == []
+    assert lg.GUIDANCE_RULE_VERSION == "2"
 
 
 @pytest.mark.req("FE-14-AC1")
@@ -358,7 +372,7 @@ def test_each_count_is_stored_with_the_rules_that_made_it_and_old_rules_are_coun
     fb.score_transcript(worker, tid, FakeScorer(), split_on_stops)
     lg.count_transcript(worker, tid, WORDS, parse)
     version = lg.rule_version()
-    assert "negation 1" in version and "guidance 1" in version and lg.LIST_SHA256[:12] in version
+    assert "negation 1" in version and "guidance 2" in version and lg.LIST_SHA256[:12] in version
 
     def versions():
         with worker.connect() as conn:
@@ -435,3 +449,23 @@ def test_the_surprise_reads_one_model_revision_and_only_kept_calls(worker):
             {"t": duplicate},
         )
     assert lg.surprise_before(worker, CID, cutoff, "r1") == expected
+
+
+@pytest.mark.req("FE-18", "FR-18")
+@pytest.mark.code("src/earnings/linguistic.py")
+def test_five_calls_that_span_more_than_460_days_give_no_surprise(worker):
+    sentences = ["Sales grew.", "Sales fell.", "We met.", "Sales grew.", "Sales fell."]
+    first = date(2019, 1, 1)
+    days = [first, date(2019, 4, 1), date(2019, 7, 1), date(2019, 10, 1),
+            first + timedelta(days=460)]  # fmt: skip
+    ids = [call_on(worker, d, s, f"w{n}")
+           for n, (d, s) in enumerate(zip(days, sentences, strict=True))]  # fmt: skip
+    value, source = lg.surprise_before(worker, CID, date(2021, 1, 1), "r1")
+    assert value.value is not None and source == ids[-1]  # exactly 460 days
+    with worker.begin() as conn:
+        conn.execute(
+            text("UPDATE transcript SET call_date = call_date - 1 WHERE transcript_id = :t"),
+            {"t": ids[0]},
+        )
+    value, source = lg.surprise_before(worker, CID, date(2021, 1, 1), "r1")
+    assert value == lg.Value(None, lg.TOO_WIDE) and source == ids[-1]

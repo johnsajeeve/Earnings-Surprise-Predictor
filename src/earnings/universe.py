@@ -133,7 +133,27 @@ def resolve_all(
             note = "no name in any source" if not wiki_names else "name not in the SEC lookup"
             log(ticker, "unresolved", " | ".join(wiki_names), set(), note)
     _link_renames(spells, changes, resolved, review)
+    _apply_reviewed_links(spells, resolved, review)
     return resolved, review
+
+
+REVIEWED_LINKS = Path(__file__).parent / "reviewed_links.csv"
+
+
+def _apply_reviewed_links(
+    spells: list[Spell], resolved: dict[str, Resolution], review: list[dict[str, str]]
+) -> None:
+    """Links the rules cannot make safely, each read by hand with its evidence in the file
+    (IM-03). A link applies only to a ticker of the membership file that no rule resolved."""
+    present = {s.ticker for s in spells}
+    with REVIEWED_LINKS.open(encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh):
+            ticker, cik = row["ticker"], row["company_id"]
+            known = next((r for r in resolved.values() if r.cik == cik), None)
+            if ticker in present and ticker not in resolved and known is not None:
+                resolved[ticker] = Resolution(ticker, cik, "reviewed-link", known.name)
+                review.append({"ticker": ticker, "method": "reviewed-link", "name": known.name,
+                               "ciks": cik, "note": row["evidence"]})  # fmt: skip
 
 
 def _link_renames(

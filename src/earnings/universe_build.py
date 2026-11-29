@@ -11,6 +11,7 @@ import csv
 import json
 import sys
 from collections.abc import Callable
+from datetime import date
 from pathlib import Path
 
 from sqlalchemy import Engine, text
@@ -161,13 +162,30 @@ def build(engine: Engine, out_dir: Path) -> dict[str, object]:
     return report
 
 
+Period = tuple[date, date | None]
+
+
+def missing_parts(wanted: Period, stored: list[Period]) -> list[Period]:
+    """The parts of a half-open period that no stored period covers. An open end is None."""
+    far = date.max
+    start, end = wanted[0], wanted[1] or far
+    out: list[Period] = []
+    for first, last in sorted((a, b or far) for a, b in stored):
+        if last <= start or first >= end:
+            continue
+        if first > start:
+            out.append((start, first))
+        start = max(start, last)
+    if start < end:
+        out.append((start, end))
+    return [(a, None if b == far else b) for a, b in out]
+
+
 def load(engine: Engine, list_path: Path, limit: int | None = None) -> dict[str, int]:
     """Write companies, ticker history and index membership from a list file (IG-21).
 
     The same code runs for 5 or for 100 companies. Running it again changes nothing (EQ-07).
     """
-    from datetime import date
-
     from earnings.membership import Spell
     from earnings.universe import merge_periods
 
@@ -199,19 +217,21 @@ def load(engine: Engine, list_path: Path, limit: int | None = None) -> dict[str,
                     for r in rows
                 ]  # fmt: skip
                 periods = merge_periods(spells)
+                stored = conn.execute(
+                    text("SELECT valid_from, valid_to FROM index_membership "
+                         "WHERE company_id = :c"), {"c": cik}
+                ).all()  # fmt: skip
                 for i, (start, end) in enumerate(periods):
                     reason = (
                         c["removal_reason"] if end is not None and i == len(periods) - 1 else None
                     )
-                    counts["membership_periods"] += conn.execute(
-                        text(
-                            "INSERT INTO index_membership (company_id, valid_from, valid_to, "
-                            "removal_reason) SELECT :c, :f, :to, :r WHERE NOT EXISTS "
-                            "(SELECT 1 FROM index_membership "
-                            "WHERE company_id = :c AND valid_from = :f)"
-                        ),
-                        {"c": cik, "f": start, "to": end, "r": reason or None},
-                    ).rowcount
+                    for first, last in missing_parts((start, end), [(a, b) for a, b in stored]):
+                        counts["membership_periods"] += conn.execute(
+                            text("INSERT INTO index_membership (company_id, valid_from, "
+                                 "valid_to, removal_reason) VALUES (:c, :f, :to, :r)"),
+                            {"c": cik, "f": first, "to": last,
+                             "r": (reason or None) if last == end else None},
+                        ).rowcount  # fmt: skip
         run.rows_written = sum(counts.values())
     return counts
 

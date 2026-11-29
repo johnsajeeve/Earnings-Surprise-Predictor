@@ -135,10 +135,10 @@ ASSESSED = {
         "Independent result: PARTIAL. Basis: F13. audits/evidence/independent-audit-third-2026-11-29.md (independent agent, commit 4bec424).",
     ),
     "FE-02": (
-        "FAIL",
+        "PARTIAL",
         "src/earnings/sentences.py",
-        "tests/test_sentence_scores.py; tests/test_linguistic.py",
-        "Independent result: FAIL. Basis: F3. audits/evidence/independent-audit-third-2026-11-29.md (independent agent, commit 4bec424).",
+        "tests/test_sentence_scores.py",
+        "audits/evidence/audit-fixes-2026-11-29.md, by Claude, not independently audited. The third audit rated this FAIL. Rule 3 is applied, but 681 disclaimer-like sentences in 487 calls still count under the approved wording, so it stays short of the requirement.",
     ),
     "FE-03": (
         "PASS",
@@ -178,9 +178,9 @@ ASSESSED = {
     ),
     "FE-29": (
         "PARTIAL",
-        "src/earnings/finbert.py; src/earnings/tasks.py",
-        "tests/test_sentence_scores.py",
-        "Independent result: PARTIAL. Basis: no feature rows. audits/evidence/independent-audit-third-2026-11-29.md (independent agent, commit 4bec424).",
+        "src/earnings/finbert.py; src/earnings/linguistic.py",
+        "tests/test_features.py",
+        "audits/evidence/wave-2.4.md, 29 November 2026, by Claude, not independently audited. Sentence scores and counts are idempotent. Feature rows are not stored yet (D-55 d).",
     ),
     "FR-16": (
         "PARTIAL",
@@ -222,7 +222,7 @@ ASSESSED = {
         "PARTIAL",
         "src/earnings/linguistic.py",
         "tests/test_linguistic.py",
-        "Independent result: PARTIAL. Basis: F4. audits/evidence/independent-audit-third-2026-11-29.md (independent agent, commit 4bec424). The fiscal-year reading is approved (C-70); the two-digit quarter-year reading was never approved.",
+        "audits/evidence/audit-fixes-2026-11-29.md, by Claude, not independently audited. The audit year forms are read and all counts made again. Counting of calls scored after this run is outstanding.",
     ),
     "FE-15": (
         "PARTIAL",
@@ -245,8 +245,8 @@ ASSESSED = {
     "FE-18": (
         "PARTIAL",
         "src/earnings/linguistic.py",
-        "tests/test_linguistic.py",
-        "Independent result: PARTIAL. Basis: F11. audits/evidence/independent-audit-third-2026-11-29.md (independent agent, commit 4bec424).",
+        "tests/test_linguistic.py; tests/test_features.py",
+        "audits/evidence/audit-fixes-2026-11-29.md, by Claude, not independently audited. The window is limited to 460 days and a T1 reader exists. The Limited history label belongs to predictions.",
     ),
     "FR-17": (
         "PARTIAL",
@@ -375,10 +375,10 @@ ASSESSED = {
         "Independent result: PARTIAL. Basis: EPS and events reproduced. audits/evidence/independent-audit-third-2026-11-29.md (independent agent, commit 4bec424).",
     ),
     "FE-26": (
-        "FAIL",
-        "see the audit report",
-        "see the audit report",
-        "Independent result: FAIL. Basis: F10. audits/evidence/independent-audit-third-2026-11-29.md (independent agent, commit 4bec424).",
+        "PARTIAL",
+        "src/earnings/features.py",
+        "tests/test_features.py",
+        "audits/evidence/wave-2.4.md, 29 November 2026, by Claude, not independently audited. The third audit rated this FAIL because the check was skipped and there was no registry. Both now exist: one test plants later records of every kind against all 30 columns. The 30-event replay of VL-02, which the requirement counts on, is not built, so this is not PASS.",
     ),
     "FR-02": (
         "PASS",
@@ -411,10 +411,10 @@ ASSESSED = {
         "Independent result: PARTIAL. Basis: F7, F10, F11. audits/evidence/independent-audit-third-2026-11-29.md (independent agent, commit 4bec424).",
     ),
     "GATE-3": (
-        "FAIL",
-        "see the audit report",
-        "see the audit report",
-        "Independent result: FAIL. Basis: F5. audits/evidence/independent-audit-third-2026-11-29.md (independent agent, commit 4bec424).",
+        "PARTIAL",
+        "src/earnings/events.py; src/earnings/reviewed_links.csv",
+        "tests/test_events.py; tests/test_universe.py",
+        "audits/evidence/audit-fixes-2026-11-29.md, by Claude, not independently audited. The third audit rated this FAIL for events outside membership; they are now left out. Sector peer sets are not built, and membership accuracy rests on one source with one reviewed correction.",
     ),
     "GATE-5": (
         "FAIL",
@@ -655,5 +655,29 @@ ASSESSED = {
         "src/earnings/tabular.py",
         "tests/test_tabular.py",
         "audits/evidence/wave-2.3.md, 29 November 2026, by Claude, not independently audited. Hand-calculated fixtures match, a planted later price has no effect, and a sample agrees with a separate calculation on stored prices.",
+    ),
+    "FE-23": (
+        "PASS",
+        "src/earnings/features.py",
+        "tests/test_features.py",
+        "audits/evidence/wave-2.4.md, 29 November 2026, by Claude, not independently audited. Tags, the two points and the stored date of the earlier call are tested; 150 real T0 records used no own call.",
+    ),
+    "FE-27": (
+        "PASS",
+        "src/earnings/feature_registry.csv; src/earnings/features.py",
+        "tests/test_features.py",
+        "audits/evidence/wave-2.4.md, 29 November 2026, by Claude, not independently audited. Every column has an entry with all fields and a registered source; an unregistered column fails.",
+    ),
+    "FE-28": (
+        "PASS",
+        "src/earnings/features.py",
+        "tests/test_features.py",
+        "audits/evidence/wave-2.4.md, 29 November 2026, by Claude, not independently audited. Each part changes the version; two runs are identical.",
+    ),
+    "SR-02": (
+        "PARTIAL",
+        "src/earnings/features.py",
+        "tests/test_features.py",
+        "audits/evidence/wave-2.4.md, 29 November 2026, by Claude, not independently audited. Feature columns carry a source tag and an untagged one fails. The gate part of the requirement (a source passes every gate that depends on it) is not met: gates are not passed.",
     ),
 }

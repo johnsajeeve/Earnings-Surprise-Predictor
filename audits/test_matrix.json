@@ -459,6 +459,7 @@
         "IG-19-AC1",
         "IG-22",
         "IG-22-AC1",
+        "IM-01",
         "LB-04-AC1",
         "LB-05-AC1",
         "PL-04-AC1",
@@ -475,6 +476,7 @@
         "tests/test_audit_fixes.py::test_a_transcript_has_a_call_type_and_an_event_keeps_its_eps_filing",
         "tests/test_events.py::test_a_call_that_holds_only_name_lists_and_operator_lines_is_excluded",
         "tests/test_events.py::test_a_snapshot_captured_on_or_after_the_announcement_is_not_an_input",
+        "tests/test_events.py::test_an_event_announced_while_the_company_was_not_a_member_is_excluded",
         "tests/test_events.py::test_an_event_whose_eps_was_filed_before_the_release_is_excluded_from_training",
         "tests/test_events.py::test_events_carry_three_dates_and_a_route_and_a_late_transcript_is_excluded",
         "tests/test_events.py::test_short_history_is_rejected_with_its_reason_and_a_failed_build_leaves_whole_events_only",
@@ -489,6 +491,41 @@
         "tests/test_prices.py::test_labels_use_the_price_sources_dated_share_splits_and_ignore_spin_off_ratios",
         "tests/test_validation.py::test_a_planted_snapshot_captured_after_the_announcement_never_reaches_an_event",
         "tests/test_validation.py::test_building_events_twice_from_the_same_rows_gives_the_same_table_hash"
+      ]
+    },
+    "src/earnings/feature_registry.csv": {
+      "requirements": [
+        "FE-27-AC1",
+        "SR-02-AC1"
+      ],
+      "tests": [
+        "tests/test_features.py::test_every_column_of_a_record_has_a_registry_entry_with_a_source"
+      ]
+    },
+    "src/earnings/features.py": {
+      "requirements": [
+        "FE-23",
+        "FE-23-AC1",
+        "FE-24",
+        "FE-26",
+        "FE-26-AC1",
+        "FE-27-AC1",
+        "FE-28-AC1",
+        "FE-28-AC2",
+        "FE-29",
+        "SR-02",
+        "SR-02-AC1",
+        "SR-02-AC2"
+      ],
+      "tests": [
+        "tests/test_features.py::test_a_call_that_is_not_scored_is_an_error_and_not_a_row_of_missing_values",
+        "tests/test_features.py::test_a_column_without_a_source_or_not_registered_fails",
+        "tests/test_features.py::test_a_t0_record_holds_nothing_from_the_events_own_transcript",
+        "tests/test_features.py::test_an_unavailable_column_is_empty_with_a_reason_code_and_never_zero",
+        "tests/test_features.py::test_changing_any_part_gives_a_new_version",
+        "tests/test_features.py::test_every_column_of_a_record_has_a_registry_entry_with_a_source",
+        "tests/test_features.py::test_no_record_dated_on_or_after_the_cutoff_changes_any_column",
+        "tests/test_features.py::test_two_runs_give_the_same_version_and_the_same_values"
       ]
     },
     "src/earnings/financials.py": {
@@ -700,15 +737,19 @@
         "FE-17-AC2",
         "FE-18",
         "FE-18-AC1",
+        "FE-23",
         "FE-26",
+        "FE-26-AC1",
         "FE-29",
         "FR-16",
         "FR-17-AC1",
         "FR-17-AC2",
+        "FR-18",
         "FR-18-AC1",
         "FR-18-AC2"
       ],
       "tests": [
+        "tests/test_features.py::test_no_record_dated_on_or_after_the_cutoff_changes_any_column",
         "tests/test_linguistic.py::test_a_call_with_no_words_has_no_score_and_nothing_is_divided",
         "tests/test_linguistic.py::test_a_known_sentence_gives_its_known_word_count",
         "tests/test_linguistic.py::test_a_later_call_planted_after_the_cutoff_changes_nothing",
@@ -720,6 +761,7 @@
         "tests/test_linguistic.py::test_counting_twice_writes_nothing_and_an_uncounted_sentence_is_never_read_as_zero",
         "tests/test_linguistic.py::test_each_count_is_stored_with_the_rules_that_made_it_and_old_rules_are_counted_again",
         "tests/test_linguistic.py::test_five_analyst_questions_are_counted_as_five",
+        "tests/test_linguistic.py::test_five_calls_that_span_more_than_460_days_give_no_surprise",
         "tests/test_linguistic.py::test_four_equal_earlier_calls_make_the_surprise_unavailable_not_infinite",
         "tests/test_linguistic.py::test_four_flagged_of_twenty_sentences_give_a_fifth",
         "tests/test_linguistic.py::test_known_sentences_give_their_known_hedge_counts",
@@ -955,6 +997,15 @@
         "tests/test_storage_rules.py::test_the_hash_of_each_stored_raw_payload_matches_the_hash_recorded"
       ]
     },
+    "src/earnings/reviewed_links.csv": {
+      "requirements": [
+        "IG-13",
+        "IM-03"
+      ],
+      "tests": [
+        "tests/test_universe.py::test_a_reviewed_link_joins_the_old_ticker_the_rules_could_not"
+      ]
+    },
     "src/earnings/runlog.py": {
       "requirements": [
         "IG-03",
@@ -1002,19 +1053,23 @@
     },
     "src/earnings/sentences.py": {
       "requirements": [
+        "FE-01",
         "FE-01-AC1",
         "FE-01-AC2",
         "FE-02",
         "FE-02-AC1",
         "FE-03-AC1",
         "FE-04",
+        "FE-28",
         "TX-06"
       ],
       "tests": [
+        "tests/test_features.py::test_the_pinned_splitter_is_the_one_the_worker_image_installs",
         "tests/test_linguistic.py::test_the_hedge_count_is_the_same_with_and_without_the_safe_harbour_passage",
         "tests/test_sentence_models.py::test_a_known_text_gives_the_known_number_of_sentences_every_time",
         "tests/test_sentence_models.py::test_every_sentence_is_found_in_the_cleaned_text_by_exact_match",
         "tests/test_sentence_scores.py::test_a_call_without_speaker_roles_still_gets_scores_and_says_the_roles_are_unknown",
+        "tests/test_sentence_scores.py::test_a_single_disclaimer_sentence_does_not_count_wherever_it_stands_in_the_prepared_part",
         "tests/test_sentence_scores.py::test_lists_of_who_is_on_the_call_do_not_count_for_text_features",
         "tests/test_sentence_scores.py::test_operator_turns_and_the_safe_harbour_passage_do_not_count_for_text_features",
         "tests/test_sentence_scores.py::test_the_safe_harbour_span_starts_and_ends_on_the_approved_phrases"
@@ -1067,14 +1122,17 @@
         "FE-22",
         "FE-22-AC1",
         "FE-22-AC2",
+        "FE-23",
         "FE-24",
         "FE-26",
+        "FE-26-AC1",
         "FR-24",
         "LB-01",
         "LB-04",
         "PX-02"
       ],
       "tests": [
+        "tests/test_features.py::test_no_record_dated_on_or_after_the_cutoff_changes_any_column",
         "tests/test_tabular.py::test_a_company_with_nothing_has_every_feature_unavailable_and_none_is_zero",
         "tests/test_tabular.py::test_a_company_without_gross_profit_has_no_gross_margin_not_a_zero",
         "tests/test_tabular.py::test_a_planted_price_or_factor_from_the_session_on_changes_nothing",
@@ -1242,12 +1300,14 @@
         "IM-01",
         "IM-01-AC1",
         "IM-02",
+        "IM-03",
         "IM-03-AC1",
         "TH-05-AC1"
       ],
       "tests": [
         "tests/test_universe.py::test_a_company_that_joined_after_the_end_of_2024_is_never_current",
         "tests/test_universe.py::test_a_removal_reason_that_names_another_company_is_marked_not_passed_on_as_this_ones",
+        "tests/test_universe.py::test_a_reviewed_link_joins_the_old_ticker_the_rules_could_not",
         "tests/test_universe.py::test_a_ticker_that_the_sec_gives_to_another_company_is_not_accepted",
         "tests/test_universe.py::test_company_counts_count_each_company_once_and_explain_share_classes",
         "tests/test_universe.py::test_company_counts_recomputed_from_the_fixtures_are_within_five_of_500",
@@ -1263,12 +1323,15 @@
     "src/earnings/universe_build.py": {
       "requirements": [
         "DB-04-AC1",
+        "EQ-07",
         "IG-13-AC1",
         "IG-21-AC1",
+        "IM-01",
         "IM-03-AC1"
       ],
       "tests": [
         "tests/test_universe.py::test_join_on_company_id_across_ten_renames_gives_one_continuous_history",
+        "tests/test_universe.py::test_the_loader_adds_only_the_part_of_a_period_that_is_not_stored",
         "tests/test_universe.py::test_the_same_job_runs_for_5_and_for_100_companies_from_a_list_file"
       ]
     },
@@ -3424,7 +3487,8 @@
         "tests/test_gaps.py::test_the_filing_check_run_twice_stores_one_copy_and_finds_nothing_new",
         "tests/test_gaps.py::test_the_transcript_check_run_twice_changes_no_data",
         "tests/test_req_project_wide.py::test_eq_07_load_companies_twice_leaves_the_same_rows",
-        "tests/test_sentence_scores.py::test_a_failing_transcript_stores_nothing_and_the_others_are_still_scored"
+        "tests/test_sentence_scores.py::test_a_failing_transcript_stores_nothing_and_the_others_are_still_scored",
+        "tests/test_universe.py::test_the_loader_adds_only_the_part_of_a_period_that_is_not_stored"
       ]
     },
     "EQ-08": {
@@ -4018,7 +4082,9 @@
         }
       ],
       "document": "feature-engineering-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_features.py::test_the_pinned_splitter_is_the_one_the_worker_image_installs"
+      ]
     },
     "FE-02": {
       "checks": [
@@ -4033,6 +4099,7 @@
       ],
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
+        "tests/test_sentence_scores.py::test_a_single_disclaimer_sentence_does_not_count_wherever_it_stands_in_the_prepared_part",
         "tests/test_sentence_scores.py::test_lists_of_who_is_on_the_call_do_not_count_for_text_features",
         "tests/test_sentence_scores.py::test_new_marking_rules_reach_stored_calls_without_scoring_anything",
         "tests/test_sentence_scores.py::test_operator_turns_and_the_safe_harbour_passage_do_not_count_for_text_features",
@@ -4330,6 +4397,7 @@
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
         "tests/test_linguistic.py::test_a_later_call_planted_after_the_cutoff_changes_nothing",
+        "tests/test_linguistic.py::test_five_calls_that_span_more_than_460_days_give_no_surprise",
         "tests/test_linguistic.py::test_the_surprise_reads_one_model_revision_and_only_kept_calls"
       ]
     },
@@ -4419,13 +4487,16 @@
           "fingerprint": "a5dc1e019008",
           "ref": "FE-23-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_23_ac1_a_t0_vector_built_for_a_planted"
+            "tests/test_features.py::test_a_t0_record_holds_nothing_from_the_events_own_transcript"
           ],
           "text": "A T0 vector built for a planted event has no column derived from its own transcript."
         }
       ],
       "document": "feature-engineering-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_features.py::test_an_unavailable_column_is_empty_with_a_reason_code_and_never_zero",
+        "tests/test_features.py::test_no_record_dated_on_or_after_the_cutoff_changes_any_column"
+      ]
     },
     "FE-24": {
       "checks": [
@@ -4448,6 +4519,8 @@
       ],
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
+        "tests/test_features.py::test_a_call_that_is_not_scored_is_an_error_and_not_a_row_of_missing_values",
+        "tests/test_features.py::test_an_unavailable_column_is_empty_with_a_reason_code_and_never_zero",
         "tests/test_prices.py::test_a_company_the_source_cannot_serve_is_listed_and_gets_no_rows",
         "tests/test_tabular.py::test_a_company_with_nothing_has_every_feature_unavailable_and_none_is_zero",
         "tests/test_tabular.py::test_a_company_without_gross_profit_has_no_gross_margin_not_a_zero",
@@ -4476,13 +4549,14 @@
           "fingerprint": "ceb8d6f74879",
           "ref": "FE-26-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_26_ac1_one_passing_test_per_registry_entry"
+            "tests/test_features.py::test_no_record_dated_on_or_after_the_cutoff_changes_any_column"
           ],
           "text": "One passing test per registry entry."
         }
       ],
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
+        "tests/test_features.py::test_no_record_dated_on_or_after_the_cutoff_changes_any_column",
         "tests/test_linguistic.py::test_a_later_call_planted_after_the_cutoff_changes_nothing",
         "tests/test_tabular.py::test_a_planted_price_or_factor_from_the_session_on_changes_nothing",
         "tests/test_tabular.py::test_momentum_read_from_the_database_ignores_later_rows",
@@ -4497,7 +4571,7 @@
           "fingerprint": "7bc0b4d9f717",
           "ref": "FE-27-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_27_ac1_registry_file_exists_and_every_column_of"
+            "tests/test_features.py::test_every_column_of_a_record_has_a_registry_entry_with_a_source"
           ],
           "text": "Registry file exists and every column of the feature matrix has an entry."
         }
@@ -4511,7 +4585,7 @@
           "fingerprint": "edc91b8205d8",
           "ref": "FE-28-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_28_ac1_test_changes_each_component_in_turn_and"
+            "tests/test_features.py::test_changing_any_part_gives_a_new_version"
           ],
           "text": "Test changes each component in turn and sees a new version."
         },
@@ -4519,13 +4593,15 @@
           "fingerprint": "bb151798bd25",
           "ref": "FE-28-AC2",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_28_ac2_two_runs_are_identical"
+            "tests/test_features.py::test_two_runs_give_the_same_version_and_the_same_values"
           ],
           "text": "Two runs are identical."
         }
       ],
       "document": "feature-engineering-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_features.py::test_the_pinned_splitter_is_the_one_the_worker_image_installs"
+      ]
     },
     "FE-29": {
       "checks": [
@@ -4540,6 +4616,7 @@
       ],
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
+        "tests/test_features.py::test_a_call_that_is_not_scored_is_an_error_and_not_a_row_of_missing_values",
         "tests/test_finbert_wrapper.py::test_the_score_command_takes_up_where_it_stopped_and_records_speed_and_hardware",
         "tests/test_linguistic.py::test_counting_twice_writes_nothing_and_an_uncounted_sentence_is_never_read_as_zero",
         "tests/test_sentence_scores.py::test_a_failing_transcript_stores_nothing_and_the_others_are_still_scored",
@@ -5014,7 +5091,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_linguistic.py::test_five_calls_that_span_more_than_460_days_give_no_surprise"
+      ]
     },
     "FR-19": {
       "checks": [
@@ -5553,6 +5632,7 @@
       ],
       "document": "ingestion-and-preparation-requirements.md",
       "id_level_tests": [
+        "tests/test_universe.py::test_a_reviewed_link_joins_the_old_ticker_the_rules_could_not",
         "tests/test_universe.py::test_a_ticker_that_the_sec_gives_to_another_company_is_not_accepted",
         "tests/test_universe.py::test_names_are_normalised_for_exact_matching_only",
         "tests/test_universe.py::test_the_stored_source_files_parse_offline",
@@ -5752,7 +5832,9 @@
       ],
       "document": "data-requirements.md",
       "id_level_tests": [
+        "tests/test_events.py::test_an_event_announced_while_the_company_was_not_a_member_is_excluded",
         "tests/test_universe.py::test_company_counts_count_each_company_once_and_explain_share_classes",
+        "tests/test_universe.py::test_the_loader_adds_only_the_part_of_a_period_that_is_not_stored",
         "tests/test_universe.py::test_year_end_counts_on_the_real_membership_file"
       ]
     },
@@ -5797,7 +5879,8 @@
       ],
       "document": "data-requirements.md",
       "id_level_tests": [
-        "tests/test_audit_fixes.py::test_a_call_filed_under_the_current_ticker_before_a_rename_is_matched"
+        "tests/test_audit_fixes.py::test_a_call_filed_under_the_current_ticker_before_a_rename_is_matched",
+        "tests/test_universe.py::test_a_reviewed_link_joins_the_old_ticker_the_rules_could_not"
       ]
     },
     "LB-01": {
@@ -7777,7 +7860,7 @@
           "fingerprint": "49cc92f213fe",
           "ref": "SR-02-AC1",
           "tests": [
-            "tests/test_req_data.py::test_sr_02_ac1_every_feature_column_carries_a_source_tag"
+            "tests/test_features.py::test_every_column_of_a_record_has_a_registry_entry_with_a_source"
           ],
           "text": "Every feature column carries a source tag."
         },
@@ -7785,13 +7868,15 @@
           "fingerprint": "d79e07584849",
           "ref": "SR-02-AC2",
           "tests": [
-            "tests/test_req_data.py::test_sr_02_ac2_an_untagged_column_fails_the_build"
+            "tests/test_features.py::test_a_column_without_a_source_or_not_registered_fails"
           ],
           "text": "An untagged column fails the build."
         }
       ],
       "document": "data-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_features.py::test_a_column_without_a_source_or_not_registered_fails"
+      ]
     },
     "SR-03": {
       "checks": [
@@ -10131,6 +10216,15 @@
         "FR-14-AC2"
       ]
     },
+    "tests/test_events.py::test_an_event_announced_while_the_company_was_not_a_member_is_excluded": {
+      "code": [
+        "src/earnings/events.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "IM-01"
+      ]
+    },
     "tests/test_events.py::test_an_event_whose_eps_was_filed_before_the_release_is_excluded_from_training": {
       "code": [
         "src/earnings/events.py"
@@ -10223,6 +10317,97 @@
       "kind": "real check",
       "requirements": [
         "DB-15-AC1"
+      ]
+    },
+    "tests/test_features.py::test_a_call_that_is_not_scored_is_an_error_and_not_a_row_of_missing_values": {
+      "code": [
+        "src/earnings/features.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-24",
+        "FE-29"
+      ]
+    },
+    "tests/test_features.py::test_a_column_without_a_source_or_not_registered_fails": {
+      "code": [
+        "src/earnings/features.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SR-02",
+        "SR-02-AC2"
+      ]
+    },
+    "tests/test_features.py::test_a_t0_record_holds_nothing_from_the_events_own_transcript": {
+      "code": [
+        "src/earnings/features.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-23-AC1"
+      ]
+    },
+    "tests/test_features.py::test_an_unavailable_column_is_empty_with_a_reason_code_and_never_zero": {
+      "code": [
+        "src/earnings/features.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-23",
+        "FE-24"
+      ]
+    },
+    "tests/test_features.py::test_changing_any_part_gives_a_new_version": {
+      "code": [
+        "src/earnings/features.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-28-AC1"
+      ]
+    },
+    "tests/test_features.py::test_every_column_of_a_record_has_a_registry_entry_with_a_source": {
+      "code": [
+        "src/earnings/feature_registry.csv",
+        "src/earnings/features.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-27-AC1",
+        "SR-02-AC1"
+      ]
+    },
+    "tests/test_features.py::test_no_record_dated_on_or_after_the_cutoff_changes_any_column": {
+      "code": [
+        "src/earnings/features.py",
+        "src/earnings/linguistic.py",
+        "src/earnings/tabular.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-23",
+        "FE-26",
+        "FE-26-AC1"
+      ]
+    },
+    "tests/test_features.py::test_the_pinned_splitter_is_the_one_the_worker_image_installs": {
+      "code": [
+        "src/earnings/sentences.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-01",
+        "FE-28"
+      ]
+    },
+    "tests/test_features.py::test_two_runs_give_the_same_version_and_the_same_values": {
+      "code": [
+        "src/earnings/features.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-28-AC2"
       ]
     },
     "tests/test_financials.py::test_a_call_before_the_filing_and_one_after_both_give_the_earlier_time_as_the_cutoff": {
@@ -11056,6 +11241,16 @@
         "FE-15-AC1"
       ]
     },
+    "tests/test_linguistic.py::test_five_calls_that_span_more_than_460_days_give_no_surprise": {
+      "code": [
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-18",
+        "FR-18"
+      ]
+    },
     "tests/test_linguistic.py::test_four_equal_earlier_calls_make_the_surprise_unavailable_not_infinite": {
       "code": [
         "src/earnings/linguistic.py"
@@ -11734,20 +11929,6 @@
       "kind": "real check",
       "requirements": [
         "SR-01-AC1"
-      ]
-    },
-    "tests/test_req_data.py::test_sr_02_ac1_every_feature_column_carries_a_source_tag": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SR-02-AC1"
-      ]
-    },
-    "tests/test_req_data.py::test_sr_02_ac2_an_untagged_column_fails_the_build": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SR-02-AC2"
       ]
     },
     "tests/test_req_data.py::test_sr_03_ac1_demo_bundle_manifest_lists_each_source_and": {
@@ -12654,13 +12835,6 @@
         "FE-10-AC2"
       ]
     },
-    "tests/test_req_feature_engineering.py::test_fe_23_ac1_a_t0_vector_built_for_a_planted": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-23-AC1"
-      ]
-    },
     "tests/test_req_feature_engineering.py::test_fe_24_ac1_fixture_with_a_null_feature_trains_and": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -12680,34 +12854,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FE-25-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_26_ac1_one_passing_test_per_registry_entry": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-26-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_27_ac1_registry_file_exists_and_every_column_of": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-27-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_28_ac1_test_changes_each_component_in_turn_and": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-28-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_28_ac2_two_runs_are_identical": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-28-AC2"
       ]
     },
     "tests/test_req_feature_engineering.py::test_fe_29_ac1_re_running_a_batch_leaves_the_row": {
@@ -15032,6 +15178,15 @@
         "FR-16-AC2"
       ]
     },
+    "tests/test_sentence_scores.py::test_a_single_disclaimer_sentence_does_not_count_wherever_it_stands_in_the_prepared_part": {
+      "code": [
+        "src/earnings/sentences.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-02"
+      ]
+    },
     "tests/test_sentence_scores.py::test_call_scores_are_the_plain_mean_of_the_sentences_that_count": {
       "code": [
         "src/earnings/finbert.py"
@@ -15650,6 +15805,17 @@
         "IM-02"
       ]
     },
+    "tests/test_universe.py::test_a_reviewed_link_joins_the_old_ticker_the_rules_could_not": {
+      "code": [
+        "src/earnings/reviewed_links.csv",
+        "src/earnings/universe.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "IG-13",
+        "IM-03"
+      ]
+    },
     "tests/test_universe.py::test_a_ticker_that_the_sec_gives_to_another_company_is_not_accepted": {
       "code": [
         "src/earnings/universe.py"
@@ -15737,6 +15903,16 @@
       "requirements": [
         "IG-13-AC1",
         "IM-03-AC1"
+      ]
+    },
+    "tests/test_universe.py::test_the_loader_adds_only_the_part_of_a_period_that_is_not_stored": {
+      "code": [
+        "src/earnings/universe_build.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "EQ-07",
+        "IM-01"
       ]
     },
     "tests/test_universe.py::test_the_real_year_end_company_counts_are_within_five_of_500": {

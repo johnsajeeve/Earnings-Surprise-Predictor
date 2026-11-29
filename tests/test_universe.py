@@ -327,3 +327,39 @@ def test_touching_and_overlapping_spells_merge_into_one_period():
     assert u.merge_periods([s("A", a, b), s("B", b, None)]) == [(a, None)]  # a rename
     assert u.merge_periods([s("A", a, c), s("B", b, None)]) == [(a, None)]  # two share classes
     assert u.merge_periods([s("A", a, b), s("A", c, None)]) == [(a, b), (c, None)]  # a gap stays
+
+
+@pytest.mark.req("IM-03", "IG-13")
+@pytest.mark.code("src/earnings/universe.py", "src/earnings/reviewed_links.csv")
+def test_a_reviewed_link_joins_the_old_ticker_the_rules_could_not():
+    # the whole real membership file; the SEC answer is cut to the one ticker that matters
+    spells = m.parse_membership_spells((FX / "sp500_ticker_start_end_full.csv").read_bytes())
+    gen = "0000849399"
+    resolved, review = u.resolve_all(spells, {"GEN": [(gen, "Gen Digital Inc.")]}, [], {})
+    assert resolved["NLOK"].method == "rename-adjacent" and resolved["NLOK"].cik == gen
+    assert resolved["SYMC"].cik == gen and resolved["SYMC"].method == "reviewed-link"
+    note = next(r for r in review if r["method"] == "reviewed-link")
+    assert note["ticker"] == "SYMC" and "SYMANTEC CORP" in note["note"]
+    # without the company in the data, the link is not applied
+    alone, _ = u.resolve_all(spells, {}, [], {})
+    assert "SYMC" not in alone
+    periods = u.merge_periods([s for s in spells if s.ticker in ("SYMC", "NLOK", "GEN")])
+    assert periods[0][0].isoformat() == "2003-03-31" and periods[-1][1] is None
+
+
+@pytest.mark.req("EQ-07", "IM-01")
+@pytest.mark.code("src/earnings/universe_build.py")
+def test_the_loader_adds_only_the_part_of_a_period_that_is_not_stored():
+    from datetime import date
+
+    from earnings.universe_build import missing_parts
+
+    d = [date(2000 + i, 1, 1) for i in range(8)]
+    assert missing_parts((d[0], None), []) == [(d[0], None)]
+    assert missing_parts((d[0], None), [(d[3], None)]) == [(d[0], d[3])]  # found an earlier part
+    assert missing_parts((d[0], d[5]), [(d[0], d[5])]) == []  # a second load adds nothing
+    assert missing_parts((d[0], d[7]), [(d[2], d[3]), (d[5], d[6])]) == [
+        (d[0], d[2]), (d[3], d[5]), (d[6], d[7]),
+    ]  # fmt: skip
+    assert missing_parts((d[2], d[3]), [(d[0], None)]) == []
+    assert missing_parts((d[0], d[1]), [(d[1], None)]) == [(d[0], d[1])]  # touching, not covered

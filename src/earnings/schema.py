@@ -15,7 +15,9 @@ APPEND_ONLY_TABLES: tuple[str, ...] = (
 
 # The modules that compute features, relative to src/earnings. A new one is added here in the same
 # change; the test of DB-09 reads every file listed.
-FEATURE_MODULES: tuple[str, ...] = ("sentences.py", "finbert.py", "linguistic.py", "tabular.py")
+FEATURE_MODULES: tuple[str, ...] = (
+    "sentences.py", "finbert.py", "linguistic.py", "tabular.py", "features.py",
+)  # fmt: skip
 
 # Versioned fact tables and the one function that reads them as of a date (DB-09). Feature code
 # reads these tables only through the function. See docs/architecture/as-of-reads.md.

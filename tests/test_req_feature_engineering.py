@@ -25,14 +25,6 @@ def test_fe_10_ac2_list_version_is_in_the_feature_set():
     not_tested("NOT IMPLEMENTED", "decided (D-34 is closed); built with the features, Wave 2")
 
 
-@pytest.mark.req("FE-23-AC1")
-def test_fe_23_ac1_a_t0_vector_built_for_a_planted():
-    """FE-23-AC1: A T0 vector built for a planted event has no column derived from its own
-    transcript.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FE-24-AC1")
 def test_fe_24_ac1_fixture_with_a_null_feature_trains_and():
     """FE-24-AC1: Fixture with a NULL feature trains and predicts without error on the
@@ -50,30 +42,6 @@ def test_fe_24_ac2_no_stored_zero_stands_for_missing():
 @pytest.mark.req("FE-25-AC1")
 def test_fe_25_ac1_test_changing_2023_data_leaves_every_fitted():
     """FE-25-AC1: Test: changing 2023 data leaves every fitted value unchanged."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FE-26-AC1")
-def test_fe_26_ac1_one_passing_test_per_registry_entry():
-    """FE-26-AC1: One passing test per registry entry."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FE-27-AC1")
-def test_fe_27_ac1_registry_file_exists_and_every_column_of():
-    """FE-27-AC1: Registry file exists and every column of the feature matrix has an entry."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FE-28-AC1")
-def test_fe_28_ac1_test_changes_each_component_in_turn_and():
-    """FE-28-AC1: Test changes each component in turn and sees a new version."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FE-28-AC2")
-def test_fe_28_ac2_two_runs_are_identical():
-    """FE-28-AC2: Two runs are identical."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 

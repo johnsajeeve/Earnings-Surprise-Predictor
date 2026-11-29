@@ -16,13 +16,24 @@ from typing import Any
 from earnings.transcripts import is_participant_list
 
 SPACY_MODEL = "en_core_web_sm"
-# approved by John on 27 November 2026: the rule (decision C-67), then the reach limit (C-68)
-SAFE_HARBOUR_RULE_VERSION = "2"
+# the versions the worker image pins; part of the feature-set version (FE-01, FE-28)
+PINNED_SPLITTER = "spacy 3.8.18; en_core_web_sm 3.8.0"
+# approved by John: the passage rule on 27 November 2026 (decision C-67), its reach limit (C-68),
+# and on 29 November single disclaimer sentences (C-71 c)
+SAFE_HARBOUR_RULE_VERSION = "3"
 SAFE_HARBOUR_REACH = 12  # a closing phrase counts only this many sentences after the opening one
 _HARBOUR_START = re.compile(r"forward-looking statement|safe harbor|safe harbour", re.IGNORECASE)
 _HARBOUR_END = re.compile(
     r"forward-looking|safe harbor|actual results|risk factors|SEC filings|"
     r"securities and exchange commission|no obligation to update",
+    re.IGNORECASE,
+)
+
+# a prepared sentence holding one of these is disclaimer wording wherever it stands
+_DISCLAIMER = re.compile(
+    r"forward[\s-]looking statement|safe harbor|safe harbour|"
+    r"actual results\s+(?:\w+\s+){0,2}?(?:may|might|could|will)\s+(?:\w+\s+){0,2}?(?:differ|vary)|"
+    r"(?:no obligation to update|undertakes? no obligation)",
     re.IGNORECASE,
 )
 
@@ -83,7 +94,9 @@ def sentences(turns: list[dict[str, Any]], split: Splitter = spacy_split) -> lis
             for i, text in enumerate(texts)
         ]  # fmt: skip
         if turn["section"] == "prepared" and turn["role"] != "operator":
-            for i in safe_harbour_span(texts):
+            left_out = {*safe_harbour_span(texts),
+                        *(i for i, t in enumerate(texts) if _DISCLAIMER.search(t))}  # fmt: skip
+            for i in sorted(left_out):
                 found[i] = replace(found[i], analytic=False)
         out.extend(found)
     return out

@@ -45,6 +45,21 @@ def _splits(engine: Engine, company_id: str) -> list[label.Split]:
 
 
 NO_SPEECH = "the transcript holds no speech, only name lists and operator lines"
+NOT_MEMBER = "the company was not an index member on the announcement date"
+
+
+def _membership(engine: Engine, company_id: str) -> list[tuple[date, date | None]]:
+    with engine.connect() as conn:
+        rows = conn.execute(
+            text("SELECT valid_from, valid_to FROM index_membership WHERE company_id = :c"),
+            {"c": company_id},
+        ).all()
+    return [(r.valid_from, r.valid_to) for r in rows]
+
+
+def is_member(periods: list[tuple[date, date | None]], day: date) -> bool:
+    """A period runs from its first day up to, not including, its end day (DB-10)."""
+    return any(start <= day and (end is None or day < end) for start, end in periods)
 
 
 def has_speech(turns: list[dict[str, Any]]) -> bool:
@@ -97,6 +112,7 @@ def build_events(engine: Engine, company_ids: list[str] | None = None) -> dict[s
                     {"c": cid},
                 ).all()
             spoken = _calls_with_speech(engine, cid)
+            periods = _membership(engine, cid)
             for tid, call_date, accession, fy, fq in transcripts:
                 _write_event(
                     engine,
@@ -110,6 +126,7 @@ def build_events(engine: Engine, company_ids: list[str] | None = None) -> dict[s
                     fq,
                     report,
                     tid in spoken,
+                    periods,
                 )
             run.rows_written = report["events"]
     report["sue_unavailable"] = dict(report["sue_unavailable"])
@@ -117,7 +134,7 @@ def build_events(engine: Engine, company_ids: list[str] | None = None) -> dict[s
 
 
 def _write_event(  # type: ignore[no-untyped-def]
-    engine, cid, tid, call_date, release, versions, splits, fy, fq, report, has_speech=True
+    engine, cid, tid, call_date, release, versions, splits, fy, fq, report, has_speech, periods
 ):
     announcement = release.announced if release else None
     result = (
@@ -128,6 +145,8 @@ def _write_event(  # type: ignore[no-untyped-def]
     reasons = []
     if not has_speech:
         reasons.append(NO_SPEECH)  # decision C-69
+    if announcement is not None and not is_member(periods, announcement):
+        reasons.append(NOT_MEMBER)  # GATE-3, SSOT Section 4 (decision C-71 a)
     if release is not None:
         gap = tr.trading_days_between(release.announced, call_date)
         if gap > 1:
