@@ -88,12 +88,6 @@ def test_lb_06_ac1_frozen_threshold_record_exists():
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
 
 
-@pytest.mark.req("LB-06-AC2")
-def test_lb_06_ac2_class_shares_table_exists():
-    """LB-06-AC2: Class shares table exists."""
-    not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
-
-
 @pytest.mark.req("LB-07-AC1")
 def test_lb_07_ac1_prospective_table_has_both_labels_per_event():
     """LB-07-AC1: Prospective table has both labels per event."""
@@ -246,12 +240,6 @@ def test_th_04_ac1_3():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("TH-07-AC1")
-def test_th_07_ac1_10():
-    """TH-07-AC1: 10%"""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("TH-08-AC1")
 def test_th_08_ac1_at_most_2():
     """TH-08-AC1: At most 2%"""
@@ -302,18 +290,6 @@ def test_tx_03_ac1_on_a_hand_labelled_sample_of_50():
 def test_tx_06_ac1_sample_of_20_transcripts_has_labels_on():
     """TX-06-AC1: Sample of 20 transcripts has labels on every turn."""
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
-
-
-@pytest.mark.req("VL-02-AC1")
-def test_vl_02_ac1_rebuilt_vectors_match_stored_vectors():
-    """VL-02-AC1: Rebuilt vectors match stored vectors."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("VL-02-AC2")
-def test_vl_02_ac2_any_mismatch_is_a_leak_and_fails():
-    """VL-02-AC2: Any mismatch is a leak and fails the build."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
 @pytest.mark.req("VL-03-AC1")

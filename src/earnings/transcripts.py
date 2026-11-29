@@ -191,6 +191,50 @@ def link_release(call: date, releases: list[fin.Release]) -> fin.Release | None:
     return min(near, key=lambda n: (n[0], n[1]))[2] if near else None
 
 
+LINKED_RELEASES = Path(__file__).parent / "linked_releases.csv"
+
+
+def reviewed_releases() -> dict[tuple[str, str], str]:
+    """{(company, accession the rule picks): accession of the release}, each read by hand with its
+    evidence in the file (decision C-72). A timing rule cannot find these."""
+    with LINKED_RELEASES.open(encoding="utf-8", newline="") as fh:
+        return {
+            (r["company_id"], r["from_accession"]): r["to_accession"] for r in csv.DictReader(fh)
+        }
+
+
+def release_for_call(
+    company_id: str, call: date, releases: list[fin.Release]
+) -> fin.Release | None:
+    """The release of a call: the one the rule links, unless the reviewed list names another."""
+    found = link_release(call, releases)
+    if found is None:
+        return None
+    wanted = reviewed_releases().get((company_id, found.accession))
+    if wanted is None:
+        return found
+    better = next((r for r in releases if r.accession == wanted), None)
+    if better is None:
+        raise LookupError(f"the reviewed release {wanted} is not among {company_id}'s filings")
+    return better
+
+
+def relink(engine: Engine) -> dict[str, int]:
+    """Apply the reviewed list to calls already stored. Running it again changes nothing."""
+    changed = 0
+    for (company_id, before), after in reviewed_releases().items():
+        release = next((r for r in _releases_for(engine, company_id) if r.accession == after), None)
+        if release is None:
+            continue
+        with engine.begin() as conn:
+            changed += conn.execute(
+                text("UPDATE transcript SET release_accession = :a, release_accepted_at = :t "
+                     "WHERE company_id = :c AND release_accession = :b"),
+                {"a": after, "t": release.accepted_utc, "c": company_id, "b": before},
+            ).rowcount  # fmt: skip
+    return {"calls_relinked": changed}
+
+
 def trading_days_between(start: date, end: date) -> int:
     """Exchange sessions after `start` up to `end` (negative if end is earlier)."""
     step = 1 if end >= start else -1
@@ -234,7 +278,7 @@ def prepare(row: SourceRow, company_id: str, releases: list[fin.Release]) -> Pre
     """Clean, segment and link one source row. Returns a reason string when it must be rejected."""
     if not row.content.strip():
         return "empty text"
-    release = link_release(row.call_date, releases)
+    release = release_for_call(company_id, row.call_date, releases)
     if release is None:
         return f"no earnings release filed within {LINK_WINDOW_DAYS} days of the call"
     cleaned_turns = [
@@ -577,6 +621,7 @@ def main(argv: list[str]) -> int:
     if len(argv) < 2:
         print(
             "python -m earnings.transcripts download | load LIST_FILE OUT_DIR | sheet OUT_DIR [N]"
+            " | relink"
         )
         return 2
     engine = get_engine("worker")
@@ -589,6 +634,8 @@ def main(argv: list[str]) -> int:
         companies, _ = u.read_list(Path(argv[2]))
         ids = [c["company_id"] for c in companies]
         print(json.dumps(load_transcripts(engine, parquet, ids, Path(argv[3])), indent=1))
+    elif argv[1] == "relink":
+        print(json.dumps(relink(engine)))
     elif argv[1] == "sheet" and len(argv) > 2:
         n = int(argv[3]) if len(argv) > 3 else 50
         out = Path(argv[2])

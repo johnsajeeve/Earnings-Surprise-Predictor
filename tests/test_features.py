@@ -308,6 +308,138 @@ def test_two_runs_give_the_same_version_and_the_same_values(world):
     )
 
 
+def owner_engine(test_db):
+    """The test database through its owner, which replay needs in order to delete."""
+    import os
+
+    from sqlalchemy import create_engine
+    from sqlalchemy.pool import NullPool
+
+    from earnings.db import get_engine
+
+    url = get_engine("worker").url.set(
+        username=os.environ["POSTGRES_USER"], password=os.environ["POSTGRES_PASSWORD"]
+    )
+    assert url.database == test_db
+    return create_engine(url, poolclass=NullPool)
+
+
+def count_records(engine):
+    with engine.connect() as conn:
+        return conn.execute(text("SELECT count(*) FROM feature_vector")).scalar_one()
+
+
+@pytest.mark.req("FE-29-AC1", "DB-13")
+@pytest.mark.code("src/earnings/features.py", "src/earnings/migrations/versions")
+def test_storing_twice_leaves_the_same_rows(world):
+    engine, event, _ = world
+    assert ft.store_event(engine, event, "r1") == {"new": 2, "same": 0, "changed": 0}
+    with engine.connect() as conn:
+        first = conn.execute(text("SELECT * FROM feature_vector ORDER BY 1, 2, 3")).all()
+    assert ft.store_event(engine, event, "r1") == {"new": 0, "same": 2, "changed": 0}
+    again = ft.store_many(engine, [event], "r1")
+    assert (again["same"], again["failed"]) == (2, [])
+    with engine.connect() as conn:
+        assert conn.execute(text("SELECT * FROM feature_vector ORDER BY 1, 2, 3")).all() == first
+    assert count_records(engine) == 2
+    assert {r.prediction_point for r in first} == {"T0", "T1"}
+    assert all(r.feature_set_version == ft.feature_set_version() for r in first)
+
+
+@pytest.mark.req("DB-13", "FE-29")
+@pytest.mark.code("src/earnings/features.py")
+def test_a_failure_leaves_no_half_event_and_the_others_are_still_stored(world, monkeypatch):
+    engine, event, _ = world
+    real = ft.store
+    seen = []
+
+    def failing(conn, record):
+        seen.append(record.prediction_point)
+        if record.prediction_point == "T1":
+            raise RuntimeError("injected failure after the first record")
+        return real(conn, record)
+
+    monkeypatch.setattr(ft, "store", failing)
+    assert ft.store_many(engine, [event, -1], "r1")["failed"] == [event, -1]
+    assert seen == ["T0", "T1"] and count_records(engine) == 0
+
+
+@pytest.mark.req("DB-12", "DB-05")
+@pytest.mark.code("src/earnings/migrations/versions")
+def test_a_record_needs_a_version_a_known_point_and_a_free_key(world):
+    from sqlalchemy.exc import IntegrityError
+
+    engine, event, _ = world
+    insert = ("INSERT INTO feature_vector (event_id, prediction_point, feature_set_version, "
+              "features) VALUES (:e, :p, :v, '{}')")  # fmt: skip
+    for point, version in (("T0", None), ("T0", ""), ("T2", "v1")):
+        with pytest.raises(IntegrityError):
+            with engine.begin() as conn:
+                conn.execute(text(insert), {"e": event, "p": point, "v": version})
+    with engine.begin() as conn:
+        conn.execute(text(insert), {"e": event, "p": "T0", "v": "v1"})
+        conn.execute(text(insert), {"e": event, "p": "T1", "v": "v1"})  # the other point
+        conn.execute(text(insert), {"e": event, "p": "T0", "v": "v2"})  # another version
+    with pytest.raises(IntegrityError):
+        with engine.begin() as conn:
+            conn.execute(text(insert), {"e": event, "p": "T0", "v": "v1"})
+
+
+@pytest.mark.req("VL-02-AC1")
+@pytest.mark.code("src/earnings/replay.py")
+def test_records_rebuilt_without_anything_from_the_cutoff_on_match_the_stored_ones(world, test_db):
+    from earnings import replay
+
+    engine, event, _ = world
+    later = ANNOUNCED + timedelta(days=60)
+    tid = add_call(engine, later, "later", turns_of(2))
+    add_event(engine, tid, later, ENDS[12] + timedelta(days=91), -50, "later")
+    add_filing(engine, ENDS[12], 9000, later)
+    add_price(engine, SESSION, 5000)
+    ft.store_event(engine, event, "r1")
+    result = replay.replay(owner_engine(test_db), engine, [event], "r1")
+    assert (result.events, result.records, result.mismatches) == (1, 2, [])
+    # the rows from the cutoff on are really gone: the replay did not read a full copy
+    with engine.connect() as conn:
+        left = conn.execute(
+            text("SELECT (SELECT count(*) FROM price_daily WHERE price_date >= :s), "
+                 "(SELECT count(*) FROM earnings_event WHERE event_id <> :e AND "
+                 "announcement_date >= :d), (SELECT count(*) FROM fundamentals_filing "
+                 "WHERE filed_at >= :d)"), {"s": SESSION, "d": ANNOUNCED, "e": event},
+        ).one()  # fmt: skip
+    assert tuple(left) == (0, 0, 0)
+
+
+@pytest.mark.req("VL-02-AC2")
+@pytest.mark.code("src/earnings/replay.py", "src/earnings/features.py")
+def test_a_record_built_from_a_later_price_is_reported_as_a_leak(world, test_db, monkeypatch):
+    from earnings import replay
+
+    engine, event, _ = world
+    add_price(engine, SESSION, 5000)
+    real = ft.prices.session_of_cutoff
+    with monkeypatch.context() as patch:  # SYNTHETIC leak: prices read one session too far
+        patch.setattr(ft.prices, "session_of_cutoff",
+                      lambda e, i: real(e, i) + timedelta(days=1))  # fmt: skip
+        ft.store_event(engine, event, "r1")
+    result = replay.replay(owner_engine(test_db), engine, [event], "r1")
+    assert result.mismatches and all(
+        "values.price_momentum" in m["differs"] for m in result.mismatches
+    )
+
+
+@pytest.mark.req("VL-02")
+@pytest.mark.code("src/earnings/replay.py")
+def test_replay_refuses_a_database_that_is_not_a_copy(monkeypatch, test_db):
+    from earnings import replay
+
+    monkeypatch.setattr(replay, "ALLOWED_SUFFIXES", ("_replay",))  # now the test one is not
+    with pytest.raises(replay.NotACopy):
+        replay.require_copy(owner_engine(test_db))
+    with pytest.raises(replay.NotACopy):
+        replay.remove_from_the_cutoff(owner_engine(test_db), 1, "c", ANNOUNCED, SESSION, None)
+
+
 @pytest.mark.req("FE-01", "FE-28")
 @pytest.mark.code("src/earnings/sentences.py")
 def test_the_pinned_splitter_is_the_one_the_worker_image_installs():

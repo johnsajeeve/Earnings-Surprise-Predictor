@@ -901,6 +901,8 @@ EXPECTED_SCHEMA = {
                             "finbert_negative", "finbert_neutral", "model_revision",
                             "hedge_count", "negation_count", "word_count", "forward_guidance",
                             "linguistic_version"],
+    "feature_vector": ["event_id", "prediction_point", "feature_set_version", "features",
+                       "computed_at"],
 }  # fmt: skip
 
 
@@ -949,6 +951,7 @@ def test_pl_05_ac1_migration_history_matches_the_deployed_schema_on():
         # The expected schema at head. A new migration adds its table here in the same change.
         assert tables == {
             "transcript_sentence",
+            "feature_vector",
             "alembic_version",
             "company",
             "estimate_snapshot",

@@ -14,6 +14,12 @@ John: "fix main problems whatever u can without needing input from me". By Claud
 
 A rebuild of the events recomputes every stored label, including 2022 to 2024. That is the pipeline's own step; no figure from those labels was used to decide anything.
 
+## Later on 29 November (C-72)
+
+- **Safe harbour, rule version 4** (approved): marks updated on all 3,394 calls, 119 sentences changed, nothing rescored. No prepared sentence holding an approved form counts. **Disclaimer-like wording searched widely still counts in 617 sentences of 458 calls**; some may be ordinary speech. F3 stays partly fixed.
+- **Reviewed releases** (approved): `src/earnings/linked_releases.csv`, four events. 4 calls relinked, a second run changed none. After the events were rebuilt, only those four events changed: release number and time on all four, and the announcement date of IBM (to 19 January 2016) and ANSYS (to 26 February 2020). No label value changed. The three further close filings the audit listed were not read.
+- **Speaker rule:** researched and measured again, with a held-out test: `speaker-rule/README.md`. Not applied.
+
 ## (a) Index membership
 
 **The finding was partly wrong, and so was my confirmation of it.** Both read the same membership table. 16 of the 124 events were Gen Digital's, announced when it traded as Symantec, a member from March 2003. The membership file lists SYMC to 5 November 2019. The ticker was never joined to the company: two tickers ended and two began that day, so the rename rule would not guess. The SEC's record for the company lists the former names SYMANTEC CORP and NortonLifeLock Inc. A reviewed link, with that evidence, is now in `src/earnings/reviewed_links.csv`. The loader now adds only the part of a period that is not stored, so loading again changes nothing. For the other 19 companies, no ticker that ended on the day they joined is theirs.

@@ -528,3 +528,60 @@ def test_the_loader_rejects_another_companys_call_filed_under_the_ticker(
     with worker.connect() as conn:
         stored = conn.execute(text("SELECT call_date FROM transcript")).scalars().all()
     assert stored == [first]
+
+
+@pytest.mark.req("IG-14", "FR-02")
+@pytest.mark.code("src/earnings/transcripts.py", "src/earnings/linked_releases.csv")
+def test_a_reviewed_release_replaces_the_one_the_rule_links(monkeypatch):
+    releases = fin.parse_earnings_releases([SUBMISSIONS])
+    day = max(r.filed for r in releases)
+    picked = tr.link_release(day, releases)
+    other = next(r for r in releases if r.accession != picked.accession)
+    monkeypatch.setattr(
+        tr, "reviewed_releases", lambda: {(AAPL, picked.accession): other.accession}
+    )
+    assert tr.release_for_call(AAPL, day, releases) == other
+    assert tr.release_for_call("0000000002", day, releases) == picked  # another company
+    monkeypatch.setattr(tr, "reviewed_releases", lambda: {(AAPL, picked.accession): "missing"})
+    with pytest.raises(LookupError, match="reviewed release"):
+        tr.release_for_call(AAPL, day, releases)
+
+
+@pytest.mark.req("IG-14")
+@pytest.mark.code("src/earnings/linked_releases.csv")
+def test_the_reviewed_release_list_names_four_events_each_with_its_evidence():
+    import csv
+
+    with tr.LINKED_RELEASES.open(encoding="utf-8", newline="") as fh:
+        rows_ = list(csv.DictReader(fh))
+    assert sorted(r["ticker"] for r in rows_) == ["ANSS", "CSX", "EFX", "IBM"]
+    for r in rows_:
+        assert r["from_accession"] != r["to_accession"] and len(r["company_id"]) == 10
+        assert "sec.gov" in r["evidence"]
+
+
+@pytest.mark.req("IG-14", "EQ-07")
+@pytest.mark.code("src/earnings/transcripts.py")
+def test_relinking_stored_calls_changes_them_once(test_db, monkeypatch):
+    from earnings.db import get_engine
+
+    worker = get_engine("worker")
+    releases = fin.parse_earnings_releases([SUBMISSIONS])
+    old, new = releases[0], releases[1]
+    _setup(worker, [])
+    with worker.begin() as conn:
+        conn.execute(
+            text("INSERT INTO transcript (company_id, ticker, call_date, source, source_ref, "
+                 "release_accession, release_accepted_at, raw_text, raw_hash, cleaned_text, "
+                 "cleaning_rules_version, turns, segmentation_status) VALUES (:c, 'AAPL', "
+                 "'2024-01-01', 's', 'r', :a, :t, 'x', :h, 'x', '1', '[]', 'failed')"),
+            {"c": AAPL, "a": old.accession, "t": old.accepted_utc, "h": "a" * 64},
+        )  # fmt: skip
+    monkeypatch.setattr(tr, "reviewed_releases", lambda: {(AAPL, old.accession): new.accession})
+    assert tr.relink(worker) == {"calls_relinked": 1}
+    assert tr.relink(worker) == {"calls_relinked": 0}
+    with worker.connect() as conn:
+        row = conn.execute(
+            text("SELECT release_accession, release_accepted_at FROM transcript")
+        ).one()
+    assert row == (new.accession, new.accepted_utc)

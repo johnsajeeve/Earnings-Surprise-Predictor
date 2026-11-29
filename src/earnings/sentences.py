@@ -19,8 +19,8 @@ SPACY_MODEL = "en_core_web_sm"
 # the versions the worker image pins; part of the feature-set version (FE-01, FE-28)
 PINNED_SPLITTER = "spacy 3.8.18; en_core_web_sm 3.8.0"
 # approved by John: the passage rule on 27 November 2026 (decision C-67), its reach limit (C-68),
-# and on 29 November single disclaimer sentences (C-71 c)
-SAFE_HARBOUR_RULE_VERSION = "3"
+# single disclaimer sentences on 29 November (C-71 c) and two more forms (C-72)
+SAFE_HARBOUR_RULE_VERSION = "4"
 SAFE_HARBOUR_REACH = 12  # a closing phrase counts only this many sentences after the opening one
 _HARBOUR_START = re.compile(r"forward-looking statement|safe harbor|safe harbour", re.IGNORECASE)
 _HARBOUR_END = re.compile(
@@ -36,6 +36,23 @@ _DISCLAIMER = re.compile(
     r"(?:no obligation to update|undertakes? no obligation)",
     re.IGNORECASE,
 )
+# version 4 adds two forms: "actual results ... to differ" (or "to vary") within one sentence,
+# and "forward-looking" beside a word for risk, uncertainty or difference
+_ACTUAL_TO_DIFFER = re.compile(
+    r"actual results\b.*?\bto (?:differ|vary)\b", re.IGNORECASE | re.DOTALL
+)
+_FORWARD_LOOKING = re.compile(r"forward[\s-]looking", re.IGNORECASE)
+_BESIDE_IT = re.compile(r"risk|uncertaint|differ", re.IGNORECASE)
+
+
+def is_disclaimer(sentence: str) -> bool:
+    """Whether a prepared sentence is disclaimer wording wherever it stands."""
+    return bool(
+        _DISCLAIMER.search(sentence)
+        or _ACTUAL_TO_DIFFER.search(sentence)
+        or (_FORWARD_LOOKING.search(sentence) and _BESIDE_IT.search(sentence))
+    )
+
 
 # text of one turn -> its sentences, in order, each a slice of that text
 Splitter = Callable[[list[str]], Iterable[list[str]]]
@@ -95,7 +112,7 @@ def sentences(turns: list[dict[str, Any]], split: Splitter = spacy_split) -> lis
         ]  # fmt: skip
         if turn["section"] == "prepared" and turn["role"] != "operator":
             left_out = {*safe_harbour_span(texts),
-                        *(i for i, t in enumerate(texts) if _DISCLAIMER.search(t))}  # fmt: skip
+                        *(i for i, t in enumerate(texts) if is_disclaimer(t))}  # fmt: skip
             for i in sorted(left_out):
                 found[i] = replace(found[i], analytic=False)
         out.extend(found)

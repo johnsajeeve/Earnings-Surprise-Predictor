@@ -28,3 +28,17 @@ FE-26-AC1 asks for one passing test per registry entry. It is one test that plan
 ## Planted faults
 
 12 leaks and faults planted in the record builder and its readers; all caught. A control change with no effect was correctly not caught.
+
+## Storage and replay (later on 29 November, decision C-72)
+
+- Migration 0016: `feature_vector` (event, prediction point, version, features, computed time), unique on the first three; a row without a version is refused. Product Section 11 updated. Records are made only for events announced up to 2021.
+- On the real data: **3,536 records** for the 1,768 usable events of 2015 to 2021 at both points, no failure, version `90c4e907d62f52ef`. A second run: 0 new, 3,536 unchanged, 0 changed (FE-29). Both records of an event are written in one transaction (DB-13).
+- **Replay (VL-02):** on a fresh copy of the database, 30 events drawn with seed 2002 (`wave-2.4/replay_30_events.json`). For each, the company's filings and EPS from the cutoff day, prices and factors from the session, other events announced or filed from the day, and sentences of calls from the day were deleted; the event's own label was blanked; its own call was removed too before T0 was rebuilt. **60 records rebuilt, 0 differences.** The deletions were real: the copy ended with 48,662 fewer price rows, 2,584 fewer EPS rows, 1,835 fewer filings, 594 fewer events and 315,585 fewer sentences. The copy was dropped afterwards.
+- Limit: the split list is read from stored SEC facts and price factors filtered to splits effective before the day; the stored facts payload is not cut back. The replay on real data is run by hand; continuous integration runs it on the synthetic company, where a planted one-session leak is reported.
+- 15 faults planted in storage, replay, the new disclaimer forms and the release list: all caught.
+
+Now PASS on synthetic data: FE-29-AC1, VL-02-AC1, AC2, DB-12. The table of checks above is as it stood before this section.
+
+## Independent spot check of the finished sentence table
+
+All 3,394 calls scored (1,675,517 sentences, the number the split-only run found on 27 November) and counted under the current rules; none cut for the model. All rows: each sentence found in its cleaned transcript, positions unbroken, no operator or name-list row counted. 500 random sentences scored one at a time with plain Transformers: largest difference 9.5e-07. Their word, hedge and negation counts, recomputed with the full spaCy pipeline: no difference.

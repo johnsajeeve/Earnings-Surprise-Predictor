@@ -113,7 +113,7 @@ def test_the_safe_harbour_span_starts_and_ends_on_the_approved_phrases():
     assert sn.safe_harbour_span(["Safe harbor applies.", "No obligation to update."]) == range(0, 2)
     # a closing phrase alone starts nothing
     assert sn.safe_harbour_span(["Actual results beat the plan.", "Risk factors fell."]) == range(0)
-    assert sn.SAFE_HARBOUR_RULE_VERSION == "3"
+    assert sn.SAFE_HARBOUR_RULE_VERSION == "4"
     filler = [f"Point {i}." for i in range(20)]
     for distance, last in ((12, 12), (13, 0)):  # the closing phrase counts up to 12 sentences on
         texts = ["Safe harbor applies.", *filler]
@@ -341,7 +341,7 @@ def test_a_single_disclaimer_sentence_does_not_count_wherever_it_stands_in_the_p
         "We look forward to growth.",
         "Looking forward, sales may differ by region.",
         "We have no obligation to our old lender.",
-        "Actual results were to vary little.",
+        "Actual results were differently reported.",
     ]
     for sentence in out + kept:
         turns = [turn("Max Poe", "management", "prepared", sentence)]
@@ -355,3 +355,31 @@ def test_a_single_disclaimer_sentence_does_not_count_wherever_it_stands_in_the_p
         body = f"Safe harbor applies. {filler} {mention}"
         found = sn.sentences([turn("Max Poe", "management", "prepared", body)], split_on_stops)
         assert [f.text for f in found if not f.analytic] == ["Safe harbor applies.", mention]
+
+
+@pytest.mark.req("FE-02")
+@pytest.mark.code("src/earnings/sentences.py")
+def test_the_two_forms_of_version_4_are_left_out_and_ordinary_sentences_are_not():
+    out = [  # SYNTHETIC, in the two approved forms (decision C-72)
+        "Factors that could cause actual results to differ are listed elsewhere.",
+        "Many things may lead actual results of the firm to vary widely.",
+        "This forward-looking information involves risks.",
+        "Forward looking remarks carry uncertainties.",
+        "Our forward-looking comments may differ from what happens.",
+    ]
+    kept = [
+        "We expect actual results to improve.",
+        "We take a forward-looking view of our stores.",
+        "Risk fell and uncertainty eased this quarter.",
+    ]
+    for sentence in out:
+        assert sn.is_disclaimer(sentence), sentence
+    assert [s for s in kept if sn.is_disclaimer(s)] == []
+    # a limit of the approved form: it also catches ordinary speech that holds both parts
+    assert sn.is_disclaimer("Actual results grew, and we want to differ from our rivals.")
+    two = "We report actual results. We aim to differ from rivals."
+    found = sn.sentences([turn("Max Poe", "management", "prepared", two)], split_on_stops)
+    assert all(f.analytic for f in found)  # the form must lie within one sentence
+    for sentence in out:
+        in_qa = sn.sentences([turn("Ann Lee", "analyst", "qa", sentence)], split_on_stops)
+        assert all(f.analytic for f in in_qa), sentence

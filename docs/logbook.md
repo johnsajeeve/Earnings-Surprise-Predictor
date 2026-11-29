@@ -73,7 +73,8 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 4bec424 | 29 Nov 2026 | Rule version beside each count; stale counts cleared on rescoring |
 | 63de099 | 29 Nov 2026 | Third independent audit, its confirmed findings, and the Wave 2.3 brief |
 | 8be1e99 | 29 Nov 2026 | Wave 2.3 tabular features; coverage in CI; approvals C-71 |
-| Next commit | 29 Nov 2026 | Main audit fixes that need no input; Wave 2.4 registry and versioning |
+| f1e8f30 | 29 Nov 2026 | Main audit fixes that need no input; Wave 2.4 registry and versioning |
+| Next commit | 29 Nov 2026 | A, C and D; feature storage and replay; speaker research; Wave 2.5 start |
 
 ## Entries
 
@@ -559,22 +560,32 @@ This is a record of what was done and when, with the commit messages. It is not 
 - Wave 2.4: registry of 30 feature columns, two prediction points, version fingerprint, leak test over every column, 150 real records. Not stored: needs a column the data model lacks (D-55 d). PARTIAL, not independently audited.
 - Work by Claude. Decisions by John.
 
+### 29 Nov 2026 (late): A, C and D applied; speaker research; features stored and replayed; Wave 2.5 started
+
+- John said yes to A, C and D, asked to finish what was left, to research the best way for the rest, to start the next wave, and to be reminded of what needs approval or checking (C-72). Decisions by John, work by Claude.
+- Scoring finished: all 3,394 calls, 1,675,517 sentences, all counted. A separate spot check of rows, 500 scores and their counts agrees.
+- Safe harbour rule 4 applied (119 sentences changed; 617 disclaimer-like sentences still count). Four releases relinked; two dates moved a day earlier; no label changed.
+- Feature records stored: 3,536 for 1,768 events to 2021; a second run changed nothing. Replay of 30 events on a cut-back copy: 60 records, no difference.
+- Speaker rule: no published accuracy found online. Calls with source lists give a test set; a new candidate rule gets 98.7% of held-out listed turns right against 94.8% today. Not applied.
+- Wave 2.5 started: threshold options and feature report on 2015 to 2021. Only plus or minus 0.25 and thirds keep every class at 10% each year. Nothing frozen. I wrote this code before its brief, against drift control 2.
+- Planted faults on the new code all caught. Not audited by a fresh agent.
+
 ## Where the project stands (29 November 2026)
 
-**Waves** (39 in the plan): 13 partly done, 2 in progress, 24 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
+**Waves** (39 in the plan): 14 partly done, 2 in progress, 23 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
 
 | Phase | What exists | What keeps it from passing |
 |---|---|---|
 | 0, foundations | Docker stack, database, CI with seven jobs, source register | Spot-check by John; the daily consensus capture is paused (C-61), so SR-10 is not met |
 | 1, data | SEC earnings and filings, transcripts, events and labels, validation, prices | Transcript coverage 88.2% against 90%; the press-release comparison agreed for 89 of 200; hand labels, reviewer and sign-off not done; survivorship gap investigated, cause not established; the cleaned-up data has not had a fresh independent audit |
-| 2, features | Waves 2.1 and 2.2 built: sentences, FinBERT scores, linguistic features; scoring of all calls running. Wave 2.3: tabular features built. Wave 2.4: registry, prediction points and versioning built; records not stored | Third audit FAIL: speaker roles, Q&A start, disclaimer text and forward-guidance years are wrong in part (D-54); safe-harbour examples not reviewed |
+| 2, features | Waves 2.1 and 2.2 built: sentences, FinBERT scores, linguistic features; scoring of all calls running. Wave 2.3: tabular features built. Wave 2.4: feature records stored and replayed. Wave 2.5: threshold figures and feature report; nothing frozen | Third audit FAIL: speaker roles, Q&A start, disclaimer text and forward-guidance years are wrong in part (D-54); safe-harbour examples not reviewed |
 | 3 to 8 | Nothing yet (models, API, explanation agent, dashboard, hardening, evidence and report) | Not started |
 
 **Data now:** 100 companies in the universe, 93 with transcripts. 3,394 earnings events, 3,228 labelled, 3,040 usable, 1,768 of them from 2015 to 2021 (companies counted only while index members).
 
-**Tests** (whole repository, 29 November): 362 passed, 440 skipped, 5 expected failures, 0 failed. A skip is a check not yet tested, never a pass.
+**Tests** (whole repository, 29 November): 377 passed, 433 skipped, 5 expected failures, 0 failed. A skip is a check not yet tested, never a pass.
 
-**Requirement assessments:** 111 of 502 assessed in `audits/requirements_traceability.md`; the others read UNVERIFIED because nobody has assessed them.
+**Requirement assessments:** 115 of 502 assessed in `audits/requirements_traceability.md`; the others read UNVERIFIED because nobody has assessed them.
 
 **Audits:** three independent audits, all FAIL (26 November twice, 29 November). No model may be trained on this data or these features yet.
 
@@ -582,23 +593,33 @@ This is a record of what was done and when, with the commit messages. It is not 
 
 ## Waiting on John
 
-As of 29 November 2026.
+As of 29 November 2026. John asked on 29 November to be reminded of what needs approval or a check.
 
-**Reminder (asked by you):** email Finnhub, using `docs/finnhub-enquiry-draft.md`.
+### Needs your approval
 
-**Reminder (asked by you): main audit problems still open.** Speaker roles and Q&A start (draft ready, D-55 b), the rest of the disclaimer fix (D-55 a), two late announcement dates (D-55 c), and the block on test-year labels (comes with Waves 2.5 and 3.2). All before any model is trained or any result reported. D-55 (d) is needed to store features.
+| # | What | Recommendation | Needed by | Where |
+|---|---|---|---|---|
+| 1 | Apply the candidate speaker and Q&A rule | Yes, after you look at the samples | Before any model | D-56 (a), `audits/evidence/speaker-rule/` |
+| 2 | Class thresholds | Plus or minus 0.25 | Before Wave 3.1 | D-56 (b), `audits/evidence/wave-2.5.md` |
+| 3 | ThresholdFreeze table and the block on test-year labels | Yes | With item 2 | D-56 (c) |
+| 4 | A notebook runner for the EDA notebook | Yes, after I show names, versions and licences | Before Wave 2.5 can pass | D-56 (d) |
+| 5 | The draft requirements (licensing, deployment, modelling, frontend additions) | Read first | Before any deployment | D-49 (a) |
 
-Verdicts on `audits/evidence/wave-2.1/safe_harbour_examples.md` when you can.
+### Needs your check (only you can)
 
-**Soon (by mid-December):** D-50, what replaces Yahoo: send the Finnhub question, and register for WRDS and read the CRSP terms.
+- Sample changes of the speaker rule: `audits/evidence/speaker-rule/examples.md`.
+- Disclaimer samples: `audits/evidence/wave-2.4/safe_harbour_v4_examples.md` and `safe_harbour_v3_examples.md`; the older `audits/evidence/wave-2.1/safe_harbour_examples.md`.
+- 50 Q&A boundary labels (`audits/evidence/wave-1.5/boundary_review_sheet.md`) and 100 events (`audits/evidence/wave-1.7/hand_audit_sheet.md`). The events sheet was drawn before the later fixes.
+- A reviewer who did not build the data (D-09); notes on extreme labels (DV-04).
 
-**Only you can do these**
-- Confirm the section 29A research basis for the transcripts with the University library's copyright team (C-65). Ask the transcript publisher where the text comes from. If you want Yahoo collection back, ask Yahoo for permission.
-- Hand labels: 50 calls and 100 events (both redrawn on 27 November).
-- A reviewer who did not build the data (D-09); reviewer notes on extreme labels (DV-04).
-- Supervisor: written agreement to the time-series label; D-11, D-12.
-- D-49 (a): approve or change the draft requirements.
-- D-16 ethics, D-29 submission date, D-40, D-46, D-03, D-17, D-21, D-02 to D-08, D-14, DR-21, the Phase 0 spot-check.
-- Tiingo key if you want a second price source: read its terms yourself first, because its terms page refused my request.
+### Things to do outside the project
 
-**Later:** D-37, D-39, D-42, D-43, D-27, D-15.
+- **Email Finnhub** (draft `docs/finnhub-enquiry-draft.md`), best well before mid-December (D-50); register for WRDS and read the CRSP terms.
+- Supervisor: written agreement to the time-series label (D-01); D-11, D-12.
+- Library: confirm the section 29A basis (C-65); ask the transcript publisher where the text comes from.
+- December: ethics application (D-16).
+- Later or older: D-29 submission date, D-40, D-46, D-03, D-17, D-21, D-02 to D-08, D-14, DR-21, the Phase 0 spot-check; then D-37, D-39, D-42, D-43, D-27, D-15.
+
+### Open without a decision from you yet
+
+Main audit problems still open: speaker roles and Q&A start (item 1), disclaimer wording that still counts (617 sentences), the test-year label block (item 3). All before any model is trained or a result reported. A fresh independent audit of the work since commit 4bec424 has not been done.

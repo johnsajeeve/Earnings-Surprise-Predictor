@@ -1,14 +1,15 @@
 """The feature record of an event: registry, prediction points and the feature-set version
-(Feature Engineering FE-23, FE-24, FE-27, FE-28; Data SR-02; Product FR-24; decision C-17).
+(Feature Engineering FE-23, FE-24, FE-27 to FE-29; Data SR-02; Product FR-24; Database DB-05, DB-12,
+DB-13; decisions C-17 and C-72).
 
 The registry file lists every column. A column that is computed and not registered, or registered
-and not computed, is an error. Nothing is stored yet: storage needs a place for the prediction
-point, which the data model does not have (see the Wave 2.4 task brief).
+and not computed, is an error. One record is stored for each event, point and version.
 """
 
 import csv
 import hashlib
 import json
+import logging
 import re
 from dataclasses import dataclass
 from datetime import date
@@ -25,7 +26,11 @@ from earnings import linguistic as lg
 from earnings import sentences as sn
 from earnings import tabular as tb
 
+log = logging.getLogger(__name__)
 HERE = Path(__file__).parent
+# the last year records are made for until the class thresholds are frozen: the surprise trend
+# reads earlier labels, and no labels of 2022 to 2024 are read before then (decision C-71 f)
+LAST_YEAR_BEFORE_FREEZE = 2021
 REGISTRY = HERE / "feature_registry.csv"
 POINTS = ("T0", "T1")  # T0 before the release, the headline; T1 after the call (C-17)
 # every module whose code can change a value; part of the version (FE-28)
@@ -198,3 +203,96 @@ def build(engine: Engine, event_id: int, point: str, revision: str = fb.REVISION
                 raise RegistryError(f"{name} is unavailable without a reason")
             reasons[name] = reason_code(reason)
     return Record(event_id, point, feature_set_version(), values, reasons, as_of)
+
+
+# ---- storing (FE-29; DB-05, DB-12, DB-13) -------------------------------------------------------
+
+
+def stored_form(record: Record) -> dict[str, Any]:
+    return {"values": record.values, "reasons": record.reasons, "as_of": record.as_of}
+
+
+def store(conn: Any, record: Record) -> str:
+    """Upsert one record on its key. Returns "new", "same" or "changed". The same inputs under the
+    same version should never change a record, so a change is counted and logged."""
+    key = {"e": record.event_id, "p": record.prediction_point, "v": record.feature_set_version}
+    old = conn.execute(
+        text("SELECT features FROM feature_vector WHERE event_id = :e AND "
+             "prediction_point = :p AND feature_set_version = :v"),
+        key,
+    ).scalar()  # fmt: skip
+    body = stored_form(record)
+    if old == body:
+        return "same"
+    conn.execute(
+        text("INSERT INTO feature_vector (event_id, prediction_point, feature_set_version, "
+             "features) VALUES (:e, :p, :v, CAST(:f AS jsonb)) "
+             "ON CONFLICT ON CONSTRAINT feature_vector_one_record DO UPDATE SET "
+             "features = excluded.features, computed_at = now()"),
+        {**key, "f": json.dumps(body, allow_nan=False)},
+    )  # fmt: skip
+    if old is None:
+        return "new"
+    log.warning("event %s %s: the record changed under version %s", *key.values())
+    return "changed"
+
+
+def store_event(engine: Engine, event_id: int, revision: str = fb.REVISION) -> dict[str, int]:
+    """Both records of one event, written in one transaction: both or neither (DB-13)."""
+    records = [build(engine, event_id, point, revision) for point in POINTS]
+    counts = {"new": 0, "same": 0, "changed": 0}
+    with engine.begin() as conn:
+        for record in records:
+            counts[store(conn, record)] += 1
+    return counts
+
+
+def usable_events(engine: Engine, last_year: int = LAST_YEAR_BEFORE_FREEZE) -> list[int]:
+    """Included, labelled events of 2015 up to the given year."""
+    with engine.connect() as conn:
+        return list(
+            conn.execute(
+                text("SELECT event_id FROM earnings_event WHERE status = 'included' AND "
+                     "sue IS NOT NULL AND announcement_date BETWEEN '2015-01-01' AND :d "
+                     "ORDER BY event_id"),
+                {"d": date(last_year, 12, 31)},
+            ).scalars()
+        )  # fmt: skip
+
+
+def store_many(engine: Engine, ids: list[int], revision: str = fb.REVISION) -> dict[str, Any]:
+    """Event by event. A failed event is logged and listed, and the others go on (FE-29)."""
+    totals: dict[str, Any] = {"events": len(ids), "new": 0, "same": 0, "changed": 0, "failed": []}
+    for number, event_id in enumerate(ids, 1):
+        try:
+            for name, n in store_event(engine, event_id, revision).items():
+                totals[name] += n
+        except Exception as exc:  # noqa: BLE001  one failing event must not stop the others
+            log.error("features failed for event %s: %s: %s", event_id, type(exc).__name__, exc)
+            totals["failed"].append(event_id)
+        if number % 200 == 0:
+            log.info("%d of %d events", number, len(ids))
+    return totals
+
+
+def main(argv: list[str]) -> int:
+    from earnings.db import get_engine
+    from earnings.runlog import run_record
+
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    if len(argv) > 1 and argv[1] == "store":
+        engine = get_engine("worker")
+        ids = usable_events(engine)
+        with run_record(engine, "store-features", "derived") as run:
+            result = store_many(engine, ids)
+            run.rows_read, run.rows_written = len(ids), result["new"] + result["changed"]
+        print(json.dumps(result | {"feature_set_version": feature_set_version()}, indent=1))
+        return 1 if result["failed"] else 0
+    print("python -m earnings.features store")
+    return 2
+
+
+if __name__ == "__main__":
+    import sys
+
+    raise SystemExit(main(sys.argv))

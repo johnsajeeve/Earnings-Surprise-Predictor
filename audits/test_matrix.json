@@ -56,6 +56,15 @@
         "tests/test_finbert_wrapper.py::test_the_speed_record_is_there_with_the_hardware_and_both_projections"
       ]
     },
+    "audits/evidence/wave-2.5": {
+      "requirements": [
+        "FE-31-AC1",
+        "LB-06-AC2"
+      ],
+      "tests": [
+        "tests/test_eda.py::test_the_class_shares_table_and_the_report_with_its_baseline_exist"
+      ]
+    },
     "audits/test_matrix.json": {
       "requirements": [
         "DO-03"
@@ -434,6 +443,22 @@
         "tests/test_stack_integration.py::test_postgres_accepts_a_query_with_the_app_credentials"
       ]
     },
+    "src/earnings/eda.py": {
+      "requirements": [
+        "FE-06-AC2",
+        "FE-31-AC1",
+        "FE-32",
+        "LB-06",
+        "TH-07-AC1",
+        "VL-06"
+      ],
+      "tests": [
+        "tests/test_eda.py::test_a_planted_later_row_changes_no_threshold_figure",
+        "tests/test_eda.py::test_class_shares_are_listed_by_year_with_every_year_under_ten_percent",
+        "tests/test_eda.py::test_the_report_gives_the_unavailable_and_cut_shares_and_a_training_baseline",
+        "tests/test_eda.py::test_the_smallest_class_share_per_year_is_ten_percent"
+      ]
+    },
     "src/earnings/events.py": {
       "requirements": [
         "AE-01",
@@ -504,6 +529,8 @@
     },
     "src/earnings/features.py": {
       "requirements": [
+        "DB-13",
+        "FE-06-AC2",
         "FE-23",
         "FE-23-AC1",
         "FE-24",
@@ -513,18 +540,25 @@
         "FE-28-AC1",
         "FE-28-AC2",
         "FE-29",
+        "FE-29-AC1",
+        "FE-31-AC1",
         "SR-02",
         "SR-02-AC1",
-        "SR-02-AC2"
+        "SR-02-AC2",
+        "VL-02-AC2"
       ],
       "tests": [
+        "tests/test_eda.py::test_the_report_gives_the_unavailable_and_cut_shares_and_a_training_baseline",
         "tests/test_features.py::test_a_call_that_is_not_scored_is_an_error_and_not_a_row_of_missing_values",
         "tests/test_features.py::test_a_column_without_a_source_or_not_registered_fails",
+        "tests/test_features.py::test_a_failure_leaves_no_half_event_and_the_others_are_still_stored",
+        "tests/test_features.py::test_a_record_built_from_a_later_price_is_reported_as_a_leak",
         "tests/test_features.py::test_a_t0_record_holds_nothing_from_the_events_own_transcript",
         "tests/test_features.py::test_an_unavailable_column_is_empty_with_a_reason_code_and_never_zero",
         "tests/test_features.py::test_changing_any_part_gives_a_new_version",
         "tests/test_features.py::test_every_column_of_a_record_has_a_registry_entry_with_a_source",
         "tests/test_features.py::test_no_record_dated_on_or_after_the_cutoff_changes_any_column",
+        "tests/test_features.py::test_storing_twice_leaves_the_same_rows",
         "tests/test_features.py::test_two_runs_give_the_same_version_and_the_same_values"
       ]
     },
@@ -779,6 +813,16 @@
         "tests/test_sentence_models.py::test_the_real_parser_gives_the_known_negation_and_word_counts"
       ]
     },
+    "src/earnings/linked_releases.csv": {
+      "requirements": [
+        "FR-02",
+        "IG-14"
+      ],
+      "tests": [
+        "tests/test_transcripts.py::test_a_reviewed_release_replaces_the_one_the_rule_links",
+        "tests/test_transcripts.py::test_the_reviewed_release_list_names_four_events_each_with_its_evidence"
+      ]
+    },
     "src/earnings/membership.py": {
       "requirements": [
         "IG-13",
@@ -833,6 +877,8 @@
         "DB-10-AC1",
         "DB-10-AC2",
         "DB-11",
+        "DB-12",
+        "DB-13",
         "DB-14",
         "DV-03-AC1",
         "FD-02-AC1",
@@ -843,6 +889,7 @@
         "FE-22",
         "FE-26",
         "FE-29",
+        "FE-29-AC1",
         "FR-02-AC1",
         "FR-02-AC2",
         "FR-13-AC1",
@@ -877,6 +924,8 @@
         "tests/test_events.py::test_a_new_snapshot_is_a_new_row_and_the_earlier_one_is_unchanged",
         "tests/test_events.py::test_events_carry_three_dates_and_a_route_and_a_late_transcript_is_excluded",
         "tests/test_events.py::test_the_event_table_refuses_missing_dates_unmarked_and_a_made_up_route",
+        "tests/test_features.py::test_a_record_needs_a_version_a_known_point_and_a_free_key",
+        "tests/test_features.py::test_storing_twice_leaves_the_same_rows",
         "tests/test_financials.py::test_a_filing_dated_d_or_later_is_not_visible_to_a_prediction_at_d",
         "tests/test_financials.py::test_a_simulated_correction_is_a_new_row_and_leaves_the_first_value",
         "tests/test_financials.py::test_first_filed_value_survives_a_restatement_and_the_as_of_read_follows_the_filing_date",
@@ -997,6 +1046,18 @@
         "tests/test_storage_rules.py::test_the_hash_of_each_stored_raw_payload_matches_the_hash_recorded"
       ]
     },
+    "src/earnings/replay.py": {
+      "requirements": [
+        "VL-02",
+        "VL-02-AC1",
+        "VL-02-AC2"
+      ],
+      "tests": [
+        "tests/test_features.py::test_a_record_built_from_a_later_price_is_reported_as_a_leak",
+        "tests/test_features.py::test_records_rebuilt_without_anything_from_the_cutoff_on_match_the_stored_ones",
+        "tests/test_features.py::test_replay_refuses_a_database_that_is_not_a_copy"
+      ]
+    },
     "src/earnings/reviewed_links.csv": {
       "requirements": [
         "IG-13",
@@ -1072,7 +1133,8 @@
         "tests/test_sentence_scores.py::test_a_single_disclaimer_sentence_does_not_count_wherever_it_stands_in_the_prepared_part",
         "tests/test_sentence_scores.py::test_lists_of_who_is_on_the_call_do_not_count_for_text_features",
         "tests/test_sentence_scores.py::test_operator_turns_and_the_safe_harbour_passage_do_not_count_for_text_features",
-        "tests/test_sentence_scores.py::test_the_safe_harbour_span_starts_and_ends_on_the_approved_phrases"
+        "tests/test_sentence_scores.py::test_the_safe_harbour_span_starts_and_ends_on_the_approved_phrases",
+        "tests/test_sentence_scores.py::test_the_two_forms_of_version_4_are_left_out_and_ordinary_sentences_are_not"
       ]
     },
     "src/earnings/source_register.csv": {
@@ -1227,9 +1289,11 @@
     "src/earnings/transcripts.py": {
       "requirements": [
         "DV-08",
+        "EQ-07",
         "ER-07",
         "ER-07-AC2",
         "FE-03-AC1",
+        "FR-02",
         "FR-13-AC1",
         "FR-13-AC2",
         "FR-15",
@@ -1267,10 +1331,12 @@
         "tests/test_transcripts.py::test_a_call_is_linked_to_the_release_filed_within_three_days_or_rejected_with_a_reason",
         "tests/test_transcripts.py::test_a_call_with_no_boundary_is_flagged_and_has_no_question_section_or_roles",
         "tests/test_transcripts.py::test_a_load_that_fails_halfway_and_is_run_again_gives_the_row_count_of_a_clean_run",
+        "tests/test_transcripts.py::test_a_reviewed_release_replaces_the_one_the_rule_links",
         "tests/test_transcripts.py::test_a_stored_payload_is_parsed_with_the_network_disabled",
         "tests/test_transcripts.py::test_every_turn_keeps_its_speaker_and_gets_a_section_and_a_role",
         "tests/test_transcripts.py::test_loading_is_idempotent_counts_empty_rows_and_keeps_the_earliest_call_of_a_release",
         "tests/test_transcripts.py::test_one_trading_day_is_counted_with_exchange_holidays",
+        "tests/test_transcripts.py::test_relinking_stored_calls_changes_them_once",
         "tests/test_transcripts.py::test_rows_without_a_ticker_or_a_valid_call_date_are_rejected_and_listed",
         "tests/test_transcripts.py::test_sections_are_stored_apart_and_a_call_without_a_boundary_has_no_question_section",
         "tests/test_transcripts.py::test_the_boundary_is_the_first_operator_turn_after_two_other_turns_that_mentions_a_question",
@@ -2465,6 +2531,7 @@
       ],
       "document": "database-requirements.md",
       "id_level_tests": [
+        "tests/test_features.py::test_a_record_needs_a_version_a_known_point_and_a_free_key",
         "tests/test_req_database.py::test_db_05_company_duplicate_is_refused_by_the_database"
       ]
     },
@@ -2598,7 +2665,9 @@
         }
       ],
       "document": "database-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_features.py::test_a_record_needs_a_version_a_known_point_and_a_free_key"
+      ]
     },
     "DB-13": {
       "checks": [
@@ -2620,7 +2689,10 @@
         }
       ],
       "document": "database-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_features.py::test_a_failure_leaves_no_half_event_and_the_others_are_still_stored",
+        "tests/test_features.py::test_storing_twice_leaves_the_same_rows"
+      ]
     },
     "DB-14": {
       "checks": [
@@ -3488,6 +3560,7 @@
         "tests/test_gaps.py::test_the_transcript_check_run_twice_changes_no_data",
         "tests/test_req_project_wide.py::test_eq_07_load_companies_twice_leaves_the_same_rows",
         "tests/test_sentence_scores.py::test_a_failing_transcript_stores_nothing_and_the_others_are_still_scored",
+        "tests/test_transcripts.py::test_relinking_stored_calls_changes_them_once",
         "tests/test_universe.py::test_the_loader_adds_only_the_part_of_a_period_that_is_not_stored"
       ]
     },
@@ -4103,7 +4176,8 @@
         "tests/test_sentence_scores.py::test_lists_of_who_is_on_the_call_do_not_count_for_text_features",
         "tests/test_sentence_scores.py::test_new_marking_rules_reach_stored_calls_without_scoring_anything",
         "tests/test_sentence_scores.py::test_operator_turns_and_the_safe_harbour_passage_do_not_count_for_text_features",
-        "tests/test_sentence_scores.py::test_the_safe_harbour_span_starts_and_ends_on_the_approved_phrases"
+        "tests/test_sentence_scores.py::test_the_safe_harbour_span_starts_and_ends_on_the_approved_phrases",
+        "tests/test_sentence_scores.py::test_the_two_forms_of_version_4_are_left_out_and_ordinary_sentences_are_not"
       ]
     },
     "FE-03": {
@@ -4180,7 +4254,7 @@
           "fingerprint": "a277788170af",
           "ref": "FE-06-AC2",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_06_ac2_the_truncated_share_is_in_the_feature"
+            "tests/test_eda.py::test_the_report_gives_the_unavailable_and_cut_shares_and_a_training_baseline"
           ],
           "text": "The truncated share is in the feature report."
         }
@@ -4609,7 +4683,7 @@
           "fingerprint": "5f1f69541829",
           "ref": "FE-29-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_29_ac1_re_running_a_batch_leaves_the_row"
+            "tests/test_features.py::test_storing_twice_leaves_the_same_rows"
           ],
           "text": "Re-running a batch leaves the row count unchanged."
         }
@@ -4617,6 +4691,7 @@
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
         "tests/test_features.py::test_a_call_that_is_not_scored_is_an_error_and_not_a_row_of_missing_values",
+        "tests/test_features.py::test_a_failure_leaves_no_half_event_and_the_others_are_still_stored",
         "tests/test_finbert_wrapper.py::test_the_score_command_takes_up_where_it_stopped_and_records_speed_and_hardware",
         "tests/test_linguistic.py::test_counting_twice_writes_nothing_and_an_uncounted_sentence_is_never_read_as_zero",
         "tests/test_sentence_scores.py::test_a_failing_transcript_stores_nothing_and_the_others_are_still_scored",
@@ -4645,7 +4720,8 @@
           "fingerprint": "bbeff7e09969",
           "ref": "FE-31-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_31_ac1_report_exists_and_the_baseline_is_stored"
+            "tests/test_eda.py::test_the_class_shares_table_and_the_report_with_its_baseline_exist",
+            "tests/test_eda.py::test_the_report_gives_the_unavailable_and_cut_shares_and_a_training_baseline"
           ],
           "text": "Report exists and the baseline is stored."
         }
@@ -4673,7 +4749,9 @@
         }
       ],
       "document": "feature-engineering-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_eda.py::test_a_planted_later_row_changes_no_threshold_figure"
+      ]
     },
     "FR-01": {
       "checks": [
@@ -4727,7 +4805,8 @@
       "document": "product-requirements.md",
       "id_level_tests": [
         "tests/test_events.py::test_an_event_whose_eps_was_filed_before_the_release_is_excluded_from_training",
-        "tests/test_events.py::test_the_announcement_date_is_the_new_york_day_of_acceptance_not_the_sec_filing_day"
+        "tests/test_events.py::test_the_announcement_date_is_the_new_york_day_of_acceptance_not_the_sec_filing_day",
+        "tests/test_transcripts.py::test_a_reviewed_release_replaces_the_one_the_rule_links"
       ]
     },
     "FR-03": {
@@ -5665,7 +5744,10 @@
         "tests/test_events.py::test_a_call_that_holds_only_name_lists_and_operator_lines_is_excluded",
         "tests/test_speaker_check.py::test_a_call_is_the_companys_when_its_opening_names_it_not_when_another_does",
         "tests/test_speaker_check.py::test_a_call_that_never_says_the_name_needs_two_of_the_companys_own_managers",
-        "tests/test_transcripts.py::test_the_loader_rejects_another_companys_call_filed_under_the_ticker"
+        "tests/test_transcripts.py::test_a_reviewed_release_replaces_the_one_the_rule_links",
+        "tests/test_transcripts.py::test_relinking_stored_calls_changes_them_once",
+        "tests/test_transcripts.py::test_the_loader_rejects_another_companys_call_filed_under_the_ticker",
+        "tests/test_transcripts.py::test_the_reviewed_release_list_names_four_events_each_with_its_evidence"
       ]
     },
     "IG-15": {
@@ -6025,13 +6107,16 @@
           "fingerprint": "c3dac6b8ccee",
           "ref": "LB-06-AC2",
           "tests": [
-            "tests/test_req_data.py::test_lb_06_ac2_class_shares_table_exists"
+            "tests/test_eda.py::test_the_class_shares_table_and_the_report_with_its_baseline_exist"
           ],
           "text": "Class shares table exists."
         }
       ],
       "document": "data-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_eda.py::test_a_planted_later_row_changes_no_threshold_figure",
+        "tests/test_eda.py::test_class_shares_are_listed_by_year_with_every_year_under_ten_percent"
+      ]
     },
     "LB-07": {
       "checks": [
@@ -8754,7 +8839,7 @@
           "fingerprint": "3ccce1f4da94",
           "ref": "TH-07-AC1",
           "tests": [
-            "tests/test_req_data.py::test_th_07_ac1_10"
+            "tests/test_eda.py::test_the_smallest_class_share_per_year_is_ten_percent"
           ],
           "text": "10%"
         }
@@ -9380,7 +9465,7 @@
           "fingerprint": "6bdf4f473ce2",
           "ref": "VL-02-AC1",
           "tests": [
-            "tests/test_req_data.py::test_vl_02_ac1_rebuilt_vectors_match_stored_vectors"
+            "tests/test_features.py::test_records_rebuilt_without_anything_from_the_cutoff_on_match_the_stored_ones"
           ],
           "text": "Rebuilt vectors match stored vectors."
         },
@@ -9388,13 +9473,15 @@
           "fingerprint": "a9e984f648b4",
           "ref": "VL-02-AC2",
           "tests": [
-            "tests/test_req_data.py::test_vl_02_ac2_any_mismatch_is_a_leak_and_fails"
+            "tests/test_features.py::test_a_record_built_from_a_later_price_is_reported_as_a_leak"
           ],
           "text": "Any mismatch is a leak and fails the build."
         }
       ],
       "document": "data-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_features.py::test_replay_refuses_a_database_that_is_not_a_copy"
+      ]
     },
     "VL-03": {
       "checks": [
@@ -9472,7 +9559,10 @@
         }
       ],
       "document": "data-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_eda.py::test_a_planted_later_row_changes_no_threshold_figure",
+        "tests/test_eda.py::test_class_shares_are_listed_by_year_with_every_year_under_ten_percent"
+      ]
     },
     "VL-07": {
       "checks": [
@@ -10089,6 +10179,57 @@
         "SR-10"
       ]
     },
+    "tests/test_eda.py::test_a_planted_later_row_changes_no_threshold_figure": {
+      "code": [
+        "src/earnings/eda.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-32",
+        "LB-06",
+        "VL-06"
+      ]
+    },
+    "tests/test_eda.py::test_class_shares_are_listed_by_year_with_every_year_under_ten_percent": {
+      "code": [
+        "src/earnings/eda.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "LB-06",
+        "VL-06"
+      ]
+    },
+    "tests/test_eda.py::test_the_class_shares_table_and_the_report_with_its_baseline_exist": {
+      "code": [
+        "audits/evidence/wave-2.5"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-31-AC1",
+        "LB-06-AC2"
+      ]
+    },
+    "tests/test_eda.py::test_the_report_gives_the_unavailable_and_cut_shares_and_a_training_baseline": {
+      "code": [
+        "src/earnings/eda.py",
+        "src/earnings/features.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-06-AC2",
+        "FE-31-AC1"
+      ]
+    },
+    "tests/test_eda.py::test_the_smallest_class_share_per_year_is_ten_percent": {
+      "code": [
+        "src/earnings/eda.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "TH-07-AC1"
+      ]
+    },
     "tests/test_edgar_client.py::test_a_payload_is_stored_as_received_and_parsed_from_the_database_offline": {
       "code": [
         "src/earnings/parsing.py",
@@ -10339,6 +10480,36 @@
         "SR-02-AC2"
       ]
     },
+    "tests/test_features.py::test_a_failure_leaves_no_half_event_and_the_others_are_still_stored": {
+      "code": [
+        "src/earnings/features.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DB-13",
+        "FE-29"
+      ]
+    },
+    "tests/test_features.py::test_a_record_built_from_a_later_price_is_reported_as_a_leak": {
+      "code": [
+        "src/earnings/features.py",
+        "src/earnings/replay.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "VL-02-AC2"
+      ]
+    },
+    "tests/test_features.py::test_a_record_needs_a_version_a_known_point_and_a_free_key": {
+      "code": [
+        "src/earnings/migrations/versions"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DB-05",
+        "DB-12"
+      ]
+    },
     "tests/test_features.py::test_a_t0_record_holds_nothing_from_the_events_own_transcript": {
       "code": [
         "src/earnings/features.py"
@@ -10389,6 +10560,35 @@
         "FE-23",
         "FE-26",
         "FE-26-AC1"
+      ]
+    },
+    "tests/test_features.py::test_records_rebuilt_without_anything_from_the_cutoff_on_match_the_stored_ones": {
+      "code": [
+        "src/earnings/replay.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "VL-02-AC1"
+      ]
+    },
+    "tests/test_features.py::test_replay_refuses_a_database_that_is_not_a_copy": {
+      "code": [
+        "src/earnings/replay.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "VL-02"
+      ]
+    },
+    "tests/test_features.py::test_storing_twice_leaves_the_same_rows": {
+      "code": [
+        "src/earnings/features.py",
+        "src/earnings/migrations/versions"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DB-13",
+        "FE-29-AC1"
       ]
     },
     "tests/test_features.py::test_the_pinned_splitter_is_the_one_the_worker_image_installs": {
@@ -11873,13 +12073,6 @@
         "LB-06-AC1"
       ]
     },
-    "tests/test_req_data.py::test_lb_06_ac2_class_shares_table_exists": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "LB-06-AC2"
-      ]
-    },
     "tests/test_req_data.py::test_lb_07_ac1_prospective_table_has_both_labels_per_event": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -12012,13 +12205,6 @@
         "TH-04-AC1"
       ]
     },
-    "tests/test_req_data.py::test_th_07_ac1_10": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "TH-07-AC1"
-      ]
-    },
     "tests/test_req_data.py::test_th_08_ac1_at_most_2": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -12075,20 +12261,6 @@
       "kind": "not tested (NEEDS MEASUREMENT)",
       "requirements": [
         "TX-06-AC1"
-      ]
-    },
-    "tests/test_req_data.py::test_vl_02_ac1_rebuilt_vectors_match_stored_vectors": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "VL-02-AC1"
-      ]
-    },
-    "tests/test_req_data.py::test_vl_02_ac2_any_mismatch_is_a_leak_and_fails": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "VL-02-AC2"
       ]
     },
     "tests/test_req_data.py::test_vl_03_ac1_recomputed_values_match_stored_values": {
@@ -12821,13 +12993,6 @@
         "AG-26-AC1"
       ]
     },
-    "tests/test_req_feature_engineering.py::test_fe_06_ac2_the_truncated_share_is_in_the_feature": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-06-AC2"
-      ]
-    },
     "tests/test_req_feature_engineering.py::test_fe_10_ac2_list_version_is_in_the_feature_set": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -12856,25 +13021,11 @@
         "FE-25-AC1"
       ]
     },
-    "tests/test_req_feature_engineering.py::test_fe_29_ac1_re_running_a_batch_leaves_the_row": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-29-AC1"
-      ]
-    },
     "tests/test_req_feature_engineering.py::test_fe_30_ac1_the_feature_set_version_in_the_test": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FE-30-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_31_ac1_report_exists_and_the_baseline_is_stored": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "FE-31-AC1"
       ]
     },
     "tests/test_req_feature_engineering.py::test_fe_32_ac1_the_notebook_executes_without_error_in_the": {
@@ -15293,6 +15444,15 @@
         "FE-29"
       ]
     },
+    "tests/test_sentence_scores.py::test_the_two_forms_of_version_4_are_left_out_and_ordinary_sentences_are_not": {
+      "code": [
+        "src/earnings/sentences.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-02"
+      ]
+    },
     "tests/test_speaker_check.py::test_a_call_is_the_companys_when_its_opening_names_it_not_when_another_does": {
       "code": [
         "src/earnings/speaker.py"
@@ -15651,6 +15811,17 @@
         "FR-13-AC2"
       ]
     },
+    "tests/test_transcripts.py::test_a_reviewed_release_replaces_the_one_the_rule_links": {
+      "code": [
+        "src/earnings/linked_releases.csv",
+        "src/earnings/transcripts.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FR-02",
+        "IG-14"
+      ]
+    },
     "tests/test_transcripts.py::test_a_stored_payload_is_parsed_with_the_network_disabled": {
       "code": [
         "src/earnings/transcripts.py"
@@ -15700,6 +15871,16 @@
       "kind": "real check",
       "requirements": [
         "TX-02"
+      ]
+    },
+    "tests/test_transcripts.py::test_relinking_stored_calls_changes_them_once": {
+      "code": [
+        "src/earnings/transcripts.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "EQ-07",
+        "IG-14"
       ]
     },
     "tests/test_transcripts.py::test_rows_without_a_ticker_or_a_valid_call_date_are_rejected_and_listed": {
@@ -15778,6 +15959,15 @@
       "kind": "real check",
       "requirements": [
         "IG-18"
+      ]
+    },
+    "tests/test_transcripts.py::test_the_reviewed_release_list_names_four_events_each_with_its_evidence": {
+      "code": [
+        "src/earnings/linked_releases.csv"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "IG-14"
       ]
     },
     "tests/test_transcripts.py::test_the_transcript_fixture_states_its_origin_and_that_it_is_made_up": {

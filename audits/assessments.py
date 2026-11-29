@@ -138,7 +138,7 @@ ASSESSED = {
         "PARTIAL",
         "src/earnings/sentences.py",
         "tests/test_sentence_scores.py",
-        "audits/evidence/audit-fixes-2026-11-29.md, by Claude, not independently audited. The third audit rated this FAIL. Rule 3 is applied, but 681 disclaimer-like sentences in 487 calls still count under the approved wording, so it stays short of the requirement.",
+        "The third audit rated this FAIL. Rule 4 is applied to all calls; disclaimer-like wording, searched widely, still counts in 617 sentences of 458 calls. By Claude, not independently audited.",
     ),
     "FE-03": (
         "PASS",
@@ -159,10 +159,10 @@ ASSESSED = {
         "Independent result: PASS. audits/evidence/independent-audit-third-2026-11-29.md (independent agent, commit 4bec424).",
     ),
     "FE-06": (
-        "PARTIAL",
-        "src/earnings/finbert.py",
-        "tests/test_sentence_models.py; tests/test_finbert_wrapper.py",
-        "Independent result: PARTIAL. Basis: truncated share not in a report. audits/evidence/independent-audit-third-2026-11-29.md (independent agent, commit 4bec424).",
+        "PASS",
+        "src/earnings/finbert.py; src/earnings/eda.py",
+        "tests/test_eda.py; tests/test_finbert_wrapper.py; tests/test_sentence_models.py",
+        "A long sentence is cut and flagged, and the report gives the share: none of 1,203,091 sentences of calls to 2021, and none of all 1,675,517. By Claude, not independently audited.",
     ),
     "FE-07": (
         "PASS",
@@ -177,10 +177,10 @@ ASSESSED = {
         "Independent result: PASS. Basis: on record existence only (speed not re-measured). audits/evidence/independent-audit-third-2026-11-29.md (independent agent, commit 4bec424).",
     ),
     "FE-29": (
-        "PARTIAL",
-        "src/earnings/finbert.py; src/earnings/linguistic.py",
+        "PASS",
+        "src/earnings/features.py; src/earnings/linguistic.py; src/earnings/finbert.py",
         "tests/test_features.py",
-        "audits/evidence/wave-2.4.md, 29 November 2026, by Claude, not independently audited. Sentence scores and counts are idempotent. Feature rows are not stored yet (D-55 d).",
+        "audits/evidence/wave-2.4.md, 29 Nov 2026: 3,536 real records; a second run changed nothing; a failed event leaves no row and is listed. By Claude, not independently audited.",
     ),
     "FR-16": (
         "PARTIAL",
@@ -376,15 +376,15 @@ ASSESSED = {
     ),
     "FE-26": (
         "PARTIAL",
-        "src/earnings/features.py",
+        "src/earnings/features.py; src/earnings/replay.py",
         "tests/test_features.py",
-        "audits/evidence/wave-2.4.md, 29 November 2026, by Claude, not independently audited. The third audit rated this FAIL because the check was skipped and there was no registry. Both now exist: one test plants later records of every kind against all 30 columns. The 30-event replay of VL-02, which the requirement counts on, is not built, so this is not PASS.",
+        "The third audit rated this FAIL. Since then: one planted-later-record test over all 30 columns, and the VL-02 replay on 30 real events with no difference. It asks one passing test per registry entry; there is one test over all entries. By Claude, not independently audited.",
     ),
     "FR-02": (
-        "PASS",
-        "see the audit report",
-        "see the audit report",
-        "Independent result: PASS. Basis: subject to F7. audits/evidence/independent-audit-third-2026-11-29.md (independent agent, commit 4bec424).",
+        "PARTIAL",
+        "src/earnings/transcripts.py; src/earnings/linked_releases.csv",
+        "tests/test_transcripts.py",
+        "The third audit rated this PASS subject to F7. Two announcement dates were a day late and are corrected from a reviewed list; three further close filings it listed were not read, so other late dates are not ruled out. By Claude, not independently audited.",
     ),
     "FR-14": (
         "PASS",
@@ -679,5 +679,29 @@ ASSESSED = {
         "src/earnings/features.py",
         "tests/test_features.py",
         "audits/evidence/wave-2.4.md, 29 November 2026, by Claude, not independently audited. Feature columns carry a source tag and an untagged one fails. The gate part of the requirement (a source passes every gate that depends on it) is not met: gates are not passed.",
+    ),
+    "VL-02": (
+        "PARTIAL",
+        "src/earnings/replay.py",
+        "tests/test_features.py",
+        "audits/evidence/wave-2.4.md, 29 Nov 2026: 30 real events, 60 records, no difference, with deletions confirmed. The stored SEC facts payload behind the split list is not cut back, and the real-data replay is run by hand, so a mismatch there does not by itself fail a build. By Claude, not independently audited.",
+    ),
+    "DB-12": (
+        "PARTIAL",
+        "src/earnings/migrations/versions/0016_feature_vector.py",
+        "tests/test_features.py",
+        "A feature record without a version is refused. Prediction and explanation records do not exist yet. By Claude, not independently audited.",
+    ),
+    "FE-31": (
+        "PASS",
+        "src/earnings/eda.py",
+        "tests/test_eda.py",
+        "audits/evidence/wave-2.5.md: the report and the 2015 to 2021 baseline are stored; no dated sector history exists, so none is by sector. The Q&A columns will change with the speaker rule. By Claude, not independently audited.",
+    ),
+    "LB-06": (
+        "PARTIAL",
+        "src/earnings/eda.py",
+        "tests/test_eda.py",
+        "Class shares per year on 2015 to 2021 exist (audits/evidence/wave-2.5/threshold_options.json). No threshold is frozen. By Claude, not independently audited.",
     ),
 }

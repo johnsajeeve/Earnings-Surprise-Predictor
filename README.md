@@ -48,6 +48,16 @@ docker compose exec worker python -m earnings.linguistic download
 docker compose exec worker python -m earnings.linguistic count
 ```
 
+Feature records for events up to 2021, and the figures for the class thresholds and the feature report:
+
+```bash
+docker compose exec worker python -m earnings.features store
+docker compose exec worker python -m earnings.eda thresholds /tmp/thresholds.json
+docker compose exec worker python -m earnings.eda report /tmp/features.json
+```
+
+`python -m earnings.replay NAME_replay` rebuilds 30 stored records on a copy of the database whose name ends in `_replay`; it deletes rows there and refuses any other database.
+
 The tests that call the live services need the stack running (`docker compose up -d --wait`).
 
 ### Requirement, test and code matrix

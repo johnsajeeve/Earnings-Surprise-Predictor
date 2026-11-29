@@ -111,13 +111,13 @@ Each row is something where code, a test, a document or the plan does not agree 
 | DR-39 | 26 Nov 2026 | Product MR-01 to MR-06 | The Federal Reserve's SR 26-2 (April 2026) supersedes SR 11-7, which these requirements cite. The requirement text is unchanged | OPEN, a wording change needs John |
 | DR-40 | 27 Nov 2026 | Data SR-10, SR-08, VL-10 | The daily consensus capture is paused (C-61): SR-10 is not met from 27 November 2026, the gap cannot be backfilled, and the four-week snapshot trial (VL-10) cannot complete as written | OPEN until a source whose terms allow capture is found, or John accepts the gap or the risk |
 | DR-41 | 28 Nov 2026 | Ingestion IG-03, `src/earnings/runlog.py` | A run that is killed (a restart or power loss) stays `running` in `ingestion_run` for ever. Seen after the restart of 28 November: two `score-sentences` runs | OPEN. No fix chosen |
-| DR-42 | 29 Nov 2026 | Data TX-06, Product FR-15, FE-15, FE-17, decision C-48 | Company managers are stored as analysts: anyone first speaking after the Q&A boundary is labelled analyst. Third audit F1, confirmed, size approximate | OPEN. Rule drafted and measured 29 Nov, not applied (D-55 b) |
-| DR-43 | 29 Nov 2026 | Ingestion IG-18, FE-15 to FE-17 | In some calls the first questions are stored as prepared remarks, and the calls are not flagged. F2, confirmed (at least 30 calls) | OPEN. Rule drafted and measured 29 Nov, not applied (D-55 b) |
-| DR-44 | 29 Nov 2026 | FE-02, Product FR-17 | Disclaimer sentences count in text features: the approved passage rule misses many. F3, confirmed | PARTLY CLOSED 29 Nov: rule 3 applied; 681 disclaimer-like sentences still count (D-55 a) |
+| DR-42 | 29 Nov 2026 | Data TX-06, Product FR-15, FE-15, FE-17, decision C-48 | Company managers are stored as analysts: anyone first speaking after the Q&A boundary is labelled analyst. Third audit F1, confirmed, size approximate | OPEN. Candidate rule measured on held-out data, not applied (D-56 a) |
+| DR-43 | 29 Nov 2026 | Ingestion IG-18, FE-15 to FE-17 | In some calls the first questions are stored as prepared remarks, and the calls are not flagged. F2, confirmed (at least 30 calls) | OPEN. Candidate rule measured on held-out data, not applied (D-56 a) |
+| DR-44 | 29 Nov 2026 | FE-02, Product FR-17 | Disclaimer sentences count in text features: the approved passage rule misses many. F3, confirmed | PARTLY CLOSED 29 Nov: rule 4 applied; 617 disclaimer-like sentences in 458 calls still count |
 | DR-45 | 29 Nov 2026 | FE-14 | Later years written with an apostrophe, and later quarters with a two-digit year, are not flagged. F4, confirmed (898 and 35 sentences on calls to 2021) | CLOSED 29 Nov: rule 2, all counts made again |
 | DR-46 | 29 Nov 2026 | Data GATE-3, SSOT Section 4 | 124 labelled, included events of 2015 to 2024 fall on days when the company was not an index member. F5, confirmed | CLOSED 29 Nov: rule applied, 108 events of 2015 to 2024 left out. The audit and my check over-counted by 16 (Gen Digital, a missing ticker link, now added) |
 | DR-47 | 29 Nov 2026 | Ingestion IG-19, Data LB-06, VL-06 | No refusal to label validation and test years before a threshold freeze; those labels are stored. F6, confirmed | OPEN. Fix approved (C-71 f), deferred by John: before any model or reported result |
-| DR-48 | 29 Nov 2026 | Product FR-02, Ingestion IG-14, Data GATE-2 | The linked 8-K may not be the first release: 8 events have an earlier Item 2.02 filing inside the window, one linked after the call began. A possible lookahead, not established | OPEN. Read 29 Nov: IBM 2016 and ANSS 2020 are a day late; four links are correct; two have the right date and a later time (D-55 c) |
+| DR-48 | 29 Nov 2026 | Product FR-02, Ingestion IG-14, Data GATE-2 | The linked 8-K may not be the first release: 8 events have an earlier Item 2.02 filing inside the window, one linked after the call began. A possible lookahead, not established | CLOSED 29 Nov for the eight read: four events moved to the right release (C-72). Three further close filings were not read |
 | DR-49 | 29 Nov 2026 | Product FR-18, FE-18 | The surprise window is the last five calls whatever their dates: 83 span more than 460 days. F11, confirmed | CLOSED 29 Nov: unavailable beyond 460 days |
 | DR-50 | 29 Nov 2026 | Data DV-06, GS-02 | The audit found 6 of 93 real companies with two periods in one calendar quarter, and a stored data card older than the data. Not re-checked | OPEN |
 | DR-05 | 23 Nov 2026 | decision-log D-38, Database DB-03 | D-38 lists pool and time-out values as "not approved" but gives none | CLOSED 23 Nov 2026 by decision C-44 (values proposed and approved) |
@@ -143,6 +143,7 @@ Each row is something where code, a test, a document or the plan does not agree 
 | 29 Nov 2026 | I marked FE-04, FE-15, FE-16 and FE-17 PASS | Their tests give them roles and states the real pipeline gets wrong or cannot produce: managers stored as analysts, questions stored as prepared remarks, and unknown roles only when there is no Q&A section at all | Third audit F1, F2, F13 |
 | 29 Nov 2026 | DB-09-AC2 had a passing test | It scanned a folder that does not exist. The Wave 1.2 note said so at the time; the claim on the check stayed after feature code was written elsewhere | Third audit F8 |
 | 29 Nov 2026 | I confirmed the audit's 124 events outside index membership as exact | 16 were Gen Digital's, a member as Symantec; a ticker link was missing. My check read the same table as the audit | The membership file and the SEC's former names |
+| 29 Nov 2026 | Drift control 2 asks for the brief before any build | I wrote the Wave 2.5 figures and report code before its brief | Order of my own work |
 
 ## 7. Wave ledger
 
@@ -165,7 +166,7 @@ One row per wave in the plan. The checker fails if a wave is missing, if a statu
 | W2.2 | Linguistic features | PARTIAL | audits/evidence/wave-2.2.md |
 | W2.3 | Tabular features | PARTIAL | audits/evidence/wave-2.3.md |
 | W2.4 | Matrix, registry and versioning | PARTIAL | audits/evidence/wave-2.4.md |
-| W2.5 | EDA and feature report | NOT STARTED | - |
+| W2.5 | EDA and feature report | PARTIAL | audits/evidence/wave-2.5.md |
 | W3.1 | Split and baseline | NOT STARTED | - |
 | W3.2 | Tuning, calibration, freezing | NOT STARTED | - |
 | W3.3 | Full model, SHAP and metrics | NOT STARTED | - |
