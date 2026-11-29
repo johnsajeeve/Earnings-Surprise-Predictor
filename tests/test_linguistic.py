@@ -6,6 +6,7 @@ hand in the comments. Tokens come from a stand-in, so this runs without spaCy;
 tests/test_sentence_models.py counts with the real parser.
 """
 
+import json
 import math
 import re
 from dataclasses import dataclass, replace
@@ -319,7 +320,7 @@ def test_counting_twice_writes_nothing_and_an_uncounted_sentence_is_never_read_a
     tid = store(worker, TURNS)
     fb.score_transcript(worker, tid, FakeScorer(), split_on_stops)
     assert lg.uncounted(worker) == [tid]
-    with pytest.raises(LookupError, match="not counted yet"):
+    with pytest.raises(LookupError, match="not counted under"):
         lg.stored_rows(worker, tid, "r1")
     written = lg.count_transcript(worker, tid, WORDS, parse)
     rows = lg.stored_rows(worker, tid, "r1")
@@ -344,3 +345,53 @@ def test_the_hedge_count_is_the_same_with_and_without_the_safe_harbour_passage(w
     # the passage's own hedge words are there in the rows, only left out of the feature
     assert sum(lg.count_sentence(tokens(s.text), s.text, WORDS, None).hedges
                for s in sn.sentences(TURNS, split_on_stops) if not s.analytic) > 0  # fmt: skip
+
+
+@pytest.mark.req("FE-13")
+@pytest.mark.code("src/earnings/linguistic.py", "src/earnings/migrations/versions")
+def test_each_count_is_stored_with_the_rules_that_made_it_and_old_rules_are_counted_again(
+    worker, monkeypatch
+):
+    from sqlalchemy.exc import IntegrityError
+
+    tid = store(worker, TURNS)
+    fb.score_transcript(worker, tid, FakeScorer(), split_on_stops)
+    lg.count_transcript(worker, tid, WORDS, parse)
+    version = lg.rule_version()
+    assert "negation 1" in version and "guidance 1" in version and lg.LIST_SHA256[:12] in version
+
+    def versions():
+        with worker.connect() as conn:
+            return set(conn.execute(text("SELECT linguistic_version FROM transcript_sentence"))
+                       .scalars())  # fmt: skip
+
+    assert versions() == {version}
+    with pytest.raises(IntegrityError):  # the database refuses counts that do not say how
+        with worker.begin() as conn:
+            conn.execute(text("UPDATE transcript_sentence SET linguistic_version = NULL"))
+    monkeypatch.setattr(lg, "NEGATION_RULE_VERSION", "2")  # SYNTHETIC: a changed rule
+    assert lg.uncounted(worker) == [tid]
+    with pytest.raises(LookupError):
+        lg.stored_rows(worker, tid, "r1")
+    assert lg.count_transcript(worker, tid, WORDS, parse) > 0 and versions() == {lg.rule_version()}
+    assert lg.uncounted(worker) == []
+
+
+@pytest.mark.req("FE-13", "FR-16")
+@pytest.mark.code("src/earnings/finbert.py", "src/earnings/linguistic.py")
+def test_a_rescored_sentence_loses_the_counts_of_its_old_text(worker):
+    turns = [turn("Max Poe", "management", "prepared", "We may grow. Sales fell.")]
+    tid = store(worker, turns)
+    fb.score_transcript(worker, tid, FakeScorer(), split_on_stops)
+    lg.count_transcript(worker, tid, WORDS, parse)
+    with worker.begin() as conn:
+        conn.execute(
+            text("UPDATE transcript SET turns = CAST(:j AS jsonb) WHERE transcript_id = :t"),
+            {"t": tid, "j": json.dumps([dict(turns[0], text="We grew. Sales fell.")])},
+        )
+    fb.score_transcript(worker, tid, FakeScorer(), split_on_stops)
+    assert lg.uncounted(worker) == [tid]
+    with pytest.raises(LookupError):
+        lg.stored_rows(worker, tid, "r1")
+    lg.count_transcript(worker, tid, WORDS, parse)
+    assert [r.hedges for r in lg.stored_rows(worker, tid, "r1")] == [0, 0]  # "may" is gone

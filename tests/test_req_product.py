@@ -899,7 +899,8 @@ EXPECTED_SCHEMA = {
     "transcript_sentence": ["sentence_id", "transcript_id", "section_id", "position", "text",
                             "speaker", "role", "analytic", "truncated", "finbert_positive",
                             "finbert_negative", "finbert_neutral", "model_revision",
-                            "hedge_count", "negation_count", "word_count", "forward_guidance"],
+                            "hedge_count", "negation_count", "word_count", "forward_guidance",
+                            "linguistic_version"],
 }  # fmt: skip
 
 

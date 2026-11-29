@@ -186,7 +186,10 @@ def score_transcript(
                      "analytic = excluded.analytic, truncated = excluded.truncated, "
                      "finbert_positive = excluded.finbert_positive, "
                      "finbert_negative = excluded.finbert_negative, "
-                     "finbert_neutral = excluded.finbert_neutral"),
+                     "finbert_neutral = excluded.finbert_neutral, "
+                     # the counts belong to the old text: they are made again
+                     "word_count = NULL, hedge_count = NULL, negation_count = NULL, "
+                     "forward_guidance = NULL, linguistic_version = NULL"),
                 rows,
             )  # fmt: skip
     return {"scored": len(rows), "marks_updated": 0, "sentences": len(rows)}

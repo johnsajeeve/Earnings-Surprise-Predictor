@@ -69,7 +69,8 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 8401e3d | 28 Nov 2026 | Give TH-06-AC1 its test again; ignore the D-34 examples file |
 | 90f2eda | 28 Nov 2026 | Wave 2.2 task brief with the D-34 lists |
 | 67a8ec9 | 28 Nov 2026 | Log book: commit register filled and status summary |
-| Next commit | 28 Nov 2026 | Wave 2.2, the six approvals and the pasted audit |
+| b644d27 | 28 Nov 2026 | Wave 2.2, the six approvals and the pasted audit |
+| Next commit | 29 Nov 2026 | Rule version beside each count; stale counts cleared on rescoring |
 
 ## Entries
 
@@ -525,6 +526,12 @@ This is a record of what was done and when, with the commit messages. It is not 
 - Wave 2.2 built (`audits/evidence/wave-2.2.md`): word list in the data volume only, counts on 524 calls with an independent recount that agrees, 29 planted faults all caught after two tests were added. PARTIAL. Four readings and one missing column are in D-53.
 - Not audited by a fresh agent.
 
+### 29 Nov 2026: three approvals applied (C-70); fresh audit requested
+
+- John said yes to the three Wave 2.2 questions, asked for a fresh independent audit, and then the next wave.
+- Added the rule version to each sentence count (migration 0015) and recounted 2,419 calls. Found and fixed a bug of mine: a rescored sentence kept the counts of its old text. No real row had been rescored.
+- Work by Claude. Decisions by John.
+
 ## Where the project stands (28 November 2026)
 
 **Waves** (39 in the plan): 11 partly done, 2 in progress, 26 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
@@ -550,7 +557,7 @@ As of 28 November 2026.
 
 **Reminder (asked by you):** email Finnhub, using `docs/finnhub-enquiry-draft.md`.
 
-**D-53** (the Wave 2.2 readings, and one more column for the rule version), before Wave 2.4. Verdicts on `audits/evidence/wave-2.1/safe_harbour_examples.md` when you can.
+Verdicts on `audits/evidence/wave-2.1/safe_harbour_examples.md` when you can.
 
 **Soon (by mid-December):** D-50, what replaces Yahoo: send the Finnhub question, and register for WRDS and read the CRSP terms.
 

@@ -106,6 +106,12 @@ def load_words(path: Path) -> frozenset[str]:
     return uncertainty_words(content)
 
 
+def rule_version() -> str:
+    """The rules and the word list a sentence's counts were made with (FE-13)."""
+    return (f"negation {NEGATION_RULE_VERSION}; guidance {GUIDANCE_RULE_VERSION}; "
+            f"LM {LIST_VERSION} {LIST_SHA256[:12]}")  # fmt: skip
+
+
 # ---- counts per sentence ------------------------------------------------------------------------
 
 
@@ -173,8 +179,8 @@ def spacy_parse(texts: list[str]) -> Iterable[Any]:
 def count_transcript(
     engine: Engine, transcript_id: int, words: frozenset[str], parse: Parser = spacy_parse
 ) -> int:
-    """Count every stored sentence of a call and write the counts that differ, in one transaction.
-    Returns the number of rows written, which is 0 on a second run."""
+    """Count every stored sentence of a call and write, in one transaction, the rows whose counts
+    or rule version differ. Returns the number of rows written, which is 0 on a second run."""
     with engine.connect() as conn:
         year, quarter = conn.execute(
             text("SELECT fiscal_year, fiscal_quarter FROM transcript WHERE transcript_id = :t"),
@@ -186,30 +192,33 @@ def count_transcript(
             {"t": transcript_id},
         ).all()  # fmt: skip
     period = (year, quarter) if year and quarter else None
+    version = rule_version()
     parsed = parse([r.text for r in rows])
     values = []
     for row, tokens in zip(rows, parsed, strict=True):
         c = count_sentence(tokens, row.text, words, period)
         values.append({"i": row.sentence_id, "w": c.words, "h": c.hedges, "n": c.negations,
-                       "g": c.forward_guidance})  # fmt: skip
+                       "g": c.forward_guidance, "v": version})  # fmt: skip
     if not values:
         return 0
     with engine.begin() as conn:
         return int(conn.execute(
             text("UPDATE transcript_sentence SET word_count = :w, hedge_count = :h, "
-                 "negation_count = :n, forward_guidance = :g WHERE sentence_id = :i AND "
-                 "(word_count, hedge_count, negation_count, forward_guidance) "
-                 "IS DISTINCT FROM (:w, :h, :n, :g)"),
+                 "negation_count = :n, forward_guidance = :g, linguistic_version = :v "
+                 "WHERE sentence_id = :i AND (word_count, hedge_count, negation_count, "
+                 "forward_guidance, linguistic_version) IS DISTINCT FROM (:w, :h, :n, :g, :v)"),
             values,
         ).rowcount)  # fmt: skip
 
 
 def uncounted(engine: Engine) -> list[int]:
+    """Calls with a sentence not counted under the current rules."""
     with engine.connect() as conn:
         return list(
             conn.execute(
-                text("SELECT DISTINCT transcript_id FROM transcript_sentence "
-                     "WHERE word_count IS NULL ORDER BY 1")
+                text("SELECT DISTINCT transcript_id FROM transcript_sentence WHERE word_count "
+                     "IS NULL OR linguistic_version IS DISTINCT FROM :v ORDER BY 1"),
+                {"v": rule_version()},
             ).scalars()
         )  # fmt: skip
 
@@ -313,20 +322,24 @@ def call_features(rows: Sequence[Row]) -> dict[str, Value]:
 
 
 def stored_rows(engine: Engine, transcript_id: int, revision: str = fb.REVISION) -> list[Row]:
-    """A call's sentences with scores and counts. Raises if any is not counted yet, so a missing
-    count is never read as zero."""
+    """A call's sentences with scores and counts. Raises if any is not counted under the current
+    rules, so a missing or out-of-date count is never read as data."""
     with engine.connect() as conn:
         found = conn.execute(
             text("SELECT s.position, x.kind, s.role, s.text, s.analytic, s.finbert_positive, "
                  "s.finbert_negative, s.word_count, s.hedge_count, s.negation_count, "
-                 "s.forward_guidance FROM transcript_sentence s JOIN transcript_section x "
+                 "s.forward_guidance, s.linguistic_version "
+                 "FROM transcript_sentence s JOIN transcript_section x "
                  "USING (section_id) WHERE s.transcript_id = :t AND s.model_revision = :r "
                  "ORDER BY s.position"),
             {"t": transcript_id, "r": revision},
         ).all()  # fmt: skip
-    if any(None in tuple(r) for r in found):
-        raise LookupError(f"transcript {transcript_id} has sentences that are not counted yet")
-    return [Row(*r) for r in found]
+    version = rule_version()
+    if any(None in tuple(r) or r.linguistic_version != version for r in found):
+        raise LookupError(
+            f"transcript {transcript_id} has sentences that are not counted under {version}"
+        )
+    return [Row(*tuple(r)[:-1]) for r in found]
 
 
 # ---- sentiment surprise against earlier calls ---------------------------------------------------
@@ -404,9 +417,8 @@ def main(argv: list[str]) -> int:
                     log.info("%d of %d calls, %d sentences", number, len(ids), written)
             run.rows_read, run.rows_written = len(ids), written
         print(json.dumps({"calls": len(ids), "sentences_written": written, "failed": failed,
-                          "word_list": LIST_VERSION, "word_list_sha256": LIST_SHA256,
-                          "negation_rule": NEGATION_RULE_VERSION,
-                          "guidance_rule": GUIDANCE_RULE_VERSION}, indent=1))  # fmt: skip
+                          "rule_version": rule_version(),
+                          "word_list_sha256": LIST_SHA256}, indent=1))  # fmt: skip
         return 1 if failed else 0
     print("python -m earnings.linguistic download | count")
     return 2

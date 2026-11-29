@@ -10,7 +10,7 @@ Status: **PARTIAL**. Built and tested. Counted on the calls scored so far; the r
 
 Loughran and McDonald master dictionary 1993-2025, downloaded 28 November 2026 into the data volume (not committed; C-69, FE-10 reworded). SHA-256 `e2d1328682bab7d2187684fb9f5420bb730401c9eefc00daf835edd203f4859d`, pinned in the code. 297 uncertainty words. It holds inflected forms (`believe`, `believes`, `believed`), so matching is on the lower-cased token. `believe`, the proposal's example, is on it.
 
-## Readings I chose where the requirement words leave room (D-53)
+## Readings where the requirement words leave room (confirmed by John, C-70)
 
 1. A fiscal year counts as later only if it is a later year than the call's. "Fiscal 2020" in a fiscal 2020 call is not counted. On scored calls up to 2021 (236,725 sentences that count): 3,795 flagged, 3,401 by a phrase, 394 only by a later quarter or year; 307 unflagged sentences name the call's own fiscal year.
 2. "Analyst question sentences" (FE-17) are the analyst sentences ending in a question mark, the ones FE-15 counts. Other analyst sentences are not in the delta.
@@ -38,6 +38,10 @@ Features computed for all 524: unavailable for segmentation on 7 calls; delta un
 
 ## Not met
 
-- **FE-13** says the negation count is stored with the rule version. The four approved columns have no place for it; the versions are printed by the count run and recorded here. A fifth column needs John (D-53).
 - The T1 form of sentiment surprise (the event's own call against the four before it) has the calculation but no reader of its own yet.
 - FE-26 planted-future tests exist for sentiment surprise, the only feature here that reads other calls.
+
+## After C-70 (29 November 2026)
+
+- Column `linguistic_version` (migration 0015) holds the negation rule, the guidance rule and the word list of each count. The database refuses a newly written count without it. FE-13 is met. Rows counted under other rules are counted again, and are never read as current.
+- **Bug found and fixed (introduced by this wave):** when a changed transcript was scored again, its rows kept the counts of the old text. Scoring now clears the counts of an overwritten row. No real row was affected: no stored transcript had been rescored.

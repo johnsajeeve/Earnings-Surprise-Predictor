@@ -554,6 +554,7 @@
         "FE-06-AC1",
         "FE-07-AC1",
         "FE-09-AC1",
+        "FE-13",
         "FE-29",
         "FR-16",
         "FR-16-AC1",
@@ -564,6 +565,7 @@
         "tests/test_finbert_wrapper.py::test_a_download_that_differs_from_the_pinned_files_is_refused",
         "tests/test_finbert_wrapper.py::test_batches_keep_each_score_with_its_sentence_and_read_the_label_order",
         "tests/test_finbert_wrapper.py::test_the_score_command_takes_up_where_it_stopped_and_records_speed_and_hardware",
+        "tests/test_linguistic.py::test_a_rescored_sentence_loses_the_counts_of_its_old_text",
         "tests/test_sentence_models.py::test_a_sentence_longer_than_the_model_accepts_is_cut_and_flagged",
         "tests/test_sentence_models.py::test_the_three_scores_come_out_under_the_right_names_and_in_the_order_asked",
         "tests/test_sentence_scores.py::test_a_call_without_speaker_roles_still_gets_scores_and_says_the_roles_are_unknown",
@@ -696,6 +698,7 @@
         "FE-18-AC1",
         "FE-26",
         "FE-29",
+        "FR-16",
         "FR-17-AC1",
         "FR-17-AC2",
         "FR-18-AC1",
@@ -707,8 +710,10 @@
         "tests/test_linguistic.py::test_a_later_call_planted_after_the_cutoff_changes_nothing",
         "tests/test_linguistic.py::test_a_listed_phrase_or_a_later_period_counts_as_forward_guidance",
         "tests/test_linguistic.py::test_a_negation_is_the_parser_label_or_a_listed_word_counted_once",
+        "tests/test_linguistic.py::test_a_rescored_sentence_loses_the_counts_of_its_old_text",
         "tests/test_linguistic.py::test_a_section_with_no_analyst_turns_has_no_delta",
         "tests/test_linguistic.py::test_counting_twice_writes_nothing_and_an_uncounted_sentence_is_never_read_as_zero",
+        "tests/test_linguistic.py::test_each_count_is_stored_with_the_rules_that_made_it_and_old_rules_are_counted_again",
         "tests/test_linguistic.py::test_five_analyst_questions_are_counted_as_five",
         "tests/test_linguistic.py::test_four_equal_earlier_calls_make_the_surprise_unavailable_not_infinite",
         "tests/test_linguistic.py::test_four_flagged_of_twenty_sentences_give_a_fifth",
@@ -786,6 +791,7 @@
         "FD-03",
         "FD-03-AC1",
         "FE-05-AC1",
+        "FE-13",
         "FE-29",
         "FR-02-AC1",
         "FR-02-AC2",
@@ -826,6 +832,7 @@
         "tests/test_financials.py::test_the_same_filing_cannot_be_stored_twice_but_a_later_filing_adds_a_version",
         "tests/test_ingestion_framework.py::test_an_injected_failure_gives_three_retries_and_one_dead_letter_row",
         "tests/test_ingestion_framework.py::test_each_run_produces_a_queryable_row",
+        "tests/test_linguistic.py::test_each_count_is_stored_with_the_rules_that_made_it_and_old_rules_are_counted_again",
         "tests/test_prices.py::test_a_planted_future_price_never_reaches_the_momentum_window",
         "tests/test_prices.py::test_factors_are_stored_apart_from_raw_prices_with_their_dates_and_a_rerun_adds_nothing",
         "tests/test_req_database.py::test_db_01_ac2_the_extension_list_matches_the_migrations",
@@ -4178,7 +4185,9 @@
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
         "tests/test_linguistic.py::test_a_negation_is_the_parser_label_or_a_listed_word_counted_once",
-        "tests/test_linguistic.py::test_counting_twice_writes_nothing_and_an_uncounted_sentence_is_never_read_as_zero"
+        "tests/test_linguistic.py::test_a_rescored_sentence_loses_the_counts_of_its_old_text",
+        "tests/test_linguistic.py::test_counting_twice_writes_nothing_and_an_uncounted_sentence_is_never_read_as_zero",
+        "tests/test_linguistic.py::test_each_count_is_stored_with_the_rules_that_made_it_and_old_rules_are_counted_again"
       ]
     },
     "FE-14": {
@@ -4869,6 +4878,7 @@
       "document": "product-requirements.md",
       "id_level_tests": [
         "tests/test_finbert_wrapper.py::test_batches_keep_each_score_with_its_sentence_and_read_the_label_order",
+        "tests/test_linguistic.py::test_a_rescored_sentence_loses_the_counts_of_its_old_text",
         "tests/test_sentence_models.py::test_the_three_scores_come_out_under_the_right_names_and_in_the_order_asked",
         "tests/test_sentence_scores.py::test_changed_marks_are_updated_without_rescoring_and_changed_text_is_rescored",
         "tests/test_sentence_scores.py::test_new_marking_rules_reach_stored_calls_without_scoring_anything"
@@ -10899,6 +10909,17 @@
         "FE-13"
       ]
     },
+    "tests/test_linguistic.py::test_a_rescored_sentence_loses_the_counts_of_its_old_text": {
+      "code": [
+        "src/earnings/finbert.py",
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-13",
+        "FR-16"
+      ]
+    },
     "tests/test_linguistic.py::test_a_section_with_no_analyst_turns_has_no_delta": {
       "code": [
         "src/earnings/linguistic.py"
@@ -10916,6 +10937,16 @@
       "requirements": [
         "FE-13",
         "FE-29"
+      ]
+    },
+    "tests/test_linguistic.py::test_each_count_is_stored_with_the_rules_that_made_it_and_old_rules_are_counted_again": {
+      "code": [
+        "src/earnings/linguistic.py",
+        "src/earnings/migrations/versions"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-13"
       ]
     },
     "tests/test_linguistic.py::test_five_analyst_questions_are_counted_as_five": {

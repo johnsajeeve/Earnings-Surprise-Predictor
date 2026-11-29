@@ -211,16 +211,16 @@ ASSESSED = {
         "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. Known fixture counts, with a stand-in and with the real parser; a separate recount of 3,758 real sentences agreed.",
     ),
     "FE-13": (
-        "PARTIAL",
+        "PASS",
         "src/earnings/linguistic.py",
         "tests/test_sentence_models.py",
-        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. The approved rule gives the known counts with the real parser. The count is not stored with a rule version: no column exists (D-53).",
+        "audits/evidence/wave-2.2.md, 29 November 2026, by Claude. The approved rule gives the known counts with the real parser, and each count is stored with its rule version (C-70).",
     ),
     "FE-14": (
         "PARTIAL",
         "src/earnings/linguistic.py",
         "tests/test_linguistic.py",
-        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. Flag and ratio match the fixtures. Whether the call's own fiscal year counts is a reading John has not confirmed (D-53). Not yet counted on all calls.",
+        "audits/evidence/wave-2.2.md, 29 November 2026, by Claude. Flag and ratio match the fixtures; the fiscal-year reading is confirmed (C-70). Not yet counted on all calls, because scoring had not finished.",
     ),
     "FE-15": (
         "PASS",
@@ -232,13 +232,13 @@ ASSESSED = {
         "PASS",
         "src/earnings/linguistic.py",
         "tests/test_linguistic.py",
-        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. Matches a hand calculation over the whole Q&A section; net sentiment is my reading (D-53).",
+        "audits/evidence/wave-2.2.md, 29 November 2026, by Claude. Matches a hand calculation over the whole Q&A section, with net sentiment (C-70).",
     ),
     "FE-17": (
         "PASS",
         "src/earnings/linguistic.py",
         "tests/test_linguistic.py",
-        "audits/evidence/wave-2.2.md, 28 November 2026, by Claude. Matches, and unavailable with no analyst or no management sentences. Question sentences are those ending in a question mark (D-53).",
+        "audits/evidence/wave-2.2.md, 29 November 2026, by Claude. Matches, and unavailable with no analyst or no management sentences. Question sentences are those ending in a question mark (C-70).",
     ),
     "FE-18": (
         "PARTIAL",
