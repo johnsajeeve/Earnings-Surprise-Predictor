@@ -6,6 +6,7 @@
         "EQ-01",
         "EQ-02",
         "EQ-08-AC1",
+        "EQ-09-AC1",
         "SP-06-AC1"
       ],
       "tests": [
@@ -13,7 +14,8 @@
         "tests/test_req_project_wide.py::test_eq_01_ci_runs_the_tests_on_every_pull_request",
         "tests/test_req_project_wide.py::test_eq_02_ci_runs_lint_format_and_type_checks",
         "tests/test_req_project_wide.py::test_eq_08_ac1_a_vulnerability_scan_job_runs_on_every_pull_request",
-        "tests/test_req_project_wide.py::test_sp_06_ac1_a_secret_scanner_runs_in_continuous_integration"
+        "tests/test_req_project_wide.py::test_sp_06_ac1_a_secret_scanner_runs_in_continuous_integration",
+        "tests/test_tabular.py::test_ci_reports_coverage_and_holds_each_feature_module_to_the_floor"
       ]
     },
     ".gitignore": {
@@ -600,6 +602,7 @@
         "DV-04",
         "DV-06",
         "FD-03",
+        "FR-24",
         "IG-20",
         "IG-20-AC1",
         "LB-01",
@@ -635,7 +638,8 @@
         "tests/test_label.py::test_the_real_apple_data_gives_the_two_dated_split_factors_once_each",
         "tests/test_label.py::test_too_little_history_or_zero_variance_gives_an_unavailable_label_not_infinity",
         "tests/test_label.py::test_when_the_announced_quarter_is_missing_the_previous_one_is_not_used_instead",
-        "tests/test_prices.py::test_labels_use_the_price_sources_dated_share_splits_and_ignore_spin_off_ratios"
+        "tests/test_prices.py::test_labels_use_the_price_sources_dated_share_splits_and_ignore_spin_off_ratios",
+        "tests/test_tabular.py::test_the_dispersion_is_the_number_the_label_divides_by"
       ]
     },
     "src/earnings/licensing.py": {
@@ -794,6 +798,8 @@
         "FD-03-AC1",
         "FE-05-AC1",
         "FE-13",
+        "FE-22",
+        "FE-26",
         "FE-29",
         "FR-02-AC1",
         "FR-02-AC2",
@@ -811,6 +817,7 @@
         "PL-05-AC1",
         "PL-06",
         "PX-01",
+        "PX-02",
         "PX-02-AC1",
         "SR-08",
         "SR-08-AC1",
@@ -852,6 +859,7 @@
         "tests/test_storage_rules.py::test_the_as_of_read_returns_one_latest_row_per_source_and_period",
         "tests/test_storage_rules.py::test_the_worker_role_cannot_update_or_delete_an_append_only_table",
         "tests/test_storage_rules.py::test_two_share_classes_can_coexist_but_a_ticker_belongs_to_one_company",
+        "tests/test_tabular.py::test_momentum_read_from_the_database_ignores_later_rows",
         "tests/test_transcripts.py::test_a_transcript_row_needs_a_company_a_call_date_and_its_raw_text_with_a_hash",
         "tests/test_transcripts.py::test_loading_is_idempotent_counts_empty_rows_and_keeps_the_earliest_call_of_a_release",
         "tests/test_universe.py::test_join_on_company_id_across_ten_renames_gives_one_continuous_history",
@@ -901,6 +909,7 @@
     "src/earnings/prices.py": {
       "requirements": [
         "DV-05",
+        "FE-22-AC1",
         "FE-24",
         "FR-14",
         "IG-15",
@@ -927,7 +936,8 @@
         "tests/test_prices.py::test_the_equal_weight_universe_uses_only_the_members_of_the_day",
         "tests/test_prices.py::test_the_price_windows_of_an_event_do_not_overlap_the_announcement",
         "tests/test_prices.py::test_the_raw_close_is_rebuilt_from_a_split_adjusted_answer",
-        "tests/test_prices.py::test_total_return_counts_a_split_and_a_dividend_and_not_a_false_fall"
+        "tests/test_prices.py::test_total_return_counts_a_split_and_a_dividend_and_not_a_false_fall",
+        "tests/test_tabular.py::test_momentum_is_the_total_return_over_63_sessions"
       ]
     },
     "src/earnings/rawstore.py": {
@@ -980,12 +990,14 @@
       "requirements": [
         "DB-08",
         "DB-08-AC1",
-        "DB-09-AC1"
+        "DB-09-AC1",
+        "EQ-09-AC1"
       ],
       "tests": [
         "tests/test_storage_rules.py::test_a_planted_version_dated_d_or_later_is_not_returned",
         "tests/test_storage_rules.py::test_the_append_only_registry_matches_the_privileges_in_the_database",
-        "tests/test_storage_rules.py::test_the_worker_role_cannot_update_or_delete_an_append_only_table"
+        "tests/test_storage_rules.py::test_the_worker_role_cannot_update_or_delete_an_append_only_table",
+        "tests/test_tabular.py::test_ci_reports_coverage_and_holds_each_feature_module_to_the_floor"
       ]
     },
     "src/earnings/sentences.py": {
@@ -1039,6 +1051,44 @@
         "tests/test_speaker_check.py::test_a_call_is_the_companys_when_its_opening_names_it_not_when_another_does",
         "tests/test_speaker_check.py::test_a_call_that_never_says_the_name_needs_two_of_the_companys_own_managers",
         "tests/test_transcripts.py::test_the_loader_rejects_another_companys_call_filed_under_the_ticker"
+      ]
+    },
+    "src/earnings/tabular.py": {
+      "requirements": [
+        "DB-09",
+        "FD-02",
+        "FD-03",
+        "FE-19",
+        "FE-19-AC1",
+        "FE-20-AC1",
+        "FE-21",
+        "FE-21-AC1",
+        "FE-21-AC2",
+        "FE-22",
+        "FE-22-AC1",
+        "FE-22-AC2",
+        "FE-24",
+        "FE-26",
+        "FR-24",
+        "LB-01",
+        "LB-04",
+        "PX-02"
+      ],
+      "tests": [
+        "tests/test_tabular.py::test_a_company_with_nothing_has_every_feature_unavailable_and_none_is_zero",
+        "tests/test_tabular.py::test_a_company_without_gross_profit_has_no_gross_margin_not_a_zero",
+        "tests/test_tabular.py::test_a_planted_price_or_factor_from_the_session_on_changes_nothing",
+        "tests/test_tabular.py::test_momentum_is_the_total_return_over_63_sessions",
+        "tests/test_tabular.py::test_momentum_is_unavailable_when_the_window_is_short_or_has_a_hole",
+        "tests/test_tabular.py::test_momentum_read_from_the_database_ignores_later_rows",
+        "tests/test_tabular.py::test_only_filings_before_the_day_are_read_and_the_first_filed_value_is_kept",
+        "tests/test_tabular.py::test_revenue_growth_is_against_the_same_quarter_a_year_earlier",
+        "tests/test_tabular.py::test_revenue_growth_is_unavailable_without_a_positive_earlier_revenue",
+        "tests/test_tabular.py::test_rising_surprises_give_a_positive_slope",
+        "tests/test_tabular.py::test_the_dispersion_is_the_number_the_label_divides_by",
+        "tests/test_tabular.py::test_the_dispersion_never_reads_the_coming_quarter_or_anything_filed_later",
+        "tests/test_tabular.py::test_the_trend_uses_the_four_latest_surprises_known_before_the_day",
+        "tests/test_tabular.py::test_three_earlier_surprises_are_limited_history"
       ]
     },
     "src/earnings/tasking.py": {
@@ -2427,7 +2477,9 @@
         "tests/test_as_of_periods.py::test_a_quarter_refiled_with_shifted_dates_is_returned_once",
         "tests/test_as_of_periods.py::test_another_company_and_the_other_kind_of_value_never_join_two_periods",
         "tests/test_events.py::test_the_label_agrees_with_the_database_as_of_rule_and_ignores_a_later_restatement",
-        "tests/test_storage_rules.py::test_the_as_of_read_returns_one_latest_row_per_source_and_period"
+        "tests/test_storage_rules.py::test_the_as_of_read_returns_one_latest_row_per_source_and_period",
+        "tests/test_tabular.py::test_a_company_with_nothing_has_every_feature_unavailable_and_none_is_zero",
+        "tests/test_tabular.py::test_momentum_read_from_the_database_ignores_later_rows"
       ]
     },
     "DB-10": {
@@ -3395,7 +3447,7 @@
           "fingerprint": "5e694476b816",
           "ref": "EQ-09-AC1",
           "tests": [
-            "tests/test_req_project_wide.py::test_eq_09_ac1_coverage_report_in_continuous_integration"
+            "tests/test_tabular.py::test_ci_reports_coverage_and_holds_each_feature_module_to_the_floor"
           ],
           "text": "Coverage report in continuous integration."
         }
@@ -3909,7 +3961,9 @@
         }
       ],
       "document": "data-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_tabular.py::test_only_filings_before_the_day_are_read_and_the_first_filed_value_is_kept"
+      ]
     },
     "FD-03": {
       "checks": [
@@ -3926,7 +3980,8 @@
       "id_level_tests": [
         "tests/test_as_of_periods.py::test_a_quarter_refiled_with_shifted_dates_is_returned_once",
         "tests/test_audit_fixes.py::test_a_reported_value_beats_a_derived_one_filed_the_same_day_and_fundamentals_follow_dates",
-        "tests/test_financials.py::test_the_same_filing_cannot_be_stored_twice_but_a_later_filing_adds_a_version"
+        "tests/test_financials.py::test_the_same_filing_cannot_be_stored_twice_but_a_later_filing_adds_a_version",
+        "tests/test_tabular.py::test_only_filings_before_the_day_are_read_and_the_first_filed_value_is_kept"
       ]
     },
     "FD-04": {
@@ -4284,13 +4339,16 @@
           "fingerprint": "119655cb47ec",
           "ref": "FE-19-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_19_ac1_fixture_matches"
+            "tests/test_tabular.py::test_revenue_growth_is_against_the_same_quarter_a_year_earlier"
           ],
           "text": "Fixture matches."
         }
       ],
       "document": "feature-engineering-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_tabular.py::test_only_filings_before_the_day_are_read_and_the_first_filed_value_is_kept",
+        "tests/test_tabular.py::test_revenue_growth_is_unavailable_without_a_positive_earlier_revenue"
+      ]
     },
     "FE-20": {
       "checks": [
@@ -4298,7 +4356,7 @@
           "fingerprint": "30e9e29c09e6",
           "ref": "FE-20-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_20_ac1_fixture_company_without_gross_profit_is_unavailable"
+            "tests/test_tabular.py::test_a_company_without_gross_profit_has_no_gross_margin_not_a_zero"
           ],
           "text": "Fixture company without gross profit is unavailable."
         }
@@ -4312,7 +4370,7 @@
           "fingerprint": "7d6feeff117c",
           "ref": "FE-21-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_21_ac1_fixture_with_rising_sues_gives_a_positive"
+            "tests/test_tabular.py::test_rising_surprises_give_a_positive_slope"
           ],
           "text": "Fixture with rising SUEs gives a positive slope."
         },
@@ -4320,13 +4378,15 @@
           "fingerprint": "038a0577e763",
           "ref": "FE-21-AC2",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_21_ac2_fixture_with_three_prior_values_is_unavailable"
+            "tests/test_tabular.py::test_three_earlier_surprises_are_limited_history"
           ],
           "text": "Fixture with three prior values is unavailable."
         }
       ],
       "document": "feature-engineering-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_tabular.py::test_the_trend_uses_the_four_latest_surprises_known_before_the_day"
+      ]
     },
     "FE-22": {
       "checks": [
@@ -4334,7 +4394,7 @@
           "fingerprint": "119655cb47ec",
           "ref": "FE-22-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_22_ac1_fixture_matches"
+            "tests/test_tabular.py::test_momentum_is_the_total_return_over_63_sessions"
           ],
           "text": "Fixture matches."
         },
@@ -4342,13 +4402,16 @@
           "fingerprint": "a7ed588cd72a",
           "ref": "FE-22-AC2",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_22_ac2_a_planted_future_price_has_no_effect"
+            "tests/test_tabular.py::test_a_planted_price_or_factor_from_the_session_on_changes_nothing"
           ],
           "text": "A planted future price has no effect (Data PX-02)."
         }
       ],
       "document": "feature-engineering-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_tabular.py::test_momentum_is_unavailable_when_the_window_is_short_or_has_a_hole",
+        "tests/test_tabular.py::test_momentum_read_from_the_database_ignores_later_rows"
+      ]
     },
     "FE-23": {
       "checks": [
@@ -4385,7 +4448,12 @@
       ],
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
-        "tests/test_prices.py::test_a_company_the_source_cannot_serve_is_listed_and_gets_no_rows"
+        "tests/test_prices.py::test_a_company_the_source_cannot_serve_is_listed_and_gets_no_rows",
+        "tests/test_tabular.py::test_a_company_with_nothing_has_every_feature_unavailable_and_none_is_zero",
+        "tests/test_tabular.py::test_a_company_without_gross_profit_has_no_gross_margin_not_a_zero",
+        "tests/test_tabular.py::test_momentum_is_unavailable_when_the_window_is_short_or_has_a_hole",
+        "tests/test_tabular.py::test_revenue_growth_is_unavailable_without_a_positive_earlier_revenue",
+        "tests/test_tabular.py::test_the_dispersion_never_reads_the_coming_quarter_or_anything_filed_later"
       ]
     },
     "FE-25": {
@@ -4415,7 +4483,12 @@
       ],
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
-        "tests/test_linguistic.py::test_a_later_call_planted_after_the_cutoff_changes_nothing"
+        "tests/test_linguistic.py::test_a_later_call_planted_after_the_cutoff_changes_nothing",
+        "tests/test_tabular.py::test_a_planted_price_or_factor_from_the_session_on_changes_nothing",
+        "tests/test_tabular.py::test_momentum_read_from_the_database_ignores_later_rows",
+        "tests/test_tabular.py::test_only_filings_before_the_day_are_read_and_the_first_filed_value_is_kept",
+        "tests/test_tabular.py::test_the_dispersion_never_reads_the_coming_quarter_or_anything_filed_later",
+        "tests/test_tabular.py::test_the_trend_uses_the_four_latest_surprises_known_before_the_day"
       ]
     },
     "FE-27": {
@@ -5065,7 +5138,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_tabular.py::test_the_dispersion_is_the_number_the_label_divides_by"
+      ]
     },
     "FR-25": {
       "checks": [
@@ -5743,7 +5818,8 @@
         "tests/test_audit_fixes.py::test_a_sixteen_week_fourth_quarter_is_a_quarter",
         "tests/test_audit_fixes.py::test_a_target_value_first_filed_long_after_the_announcement_gives_no_label",
         "tests/test_audit_fixes.py::test_the_ten_day_and_twenty_day_limits_are_where_they_were_approved",
-        "tests/test_label.py::test_when_the_announced_quarter_is_missing_the_previous_one_is_not_used_instead"
+        "tests/test_label.py::test_when_the_announced_quarter_is_missing_the_previous_one_is_not_used_instead",
+        "tests/test_tabular.py::test_the_dispersion_is_the_number_the_label_divides_by"
       ]
     },
     "LB-02": {
@@ -5824,7 +5900,9 @@
         "tests/test_audit_fixes.py::test_a_reported_value_beats_a_derived_one_filed_the_same_day_and_fundamentals_follow_dates",
         "tests/test_audit_fixes.py::test_a_target_value_first_filed_long_after_the_announcement_gives_no_label",
         "tests/test_audit_fixes.py::test_the_ten_day_and_twenty_day_limits_are_where_they_were_approved",
-        "tests/test_financials.py::test_a_later_filing_with_a_shifted_start_does_not_replace_the_first_cumulative_figure"
+        "tests/test_financials.py::test_a_later_filing_with_a_shifted_start_does_not_replace_the_first_cumulative_figure",
+        "tests/test_tabular.py::test_the_dispersion_never_reads_the_coming_quarter_or_anything_filed_later",
+        "tests/test_tabular.py::test_the_trend_uses_the_four_latest_surprises_known_before_the_day"
       ]
     },
     "LB-05": {
@@ -7092,7 +7170,9 @@
       "document": "data-requirements.md",
       "id_level_tests": [
         "tests/test_audit_fixes.py::test_a_call_before_the_filing_moves_the_cutoff_for_snapshots_and_prices",
-        "tests/test_audit_fixes.py::test_the_price_window_check_fails_when_a_read_lets_the_announcement_day_through"
+        "tests/test_audit_fixes.py::test_the_price_window_check_fails_when_a_read_lets_the_announcement_day_through",
+        "tests/test_tabular.py::test_a_planted_price_or_factor_from_the_session_on_changes_nothing",
+        "tests/test_tabular.py::test_momentum_read_from_the_database_ignores_later_rows"
       ]
     },
     "PX-03": {
@@ -12574,48 +12654,6 @@
         "FE-10-AC2"
       ]
     },
-    "tests/test_req_feature_engineering.py::test_fe_19_ac1_fixture_matches": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-19-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_20_ac1_fixture_company_without_gross_profit_is_unavailable": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-20-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_21_ac1_fixture_with_rising_sues_gives_a_positive": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-21-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_21_ac2_fixture_with_three_prior_values_is_unavailable": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-21-AC2"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_22_ac1_fixture_matches": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-22-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_22_ac2_a_planted_future_price_has_no_effect": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-22-AC2"
-      ]
-    },
     "tests/test_req_feature_engineering.py::test_fe_23_ac1_a_t0_vector_built_for_a_planted": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -14606,13 +14644,6 @@
         "EQ-08-AC1"
       ]
     },
-    "tests/test_req_project_wide.py::test_eq_09_ac1_coverage_report_in_continuous_integration": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "EQ-09-AC1"
-      ]
-    },
     "tests/test_req_project_wide.py::test_et_01_ac1_approval_reference_on_file": {
       "code": [],
       "kind": "not tested (NEEDS PERSON)",
@@ -15270,6 +15301,162 @@
       "kind": "real check",
       "requirements": [
         "DB-10"
+      ]
+    },
+    "tests/test_tabular.py::test_a_company_with_nothing_has_every_feature_unavailable_and_none_is_zero": {
+      "code": [
+        "src/earnings/tabular.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DB-09",
+        "FE-24"
+      ]
+    },
+    "tests/test_tabular.py::test_a_company_without_gross_profit_has_no_gross_margin_not_a_zero": {
+      "code": [
+        "src/earnings/tabular.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-20-AC1",
+        "FE-24"
+      ]
+    },
+    "tests/test_tabular.py::test_a_planted_price_or_factor_from_the_session_on_changes_nothing": {
+      "code": [
+        "src/earnings/tabular.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-22-AC2",
+        "FE-26",
+        "PX-02"
+      ]
+    },
+    "tests/test_tabular.py::test_ci_reports_coverage_and_holds_each_feature_module_to_the_floor": {
+      "code": [
+        ".github/workflows/ci.yml",
+        "src/earnings/schema.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "EQ-09-AC1"
+      ]
+    },
+    "tests/test_tabular.py::test_momentum_is_the_total_return_over_63_sessions": {
+      "code": [
+        "src/earnings/prices.py",
+        "src/earnings/tabular.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-22-AC1"
+      ]
+    },
+    "tests/test_tabular.py::test_momentum_is_unavailable_when_the_window_is_short_or_has_a_hole": {
+      "code": [
+        "src/earnings/tabular.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-22",
+        "FE-24"
+      ]
+    },
+    "tests/test_tabular.py::test_momentum_read_from_the_database_ignores_later_rows": {
+      "code": [
+        "src/earnings/migrations/versions",
+        "src/earnings/tabular.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DB-09",
+        "FE-22",
+        "FE-26",
+        "PX-02"
+      ]
+    },
+    "tests/test_tabular.py::test_only_filings_before_the_day_are_read_and_the_first_filed_value_is_kept": {
+      "code": [
+        "src/earnings/tabular.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FD-02",
+        "FD-03",
+        "FE-19",
+        "FE-26"
+      ]
+    },
+    "tests/test_tabular.py::test_revenue_growth_is_against_the_same_quarter_a_year_earlier": {
+      "code": [
+        "src/earnings/tabular.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-19-AC1"
+      ]
+    },
+    "tests/test_tabular.py::test_revenue_growth_is_unavailable_without_a_positive_earlier_revenue": {
+      "code": [
+        "src/earnings/tabular.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-19",
+        "FE-24"
+      ]
+    },
+    "tests/test_tabular.py::test_rising_surprises_give_a_positive_slope": {
+      "code": [
+        "src/earnings/tabular.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-21-AC1"
+      ]
+    },
+    "tests/test_tabular.py::test_the_dispersion_is_the_number_the_label_divides_by": {
+      "code": [
+        "src/earnings/label.py",
+        "src/earnings/tabular.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FR-24",
+        "LB-01"
+      ]
+    },
+    "tests/test_tabular.py::test_the_dispersion_never_reads_the_coming_quarter_or_anything_filed_later": {
+      "code": [
+        "src/earnings/tabular.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-24",
+        "FE-26",
+        "LB-04"
+      ]
+    },
+    "tests/test_tabular.py::test_the_trend_uses_the_four_latest_surprises_known_before_the_day": {
+      "code": [
+        "src/earnings/tabular.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-21",
+        "FE-26",
+        "LB-04"
+      ]
+    },
+    "tests/test_tabular.py::test_three_earlier_surprises_are_limited_history": {
+      "code": [
+        "src/earnings/tabular.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-21-AC2"
       ]
     },
     "tests/test_transcripts.py::test_a_call_before_the_release_is_noted_and_one_far_after_it_is_a_violation": {

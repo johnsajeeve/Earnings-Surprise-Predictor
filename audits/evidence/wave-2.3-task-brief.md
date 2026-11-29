@@ -1,6 +1,6 @@
 # Wave 2.3 task brief: tabular features (29 November 2026)
 
-For John, before any build work (drift control 2). **Nothing in this wave is built.** Written while the fresh independent audit was still running; if the audit changes the data these features read, this brief is updated first.
+For John, before any build work (drift control 2). **Approved by John on 29 November (C-71) and built the same day; see `wave-2.3.md`.** What follows is the brief as it stood before the build. Written while the fresh independent audit was still running; if the audit changes the data these features read, this brief is updated first.
 
 ## Entry
 

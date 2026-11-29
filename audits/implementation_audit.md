@@ -111,14 +111,14 @@ Each row is something where code, a test, a document or the plan does not agree 
 | DR-39 | 26 Nov 2026 | Product MR-01 to MR-06 | The Federal Reserve's SR 26-2 (April 2026) supersedes SR 11-7, which these requirements cite. The requirement text is unchanged | OPEN, a wording change needs John |
 | DR-40 | 27 Nov 2026 | Data SR-10, SR-08, VL-10 | The daily consensus capture is paused (C-61): SR-10 is not met from 27 November 2026, the gap cannot be backfilled, and the four-week snapshot trial (VL-10) cannot complete as written | OPEN until a source whose terms allow capture is found, or John accepts the gap or the risk |
 | DR-41 | 28 Nov 2026 | Ingestion IG-03, `src/earnings/runlog.py` | A run that is killed (a restart or power loss) stays `running` in `ingestion_run` for ever. Seen after the restart of 28 November: two `score-sentences` runs | OPEN. No fix chosen |
-| DR-42 | 29 Nov 2026 | Data TX-06, Product FR-15, FE-15, FE-17, decision C-48 | Company managers are stored as analysts: anyone first speaking after the Q&A boundary is labelled analyst. Third audit F1, confirmed, size approximate | OPEN, D-54 (d) |
-| DR-43 | 29 Nov 2026 | Ingestion IG-18, FE-15 to FE-17 | In some calls the first questions are stored as prepared remarks, and the calls are not flagged. F2, confirmed (at least 30 calls) | OPEN, D-54 (d) |
-| DR-44 | 29 Nov 2026 | FE-02, Product FR-17 | Disclaimer sentences count in text features: the approved passage rule misses many. F3, confirmed | OPEN, D-54 (c) |
-| DR-45 | 29 Nov 2026 | FE-14 | Later years written with an apostrophe, and later quarters with a two-digit year, are not flagged. F4, confirmed (898 and 35 sentences on calls to 2021) | OPEN, D-54 (b) |
-| DR-46 | 29 Nov 2026 | Data GATE-3, SSOT Section 4 | 124 labelled, included events of 2015 to 2024 fall on days when the company was not an index member. F5, confirmed | OPEN, D-54 (a) |
-| DR-47 | 29 Nov 2026 | Ingestion IG-19, Data LB-06, VL-06 | No refusal to label validation and test years before a threshold freeze; those labels are stored. F6, confirmed | OPEN, D-54 (f) |
-| DR-48 | 29 Nov 2026 | Product FR-02, Ingestion IG-14, Data GATE-2 | The linked 8-K may not be the first release: 8 events have an earlier Item 2.02 filing inside the window, one linked after the call began. A possible lookahead, not established | OPEN, D-54 (g) |
-| DR-49 | 29 Nov 2026 | Product FR-18, FE-18 | The surprise window is the last five calls whatever their dates: 83 span more than 460 days. F11, confirmed | OPEN, D-54 (e) |
+| DR-42 | 29 Nov 2026 | Data TX-06, Product FR-15, FE-15, FE-17, decision C-48 | Company managers are stored as analysts: anyone first speaking after the Q&A boundary is labelled analyst. Third audit F1, confirmed, size approximate | OPEN. Fix approved (C-71 d), deferred by John: before any model or reported result |
+| DR-43 | 29 Nov 2026 | Ingestion IG-18, FE-15 to FE-17 | In some calls the first questions are stored as prepared remarks, and the calls are not flagged. F2, confirmed (at least 30 calls) | OPEN. Fix approved (C-71 d), deferred by John: before any model or reported result |
+| DR-44 | 29 Nov 2026 | FE-02, Product FR-17 | Disclaimer sentences count in text features: the approved passage rule misses many. F3, confirmed | OPEN. Fix approved (C-71 c), deferred by John: before any model or reported result |
+| DR-45 | 29 Nov 2026 | FE-14 | Later years written with an apostrophe, and later quarters with a two-digit year, are not flagged. F4, confirmed (898 and 35 sentences on calls to 2021) | OPEN. Fix approved (C-71 b), deferred by John: before any model or reported result |
+| DR-46 | 29 Nov 2026 | Data GATE-3, SSOT Section 4 | 124 labelled, included events of 2015 to 2024 fall on days when the company was not an index member. F5, confirmed | OPEN. Fix approved (C-71 a), deferred by John: before any model or reported result |
+| DR-47 | 29 Nov 2026 | Ingestion IG-19, Data LB-06, VL-06 | No refusal to label validation and test years before a threshold freeze; those labels are stored. F6, confirmed | OPEN. Fix approved (C-71 f), deferred by John: before any model or reported result |
+| DR-48 | 29 Nov 2026 | Product FR-02, Ingestion IG-14, Data GATE-2 | The linked 8-K may not be the first release: 8 events have an earlier Item 2.02 filing inside the window, one linked after the call began. A possible lookahead, not established | OPEN. Fix approved (C-71 g), deferred by John: before any model or reported result |
+| DR-49 | 29 Nov 2026 | Product FR-18, FE-18 | The surprise window is the last five calls whatever their dates: 83 span more than 460 days. F11, confirmed | OPEN. Fix approved (C-71 e), deferred by John: before any model or reported result |
 | DR-50 | 29 Nov 2026 | Data DV-06, GS-02 | The audit found 6 of 93 real companies with two periods in one calendar quarter, and a stored data card older than the data. Not re-checked | OPEN |
 | DR-05 | 23 Nov 2026 | decision-log D-38, Database DB-03 | D-38 lists pool and time-out values as "not approved" but gives none | CLOSED 23 Nov 2026 by decision C-44 (values proposed and approved) |
 | DR-11 | 23 Nov 2026 | `docker-compose.yml`, Database DB-02 | All role passwords were in every service's environment, with the superuser password | PARTLY FIXED 24 Nov 2026: the worker no longer gets the superuser password. The api service keeps it because the CI tests run inside it (a CI change John has not approved). Cloud must give each service only its own secret (DP-06) |
@@ -162,7 +162,7 @@ One row per wave in the plan. The checker fails if a wave is missing, if a statu
 | W1.8 | Prices | PARTIAL | audits/evidence/wave-1.8.md |
 | W2.1 | Sentences and FinBERT | PARTIAL | audits/evidence/wave-2.1.md |
 | W2.2 | Linguistic features | PARTIAL | audits/evidence/wave-2.2.md |
-| W2.3 | Tabular features | NOT STARTED | - |
+| W2.3 | Tabular features | PARTIAL | audits/evidence/wave-2.3.md |
 | W2.4 | Matrix, registry and versioning | NOT STARTED | - |
 | W2.5 | EDA and feature report | NOT STARTED | - |
 | W3.1 | Split and baseline | NOT STARTED | - |

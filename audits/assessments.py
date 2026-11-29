@@ -117,10 +117,10 @@ ASSESSED = {
         "Alembic is not installed (moved to requirements-pending.txt) and no migration or schema exists, so the migration check cannot be run.",
     ),
     "EQ-09": (
-        "FAIL",
-        "src/earnings/finbert.py; src/earnings/sentences.py",
-        "tests/test_sentence_scores.py; tests/test_finbert_wrapper.py",
-        "Independent result: FAIL. Basis: F12. audits/evidence/independent-audit-third-2026-11-29.md (independent agent, commit 4bec424).",
+        "PARTIAL",
+        ".github/workflows/ci.yml",
+        "tests/test_tabular.py",
+        "audits/evidence/wave-2.3.md, 29 November 2026, by Claude, not independently audited. The third audit rated this FAIL because CI produced no coverage report. CI now reports coverage and holds each feature module to 80%, which answers that reason. Split logic and sector scoring, which the requirement also names, are not built.",
     ),
     "DP-03": (
         "PASS",
@@ -631,5 +631,29 @@ ASSESSED = {
         "see the audit report",
         "see the audit report",
         "Independent result: UNVERIFIED. Basis: person. audits/evidence/independent-audit-third-2026-11-29.md (independent agent, commit 4bec424).",
+    ),
+    "FE-19": (
+        "PASS",
+        "src/earnings/tabular.py",
+        "tests/test_tabular.py",
+        "audits/evidence/wave-2.3.md, 29 November 2026, by Claude, not independently audited. The fixture matches; unavailable without a positive earlier revenue; agrees with a separate calculation on real events. Values are not stored yet (Wave 2.4).",
+    ),
+    "FE-20": (
+        "PARTIAL",
+        "src/earnings/tabular.py",
+        "tests/test_tabular.py",
+        "audits/evidence/wave-2.3.md, 29 November 2026, by Claude, not independently audited. Margins are right and unavailable without the figure. The unavailable share is not yet reported by year, which the requirement also asks.",
+    ),
+    "FE-21": (
+        "PASS",
+        "src/earnings/tabular.py",
+        "tests/test_tabular.py",
+        "audits/evidence/wave-2.3.md, 29 November 2026, by Claude, not independently audited. Rising surprises give a positive slope; three give Limited history. The label on the prediction (FR-07) is not built.",
+    ),
+    "FE-22": (
+        "PASS",
+        "src/earnings/tabular.py",
+        "tests/test_tabular.py",
+        "audits/evidence/wave-2.3.md, 29 November 2026, by Claude, not independently audited. Hand-calculated fixtures match, a planted later price has no effect, and a sample agrees with a separate calculation on stored prices.",
     ),
 }

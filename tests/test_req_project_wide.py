@@ -495,12 +495,6 @@ def test_eq_07_load_companies_twice_leaves_the_same_rows(test_db):
     assert snapshot() == first == [("0000320193", "SYNTHETIC one"), ("0000789019", "SYNTHETIC two")]
 
 
-@pytest.mark.req("EQ-09-AC1")
-def test_eq_09_ac1_coverage_report_in_continuous_integration():
-    """EQ-09-AC1: Coverage report in continuous integration."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("ET-01-AC1")
 def test_et_01_ac1_approval_reference_on_file():
     """ET-01-AC1: Approval reference on file."""

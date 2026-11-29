@@ -25,42 +25,6 @@ def test_fe_10_ac2_list_version_is_in_the_feature_set():
     not_tested("NOT IMPLEMENTED", "decided (D-34 is closed); built with the features, Wave 2")
 
 
-@pytest.mark.req("FE-19-AC1")
-def test_fe_19_ac1_fixture_matches():
-    """FE-19-AC1: Fixture matches."""
-    not_tested("NOT IMPLEMENTED", "decided (D-36 is closed); built with the features, Wave 2")
-
-
-@pytest.mark.req("FE-20-AC1")
-def test_fe_20_ac1_fixture_company_without_gross_profit_is_unavailable():
-    """FE-20-AC1: Fixture company without gross profit is unavailable."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FE-21-AC1")
-def test_fe_21_ac1_fixture_with_rising_sues_gives_a_positive():
-    """FE-21-AC1: Fixture with rising SUEs gives a positive slope."""
-    not_tested("NOT IMPLEMENTED", "decided (D-36 is closed); built with the features, Wave 2")
-
-
-@pytest.mark.req("FE-21-AC2")
-def test_fe_21_ac2_fixture_with_three_prior_values_is_unavailable():
-    """FE-21-AC2: Fixture with three prior values is unavailable."""
-    not_tested("NOT IMPLEMENTED", "decided (D-36 is closed); built with the features, Wave 2")
-
-
-@pytest.mark.req("FE-22-AC1")
-def test_fe_22_ac1_fixture_matches():
-    """FE-22-AC1: Fixture matches."""
-    not_tested("NOT IMPLEMENTED", "decided (D-36 is closed); built with the features, Wave 2")
-
-
-@pytest.mark.req("FE-22-AC2")
-def test_fe_22_ac2_a_planted_future_price_has_no_effect():
-    """FE-22-AC2: A planted future price has no effect (Data PX-02)."""
-    not_tested("NOT IMPLEMENTED", "decided (D-36 is closed); built with the features, Wave 2")
-
-
 @pytest.mark.req("FE-23-AC1")
 def test_fe_23_ac1_a_t0_vector_built_for_a_planted():
     """FE-23-AC1: A T0 vector built for a planted event has no column derived from its own

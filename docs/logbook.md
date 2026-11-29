@@ -71,7 +71,8 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 67a8ec9 | 28 Nov 2026 | Log book: commit register filled and status summary |
 | b644d27 | 28 Nov 2026 | Wave 2.2, the six approvals and the pasted audit |
 | 4bec424 | 29 Nov 2026 | Rule version beside each count; stale counts cleared on rescoring |
-| Next commit | 29 Nov 2026 | Third independent audit, its confirmed findings, and the Wave 2.3 brief |
+| 63de099 | 29 Nov 2026 | Third independent audit, its confirmed findings, and the Wave 2.3 brief |
+| Next commit | 29 Nov 2026 | Wave 2.3 tabular features; coverage in CI; approvals C-71 |
 
 ## Entries
 
@@ -542,22 +543,29 @@ This is a record of what was done and when, with the commit messages. It is not 
 - Lower results entered in traceability: 103 of 502 requirements assessed. New: DR-42 to DR-50, D-54.
 - The computer restarted once; scoring was resumed from the saved calls. Wave 2.3: brief only.
 
+### 29 Nov 2026: approvals (C-71), main problems deferred, Wave 2.3 built
+
+- John said yes to the five Wave 2.3 rules and the eight audit proposals. The main problems are to be addressed later, with a reminder. So proposals (a) to (g) are approved and not applied; (h) is applied. No analysis reads labels of 2022 to 2024.
+- Wave 2.3 built: six tabular features (`audits/evidence/wave-2.3.md`). It does not depend on the deferred problems. On 1,859 events to 2021 the dispersion equals the label's own divisor on every one; a separate calculation on a sample agrees. Gross margin exists for only 674. Planted faults showed five gaps in the tests, now closed. PARTIAL, not independently audited.
+- Coverage report and an 80% floor per feature module added to CI.
+- Work by Claude. Decisions by John.
+
 ## Where the project stands (29 November 2026)
 
-**Waves** (39 in the plan): 11 partly done, 2 in progress, 26 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
+**Waves** (39 in the plan): 12 partly done, 2 in progress, 25 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
 
 | Phase | What exists | What keeps it from passing |
 |---|---|---|
 | 0, foundations | Docker stack, database, CI with seven jobs, source register | Spot-check by John; the daily consensus capture is paused (C-61), so SR-10 is not met |
 | 1, data | SEC earnings and filings, transcripts, events and labels, validation, prices | Transcript coverage 88.2% against 90%; the press-release comparison agreed for 89 of 200; hand labels, reviewer and sign-off not done; survivorship gap investigated, cause not established; the cleaned-up data has not had a fresh independent audit |
-| 2, features | Waves 2.1 and 2.2 built: sentences, FinBERT scores, linguistic features; scoring of all calls running. Wave 2.3: brief only | Third audit FAIL: speaker roles, Q&A start, disclaimer text and forward-guidance years are wrong in part (D-54); safe-harbour examples not reviewed |
+| 2, features | Waves 2.1 and 2.2 built: sentences, FinBERT scores, linguistic features; scoring of all calls running. Wave 2.3: tabular features built | Third audit FAIL: speaker roles, Q&A start, disclaimer text and forward-guidance years are wrong in part (D-54); safe-harbour examples not reviewed |
 | 3 to 8 | Nothing yet (models, API, explanation agent, dashboard, hardening, evidence and report) | Not started |
 
 **Data now:** 100 companies in the universe, 93 with transcripts. 3,394 earnings events, 3,228 labelled, 3,167 usable, 1,859 of them from 2015 to 2021.
 
-**Tests** (whole repository, 29 November): 333 passed, 454 skipped, 5 expected failures, 0 failed. A skip is a check not yet tested, never a pass.
+**Tests** (whole repository, 29 November): 348 passed, 447 skipped, 5 expected failures, 0 failed. A skip is a check not yet tested, never a pass.
 
-**Requirement assessments:** 103 of 502 assessed in `audits/requirements_traceability.md` (37 PASS, 40 PARTIAL, 11 FAIL, the rest of those assessed UNVERIFIED or BLOCKED); the others read UNVERIFIED because nobody has assessed them.
+**Requirement assessments:** 107 of 502 assessed in `audits/requirements_traceability.md`; the others read UNVERIFIED because nobody has assessed them.
 
 **Audits:** three independent audits, all FAIL (26 November twice, 29 November). No model may be trained on this data or these features yet.
 
@@ -569,7 +577,7 @@ As of 29 November 2026.
 
 **Reminder (asked by you):** email Finnhub, using `docs/finnhub-enquiry-draft.md`.
 
-**Now:** the five rules of the Wave 2.3 brief, and D-54 (a) to (h) from the third audit.
+**Reminder (asked by you, 29 November): the main audit problems are still to be fixed.** The fixes are approved (C-71, a to g) and waiting for your word to start. They must be done before any model is trained (Wave 3.1) or any result is reported.
 
 Verdicts on `audits/evidence/wave-2.1/safe_harbour_examples.md` when you can.
 
