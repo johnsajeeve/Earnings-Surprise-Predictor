@@ -19,6 +19,7 @@ from sqlalchemy import Engine, text
 
 from earnings import calendar as cal
 from earnings import financials as fin
+from earnings import roles
 from earnings.clients import huggingface as hf
 from earnings.clients.edgar import SOURCE as EDGAR_SOURCE
 from earnings.clients.edgar import RawResponse
@@ -131,49 +132,48 @@ def is_participant_list(speaker: str) -> bool:
     return speaker.strip().lower() in PARTICIPANT_LISTS
 
 
-def find_boundary(turns: list[dict[str, str]]) -> int | None:
+# "the line of Ann Lee", "our first question comes from ...": the operator hands over to a caller
+HANDOVER = re.compile(
+    r"\bline of\b|\bquestion[^.]{0,60}\b(?:comes?|is|will be) from\b|"
+    r"\b(?:next|first)[^.]{0,40}\bcomes? from\b",
+    re.IGNORECASE,
+)
+
+
+def operator_question_boundary(turns: list[dict[str, str]]) -> int | None:
     """The first Operator turn that comes after at least two other speaking turns and mentions a
-    question or "[Operator Instructions]". Participant lists are not speaking turns (C-62). None
-    means "Segmentation failed" (Product ER-07)."""
+    question or "[Operator Instructions]". Participant lists are not speaking turns (C-62). This
+    was the Q&A rule until decision C-73, and the check of whose call it is still uses it."""
+    return _boundary(turns, hand_over=False)
+
+
+def find_boundary(turns: list[dict[str, str]]) -> int | None:
+    """Where the questions start (decision C-73): as `operator_question_boundary`, or earlier at an
+    Operator turn that hands over to a caller, which needs only one other speaking turn before it
+    (some calls are all questions). None means "Segmentation failed" (Product ER-07)."""
+    return _boundary(turns, hand_over=True)
+
+
+def _boundary(turns: list[dict[str, str]], hand_over: bool) -> int | None:
     others = 0
     for i, turn in enumerate(turns):
         if is_participant_list(turn["speaker"]):
             continue
         if is_operator(turn["speaker"]):
             body = turn["text"]
-            if others >= 2 and (
-                _QUESTION.search(body) or "[operator instructions]" in body.lower()
-            ):
+            asks = _QUESTION.search(body) or "[operator instructions]" in body.lower()
+            if (others >= 2 and asks) or (hand_over and others >= 1 and HANDOVER.search(body)):
                 return i
         else:
             others += 1
     return None
 
 
-def label_turns(turns: list[dict[str, str]], boundary: int | None) -> list[dict[str, Any]]:
-    """Add section and role to each turn. Roles are not in the data (labels hold names only), so
-    a speaker who first appears at or after the boundary is an analyst and one who spoke before it
-    is management; the Operator is the operator. Without a boundary roles other than the operator
-    are unknown (TX-06)."""
-    before = {t["speaker"] for t in turns[: boundary or 0] if not is_operator(t["speaker"])}
-    out = []
-    for i, turn in enumerate(turns):
-        section = "qa" if boundary is not None and i >= boundary else "prepared"
-        if is_operator(turn["speaker"]):
-            role = "operator"
-        elif boundary is None:
-            role = "unknown"
-        elif section == "prepared" or turn["speaker"] in before:
-            role = "management"
-        else:
-            role = "analyst"
-        low = turn["speaker"].lower()
-        if "analyst" in low:
-            role = "analyst"
-        elif "executive" in low:
-            role = "management"
-        out.append({**turn, "section": section, "role": role})
-    return out
+def label_turns(
+    turns: list[dict[str, str]], boundary: int | None, earlier: frozenset[str] = frozenset()
+) -> list[dict[str, Any]]:
+    """Section and role of each turn: see `earnings.roles` (TX-06, decision C-73)."""
+    return roles.label_turns(turns, boundary, earlier)
 
 
 def section_text(turns: list[dict[str, Any]], kind: str) -> str:
@@ -394,6 +394,84 @@ def _own_calls(engine: Engine, prepared: "list[Prepared]") -> set[str]:
     return out
 
 
+def _label_in_date_order(prepared: "list[Prepared]") -> None:
+    """Label again, company by company in date order, passing on who gave prepared speeches on
+    strictly earlier calls."""
+    seen: dict[str, set[str]] = defaultdict(set)
+    held: list[tuple[str, date, set[str]]] = []
+    for p in sorted(prepared, key=lambda p: (p.company_id, p.row.call_date, p.row.ref)):
+        while held and (held[0][0] != p.company_id or held[0][1] < p.row.call_date):
+            company, _, names = held.pop(0)
+            seen[company] |= names
+        plain_turns = [{"speaker": t["speaker"], "text": t["text"]} for t in p.turns]
+        p.turns = label_turns(plain_turns, p.boundary, frozenset(seen[p.company_id]))
+        p.sections = {k: section_text(p.turns, k) for k in ("prepared", "qa")
+                      if section_text(p.turns, k)}  # fmt: skip
+        held.append(
+            (p.company_id, p.row.call_date, roles.prepared_speakers(plain_turns, p.boundary))
+        )
+
+
+def rerole(engine: Engine) -> dict[str, int]:
+    """Apply the current rules for the start of the questions and the roles to the stored calls
+    (decision C-73). The turns' words are untouched. Running it again changes nothing."""
+    with engine.connect() as conn:
+        rows = conn.execute(
+            text("SELECT transcript_id, company_id, call_date, status, turns, boundary_turn "
+                 "FROM transcript ORDER BY company_id, call_date, transcript_id")
+        ).all()  # fmt: skip
+    counts = {"calls": len(rows), "changed": 0, "start_moved": 0, "turns_with_new_role": 0}
+    seen: dict[str, set[str]] = defaultdict(set)
+    held: list[tuple[str, date, set[str]]] = []
+    for r in rows:
+        while held and (held[0][0] != r.company_id or held[0][1] < r.call_date):
+            company, _, names = held.pop(0)
+            seen[company] |= names
+        words = [{"speaker": t["speaker"], "text": t["text"]} for t in r.turns]
+        boundary = find_boundary(words)
+        turns = label_turns(words, boundary, frozenset(seen[r.company_id]))
+        if r.status == "kept":
+            held.append((r.company_id, r.call_date, roles.prepared_speakers(words, boundary)))
+        if turns == r.turns and boundary == r.boundary_turn:
+            continue
+        counts["changed"] += 1
+        counts["start_moved"] += boundary != r.boundary_turn
+        counts["turns_with_new_role"] += sum(
+            a["role"] != b["role"] for a, b in zip(turns, r.turns, strict=True)
+        )
+        _write_roles(engine, r.transcript_id, turns, boundary)
+    return counts
+
+
+def _write_roles(
+    engine: Engine, transcript_id: int, turns: list[dict[str, Any]], boundary: int | None
+) -> None:
+    sections = {k: section_text(turns, k) for k in ("prepared", "qa") if section_text(turns, k)}
+    with engine.begin() as conn:
+        stored = set(
+            conn.execute(
+                text("SELECT kind FROM transcript_section WHERE transcript_id = :t"),
+                {"t": transcript_id},
+            ).scalars()
+        )
+        if stored - set(sections):  # a section would have to be deleted, which no rule asks for
+            raise RuntimeError(f"transcript {transcript_id} would lose the section {stored}")
+        conn.execute(
+            text("UPDATE transcript SET turns = CAST(:j AS jsonb), boundary_turn = :b, "
+                 "segmentation_status = :s WHERE transcript_id = :t"),
+            {"j": json.dumps(turns), "b": boundary,
+             "s": "ok" if boundary is not None else "failed", "t": transcript_id},
+        )  # fmt: skip
+        for kind, body in sections.items():
+            statement = (
+                "UPDATE transcript_section SET text = :x WHERE transcript_id = :t AND kind = :k"
+                if kind in stored
+                else "INSERT INTO transcript_section (transcript_id, kind, text) "
+                     "VALUES (:t, :k, :x)"
+            )  # fmt: skip
+            conn.execute(text(statement), {"t": transcript_id, "k": kind, "x": body})
+
+
 def load_transcripts(
     engine: Engine, parquet: Path, company_ids: list[str], out_dir: Path | None = None
 ) -> dict[str, Any]:
@@ -474,6 +552,7 @@ def load_transcripts(
                     {"company_id": p.company_id, "ref": p.row.ref, "reason": NOT_OWN_CALL}
                 )
         prepared = [(p, n) for p, n in prepared if p.row.ref in verified]
+        _label_in_date_order([p for p, _ in prepared])
         run.rows_read = report["rows_in_file"]
         # TX-05: for one release, the earliest call is kept; the others are duplicates
         groups: dict[tuple[str, str], list[Prepared]] = defaultdict(list)
@@ -621,7 +700,7 @@ def main(argv: list[str]) -> int:
     if len(argv) < 2:
         print(
             "python -m earnings.transcripts download | load LIST_FILE OUT_DIR | sheet OUT_DIR [N]"
-            " | relink"
+            " | relink | rerole"
         )
         return 2
     engine = get_engine("worker")
@@ -634,6 +713,8 @@ def main(argv: list[str]) -> int:
         companies, _ = u.read_list(Path(argv[2]))
         ids = [c["company_id"] for c in companies]
         print(json.dumps(load_transcripts(engine, parquet, ids, Path(argv[3])), indent=1))
+    elif argv[1] == "rerole":
+        print(json.dumps(rerole(engine)))
     elif argv[1] == "relink":
         print(json.dumps(relink(engine)))
     elif argv[1] == "sheet" and len(argv) > 2:

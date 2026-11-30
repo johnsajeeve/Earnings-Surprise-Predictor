@@ -118,3 +118,25 @@ def test_the_class_shares_table_and_the_report_with_its_baseline_exist():
         columns = report["points"][point]["columns"]
         assert list(columns) == ft.columns(point) or set(columns) == set(ft.columns(point))
         assert all(c["training_window"]["events"] > 1000 for c in columns.values())
+
+
+@pytest.mark.req("LB-06-AC1", "VL-06-AC1")
+@pytest.mark.code("audits/evidence/wave-2.5/freeze_record.json", "src/earnings/thresholds.py")
+def test_the_frozen_record_of_the_real_data_exists_and_no_year_has_a_class_under_10_percent():
+    """Reads the committed copy of the record and of the shares measured on the real data."""
+    import json
+
+    def read(name):
+        return json.loads(repo_path(f"audits/evidence/wave-2.5/{name}").read_text("utf-8"))
+
+    record = read("freeze_record.json")
+    assert (record["low"], record["high"]) == (-0.25, 0.25) and "C-73" in record["record"]
+    assert (record["window_from"], record["window_to"]) == ("2015-01-01", "2021-12-31")
+    options = read("threshold_options.json")
+    chosen = options["options"]["plus or minus 0.25"]
+    assert record["events"] == options["events"]
+    assert sorted(chosen["per_year"]) == [str(y) for y in range(2015, 2022)]
+    assert chosen["below_10_percent"] == []
+    for year in chosen["per_year"].values():
+        assert min(year[c] for c in ("miss", "in-line", "beat")) >= 0.10
+

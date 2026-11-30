@@ -62,7 +62,7 @@ def exceptions() -> list[str]:
 def executives(turns: list[dict[str, str]]) -> set[str]:
     """First and last name of each person who speaks before the questions start."""
     spoken = [t for t in turns if not tr.is_participant_list(t["speaker"])]
-    boundary = tr.find_boundary(spoken)
+    boundary = tr.operator_question_boundary(spoken)
     out = set()
     for turn in spoken[:boundary] if boundary is not None else []:
         if tr.is_operator(turn["speaker"]):

@@ -361,22 +361,6 @@ def test_fr_01_ac3_given_a_ticker_with_no_earlier_transcript():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("FR-03-AC1")
-def test_fr_03_ac1_given_the_training_pipeline_runs_when_any():
-    """FR-03-AC1: Given the training pipeline runs, when any training row has a date after
-    31 December 2021, then the pipeline fails with an error naming the row.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-03-AC2")
-def test_fr_03_ac2_given_the_test_suite_runs_then_a():
-    """FR-03-AC2: Given the test suite runs, then a test confirms the split boundaries
-    against the feature matrix.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FR-04-AC1")
 def test_fr_04_ac1_given_a_prediction_when_the_explanation_is():
     """FR-04-AC1: Given a prediction, when the explanation is requested, then three features
@@ -730,12 +714,6 @@ def test_ml_02_ac1_access_log_shows_test_rows_read_only():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("ML-03-AC1")
-def test_ml_03_ac1_altered_artefact_fails_to_load_with_a():
-    """ML-03-AC1: Altered artefact fails to load with a checksum error."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("ML-04-AC1")
 def test_ml_04_ac1_explainer_and_model_share_the_artefact_identifier():
     """ML-04-AC1: Explainer and model share the artefact identifier."""
@@ -895,6 +873,8 @@ EXPECTED_SCHEMA = {
         "release_accepted_at", "raw_text", "raw_hash", "cleaned_text", "cleaning_rules_version",
         "turns", "segmentation_status", "boundary_turn", "status", "call_type",
     ],
+    "threshold_freeze": ["freeze_id", "low", "high", "clip_low", "clip_high", "window_from",
+                         "window_to", "events", "code_version", "record", "frozen_at"],
     "transcript_section": ["section_id", "transcript_id", "kind", "text"],
     "transcript_sentence": ["sentence_id", "transcript_id", "section_id", "position", "text",
                             "speaker", "role", "analytic", "truncated", "finbert_positive",
@@ -968,6 +948,7 @@ def test_pl_05_ac1_migration_history_matches_the_deployed_schema_on():
             "quarantine",
             "price_daily",
             "adjustment_factor",
+            "threshold_freeze",
         }
         assert columns == ["company_id", "name"]
         # Every column of every table, in order, and the same schema as the deployed database.

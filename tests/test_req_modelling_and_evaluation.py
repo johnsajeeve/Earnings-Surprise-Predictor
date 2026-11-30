@@ -13,16 +13,6 @@ from requirement_support import not_tested
 
 # Placeholders written by scripts/requirement_tests.py scaffold. Replace the call to
 # not_tested() with a real check when the code this test exercises is built.
-@pytest.mark.req("MD-01-AC1")
-def test_md_01_ac1_fixture_prediction_has_three_probabilities_summing_to():
-    """MD-01-AC1: Fixture prediction has three probabilities summing to 1.00."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MD-01-AC2")
-def test_md_01_ac2_the_class_order_in_the_record_matches():
-    """MD-01-AC2: The class order in the record matches the output columns."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
 @pytest.mark.req("MD-02-AC1")
@@ -30,30 +20,6 @@ def test_md_02_ac1_report_lists_the_three_models_with_the():
     """MD-02-AC1: Report lists the three models with the feature-set version and prediction
     point of each.
     """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MD-03-AC1")
-def test_md_03_ac1_split_test_confirms_boundaries_by_announcement_date():
-    """MD-03-AC1: Split test confirms boundaries by announcement date."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MD-03-AC2")
-def test_md_03_ac2_date_tests_pass_for_all_features():
-    """MD-03-AC2: Date tests pass for all features."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MD-04-AC1")
-def test_md_04_ac1_weights_are_stored_with_the_run():
-    """MD-04-AC1: Weights are stored with the run."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MD-04-AC2")
-def test_md_04_ac2_changing_2022_data_leaves_the_weights_unchanged():
-    """MD-04-AC2: Changing 2022 data leaves the weights unchanged."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -75,12 +41,6 @@ def test_md_05_ac3_test_rows_are_not_read():
     not_tested("BLOCKED", "waits for open decision D-42")
 
 
-@pytest.mark.req("MD-06-AC1")
-def test_md_06_ac1_a_fixture_with_a_missing_value_trains():
-    """MD-06-AC1: A fixture with a missing value trains and predicts."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("MD-07-AC1")
 def test_md_07_ac1_two_runs_give_identical_predictions_and_matching():
     """MD-07-AC1: Two runs give identical predictions and matching metrics (Product ML-01)."""
@@ -96,18 +56,6 @@ def test_md_08_ac1_registration_fails_without_the_report():
 @pytest.mark.req("MD-08-AC2")
 def test_md_08_ac2_access_log_shows_one_test_read():
     """MD-08-AC2: Access log shows one test read."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MD-09-AC1")
-def test_md_09_ac1_altered_artefact_fails_to_load():
-    """MD-09-AC1: Altered artefact fails to load."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MD-09-AC2")
-def test_md_09_ac2_repository_contains_no_artefact():
-    """MD-09-AC2: Repository contains no artefact."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 

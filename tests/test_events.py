@@ -36,8 +36,21 @@ def _values():
     return c  # newest first
 
 
-def _eps(engine, company, count=13, planted=None):
+def synthetic_freeze(engine):
+    """A SYNTHETIC freeze record, so that the label stage may run for years after 2021 (IG-19).
+    The refusal without one is tested in test_thresholds.py."""
+    with engine.begin() as conn:
+        conn.execute(
+            text("INSERT INTO threshold_freeze (low, high, clip_low, clip_high, window_from, "
+                 "window_to, events, code_version, record) VALUES (-1, 1, -3, 3, '2015-01-01', "
+                 "'2021-12-31', 1, 'synthetic', 'SYNTHETIC test record')")
+        )  # fmt: skip
+
+
+def _eps(engine, company, count=13, planted=None, frozen=True):
     """13 quarters ending ENDS[0..12]; each filed 30 days after it ends."""
+    if frozen:
+        synthetic_freeze(engine)
     values = list(reversed(_values()))[-count:]
     with engine.begin() as conn:
         conn.execute(text("INSERT INTO company VALUES (:c, 'Synthetic')"), {"c": company})
@@ -89,7 +102,8 @@ def _transcript(engine, company, n, call_date, accession, turns=None):
                 "INSERT INTO transcript (company_id, ticker, call_date, source, source_ref, "
                 "release_accession, release_accepted_at, raw_text, raw_hash, cleaned_text, "
                 "cleaning_rules_version, turns, segmentation_status, boundary_turn) VALUES "
-                "(:c, 'SYN', :d, 's', :r, :a, now(), 'text', :h, 'x', '1', CAST(:turns AS jsonb), "
+                "(:c, 'SYN', :d, 's', :r, :a, CAST(:d AS date) + time '21:00', 'text', :h, 'x', "
+                "'1', CAST(:turns AS jsonb), "
                 "'ok', 1) "
                 "RETURNING transcript_id"
             ),

@@ -29,13 +29,26 @@ EPS_UNIT, MONEY_UNIT = "USD/shares", "USD"
 BASIC_AND_DILUTED_TAG = "EarningsPerShareBasicAndDiluted"
 PER_SHARE_TAGS = (EPS_TAG, BASIC_AND_DILUTED_TAG)
 START_TOLERANCE_DAYS = 7  # cumulative figures of one fiscal year may start a few days apart
-# The first tag that a company reports for a period is used, in this order (decision in the
-# evidence file of Wave 1.4). The tag that was used is stored.
+# Where one filing reports a period under several of these, the first in this order is used
+# (decision in the evidence file of Wave 1.4). The tag that was used is stored.
 REVENUE_TAGS = (
     "Revenues",
     "RevenueFromContractWithCustomerExcludingAssessedTax",
     "RevenueFromContractWithCustomerIncludingAssessedTax",
     "SalesRevenueNet",
+)
+# Older tags that name one kind of sales (decision C-73). Used only where the filing has no other
+# revenue figure: no tag above for any period, and for the period itself only one of these two and
+# none of the other kinds below. Only a quarter reported as such is taken: these never enter the
+# working out of another quarter. The tag is stored beside the value. A total under a company's own
+# tag cannot be seen, so such a figure can still be a part of the whole.
+PARTIAL_REVENUE_TAGS = ("SalesRevenueGoodsNet", "SalesRevenueServicesNet")
+OTHER_REVENUE_KINDS = (
+    "LicensesRevenue",
+    "RoyaltyRevenue",
+    "OtherSalesRevenueNet",
+    "PassengerRevenue",
+    "CargoAndFreightRevenue",
 )
 GROSS_PROFIT_TAG = "GrossProfit"
 OPERATING_INCOME_TAG = "OperatingIncomeLoss"
@@ -330,12 +343,37 @@ class FundamentalsRow:
     filed: date
 
 
-def fundamentals_rows(payload: bytes) -> list[FundamentalsRow]:
-    revenue_facts: list[Fact] = []
+def revenue_facts_of(payload: bytes) -> list[Fact]:
+    """The revenue each filing reports for each period. The tag order settles only what one filing
+    reports twice. A later filing that uses another tag never replaces an earlier one's value,
+    which is the first-filed value (FD-03)."""
+    chosen: dict[tuple[date, date, str], Fact] = {}
     for tag in REVENUE_TAGS:
-        found = extract_facts(payload, tag)
-        have = {(f.start, f.end) for f in revenue_facts}
-        revenue_facts += [f for f in found if (f.start, f.end) not in have]  # first tag per period
+        for f in extract_facts(payload, tag):
+            chosen.setdefault((f.start, f.end, f.accession), f)
+    # A filing that gives a total for any period uses the goods or services tag for a part of it:
+    # a 10-K can state the year in full and only the goods of its fourth quarter.
+    with_a_total = {accession for _, _, accession in chosen}
+    beside = {
+        (f.start, f.end, f.accession)
+        for tag in OTHER_REVENUE_KINDS
+        for f in extract_facts(payload, tag)
+        if f.value > 0
+    }
+    alone: dict[tuple[date, date, str], list[Fact]] = defaultdict(list)
+    for tag in PARTIAL_REVENUE_TAGS:
+        for f in extract_facts(payload, tag):
+            key = (f.start, f.end, f.accession)
+            if f.kind == "quarter" and f.accession not in with_a_total and key not in beside:
+                alone[key].append(f)
+    for key, found in alone.items():
+        if len({f.tag for f in found}) == 1:  # both given: neither is the whole
+            chosen[key] = found[0]
+    return list(chosen.values())
+
+
+def fundamentals_rows(payload: bytes) -> list[FundamentalsRow]:
+    revenue_facts = revenue_facts_of(payload)
     gross = extract_facts(payload, GROSS_PROFIT_TAG)
     operating = extract_facts(payload, OPERATING_INCOME_TAG)
     metrics = {"revenue": revenue_facts, "gross": gross, "operating": operating}
@@ -364,12 +402,14 @@ def fundamentals_rows(payload: bytes) -> list[FundamentalsRow]:
                 any_fact.filed,
             )  # fmt: skip
         )
-    direct = [(r.period_end, r.filed) for r in rows]
     derived: dict[tuple[date, date, str], dict[str, object]] = {}
     for name, metric_facts in metrics.items():
-        for dq in derived_quarters(metric_facts):
+        # each figure on its own: reporting revenue directly says nothing about gross profit
+        direct = [(f.end, f.filed) for f in metric_facts if f.kind == "quarter"]
+        whole = [f for f in metric_facts if f.tag not in PARTIAL_REVENUE_TAGS]
+        for dq in derived_quarters(whole):
             if reported_by(direct, dq.end, dq.filed):
-                continue  # this quarter is reported on its own for some metric
+                continue  # this figure was reported on its own no later than it could be derived
             cell = derived.setdefault((dq.start, dq.end, dq.accession), {"quarter": dq})
             cell[name] = dq.value
     for cell in derived.values():

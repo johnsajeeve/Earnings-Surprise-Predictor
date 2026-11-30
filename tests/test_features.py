@@ -184,7 +184,7 @@ def test_a_t0_record_holds_nothing_from_the_events_own_transcript(world):
     assert ft.build(engine, event, "T1", "r1") != t1
 
 
-@pytest.mark.req("FE-26-AC1", "FE-26", "FE-23")
+@pytest.mark.req("FE-26-AC1", "FE-26", "FE-23", "MD-03-AC2")
 @pytest.mark.code("src/earnings/features.py", "src/earnings/tabular.py",
                   "src/earnings/linguistic.py")  # fmt: skip
 def test_no_record_dated_on_or_after_the_cutoff_changes_any_column(world):
@@ -269,7 +269,7 @@ def test_changing_any_part_gives_a_new_version(monkeypatch, tmp_path):
     parts = ft.version_parts()
     base = ft.version_of(parts)
     assert set(parts) >= {"registry", "code", "finbert_revision", "splitter", "word_list",
-                          "negation_rule", "guidance_rule", "safe_harbour_rule"}  # fmt: skip
+                          "negation_rule", "guidance_rule", "safe_harbour_rule", "role_rule"}  # fmt: skip
     for name in parts:
         assert ft.version_of({**parts, name: parts[name] + "x"}) != base, name
     # and each part is read from the thing it stands for
@@ -278,6 +278,7 @@ def test_changing_any_part_gives_a_new_version(monkeypatch, tmp_path):
         (lg, "LIST_VERSION", "word_list"), (lg, "NEGATION_RULE_VERSION", "negation_rule"),
         (lg, "GUIDANCE_RULE_VERSION", "guidance_rule"),
         (ft.sn, "SAFE_HARBOUR_RULE_VERSION", "safe_harbour_rule"),
+        (ft.roles, "ROLE_RULE_VERSION", "role_rule"),
     ):  # fmt: skip
         with monkeypatch.context() as patch:
             patch.setattr(module, attribute, getattr(module, attribute) + "9")

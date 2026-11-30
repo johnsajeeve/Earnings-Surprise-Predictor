@@ -550,6 +550,7 @@ Operations, security and engineering requirements are defined in the Project-Wid
 
 | Entity | Key fields | Notes |
 |---|---|---|
+| ThresholdFreeze | freeze_id, low, high, clip_low, clip_high, window_from, window_to, events, code_version, record, frozen_at | Data LB-06, VL-06; SRS-07; Ingestion IG-19. Table `threshold_freeze` (decision C-73). Append-only: a change after the freeze is a new row whose record says why, and the newest row is in force. Cut-offs: miss below `low`, beat above `high`. |
 | Company | company_id, name | company_id is a permanent identifier that survives ticker changes (Data IM-03). |
 | TickerHistory | company_id, ticker, valid_from, valid_to | Data IM-03. Tickers are looked up as of a date. |
 | IndexMembership | company_id, valid_from, valid_to, removal_reason | One row per membership spell, so a company can leave and rejoin (Data IM-01, IM-02, IM-03). |

@@ -11,6 +11,7 @@ APPEND_ONLY_TABLES: tuple[str, ...] = (
     "fundamentals_filing",
     "price_daily",
     "adjustment_factor",
+    "threshold_freeze",
 )
 
 # The modules that compute features, relative to src/earnings. A new one is added here in the same

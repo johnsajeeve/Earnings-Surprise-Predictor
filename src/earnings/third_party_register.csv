@@ -101,6 +101,13 @@ typer,python-package,0.29.3,MIT,permissive,,yes,installed package metadata in a 
 wasabi,python-package,1.1.3,MIT,permissive,,yes,installed package metadata in a build of the worker image,2026-11-27,worker image only
 weasel,python-package,1.0.1,MIT,permissive,,yes,installed package metadata in a build of the worker image,2026-11-27,worker image only
 wrapt,python-package,2.5.2,BSD-2-Clause,permissive,,yes,installed package metadata in a build of the worker image,2026-11-27,worker image only
+cloudpickle,python-package,3.1.3,BSD-3-Clause,permissive,,yes,installed package metadata and licence file in a build of the worker image,2026-11-30,worker image only
+joblib,python-package,1.6.0,BSD-3-Clause,permissive,,yes,installed package metadata and licence file in a build of the worker image,2026-11-30,worker image only
+narwhals,python-package,2.30.0,MIT,permissive,,yes,installed package metadata and licence file in a build of the worker image,2026-11-30,worker image only
+scikit-learn,python-package,1.9.1,BSD-3-Clause,permissive,,yes,installed package metadata and licence file in a build of the worker image,2026-11-30,"worker image only; the wheel bundles the GCC OpenMP library, GPL with the GCC runtime library exception"
+scipy,python-package,1.18.1,BSD-3-Clause,permissive,,yes,installed package metadata and licence file in a build of the worker image,2026-11-30,"worker image only; the wheel bundles OpenBLAS (BSD) and GCC runtime libraries, GPL with the GCC runtime library exception; stated in its LICENSE.txt"
+threadpoolctl,python-package,3.8.0,BSD-3-Clause,permissive,,yes,installed package metadata and licence file in a build of the worker image,2026-11-30,worker image only
+xgboost-cpu,python-package,3.4.1,Apache-2.0,permissive,,yes,installed package metadata and licence file in a build of the worker image,2026-11-30,worker image only
 postgres,container-image,16.16,PostgreSQL Licence,permissive,,yes,"not fetched: stated from knowledge, to be read before deployment",2026-11-26,unverified
 valkey/valkey,container-image,8.1.12-alpine,BSD-3-Clause,permissive,,yes,https://github.com/valkey-io/valkey,2026-11-27,"replaces redis 7.4.12 (RSALv2 or SSPLv1), decision C-63"
 python,container-image,3.12.16-slim,PSF-2.0 with Debian packages under their own licences,unclear,,yes,not fetched: stated from knowledge; the image bundles many licences,2026-11-26,unverified

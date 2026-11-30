@@ -74,7 +74,8 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 63de099 | 29 Nov 2026 | Third independent audit, its confirmed findings, and the Wave 2.3 brief |
 | 8be1e99 | 29 Nov 2026 | Wave 2.3 tabular features; coverage in CI; approvals C-71 |
 | f1e8f30 | 29 Nov 2026 | Main audit fixes that need no input; Wave 2.4 registry and versioning |
-| Next commit | 29 Nov 2026 | A, C and D; feature storage and replay; speaker research; Wave 2.5 start |
+| 11b59c9 | 29 Nov 2026 | A, C and D; feature storage and replay; speaker research; Wave 2.5 start |
+| Next commit | 30 Nov 2026 | Speaker rule, revenue fixes, threshold freeze, model packages, EDA notebook, Wave 3.1 on synthetic rows |
 
 ## Entries
 
@@ -570,56 +571,75 @@ This is a record of what was done and when, with the commit messages. It is not 
 - Wave 2.5 started: threshold options and feature report on 2015 to 2021. Only plus or minus 0.25 and thirds keep every class at 10% each year. Nothing frozen. I wrote this code before its brief, against drift control 2.
 - Planted faults on the new code all caught. Not audited by a fresh agent.
 
-## Where the project stands (29 November 2026)
+### 30 Nov 2026: errors fixed, C-73 applied, Wave 3.1 built on synthetic rows
 
-**Waves** (39 in the plan): 14 partly done, 2 in progress, 23 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
+- Asked by John: fix all errors, continue, research anything doubtful or ask with a recommendation, and start the next wave. Four questions were put, each with a recommendation; John took each one (C-73). Decisions by John, work by Claude. Nothing here has had a fresh independent audit.
+- **Two defects in the stored revenue, found and fixed** (neither audit had found them): a later filing could erase the first-filed revenue, and one reported figure hid all derived figures of a quarter. Correction: I had put much of the missing revenue down to gaps in the data; 93 of 225 events examined had lost it to the first defect.
+- **Goods and services tags.** My first version applied the rule per period and took parts as whole revenue (a fourth quarter's goods or services only). I saw it in the before and after comparison, made it follow the approved words (per filing, and not beside licence, royalty or similar revenue) and loaded again before anything was built from it. Revenue growth is now unavailable for 4.3% of events to 2021 (25.0% yesterday), operating margin 24.8% (41.5%). `audits/evidence/revenue-fix-2026-11-30.md`.
+- **Speaker rule applied** (rule 2). A new test found a flaw the research shared (a middle initial never matched the source's speaker list); fixed, and measured again: 98.82% of held-out listed turns right against 94.81% before. On the real data 1,024 calls changed and the start of the questions moved in 45. Words and FinBERT scores unchanged; 67,694 sentence rows re-marked.
+- **Thresholds frozen** at plus or minus 0.25, in an append-only table; a full label build without a freeze now fails (IG-19). All 3,394 events rebuilt with no field changed. `audits/evidence/threshold-freeze.md`.
+- **Features** stored again under version `b9e76e8f66fb5032` (3,536 records, events to 2021, no failure). Replay of 30 events on a copy: 60 records, no difference.
+- **EDA notebook** built and run on the real data (Wave 2.5). **Packages** added: xgboost-cpu 3.4.1 and scikit-learn 1.9.1 in the worker; nbformat, nbclient, ipykernel for development. No existing pin changed; no known vulnerability in either lock file. pip itself, from the base image, has advisories (DR-54).
+- **Wave 3.1** (split, training command, saved model with checksum): brief first, then built. **No model has been trained on real data.** PARTIAL. `audits/evidence/wave-3.1.md`.
+- Planted faults on the new code: all caught in the end; four had first slipped through and the tests were strengthened.
+- Tests, whole repository: 405 passed, 416 skipped, 5 expected failures, 0 failed. In the worker image: 14 passed.
+
+## Where the project stands (30 November 2026)
+
+**Waves** (39 in the plan): 15 partly done, 2 in progress, 22 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
 
 | Phase | What exists | What keeps it from passing |
 |---|---|---|
 | 0, foundations | Docker stack, database, CI with seven jobs, source register | Spot-check by John; the daily consensus capture is paused (C-61), so SR-10 is not met |
-| 1, data | SEC earnings and filings, transcripts, events and labels, validation, prices | Transcript coverage 88.2% against 90%; the press-release comparison agreed for 89 of 200; hand labels, reviewer and sign-off not done; survivorship gap investigated, cause not established; the cleaned-up data has not had a fresh independent audit |
-| 2, features | Waves 2.1 and 2.2 built: sentences, FinBERT scores, linguistic features; scoring of all calls running. Wave 2.3: tabular features built. Wave 2.4: feature records stored and replayed. Wave 2.5: threshold figures and feature report; nothing frozen | Third audit FAIL: speaker roles, Q&A start, disclaimer text and forward-guidance years are wrong in part (D-54); safe-harbour examples not reviewed |
-| 3 to 8 | Nothing yet (models, API, explanation agent, dashboard, hardening, evidence and report) | Not started |
+| 1, data | SEC earnings and filings, transcripts, events and labels, validation, prices | Transcript coverage 88.2% against 90%; the press-release comparison agreed for 89 of 200; hand labels, reviewer and sign-off not done; survivorship gap investigated, cause not established; no fresh independent audit of the cleaned-up data |
+| 2, features | Sentences, FinBERT scores, linguistic and tabular features, registry and versions, stored records and replay, thresholds frozen, EDA notebook | Third audit FAIL, not re-run. Several of its findings are since fixed. Known open: disclaimer wording still counts (617 sentences); speaker accuracy on calls without lists not measured; some question starts are still late. Hand checks not done |
+| 3, models | The split and the training command, tested on synthetic rows | No model on real data; no tuning (D-42), metrics, test read or registration |
+| 4 to 8 | Nothing yet (API, explanation agent, dashboard, hardening, evidence and report) | Not started |
 
 **Data now:** 100 companies in the universe, 93 with transcripts. 3,394 earnings events, 3,228 labelled, 3,040 usable, 1,768 of them from 2015 to 2021 (companies counted only while index members).
 
-**Tests** (whole repository, 29 November): 377 passed, 433 skipped, 5 expected failures, 0 failed. A skip is a check not yet tested, never a pass.
+**Tests** (whole repository, 30 November): 405 passed, 416 skipped, 5 expected failures, 0 failed. A skip is a check not yet tested, never a pass.
 
-**Requirement assessments:** 115 of 502 assessed in `audits/requirements_traceability.md`; the others read UNVERIFIED because nobody has assessed them.
+**Requirement assessments:** 125 of 502 assessed in `audits/requirements_traceability.md`; the others read UNVERIFIED because nobody has assessed them.
 
-**Audits:** three independent audits, all FAIL (26 November twice, 29 November). No model may be trained on this data or these features yet.
+**Audits:** three independent audits, all FAIL (26 November twice, 29 November). Much has changed since the last one. No model is trained on real data until John has been told (C-73).
 
 **Schedule risk:** the aim is to have the pipeline, models, API, agent and evaluation done by the end of December (C-06). No model has been trained, and DR-03 records that this is at risk.
 
 ## Waiting on John
 
-As of 29 November 2026. John asked on 29 November to be reminded of what needs approval or a check.
+As of 30 November 2026. John asked on 29 November to be reminded of what needs approval or a check.
 
 ### Needs your approval
 
 | # | What | Recommendation | Needed by | Where |
 |---|---|---|---|---|
-| 1 | Apply the candidate speaker and Q&A rule | Yes, after you look at the samples | Before any model | D-56 (a), `audits/evidence/speaker-rule/` |
-| 2 | Class thresholds | Plus or minus 0.25 | Before Wave 3.1 | D-56 (b), `audits/evidence/wave-2.5.md` |
-| 3 | ThresholdFreeze table and the block on test-year labels | Yes | With item 2 | D-56 (c) |
-| 4 | A notebook runner for the EDA notebook | Yes, after I show names, versions and licences | Before Wave 2.5 can pass | D-56 (d) |
+| 1 | A fresh independent audit of the work since commit 4bec424 | Yes, before any model on real data | Before the first real training run | `audits/implementation_audit.md` Section 4 |
+| 2 | The modelling choices, with the tuning search space and number of trials | Three classes, temperature scaling; I draft the search space for you to read | Before Wave 3.2 | D-42 |
+| 3 | The test-read log table, and the other new tables still open | The log first | Before Wave 3.4 | D-38 |
+| 4 | Pin a newer pip in the Docker image | Yes | Any time | DR-54 |
 | 5 | The draft requirements (licensing, deployment, modelling, frontend additions) | Read first | Before any deployment | D-49 (a) |
+
+### Readings of mine to confirm or change
+
+- "No other revenue figure" also rules out a goods or services figure beside licence, royalty, other-sales, passenger, or cargo and freight revenue (`audits/evidence/revenue-fix-2026-11-30.md`).
+- Class weight = training rows / (3 x training rows of the class), and which settings a training configuration must state (`audits/evidence/wave-3.1.md`).
 
 ### Needs your check (only you can)
 
-- Sample changes of the speaker rule: `audits/evidence/speaker-rule/examples.md`.
+- Speaker rule samples: `audits/evidence/speaker-rule/examples.md` (the rule is applied now; it can be undone).
 - Disclaimer samples: `audits/evidence/wave-2.4/safe_harbour_v4_examples.md` and `safe_harbour_v3_examples.md`; the older `audits/evidence/wave-2.1/safe_harbour_examples.md`.
-- 50 Q&A boundary labels (`audits/evidence/wave-1.5/boundary_review_sheet.md`) and 100 events (`audits/evidence/wave-1.7/hand_audit_sheet.md`). The events sheet was drawn before the later fixes.
+- 50 Q&A boundary labels (`audits/evidence/wave-1.5/boundary_review_sheet.md`) and 100 events (`audits/evidence/wave-1.7/hand_audit_sheet.md`). Both were drawn before later fixes: ask me to draw them again before you start.
 - A reviewer who did not build the data (D-09); notes on extreme labels (DV-04).
 
 ### Things to do outside the project
 
 - **Email Finnhub** (draft `docs/finnhub-enquiry-draft.md`), best well before mid-December (D-50); register for WRDS and read the CRSP terms.
-- Supervisor: written agreement to the time-series label (D-01); D-11, D-12.
+- Supervisor: written agreement to the time-series label (D-01), now that the thresholds are frozen; D-11, D-12.
 - Library: confirm the section 29A basis (C-65); ask the transcript publisher where the text comes from.
 - December: ethics application (D-16).
-- Later or older: D-29 submission date, D-40, D-46, D-03, D-17, D-21, D-02 to D-08, D-14, DR-21, the Phase 0 spot-check; then D-37, D-39, D-42, D-43, D-27, D-15.
+- Later or older: D-29 submission date, D-40, D-46, D-03, D-17, D-21, D-02 to D-08, D-14, DR-21, the Phase 0 spot-check; then D-37, D-39, D-43, D-27, D-15.
 
 ### Open without a decision from you yet
 
-Main audit problems still open: speaker roles and Q&A start (item 1), disclaimer wording that still counts (617 sentences), the test-year label block (item 3). All before any model is trained or a result reported. A fresh independent audit of the work since commit 4bec424 has not been done.
+Disclaimer wording that still counts (617 sentences, DR-44). A run killed by a restart stays "running" in the run records (DR-41). The stored data card is older than the data (DR-50). Some calls still start their questions late (DR-43).

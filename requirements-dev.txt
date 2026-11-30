@@ -6,3 +6,7 @@ ruff==0.17.5
 mypy==2.4.1
 pip-audit==2.10.1
 coverage==7.17.4     # per-test coverage contexts for scripts/test_matrix.py (Project-Wide DO-03)
+# The EDA notebook of Feature Engineering FE-32 is built and run with these (decision C-73)
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0

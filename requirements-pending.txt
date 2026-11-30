@@ -7,9 +7,7 @@
 datasets==5.2.0
 pandas==3.1.1
 
-# Models and explainability (Proposal 4.2: XGBoost, scikit-learn, SHAP)
-scikit-learn==1.9.1
-xgboost==3.4.1
+# Explainability (Proposal 4.2: SHAP). XGBoost and scikit-learn moved to requirements-worker.txt
 shap==0.54.1
 
 # Frontend (Proposal 4.2; decision C-16: Streamlit)

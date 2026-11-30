@@ -82,12 +82,6 @@ def test_gs_01_ac1_sign_off_exists_before_the_dataset_is():
     not_tested("NEEDS PERSON", "needs a sign-off, review or approval by a person")
 
 
-@pytest.mark.req("LB-06-AC1")
-def test_lb_06_ac1_frozen_threshold_record_exists():
-    """LB-06-AC1: Frozen threshold record exists."""
-    not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
-
-
 @pytest.mark.req("LB-07-AC1")
 def test_lb_07_ac1_prospective_table_has_both_labels_per_event():
     """LB-07-AC1: Prospective table has both labels per event."""
@@ -309,20 +303,6 @@ def test_vl_05_ac1_a_persistent_gap_above_a_threshold_set():
     """VL-05-AC1: A persistent gap above a threshold set in Section 11 is investigated and
     recorded.
     """
-    not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
-
-
-@pytest.mark.req("VL-06-AC1")
-def test_vl_06_ac1_no_class_is_below_10_in_any():
-    """VL-06-AC1: No class is below 10% in any year (proposed threshold), or each year below
-    it is listed with its shares.
-    """
-    not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
-
-
-@pytest.mark.req("VL-06-AC2")
-def test_vl_06_ac2_any_change_after_the_freeze_is_logged():
-    """VL-06-AC2: Any change after the freeze is logged."""
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
 
 

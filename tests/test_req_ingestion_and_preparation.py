@@ -61,9 +61,3 @@ def test_ig_09_ac1_backfill_of_the_100_company_subset_uses_the_bulk():
 def test_ig_18_ac1_on_50_hand_labelled_calls_at_least():
     """IG-18-AC1: On 50 hand-labelled calls at least 95% of boundaries are correct."""
     not_tested("NEEDS PERSON", "the 50 calls are labelled by hand")
-
-
-@pytest.mark.req("IG-19-AC2")
-def test_ig_19_ac2_the_label_stage_run_without_a_freeze():
-    """IG-19-AC2: The label stage run without a freeze record fails."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")

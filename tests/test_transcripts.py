@@ -64,8 +64,8 @@ def test_the_boundary_is_the_first_operator_turn_after_two_other_turns_that_ment
         ("Operator", "We will now begin the question-and-answer session."), ("Carl", "Hi."),
     )  # fmt: skip
     assert tr.find_boundary(opening) == 3  # the opening mention at turn 0 is not the boundary
-    early = _turns(("Ann", "Welcome."), ("Operator", "Our first question is from Carl."))
-    assert tr.find_boundary(early) is None  # only one turn before it
+    early = _turns(("Ann", "Welcome."), ("Operator", "We have a question for you."))
+    assert tr.find_boundary(early) is None  # only one turn before it, and no hand-over (C-73)
     instructions = _turns(
         ("Ann", "a"), ("Bob", "b"), ("Operator", "[Operator Instructions] Go ahead.")
     )

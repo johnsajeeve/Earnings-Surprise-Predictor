@@ -118,6 +118,13 @@ A licence class records what the source's pages said when checked. It is not leg
 - wasabi 1.1.3 (python-package): MIT
 - weasel 1.0.1 (python-package): MIT
 - wrapt 2.5.2 (python-package): BSD-2-Clause
+- cloudpickle 3.1.3 (python-package): BSD-3-Clause
+- joblib 1.6.0 (python-package): BSD-3-Clause
+- narwhals 2.30.0 (python-package): MIT
+- scikit-learn 1.9.1 (python-package): BSD-3-Clause
+- scipy 1.18.1 (python-package): BSD-3-Clause
+- threadpoolctl 3.8.0 (python-package): BSD-3-Clause
+- xgboost-cpu 3.4.1 (python-package): Apache-2.0
 - postgres 16.16 (container-image): PostgreSQL Licence
 - valkey/valkey 8.1.12-alpine (container-image): BSD-3-Clause
 - python 3.12.16-slim (container-image): PSF-2.0 with Debian packages under their own licences

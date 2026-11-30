@@ -79,6 +79,7 @@ def test_the_worker_role_cannot_update_or_delete_an_append_only_table(test_db, t
         "fundamentals_filing": "accession",
         "price_daily": "source",
         "adjustment_factor": "source",
+        "threshold_freeze": "record",
     }[table]
     assert _error(engine, f"UPDATE {table} SET {column} = 'x'") == "InsufficientPrivilege"
     assert _error(engine, f"DELETE FROM {table}") == "InsufficientPrivilege"

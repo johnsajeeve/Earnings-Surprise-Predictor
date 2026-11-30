@@ -631,12 +631,6 @@ def test_sc_05_ac1_no_rouge_or_bertscore_threshold_exists_in():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("SP-01-AC1")
-def test_sp_01_ac1_loader_test_with_a_pickle_file_fails():
-    """SP-01-AC1: Loader test with a pickle file fails as expected."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("SP-02-AC1")
 def test_sp_02_ac1_review_checklist_is_signed_off_before_release():
     """SP-02-AC1: Review checklist is signed off before release."""

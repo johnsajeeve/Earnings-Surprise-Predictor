@@ -1,5 +1,5 @@
 {
- "feature_set_version": "90c4e907d62f52ef",
+ "feature_set_version": "b9e76e8f66fb5032",
  "window": [
   "2015-01-01",
   "2021-12-31"
@@ -15,173 +15,172 @@
     "revenue_growth": {
      "training_window": {
       "events": 1768,
-      "unavailable_share": 0.25,
-      "mean": 0.052970345751680845,
-      "standard_deviation": 0.3048421158960999
+      "unavailable_share": 0.042986425339366474,
+      "mean": 0.056904228193479296,
+      "standard_deviation": 0.28275270034318906
      },
      "by_year": {
       "2015": {
        "events": 201,
-       "unavailable_share": 0.1393034825870647,
-       "mean": 0.035729686806875216,
-       "standard_deviation": 0.1816974934950168
+       "unavailable_share": 0.03980099502487566,
+       "mean": 0.040948507534885464,
+       "standard_deviation": 0.17703544410358418
       },
       "2016": {
        "events": 223,
-       "unavailable_share": 0.14798206278026904,
-       "mean": -0.013687176551823587,
-       "standard_deviation": 0.19787259731943813
+       "unavailable_share": 0.053811659192825156,
+       "mean": -0.011445445267172694,
+       "standard_deviation": 0.1974001768918195
       },
       "2017": {
        "events": 231,
-       "unavailable_share": 0.33333333333333337,
-       "mean": 0.09834309964451884,
-       "standard_deviation": 0.2914945740590646
+       "unavailable_share": 0.051948051948051965,
+       "mean": 0.09229188728280685,
+       "standard_deviation": 0.25361048202532643
       },
       "2018": {
        "events": 263,
-       "unavailable_share": 0.5209125475285171,
-       "mean": 0.1283014101635824,
-       "standard_deviation": 0.2966714848773967
+       "unavailable_share": 0.05323193916349811,
+       "mean": 0.11909407178160593,
+       "standard_deviation": 0.27287308088816975
       },
       "2019": {
        "events": 282,
-       "unavailable_share": 0.43262411347517726,
-       "mean": 0.061881060650307226,
-       "standard_deviation": 0.15560342105710845
+       "unavailable_share": 0.03900709219858156,
+       "mean": 0.051511995522276866,
+       "standard_deviation": 0.14168754262928787
       },
       "2020": {
        "events": 285,
-       "unavailable_share": 0.10175438596491226,
-       "mean": -0.02355772244972993,
-       "standard_deviation": 0.20448288058070338
+       "unavailable_share": 0.038596491228070184,
+       "mean": -0.021318522120742412,
+       "standard_deviation": 0.19953033014267652
       },
       "2021": {
        "events": 283,
-       "unavailable_share": 0.05653710247349819,
-       "mean": 0.11789137981722957,
-       "standard_deviation": 0.5017748204058566
+       "unavailable_share": 0.028268551236749095,
+       "mean": 0.11930566613272484,
+       "standard_deviation": 0.4951936322336239
       }
      },
      "reasons": {
-      "no_quarter_a_year_earlier": 6,
+      "no_quarter_a_year_earlier": 4,
       "no_quarter_filed_before_the_day": 62,
-      "no_revenue_in_the_latest_quarter": 225,
-      "the_earlier_revenue_is_missing_or_not_positive": 149
+      "no_revenue_in_the_latest_quarter": 7,
+      "the_earlier_revenue_is_missing_or_not_positive": 3
      }
     },
     "gross_margin": {
      "training_window": {
       "events": 1768,
-      "unavailable_share": 0.6380090497737556,
-      "mean": 0.46248514780578587,
-      "standard_deviation": 0.2122720411705559
+      "unavailable_share": 0.5565610859728507,
+      "mean": 0.45368057905160863,
+      "standard_deviation": 0.2086260883916165
      },
      "by_year": {
       "2015": {
        "events": 201,
-       "unavailable_share": 0.5970149253731343,
-       "mean": 0.44026702791134165,
-       "standard_deviation": 0.19637847471248818
+       "unavailable_share": 0.5522388059701493,
+       "mean": 0.4266845387777121,
+       "standard_deviation": 0.19419084158388547
       },
       "2016": {
        "events": 223,
-       "unavailable_share": 0.5919282511210762,
-       "mean": 0.4387105739580627,
-       "standard_deviation": 0.20208028637503117
+       "unavailable_share": 0.547085201793722,
+       "mean": 0.4319136314176141,
+       "standard_deviation": 0.20322975580628222
       },
       "2017": {
        "events": 231,
-       "unavailable_share": 0.7316017316017316,
-       "mean": 0.46604762741898853,
-       "standard_deviation": 0.22264044762357274
+       "unavailable_share": 0.5151515151515151,
+       "mean": 0.4403986231058256,
+       "standard_deviation": 0.21037723027020616
       },
       "2018": {
        "events": 263,
-       "unavailable_share": 0.7946768060836502,
-       "mean": 0.5088801927262252,
-       "standard_deviation": 0.22112286875322887
+       "unavailable_share": 0.5627376425855513,
+       "mean": 0.4650136495741404,
+       "standard_deviation": 0.20743162150095965
       },
       "2019": {
        "events": 282,
-       "unavailable_share": 0.6134751773049645,
-       "mean": 0.47482927340684195,
-       "standard_deviation": 0.21713382148257543
+       "unavailable_share": 0.5815602836879432,
+       "mean": 0.4735954911114582,
+       "standard_deviation": 0.2118718201076776
       },
       "2020": {
        "events": 285,
-       "unavailable_share": 0.5789473684210527,
-       "mean": 0.45785948244306063,
-       "standard_deviation": 0.2130211378999561
+       "unavailable_share": 0.5684210526315789,
+       "mean": 0.45949646822163326,
+       "standard_deviation": 0.21245431474718302
       },
       "2021": {
        "events": 283,
-       "unavailable_share": 0.5653710247349824,
-       "mean": 0.4661153748210901,
-       "standard_deviation": 0.21608043389574905
+       "unavailable_share": 0.558303886925795,
+       "mean": 0.46765711745597177,
+       "standard_deviation": 0.21615232596001765
       }
      },
      "reasons": {
-      "no_gross_profit_in_the_latest_quarter": 923,
-      "no_quarter_filed_before_the_day": 62,
-      "revenue_is_missing_or_not_positive": 143
+      "no_gross_profit_in_the_latest_quarter": 922,
+      "no_quarter_filed_before_the_day": 62
      }
     },
     "operating_margin": {
      "training_window": {
       "events": 1768,
-      "unavailable_share": 0.41459276018099545,
-      "mean": -0.38614097493159333,
-      "standard_deviation": 7.965445463690139
+      "unavailable_share": 0.24773755656108598,
+      "mean": -0.2642893273584066,
+      "standard_deviation": 7.030131205297448
      },
      "by_year": {
       "2015": {
        "events": 201,
-       "unavailable_share": 0.42288557213930345,
-       "mean": 0.13764252548466666,
-       "standard_deviation": 0.23800133038334595
+       "unavailable_share": 0.26865671641791045,
+       "mean": 0.14272252809862718,
+       "standard_deviation": 0.2143117018801859
       },
       "2016": {
        "events": 223,
-       "unavailable_share": 0.39910313901345296,
-       "mean": 0.14393469528807998,
-       "standard_deviation": 0.2415896045149768
+       "unavailable_share": 0.2511210762331838,
+       "mean": 0.13166209616943297,
+       "standard_deviation": 0.27729334288920077
       },
       "2017": {
        "events": 231,
-       "unavailable_share": 0.5627705627705628,
-       "mean": 0.18900328580299305,
-       "standard_deviation": 0.14532618616735465
+       "unavailable_share": 0.22943722943722944,
+       "mean": 0.17247644642420806,
+       "standard_deviation": 0.13727321564988293
       },
       "2018": {
        "events": 263,
-       "unavailable_share": 0.5893536121673004,
-       "mean": 0.21290012205706704,
-       "standard_deviation": 0.11720226344548546
+       "unavailable_share": 0.24714828897338403,
+       "mean": 0.19302219135683224,
+       "standard_deviation": 0.10819185235298236
       },
       "2019": {
        "events": 282,
-       "unavailable_share": 0.34751773049645385,
-       "mean": 0.1656228544753411,
-       "standard_deviation": 0.25170085601400616
+       "unavailable_share": 0.24822695035460995,
+       "mean": 0.17143211034758124,
+       "standard_deviation": 0.23679971449771905
       },
       "2020": {
        "events": 285,
-       "unavailable_share": 0.3157894736842105,
-       "mean": -0.08128061718128612,
-       "standard_deviation": 2.6012063627657978
+       "unavailable_share": 0.23859649122807014,
+       "mean": -0.0514414228287916,
+       "standard_deviation": 2.467068537822845
       },
       "2021": {
        "events": 283,
-       "unavailable_share": 0.30388692579505305,
-       "mean": -2.495518381220308,
-       "standard_deviation": 17.95276204453688
+       "unavailable_share": 0.2544169611307421,
+       "mean": -2.3155099861112585,
+       "standard_deviation": 17.357234652141543
       }
      },
      "reasons": {
-      "no_operating_income_in_the_latest_quarter": 474,
+      "no_operating_income_in_the_latest_quarter": 368,
       "no_quarter_filed_before_the_day": 62,
-      "revenue_is_missing_or_not_positive": 197
+      "revenue_is_missing_or_not_positive": 8
      }
     },
     "surprise_trend": {
@@ -681,57 +680,57 @@
     "prior_call_question_count": {
      "training_window": {
       "events": 1768,
-      "unavailable_share": 0.015837104072398245,
-      "mean": 30.194827586206898,
-      "standard_deviation": 12.902183272909635
+      "unavailable_share": 0.013574660633484115,
+      "mean": 30.06077981651376,
+      "standard_deviation": 12.848683713609537
      },
      "by_year": {
       "2015": {
        "events": 201,
        "unavailable_share": 0.01990049751243783,
-       "mean": 32.2994923857868,
-       "standard_deviation": 13.651891165478663
+       "mean": 32.065989847715734,
+       "standard_deviation": 13.575214158490319
       },
       "2016": {
        "events": 223,
        "unavailable_share": 0.008968609865470878,
-       "mean": 30.524886877828056,
-       "standard_deviation": 12.431469071779077
+       "mean": 30.407239819004523,
+       "standard_deviation": 12.391960079805703
       },
       "2017": {
        "events": 231,
        "unavailable_share": 0.017316017316017285,
-       "mean": 30.90748898678414,
-       "standard_deviation": 13.80987482861296
+       "mean": 30.83259911894273,
+       "standard_deviation": 13.86720182940745
       },
       "2018": {
        "events": 263,
-       "unavailable_share": 0.03802281368821292,
-       "mean": 30.865612648221344,
-       "standard_deviation": 13.389677205771617
+       "unavailable_share": 0.034220532319391594,
+       "mean": 30.6496062992126,
+       "standard_deviation": 13.080748754818263
       },
       "2019": {
        "events": 282,
-       "unavailable_share": 0.014184397163120588,
-       "mean": 29.5,
-       "standard_deviation": 12.64304434845943
+       "unavailable_share": 0.007092198581560294,
+       "mean": 29.267857142857142,
+       "standard_deviation": 12.515354113314942
       },
       "2020": {
        "events": 285,
        "unavailable_share": 0.0035087719298245723,
-       "mean": 29.151408450704224,
-       "standard_deviation": 11.93985064165151
+       "mean": 29.091549295774648,
+       "standard_deviation": 11.922544449170138
       },
       "2021": {
        "events": 283,
-       "unavailable_share": 0.010600706713780883,
-       "mean": 29.017857142857142,
-       "standard_deviation": 12.571930775357416
+       "unavailable_share": 0.007067137809187329,
+       "mean": 28.99644128113879,
+       "standard_deviation": 12.728623037593144
       }
      },
      "reasons": {
       "no_earlier_call": 13,
-      "segmentation_failed": 15
+      "segmentation_failed": 11
      }
     },
     "prior_call_forward_guidance_ratio": {
@@ -792,171 +791,170 @@
     "prior_call_qa_net_sentiment": {
      "training_window": {
       "events": 1768,
-      "unavailable_share": 0.015837104072398245,
-      "mean": 0.17537737915453128,
-      "standard_deviation": 0.06288752137754113
+      "unavailable_share": 0.013574660633484115,
+      "mean": 0.17536846646440943,
+      "standard_deviation": 0.06289891933908481
      },
      "by_year": {
       "2015": {
        "events": 201,
        "unavailable_share": 0.01990049751243783,
-       "mean": 0.16248837170004435,
-       "standard_deviation": 0.05543278577803891
+       "mean": 0.16246697490276207,
+       "standard_deviation": 0.0554724644837036
       },
       "2016": {
        "events": 223,
        "unavailable_share": 0.008968609865470878,
-       "mean": 0.16401474689493553,
-       "standard_deviation": 0.06536819380262644
+       "mean": 0.16385511187388055,
+       "standard_deviation": 0.06540191549809042
       },
       "2017": {
        "events": 231,
        "unavailable_share": 0.017316017316017285,
-       "mean": 0.18105785830069912,
-       "standard_deviation": 0.06279428867403461
+       "mean": 0.18097524065621903,
+       "standard_deviation": 0.06287265953181369
       },
       "2018": {
        "events": 263,
-       "unavailable_share": 0.03802281368821292,
-       "mean": 0.18794853217677351,
-       "standard_deviation": 0.06118936241394644
+       "unavailable_share": 0.034220532319391594,
+       "mean": 0.18796866061937129,
+       "standard_deviation": 0.0611561494437611
       },
       "2019": {
        "events": 282,
-       "unavailable_share": 0.014184397163120588,
-       "mean": 0.1835492245872454,
-       "standard_deviation": 0.06096996946823092
+       "unavailable_share": 0.007092198581560294,
+       "mean": 0.18389086022465853,
+       "standard_deviation": 0.06095019473211061
       },
       "2020": {
        "events": 285,
        "unavailable_share": 0.0035087719298245723,
-       "mean": 0.1554521691852724,
-       "standard_deviation": 0.06394795484886992
+       "mean": 0.15542398437739738,
+       "standard_deviation": 0.06393836982449201
       },
       "2021": {
        "events": 283,
-       "unavailable_share": 0.010600706713780883,
-       "mean": 0.18954628029050338,
-       "standard_deviation": 0.060386717147597434
+       "unavailable_share": 0.007067137809187329,
+       "mean": 0.18921480384907854,
+       "standard_deviation": 0.06041184746320089
       }
      },
      "reasons": {
       "no_earlier_call": 13,
-      "segmentation_failed": 15
+      "segmentation_failed": 11
      }
     },
     "prior_call_qa_hedge_rate": {
      "training_window": {
       "events": 1768,
-      "unavailable_share": 0.015837104072398245,
-      "mean": 0.008985596856452836,
-      "standard_deviation": 0.0024900202015728174
+      "unavailable_share": 0.013574660633484115,
+      "mean": 0.00897278285863475,
+      "standard_deviation": 0.0024317225335069013
      },
      "by_year": {
       "2015": {
        "events": 201,
        "unavailable_share": 0.01990049751243783,
-       "mean": 0.009119634643580486,
-       "standard_deviation": 0.0025565150029984627
+       "mean": 0.009121321760677545,
+       "standard_deviation": 0.002556091788085779
       },
       "2016": {
        "events": 223,
        "unavailable_share": 0.008968609865470878,
-       "mean": 0.008749358271574905,
-       "standard_deviation": 0.0027208227773665586
+       "mean": 0.00874698188853212,
+       "standard_deviation": 0.002720324197470037
       },
       "2017": {
        "events": 231,
        "unavailable_share": 0.017316017316017285,
-       "mean": 0.00886023448759075,
-       "standard_deviation": 0.002414240896676806
+       "mean": 0.008860235329840888,
+       "standard_deviation": 0.0024142181065482603
       },
       "2018": {
        "events": 263,
-       "unavailable_share": 0.03802281368821292,
-       "mean": 0.008865817151388802,
-       "standard_deviation": 0.0024580684718700243
+       "unavailable_share": 0.034220532319391594,
+       "mean": 0.008812428677734437,
+       "standard_deviation": 0.0021588369422318237
       },
       "2019": {
        "events": 282,
-       "unavailable_share": 0.014184397163120588,
-       "mean": 0.008682004708868993,
-       "standard_deviation": 0.0022593937462247267
+       "unavailable_share": 0.007092198581560294,
+       "mean": 0.0086787435842867,
+       "standard_deviation": 0.00225855629617907
       },
       "2020": {
        "events": 285,
        "unavailable_share": 0.0035087719298245723,
-       "mean": 0.009366590026966489,
-       "standard_deviation": 0.0025123885598255643
+       "mean": 0.009369320564313423,
+       "standard_deviation": 0.002513195506189039
       },
       "2021": {
        "events": 283,
-       "unavailable_share": 0.010600706713780883,
-       "mean": 0.009202601723985692,
-       "standard_deviation": 0.0024895258836316356
+       "unavailable_share": 0.007067137809187329,
+       "mean": 0.009174321613367306,
+       "standard_deviation": 0.002379891949723043
       }
      },
      "reasons": {
       "no_earlier_call": 13,
-      "segmentation_failed": 15
+      "segmentation_failed": 11
      }
     },
     "prior_call_qa_sentiment_delta": {
      "training_window": {
       "events": 1768,
-      "unavailable_share": 0.022058823529411797,
-      "mean": -0.18444885314210954,
-      "standard_deviation": 0.08473391660576113
+      "unavailable_share": 0.01866515837104077,
+      "mean": -0.18627243112185946,
+      "standard_deviation": 0.08139087432050747
      },
      "by_year": {
       "2015": {
        "events": 201,
        "unavailable_share": 0.02985074626865669,
-       "mean": -0.17952817666161097,
-       "standard_deviation": 0.07546403115166772
+       "mean": -0.18250284314430495,
+       "standard_deviation": 0.07230466720821475
       },
       "2016": {
        "events": 223,
        "unavailable_share": 0.026905829596412523,
-       "mean": -0.1822576961067179,
-       "standard_deviation": 0.08016765904411599
+       "mean": -0.18392227038010375,
+       "standard_deviation": 0.07890840095580681
       },
       "2017": {
        "events": 231,
        "unavailable_share": 0.02164502164502169,
-       "mean": -0.19068763222102433,
-       "standard_deviation": 0.08520461421992179
+       "mean": -0.1940375575674765,
+       "standard_deviation": 0.08095305877382923
       },
       "2018": {
        "events": 263,
-       "unavailable_share": 0.04562737642585546,
-       "mean": -0.1935642076642441,
-       "standard_deviation": 0.0871238469535464
+       "unavailable_share": 0.03802281368821292,
+       "mean": -0.19455362110369273,
+       "standard_deviation": 0.08041626520435287
       },
       "2019": {
        "events": 282,
-       "unavailable_share": 0.01773049645390068,
-       "mean": -0.1923977472310259,
-       "standard_deviation": 0.08343685661062146
+       "unavailable_share": 0.007092198581560294,
+       "mean": -0.1960223054542719,
+       "standard_deviation": 0.08360574610796966
       },
       "2020": {
        "events": 285,
        "unavailable_share": 0.0035087719298245723,
-       "mean": -0.16649445867684146,
-       "standard_deviation": 0.08181750312339986
+       "mean": -0.1673721076484085,
+       "standard_deviation": 0.08185772701141343
       },
       "2021": {
        "events": 283,
-       "unavailable_share": 0.014134275618374548,
-       "mean": -0.18672232733204858,
-       "standard_deviation": 0.09331788134374823
+       "unavailable_share": 0.010600706713780883,
+       "mean": -0.18638929522134315,
+       "standard_deviation": 0.08496338418779331
       }
      },
      "reasons": {
       "no_analyst_questions": 9,
       "no_earlier_call": 13,
-      "no_management_answers": 2,
-      "segmentation_failed": 15
+      "segmentation_failed": 11
      }
     },
     "prior_call_sentiment_surprise": {
@@ -1024,173 +1022,172 @@
     "revenue_growth": {
      "training_window": {
       "events": 1768,
-      "unavailable_share": 0.25,
-      "mean": 0.052970345751680845,
-      "standard_deviation": 0.3048421158960999
+      "unavailable_share": 0.042986425339366474,
+      "mean": 0.056904228193479296,
+      "standard_deviation": 0.28275270034318906
      },
      "by_year": {
       "2015": {
        "events": 201,
-       "unavailable_share": 0.1393034825870647,
-       "mean": 0.035729686806875216,
-       "standard_deviation": 0.1816974934950168
+       "unavailable_share": 0.03980099502487566,
+       "mean": 0.040948507534885464,
+       "standard_deviation": 0.17703544410358418
       },
       "2016": {
        "events": 223,
-       "unavailable_share": 0.14798206278026904,
-       "mean": -0.013687176551823587,
-       "standard_deviation": 0.19787259731943813
+       "unavailable_share": 0.053811659192825156,
+       "mean": -0.011445445267172694,
+       "standard_deviation": 0.1974001768918195
       },
       "2017": {
        "events": 231,
-       "unavailable_share": 0.33333333333333337,
-       "mean": 0.09834309964451884,
-       "standard_deviation": 0.2914945740590646
+       "unavailable_share": 0.051948051948051965,
+       "mean": 0.09229188728280685,
+       "standard_deviation": 0.25361048202532643
       },
       "2018": {
        "events": 263,
-       "unavailable_share": 0.5209125475285171,
-       "mean": 0.1283014101635824,
-       "standard_deviation": 0.2966714848773967
+       "unavailable_share": 0.05323193916349811,
+       "mean": 0.11909407178160593,
+       "standard_deviation": 0.27287308088816975
       },
       "2019": {
        "events": 282,
-       "unavailable_share": 0.43262411347517726,
-       "mean": 0.061881060650307226,
-       "standard_deviation": 0.15560342105710845
+       "unavailable_share": 0.03900709219858156,
+       "mean": 0.051511995522276866,
+       "standard_deviation": 0.14168754262928787
       },
       "2020": {
        "events": 285,
-       "unavailable_share": 0.10175438596491226,
-       "mean": -0.02355772244972993,
-       "standard_deviation": 0.20448288058070338
+       "unavailable_share": 0.038596491228070184,
+       "mean": -0.021318522120742412,
+       "standard_deviation": 0.19953033014267652
       },
       "2021": {
        "events": 283,
-       "unavailable_share": 0.05653710247349819,
-       "mean": 0.11789137981722957,
-       "standard_deviation": 0.5017748204058566
+       "unavailable_share": 0.028268551236749095,
+       "mean": 0.11930566613272484,
+       "standard_deviation": 0.4951936322336239
       }
      },
      "reasons": {
-      "no_quarter_a_year_earlier": 6,
+      "no_quarter_a_year_earlier": 4,
       "no_quarter_filed_before_the_day": 62,
-      "no_revenue_in_the_latest_quarter": 225,
-      "the_earlier_revenue_is_missing_or_not_positive": 149
+      "no_revenue_in_the_latest_quarter": 7,
+      "the_earlier_revenue_is_missing_or_not_positive": 3
      }
     },
     "gross_margin": {
      "training_window": {
       "events": 1768,
-      "unavailable_share": 0.6380090497737556,
-      "mean": 0.46248514780578587,
-      "standard_deviation": 0.2122720411705559
+      "unavailable_share": 0.5565610859728507,
+      "mean": 0.45368057905160863,
+      "standard_deviation": 0.2086260883916165
      },
      "by_year": {
       "2015": {
        "events": 201,
-       "unavailable_share": 0.5970149253731343,
-       "mean": 0.44026702791134165,
-       "standard_deviation": 0.19637847471248818
+       "unavailable_share": 0.5522388059701493,
+       "mean": 0.4266845387777121,
+       "standard_deviation": 0.19419084158388547
       },
       "2016": {
        "events": 223,
-       "unavailable_share": 0.5919282511210762,
-       "mean": 0.4387105739580627,
-       "standard_deviation": 0.20208028637503117
+       "unavailable_share": 0.547085201793722,
+       "mean": 0.4319136314176141,
+       "standard_deviation": 0.20322975580628222
       },
       "2017": {
        "events": 231,
-       "unavailable_share": 0.7316017316017316,
-       "mean": 0.46604762741898853,
-       "standard_deviation": 0.22264044762357274
+       "unavailable_share": 0.5151515151515151,
+       "mean": 0.4403986231058256,
+       "standard_deviation": 0.21037723027020616
       },
       "2018": {
        "events": 263,
-       "unavailable_share": 0.7946768060836502,
-       "mean": 0.5088801927262252,
-       "standard_deviation": 0.22112286875322887
+       "unavailable_share": 0.5627376425855513,
+       "mean": 0.4650136495741404,
+       "standard_deviation": 0.20743162150095965
       },
       "2019": {
        "events": 282,
-       "unavailable_share": 0.6134751773049645,
-       "mean": 0.47482927340684195,
-       "standard_deviation": 0.21713382148257543
+       "unavailable_share": 0.5815602836879432,
+       "mean": 0.4735954911114582,
+       "standard_deviation": 0.2118718201076776
       },
       "2020": {
        "events": 285,
-       "unavailable_share": 0.5789473684210527,
-       "mean": 0.45785948244306063,
-       "standard_deviation": 0.2130211378999561
+       "unavailable_share": 0.5684210526315789,
+       "mean": 0.45949646822163326,
+       "standard_deviation": 0.21245431474718302
       },
       "2021": {
        "events": 283,
-       "unavailable_share": 0.5653710247349824,
-       "mean": 0.4661153748210901,
-       "standard_deviation": 0.21608043389574905
+       "unavailable_share": 0.558303886925795,
+       "mean": 0.46765711745597177,
+       "standard_deviation": 0.21615232596001765
       }
      },
      "reasons": {
-      "no_gross_profit_in_the_latest_quarter": 923,
-      "no_quarter_filed_before_the_day": 62,
-      "revenue_is_missing_or_not_positive": 143
+      "no_gross_profit_in_the_latest_quarter": 922,
+      "no_quarter_filed_before_the_day": 62
      }
     },
     "operating_margin": {
      "training_window": {
       "events": 1768,
-      "unavailable_share": 0.41459276018099545,
-      "mean": -0.38614097493159333,
-      "standard_deviation": 7.965445463690139
+      "unavailable_share": 0.24773755656108598,
+      "mean": -0.2642893273584066,
+      "standard_deviation": 7.030131205297448
      },
      "by_year": {
       "2015": {
        "events": 201,
-       "unavailable_share": 0.42288557213930345,
-       "mean": 0.13764252548466666,
-       "standard_deviation": 0.23800133038334595
+       "unavailable_share": 0.26865671641791045,
+       "mean": 0.14272252809862718,
+       "standard_deviation": 0.2143117018801859
       },
       "2016": {
        "events": 223,
-       "unavailable_share": 0.39910313901345296,
-       "mean": 0.14393469528807998,
-       "standard_deviation": 0.2415896045149768
+       "unavailable_share": 0.2511210762331838,
+       "mean": 0.13166209616943297,
+       "standard_deviation": 0.27729334288920077
       },
       "2017": {
        "events": 231,
-       "unavailable_share": 0.5627705627705628,
-       "mean": 0.18900328580299305,
-       "standard_deviation": 0.14532618616735465
+       "unavailable_share": 0.22943722943722944,
+       "mean": 0.17247644642420806,
+       "standard_deviation": 0.13727321564988293
       },
       "2018": {
        "events": 263,
-       "unavailable_share": 0.5893536121673004,
-       "mean": 0.21290012205706704,
-       "standard_deviation": 0.11720226344548546
+       "unavailable_share": 0.24714828897338403,
+       "mean": 0.19302219135683224,
+       "standard_deviation": 0.10819185235298236
       },
       "2019": {
        "events": 282,
-       "unavailable_share": 0.34751773049645385,
-       "mean": 0.1656228544753411,
-       "standard_deviation": 0.25170085601400616
+       "unavailable_share": 0.24822695035460995,
+       "mean": 0.17143211034758124,
+       "standard_deviation": 0.23679971449771905
       },
       "2020": {
        "events": 285,
-       "unavailable_share": 0.3157894736842105,
-       "mean": -0.08128061718128612,
-       "standard_deviation": 2.6012063627657978
+       "unavailable_share": 0.23859649122807014,
+       "mean": -0.0514414228287916,
+       "standard_deviation": 2.467068537822845
       },
       "2021": {
        "events": 283,
-       "unavailable_share": 0.30388692579505305,
-       "mean": -2.495518381220308,
-       "standard_deviation": 17.95276204453688
+       "unavailable_share": 0.2544169611307421,
+       "mean": -2.3155099861112585,
+       "standard_deviation": 17.357234652141543
       }
      },
      "reasons": {
-      "no_operating_income_in_the_latest_quarter": 474,
+      "no_operating_income_in_the_latest_quarter": 368,
       "no_quarter_filed_before_the_day": 62,
-      "revenue_is_missing_or_not_positive": 197
+      "revenue_is_missing_or_not_positive": 8
      }
     },
     "surprise_trend": {
@@ -1678,56 +1675,56 @@
     "call_question_count": {
      "training_window": {
       "events": 1768,
-      "unavailable_share": 0.009615384615384581,
-      "mean": 29.867504283266705,
-      "standard_deviation": 12.769142738732484
+      "unavailable_share": 0.006787330316742057,
+      "mean": 29.729498861047837,
+      "standard_deviation": 12.70449842845113
      },
      "by_year": {
       "2015": {
        "events": 201,
        "unavailable_share": 0.00497512437810943,
-       "mean": 31.91,
-       "standard_deviation": 12.593844711727852
+       "mean": 31.715,
+       "standard_deviation": 12.490952504607558
       },
       "2016": {
        "events": 223,
        "unavailable_share": 0.004484304932735439,
-       "mean": 30.414414414414413,
-       "standard_deviation": 13.071310485193681
+       "mean": 30.31081081081081,
+       "standard_deviation": 13.021658611896163
       },
       "2017": {
        "events": 231,
        "unavailable_share": 0.012987012987012991,
-       "mean": 30.42543859649123,
-       "standard_deviation": 13.472068094747627
+       "mean": 30.263157894736842,
+       "standard_deviation": 13.287437431950492
       },
       "2018": {
        "events": 263,
-       "unavailable_share": 0.03041825095057038,
-       "mean": 30.788235294117648,
-       "standard_deviation": 13.165895561209297
+       "unavailable_share": 0.019011406844106515,
+       "mean": 30.5968992248062,
+       "standard_deviation": 12.999861944699433
       },
       "2019": {
        "events": 282,
        "unavailable_share": 0.0035460992907800915,
-       "mean": 29.199288256227756,
-       "standard_deviation": 12.694323795873048
+       "mean": 28.99288256227758,
+       "standard_deviation": 12.620276452304351
       },
       "2020": {
        "events": 285,
-       "unavailable_share": 0.0035087719298245723,
-       "mean": 29.190140845070424,
-       "standard_deviation": 11.869093456763785
+       "unavailable_share": 0.0,
+       "mean": 29.140350877192983,
+       "standard_deviation": 11.82417938743788
       },
       "2021": {
        "events": 283,
-       "unavailable_share": 0.007067137809187329,
-       "mean": 28.04626334519573,
-       "standard_deviation": 12.453398643473145
+       "unavailable_share": 0.0035335689045936647,
+       "mean": 27.96808510638298,
+       "standard_deviation": 12.609761903085943
       }
      },
      "reasons": {
-      "segmentation_failed": 17
+      "segmentation_failed": 12
      }
     },
     "call_forward_guidance_ratio": {
@@ -1786,34 +1783,34 @@
     "call_qa_net_sentiment": {
      "training_window": {
       "events": 1768,
-      "unavailable_share": 0.009615384615384581,
-      "mean": 0.17654156700674914,
-      "standard_deviation": 0.06296603745347826
+      "unavailable_share": 0.006787330316742057,
+      "mean": 0.1765270411919279,
+      "standard_deviation": 0.0629715911229057
      },
      "by_year": {
       "2015": {
        "events": 201,
        "unavailable_share": 0.00497512437810943,
-       "mean": 0.1603747093920895,
-       "standard_deviation": 0.05680137568223627
+       "mean": 0.16033623616012738,
+       "standard_deviation": 0.05683223234390051
       },
       "2016": {
        "events": 223,
        "unavailable_share": 0.004484304932735439,
-       "mean": 0.17077452444599006,
-       "standard_deviation": 0.06733112918097857
+       "mean": 0.1706156085016065,
+       "standard_deviation": 0.06737973806746687
       },
       "2017": {
        "events": 231,
        "unavailable_share": 0.012987012987012991,
-       "mean": 0.18404512077733703,
-       "standard_deviation": 0.06354484849427074
+       "mean": 0.18386173353821259,
+       "standard_deviation": 0.063679549603382
       },
       "2018": {
        "events": 263,
-       "unavailable_share": 0.03041825095057038,
-       "mean": 0.18602785251666798,
-       "standard_deviation": 0.05857931526787338
+       "unavailable_share": 0.019011406844106515,
+       "mean": 0.18650599457678196,
+       "standard_deviation": 0.05848112085889402
       },
       "2019": {
        "events": 282,
@@ -1823,52 +1820,52 @@
       },
       "2020": {
        "events": 285,
-       "unavailable_share": 0.0035087719298245723,
-       "mean": 0.1585818768501812,
-       "standard_deviation": 0.06494042438189783
+       "unavailable_share": 0.0,
+       "mean": 0.15847357090402073,
+       "standard_deviation": 0.06481996818014872
       },
       "2021": {
        "events": 283,
-       "unavailable_share": 0.007067137809187329,
-       "mean": 0.19177351438726126,
-       "standard_deviation": 0.060068256548938194
+       "unavailable_share": 0.0035335689045936647,
+       "mean": 0.19156448734872414,
+       "standard_deviation": 0.060118446580520936
       }
      },
      "reasons": {
-      "segmentation_failed": 17
+      "segmentation_failed": 12
      }
     },
     "call_qa_hedge_rate": {
      "training_window": {
       "events": 1768,
-      "unavailable_share": 0.009615384615384581,
-      "mean": 0.008968998482206315,
-      "standard_deviation": 0.002490873691315725
+      "unavailable_share": 0.006787330316742057,
+      "mean": 0.008957033729900102,
+      "standard_deviation": 0.0024322352758675645
      },
      "by_year": {
       "2015": {
        "events": 201,
        "unavailable_share": 0.00497512437810943,
-       "mean": 0.009044922745934146,
-       "standard_deviation": 0.0025391559914138702
+       "mean": 0.009047730929492329,
+       "standard_deviation": 0.0025388014190221866
       },
       "2016": {
        "events": 223,
        "unavailable_share": 0.004484304932735439,
-       "mean": 0.008757568207645668,
-       "standard_deviation": 0.0026810048478441255
+       "mean": 0.008755202529031005,
+       "standard_deviation": 0.0026805084346696395
       },
       "2017": {
        "events": 231,
        "unavailable_share": 0.012987012987012991,
-       "mean": 0.008719516751762234,
-       "standard_deviation": 0.0026058100281602554
+       "mean": 0.008651328379339757,
+       "standard_deviation": 0.002287892042540536
       },
       "2018": {
        "events": 263,
-       "unavailable_share": 0.03041825095057038,
-       "mean": 0.008797889116427106,
-       "standard_deviation": 0.0021914635704370256
+       "unavailable_share": 0.019011406844106515,
+       "mean": 0.008801989857230805,
+       "standard_deviation": 0.00219131828719965
       },
       "2019": {
        "events": 282,
@@ -1878,76 +1875,75 @@
       },
       "2020": {
        "events": 285,
-       "unavailable_share": 0.0035087719298245723,
-       "mean": 0.009563538349151465,
-       "standard_deviation": 0.0024707582088844965
+       "unavailable_share": 0.0,
+       "mean": 0.009578015207435195,
+       "standard_deviation": 0.002476331737420866
       },
       "2021": {
        "events": 283,
-       "unavailable_share": 0.007067137809187329,
-       "mean": 0.009113718844691617,
-       "standard_deviation": 0.0025133236308428415
+       "unavailable_share": 0.0035335689045936647,
+       "mean": 0.009075032887007648,
+       "standard_deviation": 0.002392015059983829
       }
      },
      "reasons": {
-      "segmentation_failed": 17
+      "segmentation_failed": 12
      }
     },
     "call_qa_sentiment_delta": {
      "training_window": {
       "events": 1768,
-      "unavailable_share": 0.015271493212669629,
-      "mean": -0.18461455841466995,
-      "standard_deviation": 0.08482081781576824
+      "unavailable_share": 0.011312217194570096,
+      "mean": -0.18664687331585056,
+      "standard_deviation": 0.08166237413286412
      },
      "by_year": {
       "2015": {
        "events": 201,
        "unavailable_share": 0.00995024875621886,
-       "mean": -0.17881393372502558,
-       "standard_deviation": 0.07320829564126444
+       "mean": -0.18192864562175093,
+       "standard_deviation": 0.07078093638692425
       },
       "2016": {
        "events": 223,
        "unavailable_share": 0.022421524663677084,
-       "mean": -0.18581810895302564,
-       "standard_deviation": 0.08856643364217659
+       "mean": -0.18792097399137717,
+       "standard_deviation": 0.08624004679087871
       },
       "2017": {
        "events": 231,
-       "unavailable_share": 0.02164502164502169,
-       "mean": -0.18990182558171786,
-       "standard_deviation": 0.08333745902284868
+       "unavailable_share": 0.017316017316017285,
+       "mean": -0.19311720502129628,
+       "standard_deviation": 0.08098027647183953
       },
       "2018": {
        "events": 263,
-       "unavailable_share": 0.034220532319391594,
-       "mean": -0.19238941439073012,
-       "standard_deviation": 0.08288747782314491
+       "unavailable_share": 0.02281368821292773,
+       "mean": -0.19489249234498215,
+       "standard_deviation": 0.07601754579725725
       },
       "2019": {
        "events": 282,
-       "unavailable_share": 0.007092198581560294,
-       "mean": -0.1901662181706161,
-       "standard_deviation": 0.08456550216963213
+       "unavailable_share": 0.0035460992907800915,
+       "mean": -0.19220626311539957,
+       "standard_deviation": 0.0831462590046882
       },
       "2020": {
        "events": 285,
-       "unavailable_share": 0.0035087719298245723,
-       "mean": -0.16704472590844044,
-       "standard_deviation": 0.08048983146563987
+       "unavailable_share": 0.0,
+       "mean": -0.16736156592463577,
+       "standard_deviation": 0.08105532430107601
       },
       "2021": {
        "events": 283,
-       "unavailable_share": 0.010600706713780883,
-       "mean": -0.1887487805514908,
-       "standard_deviation": 0.09458351194929995
+       "unavailable_share": 0.007067137809187329,
+       "mean": -0.1902319553409786,
+       "standard_deviation": 0.08724697703594834
       }
      },
      "reasons": {
       "no_analyst_questions": 8,
-      "no_management_answers": 2,
-      "segmentation_failed": 17
+      "segmentation_failed": 12
      }
     },
     "call_sentiment_surprise": {

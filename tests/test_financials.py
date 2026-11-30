@@ -447,3 +447,135 @@ def test_a_later_filing_with_a_shifted_start_does_not_replace_the_first_cumulati
     ]
     q3 = [d for d in fin.derive_from_cumulative(facts) if d.fiscal_period == "Q3"]
     assert [(d.value, d.filed) for d in q3] == [(Decimal("2.0"), date(2020, 10, 30))]
+
+
+@pytest.mark.req("FD-03", "FD-01")
+@pytest.mark.code("src/earnings/financials.py")
+def test_a_later_filing_under_another_revenue_tag_never_erases_the_first_filed_value():
+    """SYNTHETIC, in the pattern found on 30 November 2026 (Applied Materials, Parker, eBay): the
+    quarter is first filed under SalesRevenueNet and years later restated under Revenues."""
+
+    def fact(value, filed, accn, start="2016-01-01", end="2016-03-31"):
+        return {"start": start, "end": end, "val": value, "filed": filed, "accn": accn,
+                "form": "10-Q", "fy": 2016, "fp": "Q1"}  # fmt: skip
+
+    def payload(**tags):
+        gaap = {tag: {"units": {"USD": rows}} for tag, rows in tags.items()}
+        return json.dumps({"facts": {"us-gaap": gaap}}).encode()
+
+    doc = payload(
+        SalesRevenueNet=[fact(100, "2016-05-01", "first")],
+        Revenues=[fact(90, "2018-05-01", "restated")],
+        GrossProfit=[fact(40, "2016-05-01", "first")],
+    )
+    rows = {r.accession: r for r in fin.fundamentals_rows(doc)}
+    assert (rows["first"].revenue, rows["first"].revenue_tag) == (100, "SalesRevenueNet")
+    assert rows["first"].gross_profit == 40
+    assert (rows["restated"].revenue, rows["restated"].revenue_tag) == (90, "Revenues")
+    # one filing that reports the period under two tags: the listed order decides
+    both = payload(
+        SalesRevenueNet=[fact(100, "2016-05-01", "first")],
+        Revenues=[fact(105, "2016-05-01", "first")],
+    )
+    (row,) = fin.fundamentals_rows(both)
+    assert (row.revenue, row.revenue_tag) == (105, "Revenues")
+    # a fourth quarter derived from first-filed figures is not displaced either
+    year = payload(
+        SalesRevenueNet=[
+            fact(300, "2016-11-01", "nine", "2016-01-01", "2016-09-30"),
+            fact(420, "2017-02-20", "annual", "2016-01-01", "2016-12-31"),
+        ],
+        Revenues=[fact(999, "2019-02-20", "later", "2016-01-01", "2016-12-31")],
+    )
+    fourth = [r for r in fin.fundamentals_rows(year) if r.derived and r.accession == "annual"]
+    assert [(r.revenue, r.filed.isoformat()) for r in fourth] == [(120, "2017-02-20")]
+
+
+@pytest.mark.req("FD-01", "LB-03")
+@pytest.mark.code("src/earnings/financials.py")
+def test_a_directly_reported_revenue_does_not_hide_a_derived_gross_profit():
+    """SYNTHETIC: the third quarter's revenue is reported on its own, its gross profit only as a
+    year-to-date figure."""
+
+    def fact(value, start, end, filed, accn):
+        return {"start": start, "end": end, "val": value, "filed": filed, "accn": accn,
+                "form": "10-Q", "fy": 2016, "fp": "Q3"}  # fmt: skip
+
+    six = ("2016-01-01", "2016-06-30", "2016-08-01", "six")
+    nine = ("2016-01-01", "2016-09-30", "2016-11-01", "nine")
+    gaap = {
+        "Revenues": {
+            "units": {"USD": [fact(110, "2016-07-01", "2016-09-30", "2016-11-01", "nine")]}
+        },  # fmt: skip
+        "GrossProfit": {"units": {"USD": [fact(80, *six), fact(135, *nine)]}},
+    }
+    rows = fin.fundamentals_rows(json.dumps({"facts": {"us-gaap": gaap}}).encode())
+    third = [r for r in rows if r.period_end.isoformat() == "2016-09-30"]
+    reported = next(r for r in third if not r.derived)
+    derived = next(r for r in third if r.derived)
+    assert reported.revenue == 110 and reported.gross_profit is None
+    assert derived.gross_profit == 55 and derived.revenue is None  # revenue is not derived again
+
+
+@pytest.mark.req("FD-01", "FD-03")
+@pytest.mark.code("src/earnings/financials.py")
+def test_a_goods_or_services_figure_counts_only_when_it_is_the_filings_one_revenue_figure():
+    """SYNTHETIC (decision C-73)."""
+
+    def fact(value, accn, filed="2016-05-01"):
+        return {"start": "2016-01-01", "end": "2016-03-31", "val": value, "filed": filed,
+                "accn": accn, "form": "10-Q", "fy": 2016, "fp": "Q1"}  # fmt: skip
+
+    def revenue(**tags):
+        gaap = {tag: {"units": {"USD": rows}} for tag, rows in tags.items()}
+        rows = fin.fundamentals_rows(json.dumps({"facts": {"us-gaap": gaap}}).encode())
+        return {r.accession: (r.revenue, r.revenue_tag) for r in rows}
+
+    assert revenue(SalesRevenueGoodsNet=[fact(70, "a")]) == {"a": (70, "SalesRevenueGoodsNet")}
+    assert revenue(SalesRevenueServicesNet=[fact(30, "a")]) == {
+        "a": (30, "SalesRevenueServicesNet")
+    }
+    # a total in the same filing wins; both kinds without a total give no revenue
+    assert revenue(SalesRevenueGoodsNet=[fact(70, "a")], SalesRevenueNet=[fact(100, "a")]) == {
+        "a": (100, "SalesRevenueNet")
+    }
+    assert revenue(SalesRevenueGoodsNet=[fact(70, "a")],
+                   SalesRevenueServicesNet=[fact(30, "a")]) == {}  # fmt: skip
+    # a total filed later does not displace what the first filing said
+    got = revenue(SalesRevenueGoodsNet=[fact(70, "a")],
+                  Revenues=[fact(99, "b", "2018-05-01")])  # fmt: skip
+    assert got == {"a": (70, "SalesRevenueGoodsNet"), "b": (99, "Revenues")}
+    # a filing with a total for another period, such as the year, uses the tag for a part
+    year = {**fact(400, "a"), "start": "2015-04-01"}
+    assert revenue(SalesRevenueGoodsNet=[fact(70, "a")], Revenues=[year]) == {}
+    # another kind of revenue for the same period means the figure is only a part
+    for kind in fin.OTHER_REVENUE_KINDS:
+        assert revenue(SalesRevenueGoodsNet=[fact(70, "a")], **{kind: [fact(5, "a")]}) == {}, kind
+    assert revenue(SalesRevenueGoodsNet=[fact(70, "a")], CostOfRevenue=[fact(40, "a")]) == {
+        "a": (70, "SalesRevenueGoodsNet")
+    }
+    assert fin.PARTIAL_REVENUE_TAGS == ("SalesRevenueGoodsNet", "SalesRevenueServicesNet")
+
+
+@pytest.mark.req("FD-01", "FD-03")
+@pytest.mark.code("src/earnings/financials.py")
+def test_a_goods_figure_never_enters_the_working_out_of_another_quarter():
+    """SYNTHETIC: a year in full less three quarters in goods only must not give a fourth."""
+
+    def fact(value, start, end, accn, form="10-Q"):
+        return {"start": start, "end": end, "val": value, "filed": f"2017-0{accn}-01",
+                "accn": accn, "form": form, "fy": 2016, "fp": "FY"}  # fmt: skip
+
+    quarters = [fact(80, "2016-01-01", "2016-03-31", "1"),
+                fact(80, "2016-04-01", "2016-06-30", "2"),
+                fact(90, "2016-07-01", "2016-09-30", "3")]  # fmt: skip
+    year = fact(400, "2016-01-01", "2016-12-31", "4", "10-K")
+
+    def derived(quarter_tag):
+        gaap = {"Revenues": {"units": {"USD": [year]}}}
+        gaap.setdefault(quarter_tag, {"units": {"USD": []}})["units"]["USD"] += quarters
+        rows = fin.fundamentals_rows(json.dumps({"facts": {"us-gaap": gaap}}).encode())
+        return [r.revenue for r in rows if r.derived]
+
+    assert derived("Revenues") == [150]
+    assert derived("SalesRevenueGoodsNet") == []

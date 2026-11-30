@@ -17,7 +17,7 @@ from sqlalchemy import Engine, text
 
 from earnings import calendar as cal
 from earnings import financials as fin
-from earnings import label
+from earnings import label, thresholds
 from earnings import transcripts as tr
 from earnings.runlog import run_record
 
@@ -79,8 +79,33 @@ def _calls_with_speech(engine: Engine, company_id: str) -> set[int]:
     return {r.transcript_id for r in rows if has_speech(r.turns)}
 
 
-def build_events(engine: Engine, company_ids: list[str] | None = None) -> dict[str, Any]:
-    """Create or refresh the event row of every kept transcript. Returns counts per outcome."""
+def _later_calls(engine: Engine, company_ids: list[str] | None) -> int:
+    """Kept calls that belong to a validation or test year: by the release or the call itself."""
+    start = start_of_day(thresholds.FIRST_VALIDATION_DAY)
+    with engine.connect() as conn:
+        rows = conn.execute(
+            text("SELECT company_id FROM transcript WHERE status = 'kept' AND "
+                 "(call_date >= :d OR release_accepted_at >= :t)"),
+            {"d": thresholds.FIRST_VALIDATION_DAY, "t": start},
+        ).scalars()  # fmt: skip
+        return sum(company_ids is None or c in company_ids for c in rows)
+
+
+def build_events(
+    engine: Engine, company_ids: list[str] | None = None, training_only: bool = False
+) -> dict[str, Any]:
+    """Create or refresh the event row of every kept transcript. Returns counts per outcome.
+
+    Without a threshold freeze record this refuses to run for validation and test years (IG-19),
+    before anything is written. `training_only` builds the calls announced before 2022 and leaves
+    the rest, so that a new database can reach the freeze."""
+    if not training_only and thresholds.current(engine) is None:
+        later = _later_calls(engine, company_ids)
+        if later:
+            raise thresholds.NotFrozen(
+                f"{later} calls belong to 2022 or later and no threshold freeze record exists "
+                "(IG-19). Build the training years only, then freeze the thresholds."
+            )
     report: dict[str, Any] = {
         "events": 0,
         "sue_ok": 0,
@@ -114,12 +139,15 @@ def build_events(engine: Engine, company_ids: list[str] | None = None) -> dict[s
             spoken = _calls_with_speech(engine, cid)
             periods = _membership(engine, cid)
             for tid, call_date, accession, fy, fq in transcripts:
+                release = releases.get(accession)
+                if training_only and not _is_training(call_date, release):
+                    continue
                 _write_event(
                     engine,
                     cid,
                     tid,
                     call_date,
-                    releases.get(accession),
+                    release,
                     versions,
                     splits,
                     fy,
@@ -131,6 +159,11 @@ def build_events(engine: Engine, company_ids: list[str] | None = None) -> dict[s
             run.rows_written = report["events"]
     report["sue_unavailable"] = dict(report["sue_unavailable"])
     return report
+
+
+def _is_training(call_date: date, release: Any) -> bool:
+    days = [call_date] + ([release.announced] if release else [])
+    return max(days) < thresholds.FIRST_VALIDATION_DAY
 
 
 def _write_event(  # type: ignore[no-untyped-def]
@@ -373,8 +406,8 @@ def main(argv: list[str]) -> int:
     from earnings.db import get_engine
 
     engine = get_engine("worker")
-    if len(argv) > 1 and argv[1] == "build":
-        print(json.dumps(build_events(engine), indent=1))
+    if len(argv) > 1 and argv[1] == "build" and argv[2:] in ([], ["--training-only"]):
+        print(json.dumps(build_events(engine, training_only=bool(argv[2:])), indent=1))
     elif len(argv) > 2 and argv[1] == "report":
         out = Path(argv[2])
         out.mkdir(parents=True, exist_ok=True)
@@ -386,7 +419,7 @@ def main(argv: list[str]) -> int:
         (out / "wave-1.6-report.json").write_text(json.dumps(everything, indent=1), "utf-8")
         print(json.dumps(everything["size"], indent=1))
     else:
-        print("python -m earnings.events build | report OUT_DIR")
+        print("python -m earnings.events build [--training-only] | report OUT_DIR")
         return 2
     return 0
 

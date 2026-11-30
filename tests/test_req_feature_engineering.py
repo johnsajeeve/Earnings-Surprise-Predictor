@@ -43,15 +43,3 @@ def test_fe_25_ac1_test_changing_2023_data_leaves_every_fitted():
 def test_fe_30_ac1_the_feature_set_version_in_the_test():
     """FE-30-AC1: The feature-set version in the test-read log equals the frozen version."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FE-32-AC1")
-def test_fe_32_ac1_the_notebook_executes_without_error_in_the():
-    """FE-32-AC1: The notebook executes without error in the project container."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FE-32-AC2")
-def test_fe_32_ac2_a_planted_2023_row_does_not_change():
-    """FE-32-AC2: A planted 2023 row does not change the thresholds it proposes."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")

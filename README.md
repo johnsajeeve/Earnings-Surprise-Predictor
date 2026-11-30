@@ -31,6 +31,8 @@ docker run --rm -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD:/work" -w /work python:3.1
    && ruff check --no-cache . && ruff format --check --no-cache . && mypy --cache-dir=/tmp/mypycache'
 docker compose run --rm --no-deps -v "$PWD/tests:/app/tests:ro" -v "$PWD/requirements-dev.txt:/app/requirements-dev.txt:ro" api sh -c \
   'pip install --user -q -r requirements-dev.txt && python -m pytest -p no:cacheprovider tests'
+docker compose run --rm --no-deps -v "$PWD/tests:/app/tests:ro" -v "$PWD/requirements-dev.txt:/app/requirements-dev.txt:ro" worker sh -c \
+  'pip install --user -q -r requirements-dev.txt && python -m pytest -p no:cacheprovider tests/test_sentence_models.py tests/test_model_packages.py tests/test_train.py'
 ```
 
 The worker has its own image with spaCy, PyTorch (CPU) and Transformers (`requirements-worker.txt`). To score the stored transcripts with FinBERT (non-commercial licence, downloaded once to the data volume; scoring all calls takes many hours and continues where it left off if stopped):
@@ -48,6 +50,22 @@ docker compose exec worker python -m earnings.linguistic download
 docker compose exec worker python -m earnings.linguistic count
 ```
 
+The stored calls can be labelled again by the current rules for speaker roles and for the start of the questions, followed by a re-marking of their sentences. Nothing is rescored:
+
+```bash
+docker compose exec worker python -m earnings.transcripts rerole
+docker compose exec worker python -m earnings.finbert remark
+```
+
+Events and labels. Without a record of the frozen class thresholds, a full build refuses to run for 2022 onwards. On a new database, build the training years, freeze, then build everything:
+
+```bash
+docker compose exec worker python -m earnings.events build --training-only
+docker compose exec worker python -m earnings.thresholds freeze -0.25 0.25 "decision C-73"
+docker compose exec worker python -m earnings.events build
+docker compose exec worker python -m earnings.thresholds show
+```
+
 Feature records for events up to 2021, and the figures for the class thresholds and the feature report:
 
 ```bash
@@ -55,6 +73,15 @@ docker compose exec worker python -m earnings.features store
 docker compose exec worker python -m earnings.eda thresholds /tmp/thresholds.json
 docker compose exec worker python -m earnings.eda report /tmp/features.json
 ```
+
+The EDA notebook (`notebooks/eda.ipynb`) reads the stored data and needs the development tools:
+
+```bash
+docker compose run --rm --no-deps -v "$PWD:/repo" -w /repo -e PYTHONPATH=/repo/src api sh -c \
+  'pip install --user -q -r requirements-dev.txt && ~/.local/bin/jupyter execute notebooks/eda.ipynb --output=/tmp/eda-run.ipynb'
+```
+
+`python -m earnings.train CONFIG.json OUT_DIR` trains one model from a configuration file in the worker image (training rows only; every value must be stated, none has a default). No configuration for real data is committed, and no model has been trained on it.
 
 `python -m earnings.replay NAME_replay` rebuilds 30 stored records on a copy of the database whose name ends in `_replay`; it deletes rows there and refuses any other database.
 

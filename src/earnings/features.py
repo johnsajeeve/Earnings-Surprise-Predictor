@@ -21,7 +21,7 @@ from sqlalchemy import Engine, text
 
 from earnings import events as ev
 from earnings import finbert as fb
-from earnings import licensing, prices
+from earnings import licensing, prices, roles
 from earnings import linguistic as lg
 from earnings import sentences as sn
 from earnings import tabular as tb
@@ -37,6 +37,7 @@ POINTS = ("T0", "T1")  # T0 before the release, the headline; T1 after the call 
 VALUE_MODULES = (
     "features.py", "tabular.py", "linguistic.py", "sentences.py", "finbert.py", "label.py",
     "prices.py", "financials.py", "calendar.py", "events.py", "transcripts.py", "speaker.py",
+    "roles.py",
 )  # fmt: skip
 CALL_FEATURES = (
     "finbert_positive", "finbert_negative", "finbert_neutral", "sentiment_trajectory",
@@ -113,6 +114,7 @@ def version_parts() -> dict[str, str]:
         "negation_rule": lg.NEGATION_RULE_VERSION,
         "guidance_rule": lg.GUIDANCE_RULE_VERSION,
         "safe_harbour_rule": sn.SAFE_HARBOUR_RULE_VERSION,
+        "role_rule": roles.ROLE_RULE_VERSION,
         "imputation": "none",  # nothing is imputed at storage time (FE-24)
     }
 

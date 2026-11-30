@@ -191,7 +191,9 @@ def test_the_equal_weight_universe_uses_only_the_members_of_the_day():
 @pytest.mark.req("DV-05")
 @pytest.mark.code("src/earnings/prices.py")
 def test_the_price_windows_of_an_event_do_not_overlap_the_announcement(engine, monkeypatch):
-    from test_events import _fake_releases, _release, _transcript
+    from test_events import _fake_releases, _release, _transcript, synthetic_freeze
+
+    synthetic_freeze(engine)  # the SYNTHETIC call is in 2024 (IG-19)
 
     days = [(f"2024-03-0{d}", 10 + d) for d in (1, 4, 5, 6, 7)]
     prices.store_prices(engine, AAPL, "SYN", _payload(days))
