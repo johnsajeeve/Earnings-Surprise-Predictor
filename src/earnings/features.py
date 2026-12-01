@@ -11,6 +11,7 @@ import hashlib
 import json
 import logging
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
 from functools import lru_cache
@@ -19,9 +20,9 @@ from typing import Any
 
 from sqlalchemy import Engine, text
 
+from earnings import batches, licensing, prices, roles
 from earnings import events as ev
 from earnings import finbert as fb
-from earnings import licensing, prices, roles
 from earnings import linguistic as lg
 from earnings import sentences as sn
 from earnings import tabular as tb
@@ -262,19 +263,25 @@ def usable_events(engine: Engine, last_year: int = LAST_YEAR_BEFORE_FREEZE) -> l
         )  # fmt: skip
 
 
-def store_many(engine: Engine, ids: list[int], revision: str = fb.REVISION) -> dict[str, Any]:
-    """Event by event. A failed event is logged and listed, and the others go on (FE-29)."""
-    totals: dict[str, Any] = {"events": len(ids), "new": 0, "same": 0, "changed": 0, "failed": []}
-    for number, event_id in enumerate(ids, 1):
-        try:
-            for name, n in store_event(engine, event_id, revision).items():
-                totals[name] += n
-        except Exception as exc:  # noqa: BLE001  one failing event must not stop the others
-            log.error("features failed for event %s: %s: %s", event_id, type(exc).__name__, exc)
-            totals["failed"].append(event_id)
-        if number % 200 == 0:
-            log.info("%d of %d events", number, len(ids))
-    return totals
+def store_many(
+    engine: Engine, ids: list[int], revision: str = fb.REVISION,
+    sleep: Callable[[float], None] | None = None,
+) -> dict[str, Any]:  # fmt: skip
+    """Event by event. A failed event is logged, tried again and, if it never works, listed with
+    the class of its error. The others go on (FE-29)."""
+    totals: dict[str, Any] = {"events": len(ids), "new": 0, "same": 0, "changed": 0}
+    stored = 0
+
+    def add(_: int, counts: dict[str, int]) -> None:
+        nonlocal stored
+        for name, n in counts.items():
+            totals[name] += n
+        stored += 1
+        if stored % 200 == 0:
+            log.info("%d of %d events", stored, len(ids))
+
+    errors = batches.with_retries(ids, lambda e: store_event(engine, e, revision), add, sleep)
+    return totals | {"failed": list(errors), "errors": errors}
 
 
 def main(argv: list[str]) -> int:
@@ -288,6 +295,7 @@ def main(argv: list[str]) -> int:
         with run_record(engine, "store-features", "derived") as run:
             result = store_many(engine, ids)
             run.rows_read, run.rows_written = len(ids), result["new"] + result["changed"]
+            batches.record_failures(engine, "store-features", run, result["errors"])
         print(json.dumps(result | {"feature_set_version": feature_set_version()}, indent=1))
         return 1 if result["failed"] else 0
     print("python -m earnings.features store")

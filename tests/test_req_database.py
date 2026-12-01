@@ -230,12 +230,6 @@ def test_db_07_ac1_schema_query_finds_no_timestamp_without_zone(test_db_name):
     assert bad == []
 
 
-@pytest.mark.req("DB-12-AC1")
-def test_db_12_ac1_insert_of_a_featurevector_without_a_feature():
-    """DB-12-AC1: Insert of a FeatureVector without a feature-set version fails."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("DB-14-AC1")
 def test_db_14_ac1_explain_output_for_each_named_query_is():
     """DB-14-AC1: `EXPLAIN` output for each named query is stored and shows an index scan on

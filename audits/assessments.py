@@ -765,3 +765,30 @@ ASSESSED = {
         "audits/evidence/wave-3.1.md: Checksum verified on load; no served model or ModelVersion table yet. By Claude, not independently audited.",
     ),
 }
+
+# The fourth independent audit (1 December 2026, commit 95b1ea0). Where its status is lower than
+# the entry above, it stands, including where a fix has since been made that no independent agent
+# has checked (implementation_audit Section 4). An ID it did not pass and that has no entry above
+# stays UNVERIFIED.
+_FOURTH = {
+    "PARTIAL": (
+        "DB-02 IG-03 FE-29 IG-07 IG-10 IG-09 IM-02 FD-01 NFR-03 ER-07 IG-22 CE-05 AE-03 DV-02 "
+        "DB-06 SC-07 SRS-14 GATE-5 ET-03 FE-02 FR-18 FR-24 ML-01 MD-01 MD-09 MD-02 MD-07 MD-04"
+    ),
+    "UNVERIFIED": (
+        "SR-05 GS-01 DV-04 VL-07 VL-08 VL-09 TH-08 AE-02 TH-03 TH-12 CE-03 VL-05 TX-03 IG-18 "
+        "TH-02 TX-06 IG-04 NFR-09 DB-14 FE-30 VL-04"
+    ),
+    "BLOCKED": "PX-01",
+    "FAIL": "SR-06 SR-10 TX-04 TH-01",
+}
+_RANK = {"PASS": 3, "PARTIAL": 2, "UNVERIFIED": 1, "BLOCKED": 1, "FAIL": 0}
+for _status, _ids in _FOURTH.items():
+    for _id in _ids.split():
+        if _id in ASSESSED and _RANK[_status] < _RANK[ASSESSED[_id][0]]:
+            _was, _files, _tests, _why = ASSESSED[_id]
+            ASSESSED[_id] = (
+                _status, _files, _tests,
+                f"Fourth independent audit, 1 December: {_status} "
+                f"(evidence/independent-audit-fourth-2026-12-01.md). Before it: {_was}. {_why}",
+            )  # fmt: skip

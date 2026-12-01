@@ -257,7 +257,7 @@ def test_a_failing_transcript_stores_nothing_and_the_others_are_still_scored(wor
                 raise RuntimeError("injected scoring failure")
             return super().score(texts)
 
-    result = fb.score_many(worker, [bad, good], Failing(), split_on_stops)
+    result = fb.score_many(worker, [bad, good], Failing(), split_on_stops, sleep=lambda _: None)
     assert result["failed"] == [bad] and result["sentences_scored"] == 2
     assert {r.transcript_id for r in rows(worker)} == {good}
     assert "injected scoring failure" in caplog.text

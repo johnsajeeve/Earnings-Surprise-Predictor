@@ -129,15 +129,17 @@ def test_the_command_needs_a_freeze_and_hands_the_trainer_training_rows_only(
     with pytest.raises(thresholds.NotFrozen):
         train.run(worker, config, tmp_path)
     synthetic_freeze(worker)
-    seen = {}
+    seen, columns = {}, set()
 
     def stand_in(rows, config, freeze, version, out_root):
         seen.update(days=[r.announced for r in rows], version=version, low=freeze.low)
+        columns.update(name for r in rows for name in r.values)
         return out_root
 
     monkeypatch.setattr(train, "train_rows", stand_in)
     train.run(worker, config, tmp_path)
     assert seen == {"days": DAYS[1:4], "version": version, "low": -1}
+    assert columns == set(ft.columns(config["prediction_point"]))  # the configured point's records
 
 
 @pytest.mark.req("MD-07", "MD-05")
@@ -194,3 +196,10 @@ def test_md_09_ac2_the_repository_contains_no_artefact():
         and (p.suffix.lower() in suffixes or p.name in (train.MODEL_FILE, "model.json"))
     ]
     assert found == []
+
+
+@pytest.mark.req("FE-31", "MD-03")
+@pytest.mark.code("src/earnings/features.py")
+def test_records_are_made_for_the_training_years_only(worker):
+    ids = _matrix(worker, "v1")
+    assert ft.usable_events(worker) == sorted(ids[day] for day in DAYS[1:4])

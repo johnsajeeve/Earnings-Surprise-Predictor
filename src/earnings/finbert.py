@@ -13,13 +13,14 @@ import os
 import platform
 import sys
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
 
 from sqlalchemy import Engine, text
 
+from earnings import batches
 from earnings import sentences as sn
 
 log = logging.getLogger(__name__)
@@ -272,24 +273,28 @@ def hardware() -> dict[str, Any]:
 
 def score_many(
     engine: Engine, ids: list[int], scorer: Scorer, split: sn.Splitter = sn.spacy_split,
-    every: int = 25,
+    every: int = 25, sleep: Callable[[float], None] | None = None,
 ) -> dict[str, Any]:  # fmt: skip
-    """Score transcripts one by one. A failure is logged and listed, and the others go on. Each
-    transcript is committed on its own, so a stopped run continues where it left off."""
-    started, scored, failed = time.monotonic(), 0, []
-    for number, transcript_id in enumerate(ids, 1):
-        try:
-            scored += score_transcript(engine, transcript_id, scorer, split)["scored"]
-        except Exception as exc:  # noqa: BLE001  one failing transcript must not stop the others
-            log.error("scoring failed for transcript %s: %s: %s", transcript_id,
-                      type(exc).__name__, exc)  # fmt: skip
-            failed.append(transcript_id)
+    """Score transcripts one by one. A failure is logged, tried again and, if it never works,
+    listed; the others go on (FE-29). Each transcript is committed on its own, so a stopped run
+    continues where it left off."""
+    started, scored, number = time.monotonic(), 0, 0
+
+    def add(_: int, result: dict[str, int]) -> None:
+        nonlocal scored, number
+        scored += result["scored"]
+        number += 1
         if number % every == 0 or number == len(ids):
             spent = time.monotonic() - started
             log.info("%d of %d transcripts, %d sentences, %.1f sentences a second", number,
                      len(ids), scored, scored / spent if spent else 0)  # fmt: skip
+
+    errors = batches.with_retries(
+        ids, lambda t: score_transcript(engine, t, scorer, split), add, sleep
+    )
     seconds = time.monotonic() - started
-    return {"transcripts": len(ids), "failed": failed, "sentences_scored": scored,
+    return {"transcripts": len(ids), "failed": list(errors), "errors": errors,
+            "sentences_scored": scored,
             "seconds": round(seconds, 1),
             "sentences_per_second": round(scored / seconds, 1) if seconds else None}  # fmt: skip
 
@@ -312,6 +317,7 @@ def main(argv: list[str]) -> int:
         with run_record(engine, "score-sentences", MODEL_ID) as run:
             result = score_many(engine, ids, scorer)
             run.rows_read, run.rows_written = len(ids), result["sentences_scored"]
+            batches.record_failures(engine, "score-sentences", run, result["errors"])
         result |= {"revision": REVISION, "splitter": sn.splitter_version(),
                    "safe_harbour_rule": sn.SAFE_HARBOUR_RULE_VERSION,
                    "hardware": hardware()}  # fmt: skip

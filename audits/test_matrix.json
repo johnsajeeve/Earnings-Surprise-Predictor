@@ -312,6 +312,20 @@
         "tests/test_financials.py::test_backfill_counts_requests_skips_stored_payloads_and_reads_only_pages_that_can_matter"
       ]
     },
+    "src/earnings/batches.py": {
+      "requirements": [
+        "FE-29",
+        "IG-02",
+        "IG-03",
+        "IG-03-AC2"
+      ],
+      "tests": [
+        "tests/test_batches.py::test_a_count_run_with_a_failed_call_is_recorded_as_failed",
+        "tests/test_batches.py::test_a_failed_item_is_tried_three_more_times_with_waits_between_the_passes",
+        "tests/test_batches.py::test_a_feature_run_with_failed_events_is_recorded_as_failed_and_dead_lettered",
+        "tests/test_batches.py::test_a_run_without_failures_gets_no_dead_letter"
+      ]
+    },
     "src/earnings/calendar.py": {
       "requirements": [
         "DV-07-AC1",
@@ -430,6 +444,7 @@
       "requirements": [
         "CE-02-AC2",
         "EQ-07",
+        "FR-14-AC1",
         "IG-01-AC1",
         "IG-06",
         "IG-06-AC1",
@@ -442,6 +457,7 @@
       "tests": [
         "tests/test_consensus_capture.py::test_a_company_whose_first_attempt_times_out_gets_one_more_try",
         "tests/test_consensus_capture.py::test_a_gap_of_more_than_three_days_is_logged_by_the_capture_task",
+        "tests/test_consensus_capture.py::test_a_new_estimate_from_the_capture_adds_a_row_and_leaves_the_earlier_one",
         "tests/test_consensus_capture.py::test_a_stack_that_never_captured_reports_a_gap_from_the_start_day",
         "tests/test_consensus_capture.py::test_sr_08_ac1_snapshot_rows_without_capture_time_or_before_start_are_rejected",
         "tests/test_consensus_capture.py::test_sr_10_a_row_with_no_mean_is_not_stored",
@@ -559,6 +575,7 @@
         "tests/test_gaps.py::test_running_the_transcript_event_price_and_gate_stages_again_changes_no_table",
         "tests/test_prices.py::test_labels_use_the_price_sources_dated_share_splits_and_ignore_spin_off_ratios",
         "tests/test_thresholds.py::test_a_call_in_2022_with_an_earlier_release_still_needs_the_freeze",
+        "tests/test_thresholds.py::test_a_release_in_2022_for_a_call_dated_2021_still_needs_the_freeze",
         "tests/test_thresholds.py::test_ig_19_ac2_the_label_stage_run_without_a_freeze_record_fails",
         "tests/test_validation.py::test_a_planted_snapshot_captured_after_the_announcement_never_reaches_an_event",
         "tests/test_validation.py::test_building_events_twice_from_the_same_rows_gives_the_same_table_hash"
@@ -577,17 +594,24 @@
       "requirements": [
         "DB-13",
         "FE-06-AC2",
+        "FE-10-AC2",
         "FE-23",
         "FE-23-AC1",
         "FE-24",
+        "FE-24-AC2",
         "FE-26",
         "FE-26-AC1",
         "FE-27-AC1",
+        "FE-28",
         "FE-28-AC1",
         "FE-28-AC2",
         "FE-29",
         "FE-29-AC1",
+        "FE-31",
         "FE-31-AC1",
+        "IG-02",
+        "IG-03-AC2",
+        "MD-03",
         "MD-03-AC2",
         "SR-02",
         "SR-02-AC1",
@@ -595,6 +619,7 @@
         "VL-02-AC2"
       ],
       "tests": [
+        "tests/test_batches.py::test_a_feature_run_with_failed_events_is_recorded_as_failed_and_dead_lettered",
         "tests/test_eda.py::test_the_report_gives_the_unavailable_and_cut_shares_and_a_training_baseline",
         "tests/test_features.py::test_a_call_that_is_not_scored_is_an_error_and_not_a_row_of_missing_values",
         "tests/test_features.py::test_a_column_without_a_source_or_not_registered_fails",
@@ -606,7 +631,9 @@
         "tests/test_features.py::test_every_column_of_a_record_has_a_registry_entry_with_a_source",
         "tests/test_features.py::test_no_record_dated_on_or_after_the_cutoff_changes_any_column",
         "tests/test_features.py::test_storing_twice_leaves_the_same_rows",
-        "tests/test_features.py::test_two_runs_give_the_same_version_and_the_same_values"
+        "tests/test_features.py::test_the_version_covers_every_module_that_computes_a_value",
+        "tests/test_features.py::test_two_runs_give_the_same_version_and_the_same_values",
+        "tests/test_split.py::test_records_are_made_for_the_training_years_only"
       ]
     },
     "src/earnings/financials.py": {
@@ -833,9 +860,11 @@
         "FR-18",
         "FR-18-AC1",
         "FR-18-AC2",
+        "IG-03-AC2",
         "MD-03-AC2"
       ],
       "tests": [
+        "tests/test_batches.py::test_a_count_run_with_a_failed_call_is_recorded_as_failed",
         "tests/test_features.py::test_no_record_dated_on_or_after_the_cutoff_changes_any_column",
         "tests/test_linguistic.py::test_a_call_with_no_words_has_no_score_and_nothing_is_divided",
         "tests/test_linguistic.py::test_a_known_sentence_gives_its_known_word_count",
@@ -930,7 +959,7 @@
         "DB-10-AC1",
         "DB-10-AC2",
         "DB-11",
-        "DB-12",
+        "DB-12-AC1",
         "DB-13",
         "DB-14",
         "DV-03-AC1",
@@ -954,6 +983,7 @@
         "IG-13-AC1",
         "IG-14-AC2",
         "IM-03-AC1",
+        "LB-04",
         "PL-01-AC1",
         "PL-02-AC1",
         "PL-05-AC1",
@@ -1005,6 +1035,8 @@
         "tests/test_storage_rules.py::test_the_worker_role_cannot_update_or_delete_an_append_only_table",
         "tests/test_storage_rules.py::test_two_share_classes_can_coexist_but_a_ticker_belongs_to_one_company",
         "tests/test_tabular.py::test_momentum_read_from_the_database_ignores_later_rows",
+        "tests/test_tabular.py::test_the_dispersion_reads_the_first_filed_eps_and_never_a_restatement",
+        "tests/test_thresholds.py::test_the_database_itself_refuses_a_freeze_without_a_record",
         "tests/test_thresholds.py::test_vl_06_ac2_any_change_after_the_freeze_is_logged",
         "tests/test_transcripts.py::test_a_transcript_row_needs_a_company_a_call_date_and_its_raw_text_with_a_hash",
         "tests/test_transcripts.py::test_loading_is_idempotent_counts_empty_rows_and_keeps_the_earliest_call_of_a_release",
@@ -1130,6 +1162,7 @@
       "tests": [
         "tests/test_roles.py::test_only_long_statements_without_a_question_are_carried_to_later_calls",
         "tests/test_roles.py::test_roles_come_from_the_operators_introductions_and_how_a_person_takes_part",
+        "tests/test_roles.py::test_someone_who_asks_in_half_of_what_they_say_stays_a_caller",
         "tests/test_roles.py::test_someone_who_never_asks_and_speaks_twice_is_management",
         "tests/test_roles.py::test_the_introduction_and_the_presence_across_blocks_decide_where_nothing_else_does",
         "tests/test_roles.py::test_the_sources_own_lists_decide_for_the_people_on_them"
@@ -1137,6 +1170,8 @@
     },
     "src/earnings/runlog.py": {
       "requirements": [
+        "FE-29",
+        "IG-02",
         "IG-03",
         "IG-03-AC1",
         "IG-03-AC2",
@@ -1144,6 +1179,8 @@
         "PL-01-AC1"
       ],
       "tests": [
+        "tests/test_batches.py::test_a_feature_run_with_failed_events_is_recorded_as_failed_and_dead_lettered",
+        "tests/test_batches.py::test_a_run_without_failures_gets_no_dead_letter",
         "tests/test_ingestion_framework.py::test_a_forced_error_gives_status_failed",
         "tests/test_ingestion_framework.py::test_a_job_with_no_success_for_more_than_three_days_is_reported",
         "tests/test_ingestion_framework.py::test_a_run_that_reports_failure_with_zero_rows_is_not_a_success",
@@ -1288,6 +1325,7 @@
         "tests/test_tabular.py::test_a_company_with_nothing_has_every_feature_unavailable_and_none_is_zero",
         "tests/test_tabular.py::test_a_company_without_gross_profit_has_no_gross_margin_not_a_zero",
         "tests/test_tabular.py::test_a_planted_price_or_factor_from_the_session_on_changes_nothing",
+        "tests/test_tabular.py::test_a_row_that_covers_a_year_is_not_read_as_a_quarter",
         "tests/test_tabular.py::test_momentum_is_the_total_return_over_63_sessions",
         "tests/test_tabular.py::test_momentum_is_unavailable_when_the_window_is_short_or_has_a_hole",
         "tests/test_tabular.py::test_momentum_read_from_the_database_ignores_later_rows",
@@ -1297,6 +1335,7 @@
         "tests/test_tabular.py::test_rising_surprises_give_a_positive_slope",
         "tests/test_tabular.py::test_the_dispersion_is_the_number_the_label_divides_by",
         "tests/test_tabular.py::test_the_dispersion_never_reads_the_coming_quarter_or_anything_filed_later",
+        "tests/test_tabular.py::test_the_dispersion_reads_the_first_filed_eps_and_never_a_restatement",
         "tests/test_tabular.py::test_the_trend_uses_the_four_latest_surprises_known_before_the_day",
         "tests/test_tabular.py::test_three_earlier_surprises_are_limited_history"
       ]
@@ -1378,6 +1417,7 @@
     },
     "src/earnings/thresholds.py": {
       "requirements": [
+        "FE-25-AC1",
         "IG-19-AC2",
         "LB-06",
         "LB-06-AC1",
@@ -1394,6 +1434,7 @@
     },
     "src/earnings/train.py": {
       "requirements": [
+        "FE-24-AC1",
         "FR-03",
         "FR-03-AC1",
         "MD-01",
@@ -1406,6 +1447,7 @@
         "MD-05",
         "MD-06-AC1",
         "MD-07",
+        "MD-09",
         "MD-09-AC1",
         "MD-09-AC2",
         "ML-01",
@@ -1419,9 +1461,11 @@
         "tests/test_split.py::test_the_columns_of_each_model_and_the_class_weights",
         "tests/test_split.py::test_the_command_needs_a_freeze_and_hands_the_trainer_training_rows_only",
         "tests/test_train.py::test_a_class_with_no_training_row_stops_the_run_weighted_or_not",
+        "tests/test_train.py::test_a_run_can_be_trained_again_from_its_own_stored_rows",
         "tests/test_train.py::test_an_altered_artefact_fails_to_load_with_a_checksum_error",
         "tests/test_train.py::test_predictions_have_three_probabilities_in_the_recorded_class_order",
         "tests/test_train.py::test_sp_01_ac1_loader_test_with_a_pickle_file_fails",
+        "tests/test_train.py::test_the_class_weights_reach_the_fit",
         "tests/test_train.py::test_the_weights_are_stored_and_rows_of_2022_cannot_change_them",
         "tests/test_train.py::test_two_runs_give_the_same_model_and_the_run_records_what_made_it"
       ]
@@ -1467,6 +1511,7 @@
         "tests/test_audit_fixes.py::test_a_release_that_rolls_off_the_newest_filing_list_is_still_known",
         "tests/test_gaps.py::test_running_the_transcript_event_price_and_gate_stages_again_changes_no_table",
         "tests/test_roles.py::test_a_hand_over_to_a_caller_starts_the_questions_after_one_other_speaker",
+        "tests/test_roles.py::test_a_speech_on_a_copy_that_was_not_kept_is_not_carried_to_later_calls",
         "tests/test_roles.py::test_loading_labels_a_call_from_earlier_calls_only",
         "tests/test_roles.py::test_reroling_adds_a_new_section_and_never_deletes_one",
         "tests/test_roles.py::test_reroling_stored_calls_changes_marks_once_and_rescores_nothing",
@@ -2804,15 +2849,13 @@
           "fingerprint": "7bb3d16990e9",
           "ref": "DB-12-AC1",
           "tests": [
-            "tests/test_req_database.py::test_db_12_ac1_insert_of_a_featurevector_without_a_feature"
+            "tests/test_features.py::test_a_record_needs_a_version_a_known_point_and_a_free_key"
           ],
           "text": "Insert of a FeatureVector without a feature-set version fails."
         }
       ],
       "document": "database-requirements.md",
-      "id_level_tests": [
-        "tests/test_features.py::test_a_record_needs_a_version_a_known_point_and_a_free_key"
-      ]
+      "id_level_tests": []
     },
     "DB-13": {
       "checks": [
@@ -4275,7 +4318,8 @@
         "tests/test_financials.py::test_a_goods_or_services_figure_counts_only_when_it_is_the_filings_one_revenue_figure",
         "tests/test_financials.py::test_a_later_filing_under_another_revenue_tag_never_erases_the_first_filed_value",
         "tests/test_financials.py::test_the_same_filing_cannot_be_stored_twice_but_a_later_filing_adds_a_version",
-        "tests/test_tabular.py::test_only_filings_before_the_day_are_read_and_the_first_filed_value_is_kept"
+        "tests/test_tabular.py::test_only_filings_before_the_day_are_read_and_the_first_filed_value_is_kept",
+        "tests/test_tabular.py::test_the_dispersion_reads_the_first_filed_eps_and_never_a_restatement"
       ]
     },
     "FD-04": {
@@ -4486,7 +4530,7 @@
           "fingerprint": "2d52f842305f",
           "ref": "FE-10-AC2",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_10_ac2_list_version_is_in_the_feature_set"
+            "tests/test_features.py::test_changing_any_part_gives_a_new_version"
           ],
           "text": "List version is in the feature-set version."
         }
@@ -4645,6 +4689,7 @@
       ],
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
+        "tests/test_tabular.py::test_a_row_that_covers_a_year_is_not_read_as_a_quarter",
         "tests/test_tabular.py::test_only_filings_before_the_day_are_read_and_the_first_filed_value_is_kept",
         "tests/test_tabular.py::test_revenue_growth_is_unavailable_without_a_positive_earlier_revenue"
       ]
@@ -4735,7 +4780,7 @@
           "fingerprint": "cd04efcac77c",
           "ref": "FE-24-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_24_ac1_fixture_with_a_null_feature_trains_and"
+            "tests/test_train.py::test_predictions_have_three_probabilities_in_the_recorded_class_order"
           ],
           "text": "Fixture with a NULL feature trains and predicts without error on the pinned XGBoost version."
         },
@@ -4743,7 +4788,7 @@
           "fingerprint": "882f816ab756",
           "ref": "FE-24-AC2",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_24_ac2_no_stored_zero_stands_for_missing"
+            "tests/test_features.py::test_an_unavailable_column_is_empty_with_a_reason_code_and_never_zero"
           ],
           "text": "No stored zero stands for \"missing\"."
         }
@@ -4751,7 +4796,6 @@
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
         "tests/test_features.py::test_a_call_that_is_not_scored_is_an_error_and_not_a_row_of_missing_values",
-        "tests/test_features.py::test_an_unavailable_column_is_empty_with_a_reason_code_and_never_zero",
         "tests/test_prices.py::test_a_company_the_source_cannot_serve_is_listed_and_gets_no_rows",
         "tests/test_tabular.py::test_a_company_with_nothing_has_every_feature_unavailable_and_none_is_zero",
         "tests/test_tabular.py::test_a_company_without_gross_profit_has_no_gross_margin_not_a_zero",
@@ -4766,7 +4810,7 @@
           "fingerprint": "31bdecbdfd01",
           "ref": "FE-25-AC1",
           "tests": [
-            "tests/test_req_feature_engineering.py::test_fe_25_ac1_test_changing_2023_data_leaves_every_fitted"
+            "tests/test_thresholds.py::test_only_the_training_window_enters_the_freeze"
           ],
           "text": "Test: changing 2023 data leaves every fitted value unchanged."
         }
@@ -4793,6 +4837,7 @@
         "tests/test_tabular.py::test_momentum_read_from_the_database_ignores_later_rows",
         "tests/test_tabular.py::test_only_filings_before_the_day_are_read_and_the_first_filed_value_is_kept",
         "tests/test_tabular.py::test_the_dispersion_never_reads_the_coming_quarter_or_anything_filed_later",
+        "tests/test_tabular.py::test_the_dispersion_reads_the_first_filed_eps_and_never_a_restatement",
         "tests/test_tabular.py::test_the_trend_uses_the_four_latest_surprises_known_before_the_day"
       ]
     },
@@ -4831,7 +4876,8 @@
       ],
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
-        "tests/test_features.py::test_the_pinned_splitter_is_the_one_the_worker_image_installs"
+        "tests/test_features.py::test_the_pinned_splitter_is_the_one_the_worker_image_installs",
+        "tests/test_features.py::test_the_version_covers_every_module_that_computes_a_value"
       ]
     },
     "FE-29": {
@@ -4847,6 +4893,9 @@
       ],
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
+        "tests/test_batches.py::test_a_count_run_with_a_failed_call_is_recorded_as_failed",
+        "tests/test_batches.py::test_a_failed_item_is_tried_three_more_times_with_waits_between_the_passes",
+        "tests/test_batches.py::test_a_feature_run_with_failed_events_is_recorded_as_failed_and_dead_lettered",
         "tests/test_features.py::test_a_call_that_is_not_scored_is_an_error_and_not_a_row_of_missing_values",
         "tests/test_features.py::test_a_failure_leaves_no_half_event_and_the_others_are_still_stored",
         "tests/test_finbert_wrapper.py::test_the_score_command_takes_up_where_it_stopped_and_records_speed_and_hardware",
@@ -4884,7 +4933,9 @@
         }
       ],
       "document": "feature-engineering-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_split.py::test_records_are_made_for_the_training_years_only"
+      ]
     },
     "FE-32": {
       "checks": [
@@ -5209,6 +5260,7 @@
           "fingerprint": "700f1587a28a",
           "ref": "FR-14-AC1",
           "tests": [
+            "tests/test_consensus_capture.py::test_a_new_estimate_from_the_capture_adds_a_row_and_leaves_the_earlier_one",
             "tests/test_events.py::test_a_new_snapshot_is_a_new_row_and_the_earlier_one_is_unchanged"
           ],
           "text": "Given a new consensus estimate arrives for an event, then a new snapshot row is added with its capture timestamp and the earlier snapshot is unchanged."
@@ -5645,6 +5697,8 @@
       ],
       "document": "ingestion-and-preparation-requirements.md",
       "id_level_tests": [
+        "tests/test_batches.py::test_a_failed_item_is_tried_three_more_times_with_waits_between_the_passes",
+        "tests/test_batches.py::test_a_feature_run_with_failed_events_is_recorded_as_failed_and_dead_lettered",
         "tests/test_ingestion_framework.py::test_a_task_that_recovers_leaves_no_dead_letter",
         "tests/test_ingestion_framework.py::test_retry_settings_and_late_acknowledgement_follow_decision_c_45"
       ]
@@ -5663,6 +5717,8 @@
           "fingerprint": "3ff567b09bca",
           "ref": "IG-03-AC2",
           "tests": [
+            "tests/test_batches.py::test_a_count_run_with_a_failed_call_is_recorded_as_failed",
+            "tests/test_batches.py::test_a_feature_run_with_failed_events_is_recorded_as_failed_and_dead_lettered",
             "tests/test_ingestion_framework.py::test_a_forced_error_gives_status_failed"
           ],
           "text": "A forced error gives status failed."
@@ -5670,6 +5726,7 @@
       ],
       "document": "ingestion-and-preparation-requirements.md",
       "id_level_tests": [
+        "tests/test_batches.py::test_a_run_without_failures_gets_no_dead_letter",
         "tests/test_ingestion_framework.py::test_a_run_that_reports_failure_with_zero_rows_is_not_a_success",
         "tests/test_ingestion_framework.py::test_capture_task_records_a_failed_run_when_every_company_fails"
       ]
@@ -6008,6 +6065,7 @@
           "ref": "IG-19-AC2",
           "tests": [
             "tests/test_thresholds.py::test_a_call_in_2022_with_an_earlier_release_still_needs_the_freeze",
+            "tests/test_thresholds.py::test_a_release_in_2022_for_a_call_dated_2021_still_needs_the_freeze",
             "tests/test_thresholds.py::test_ig_19_ac2_the_label_stage_run_without_a_freeze_record_fails"
           ],
           "text": "The label stage run without a freeze record fails."
@@ -6232,6 +6290,7 @@
         "tests/test_audit_fixes.py::test_the_ten_day_and_twenty_day_limits_are_where_they_were_approved",
         "tests/test_financials.py::test_a_later_filing_with_a_shifted_start_does_not_replace_the_first_cumulative_figure",
         "tests/test_tabular.py::test_the_dispersion_never_reads_the_coming_quarter_or_anything_filed_later",
+        "tests/test_tabular.py::test_the_dispersion_reads_the_first_filed_eps_and_never_a_restatement",
         "tests/test_tabular.py::test_the_trend_uses_the_four_latest_surprises_known_before_the_day"
       ]
     },
@@ -6541,7 +6600,8 @@
       ],
       "document": "modelling-and-evaluation-requirements.md",
       "id_level_tests": [
-        "tests/test_split.py::test_an_event_without_a_record_stops_the_load_and_other_versions_do_not_count"
+        "tests/test_split.py::test_an_event_without_a_record_stops_the_load_and_other_versions_do_not_count",
+        "tests/test_split.py::test_records_are_made_for_the_training_years_only"
       ]
     },
     "MD-04": {
@@ -6566,7 +6626,8 @@
       "document": "modelling-and-evaluation-requirements.md",
       "id_level_tests": [
         "tests/test_split.py::test_the_columns_of_each_model_and_the_class_weights",
-        "tests/test_train.py::test_a_class_with_no_training_row_stops_the_run_weighted_or_not"
+        "tests/test_train.py::test_a_class_with_no_training_row_stops_the_run_weighted_or_not",
+        "tests/test_train.py::test_the_class_weights_reach_the_fit"
       ]
     },
     "MD-05": {
@@ -6678,7 +6739,9 @@
         }
       ],
       "document": "modelling-and-evaluation-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_train.py::test_a_run_can_be_trained_again_from_its_own_stored_rows"
+      ]
     },
     "MD-10": {
       "checks": [
@@ -6978,6 +7041,7 @@
       "document": "product-requirements.md",
       "id_level_tests": [
         "tests/test_model_packages.py::test_a_three_class_model_with_missing_values_trains_the_same_twice",
+        "tests/test_train.py::test_a_run_can_be_trained_again_from_its_own_stored_rows",
         "tests/test_train.py::test_two_runs_give_the_same_model_and_the_run_records_what_made_it"
       ]
     },
@@ -9028,6 +9092,7 @@
           "fingerprint": "3ccce1f4da94",
           "ref": "TH-07-AC1",
           "tests": [
+            "tests/test_eda.py::test_class_shares_are_listed_by_year_with_every_year_under_ten_percent",
             "tests/test_eda.py::test_the_smallest_class_share_per_year_is_ten_percent"
           ],
           "text": "10%"
@@ -9333,11 +9398,13 @@
       ],
       "document": "data-requirements.md",
       "id_level_tests": [
+        "tests/test_roles.py::test_a_speech_on_a_copy_that_was_not_kept_is_not_carried_to_later_calls",
         "tests/test_roles.py::test_loading_labels_a_call_from_earlier_calls_only",
         "tests/test_roles.py::test_only_long_statements_without_a_question_are_carried_to_later_calls",
         "tests/test_roles.py::test_reroling_adds_a_new_section_and_never_deletes_one",
         "tests/test_roles.py::test_reroling_stored_calls_changes_marks_once_and_rescores_nothing",
         "tests/test_roles.py::test_roles_come_from_the_operators_introductions_and_how_a_person_takes_part",
+        "tests/test_roles.py::test_someone_who_asks_in_half_of_what_they_say_stays_a_caller",
         "tests/test_roles.py::test_someone_who_never_asks_and_speaks_twice_is_management",
         "tests/test_roles.py::test_the_introduction_and_the_presence_across_blocks_decide_where_nothing_else_does",
         "tests/test_roles.py::test_the_sources_own_lists_decide_for_the_people_on_them",
@@ -9750,6 +9817,7 @@
           "fingerprint": "094b0a3b6aa7",
           "ref": "VL-06-AC2",
           "tests": [
+            "tests/test_thresholds.py::test_the_database_itself_refuses_a_freeze_without_a_record",
             "tests/test_thresholds.py::test_vl_06_ac2_any_change_after_the_freeze_is_logged"
           ],
           "text": "Any change after the freeze is logged."
@@ -10157,6 +10225,50 @@
         "LB-05"
       ]
     },
+    "tests/test_batches.py::test_a_count_run_with_a_failed_call_is_recorded_as_failed": {
+      "code": [
+        "src/earnings/batches.py",
+        "src/earnings/linguistic.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-29",
+        "IG-03-AC2"
+      ]
+    },
+    "tests/test_batches.py::test_a_failed_item_is_tried_three_more_times_with_waits_between_the_passes": {
+      "code": [
+        "src/earnings/batches.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-29",
+        "IG-02"
+      ]
+    },
+    "tests/test_batches.py::test_a_feature_run_with_failed_events_is_recorded_as_failed_and_dead_lettered": {
+      "code": [
+        "src/earnings/batches.py",
+        "src/earnings/features.py",
+        "src/earnings/runlog.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-29",
+        "IG-02",
+        "IG-03-AC2"
+      ]
+    },
+    "tests/test_batches.py::test_a_run_without_failures_gets_no_dead_letter": {
+      "code": [
+        "src/earnings/batches.py",
+        "src/earnings/runlog.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "IG-03"
+      ]
+    },
     "tests/test_calendar.py::test_a_timestamp_without_a_time_zone_is_refused": {
       "code": [
         "src/earnings/calendar.py"
@@ -10239,6 +10351,15 @@
       "requirements": [
         "IG-06",
         "SR-10"
+      ]
+    },
+    "tests/test_consensus_capture.py::test_a_new_estimate_from_the_capture_adds_a_row_and_leaves_the_earlier_one": {
+      "code": [
+        "src/earnings/consensus.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FR-14-AC1"
       ]
     },
     "tests/test_consensus_capture.py::test_a_stack_that_never_captured_reports_a_gap_from_the_start_day": {
@@ -10395,6 +10516,7 @@
       "kind": "real check",
       "requirements": [
         "LB-06",
+        "TH-07-AC1",
         "VL-06"
       ]
     },
@@ -10716,7 +10838,7 @@
       "kind": "real check",
       "requirements": [
         "DB-05",
-        "DB-12"
+        "DB-12-AC1"
       ]
     },
     "tests/test_features.py::test_a_t0_record_holds_nothing_from_the_events_own_transcript": {
@@ -10735,7 +10857,7 @@
       "kind": "real check",
       "requirements": [
         "FE-23",
-        "FE-24"
+        "FE-24-AC2"
       ]
     },
     "tests/test_features.py::test_changing_any_part_gives_a_new_version": {
@@ -10744,6 +10866,7 @@
       ],
       "kind": "real check",
       "requirements": [
+        "FE-10-AC2",
         "FE-28-AC1"
       ]
     },
@@ -10808,6 +10931,15 @@
       "kind": "real check",
       "requirements": [
         "FE-01",
+        "FE-28"
+      ]
+    },
+    "tests/test_features.py::test_the_version_covers_every_module_that_computes_a_value": {
+      "code": [
+        "src/earnings/features.py"
+      ],
+      "kind": "real check",
+      "requirements": [
         "FE-28"
       ]
     },
@@ -12735,13 +12867,6 @@
         "DB-07-AC1"
       ]
     },
-    "tests/test_req_database.py::test_db_12_ac1_insert_of_a_featurevector_without_a_feature": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "DB-12-AC1"
-      ]
-    },
     "tests/test_req_database.py::test_db_14_ac1_explain_output_for_each_named_query_is": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -13251,34 +13376,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "AG-26-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_10_ac2_list_version_is_in_the_feature_set": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-10-AC2"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_24_ac1_fixture_with_a_null_feature_trains_and": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-24-AC1"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_24_ac2_no_stored_zero_stands_for_missing": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-24-AC2"
-      ]
-    },
-    "tests/test_req_feature_engineering.py::test_fe_25_ac1_test_changing_2023_data_leaves_every_fitted": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FE-25-AC1"
       ]
     },
     "tests/test_req_feature_engineering.py::test_fe_30_ac1_the_feature_set_version_in_the_test": {
@@ -15396,6 +15493,15 @@
         "IG-18"
       ]
     },
+    "tests/test_roles.py::test_a_speech_on_a_copy_that_was_not_kept_is_not_carried_to_later_calls": {
+      "code": [
+        "src/earnings/transcripts.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "TX-06"
+      ]
+    },
     "tests/test_roles.py::test_loading_labels_a_call_from_earlier_calls_only": {
       "code": [
         "src/earnings/transcripts.py"
@@ -15443,6 +15549,15 @@
       "kind": "real check",
       "requirements": [
         "FR-15",
+        "TX-06"
+      ]
+    },
+    "tests/test_roles.py::test_someone_who_asks_in_half_of_what_they_say_stays_a_caller": {
+      "code": [
+        "src/earnings/roles.py"
+      ],
+      "kind": "real check",
+      "requirements": [
         "TX-06"
       ]
     },
@@ -15507,7 +15622,7 @@
       "code": [
         "src/earnings/linguistic.py"
       ],
-      "kind": "not tested (NEEDS MEASUREMENT)",
+      "kind": "not tested (NEEDS ENVIRONMENT)",
       "requirements": [
         "FE-10"
       ]
@@ -15758,6 +15873,16 @@
         "MD-07"
       ]
     },
+    "tests/test_split.py::test_records_are_made_for_the_training_years_only": {
+      "code": [
+        "src/earnings/features.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-31",
+        "MD-03"
+      ]
+    },
     "tests/test_split.py::test_the_columns_of_each_model_and_the_class_weights": {
       "code": [
         "src/earnings/train.py"
@@ -15964,6 +16089,15 @@
         "PX-02"
       ]
     },
+    "tests/test_tabular.py::test_a_row_that_covers_a_year_is_not_read_as_a_quarter": {
+      "code": [
+        "src/earnings/tabular.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-19"
+      ]
+    },
     "tests/test_tabular.py::test_ci_reports_coverage_and_holds_each_feature_module_to_the_floor": {
       "code": [
         ".github/workflows/ci.yml",
@@ -16069,6 +16203,18 @@
         "LB-04"
       ]
     },
+    "tests/test_tabular.py::test_the_dispersion_reads_the_first_filed_eps_and_never_a_restatement": {
+      "code": [
+        "src/earnings/migrations/versions",
+        "src/earnings/tabular.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FD-03",
+        "FE-26",
+        "LB-04"
+      ]
+    },
     "tests/test_tabular.py::test_the_trend_uses_the_four_latest_surprises_known_before_the_day": {
       "code": [
         "src/earnings/tabular.py"
@@ -16098,6 +16244,15 @@
         "IG-19-AC2"
       ]
     },
+    "tests/test_thresholds.py::test_a_release_in_2022_for_a_call_dated_2021_still_needs_the_freeze": {
+      "code": [
+        "src/earnings/events.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "IG-19-AC2"
+      ]
+    },
     "tests/test_thresholds.py::test_ig_19_ac2_the_label_stage_run_without_a_freeze_record_fails": {
       "code": [
         "src/earnings/events.py",
@@ -16114,8 +16269,18 @@
       ],
       "kind": "real check",
       "requirements": [
+        "FE-25-AC1",
         "LB-06",
         "VL-06"
+      ]
+    },
+    "tests/test_thresholds.py::test_the_database_itself_refuses_a_freeze_without_a_record": {
+      "code": [
+        "src/earnings/migrations/versions"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "VL-06-AC2"
       ]
     },
     "tests/test_thresholds.py::test_vl_06_ac2_any_change_after_the_freeze_is_logged": {
@@ -16138,6 +16303,16 @@
         "MD-04"
       ]
     },
+    "tests/test_train.py::test_a_run_can_be_trained_again_from_its_own_stored_rows": {
+      "code": [
+        "src/earnings/train.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-09",
+        "ML-01"
+      ]
+    },
     "tests/test_train.py::test_an_altered_artefact_fails_to_load_with_a_checksum_error": {
       "code": [
         "src/earnings/train.py"
@@ -16154,6 +16329,7 @@
       ],
       "kind": "real check",
       "requirements": [
+        "FE-24-AC1",
         "MD-01-AC1",
         "MD-01-AC2",
         "MD-06-AC1"
@@ -16166,6 +16342,15 @@
       "kind": "real check",
       "requirements": [
         "SP-01-AC1"
+      ]
+    },
+    "tests/test_train.py::test_the_class_weights_reach_the_fit": {
+      "code": [
+        "src/earnings/train.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-04"
       ]
     },
     "tests/test_train.py::test_the_weights_are_stored_and_rows_of_2022_cannot_change_them": {

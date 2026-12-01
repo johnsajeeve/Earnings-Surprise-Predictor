@@ -29,6 +29,7 @@ from typing import Any
 
 from sqlalchemy import Engine, text
 
+from earnings import batches
 from earnings import finbert as fb
 
 log = logging.getLogger(__name__)
@@ -432,6 +433,26 @@ def surprise_for(engine: Engine, transcript_id: int, revision: str = fb.REVISION
     return surprise(current, known)
 
 
+def count_many(
+    engine: Engine, ids: list[int], words: frozenset[str], parse: Parser = spacy_parse,
+    sleep: Callable[[float], None] | None = None,
+) -> tuple[int, dict[int, str]]:  # fmt: skip
+    """Count call by call. A call that fails is tried again; the others go on (FE-29)."""
+    written, number = 0, 0
+
+    def add(_: int, n: int) -> None:
+        nonlocal written, number
+        written += n
+        number += 1
+        if number % 100 == 0:
+            log.info("%d of %d calls, %d sentences", number, len(ids), written)
+
+    errors = batches.with_retries(
+        ids, lambda t: count_transcript(engine, t, words, parse), add, sleep
+    )
+    return written, errors
+
+
 def main(argv: list[str]) -> int:
     from earnings.db import get_engine
     from earnings.runlog import run_record
@@ -444,17 +465,12 @@ def main(argv: list[str]) -> int:
     if command == "count":
         engine = get_engine("worker")
         words = load_words(list_path())
-        ids, written, failed = uncounted(engine), 0, []
+        ids = uncounted(engine)
         with run_record(engine, "count-sentences", "derived") as run:
-            for number, transcript_id in enumerate(ids, 1):
-                try:
-                    written += count_transcript(engine, transcript_id, words)
-                except Exception as exc:  # noqa: BLE001  one failing call must not stop the others
-                    log.error("counting failed for %s: %s", transcript_id, exc)
-                    failed.append(transcript_id)
-                if number % 100 == 0:
-                    log.info("%d of %d calls, %d sentences", number, len(ids), written)
+            written, errors = count_many(engine, ids, words)
             run.rows_read, run.rows_written = len(ids), written
+            batches.record_failures(engine, "count-sentences", run, errors)
+        failed = list(errors)
         print(json.dumps({"calls": len(ids), "sentences_written": written, "failed": failed,
                           "rule_version": rule_version(),
                           "word_list_sha256": LIST_SHA256}, indent=1))  # fmt: skip

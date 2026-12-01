@@ -45,13 +45,14 @@ def trained(tmp_path, name="a", found=None, config=CONFIG):
     return train.train_rows(found or rows(), config, FREEZE, "v1", tmp_path / name)
 
 
-@pytest.mark.req("MD-01-AC1", "MD-01-AC2", "MD-06-AC1")
+@pytest.mark.req("MD-01-AC1", "MD-01-AC2", "MD-06-AC1", "FE-24-AC1")
 @pytest.mark.code("src/earnings/train.py")
 def test_predictions_have_three_probabilities_in_the_recorded_class_order(tmp_path):
     data = rows()
     booster, record = train.load_model(trained(tmp_path, found=data))
     assert record["classes"] == ["miss", "in-line", "beat"]
     assert any(v is None for r in data for v in r.values.values())  # trained with missing values
+    assert record["xgboost_version"] == xgb.__version__ == "3.4.1"  # the pinned version
     probe = split.Row(999, date(2016, 1, 1), 0.0, {c: None for c in record["columns"]})
     for probabilities in train.predict(booster, record, [*data[:20], probe]):
         assert len(probabilities) == 3 and sum(probabilities) == pytest.approx(1.0, abs=1e-6)
@@ -165,3 +166,39 @@ def test_a_class_with_no_training_row_stops_the_run_weighted_or_not(tmp_path):
         with pytest.raises(split.SplitError, match="miss"):
             trained(tmp_path, found=only, config={**CONFIG, "class_weights": weighted})
     assert not (tmp_path / "a").exists()
+
+
+@pytest.mark.req("MD-04")
+@pytest.mark.code("src/earnings/train.py")
+def test_the_class_weights_reach_the_fit(tmp_path):
+    # SYNTHETIC rows with few misses, so that weighting by class has something to change
+    data = [split.Row(r.event_id, r.announced, abs(r.sue) if i % 8 else -abs(r.sue) - 1, r.values)
+            for i, r in enumerate(rows())]  # fmt: skip
+    weighted, plain = (
+        trained(tmp_path, name, found=data, config={**CONFIG, "class_weights": flag})
+        for name, flag in (("w", True), ("p", False))
+    )
+
+    def mean_miss(folder):
+        found = train.predict(*train.load_model(folder), data)
+        return sum(p[0] for p in found) / len(found)
+
+    assert mean_miss(weighted) > mean_miss(plain) + 0.05  # the rare class weighs more
+
+
+@pytest.mark.req("ML-01", "MD-09")
+@pytest.mark.code("src/earnings/train.py")
+def test_a_run_can_be_trained_again_from_its_own_stored_rows(tmp_path):
+    data = rows()
+    folder = trained(tmp_path, found=data)
+    assert train.stored_rows(folder) == [
+        split.Row(r.event_id, r.announced, r.sue, {c: r.values[c] for c in ft.columns("T0")})
+        for r in data
+    ]
+    again = train.retrain(folder, tmp_path / "again")
+    assert (again / train.MODEL_FILE).read_bytes() == (folder / train.MODEL_FILE).read_bytes()
+    path = folder / train.ROWS_FILE
+    path.write_bytes(path.read_bytes().replace(b"2015", b"2016", 1))
+    with pytest.raises(train.ArtefactError, match="training rows were changed"):
+        train.retrain(folder, tmp_path / "third")
+    assert not (tmp_path / "third").exists()

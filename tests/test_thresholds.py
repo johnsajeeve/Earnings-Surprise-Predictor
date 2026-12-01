@@ -118,7 +118,7 @@ def test_vl_06_ac2_any_change_after_the_freeze_is_logged(engines):
     assert runs == 2
 
 
-@pytest.mark.req("LB-06", "VL-06")
+@pytest.mark.req("LB-06", "VL-06", "FE-25-AC1")
 @pytest.mark.code("src/earnings/thresholds.py")
 def test_only_the_training_window_enters_the_freeze(engines):
     worker, _ = engines
@@ -138,5 +138,43 @@ def test_only_the_training_window_enters_the_freeze(engines):
             )  # fmt: skip
     found, _ = thresholds.freeze(worker, -0.25, 0.25, "SYNTHETIC")
     assert found.events == 98 and found.clip_high < 101
+    with worker.begin() as conn:  # changing 2023 data leaves every fitted value as it was
+        conn.execute(
+            text("UPDATE earnings_event SET announcement_date = '2023-06-01', information_date = "
+                 "'2023-06-01', transcript_date = '2023-06-01', sue = -1e9 WHERE transcript_id IN "
+                 "(SELECT transcript_id FROM transcript WHERE source_ref = 'r100')")
+        )  # fmt: skip
+    again, added = thresholds.freeze(worker, -0.25, 0.25, "SYNTHETIC")
+    assert not added and (again.clip_low, again.clip_high) == (found.clip_low, found.clip_high)
     with pytest.raises(ValueError, match="above the upper"):
         thresholds.freeze(worker, 1.0, -1.0, "SYNTHETIC two")
+
+
+@pytest.mark.req("IG-19-AC2")
+@pytest.mark.code("src/earnings/events.py")
+def test_a_release_in_2022_for_a_call_dated_2021_still_needs_the_freeze(engines, monkeypatch):
+    worker, _ = engines
+    _eps(worker, CO, frozen=False)
+    _transcript(worker, CO, 1, date(2021, 12, 31), "rel-1")
+    with worker.begin() as conn:
+        conn.execute(text("UPDATE transcript SET release_accepted_at = '2022-01-03 21:00+00'"))
+    _fake_releases(monkeypatch, {CO: [_release(date(2022, 1, 3), "rel-1")]})
+    with pytest.raises(thresholds.NotFrozen):
+        ev.build_events(worker)
+    assert _count(worker, "earnings_event") == 0
+
+
+@pytest.mark.req("VL-06-AC2")
+@pytest.mark.code("src/earnings/migrations/versions")
+def test_the_database_itself_refuses_a_freeze_without_a_record(engines):
+    from sqlalchemy.exc import IntegrityError
+
+    worker, _ = engines
+    for blank in ("", "   "):
+        with pytest.raises(IntegrityError), worker.begin() as conn:
+            conn.execute(
+                text("INSERT INTO threshold_freeze (low, high, clip_low, clip_high, window_from, "
+                     "window_to, events, code_version, record) VALUES (-1, 1, -3, 3, "
+                     "'2015-01-01', '2021-12-31', 1, 'synthetic', :r)"), {"r": blank},
+            )  # fmt: skip
+    assert _count(worker, "threshold_freeze") == 0

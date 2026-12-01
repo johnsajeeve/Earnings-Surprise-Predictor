@@ -35,6 +35,21 @@ docker compose run --rm --no-deps -v "$PWD/tests:/app/tests:ro" -v "$PWD/require
   'pip install --user -q -r requirements-dev.txt && python -m pytest -p no:cacheprovider tests/test_sentence_models.py tests/test_model_packages.py tests/test_train.py'
 ```
 
+## Data and features: loading an empty database
+
+In this order. The committed company list is used, so the universe does not need rebuilding (`python -m earnings.universe_build fetch` and `build OUT_DIR` rebuild it). The SEC steps need `SEC_USER_AGENT`. Each source has its own terms (`docs/THIRD_PARTY_NOTICES.md`), and the price source is for research use only.
+
+```bash
+LIST=/app/src/earnings/universe.csv
+docker compose exec worker python -m earnings.universe_build load $LIST
+docker compose exec worker python -m earnings.backfill $LIST      # SEC filings, EPS and fundamentals
+docker compose exec worker python -m earnings.transcripts download
+docker compose exec worker python -m earnings.transcripts load $LIST /tmp/transcripts
+docker compose exec worker python -m earnings.prices load /tmp/prices
+```
+
+Then score, count, build events and features as below. The `eda` commands need events: on an empty database they stop with an error.
+
 The worker has its own image with spaCy, PyTorch (CPU) and Transformers (`requirements-worker.txt`). To score the stored transcripts with FinBERT (non-commercial licence, downloaded once to the data volume; scoring all calls takes many hours and continues where it left off if stopped):
 
 ```bash
@@ -99,7 +114,7 @@ python3 scripts/test_matrix.py trace src/earnings/api/middleware.py   # from cod
 python3 scripts/test_matrix.py accept FR-01           # after reviewing the tests for FR-01
 ```
 
-`tests/requirement_checks.lock` holds the wording of each check the tests were reviewed against. If a requirement is reworded, or checks are inserted or reordered, `verify` fails until the tests are reviewed and `accept` is run. To add measured results, which are not committed:
+`tests/requirement_checks.lock` holds the wording of each check the tests were reviewed against. If a requirement is reworded, or checks are inserted or reordered, `verify` fails until the tests are reviewed and `accept` is run. To add measured results, which are not committed (run inside the test container shown under Checks, which has these tools):
 
 ```
 python -m coverage run -m pytest -p no:cacheprovider tests --junitxml=test-results/junit.xml

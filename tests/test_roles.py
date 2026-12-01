@@ -297,3 +297,36 @@ def test_the_introduction_and_the_presence_across_blocks_decide_where_nothing_el
     asking = [{**t, "text": "Does that help?"} if t["speaker"] == "Sam Orr" else t for t in CALL]
     assert dict(of(asking)[1])["Sam Orr"] == "management"
     assert dict(of(asking[:8])[1])["Sam Orr"] == "analyst"  # too few blocks to read the share
+
+
+@pytest.mark.req("TX-06")
+@pytest.mark.code("src/earnings/roles.py")
+def test_someone_who_asks_in_half_of_what_they_say_stays_a_caller():
+    turns = call(("Ida Row", "Welcome."), (OP, "We go to the line of Ann Lee."),
+                 ("Ann Lee", "Why?"), ("Sam Orr", "Costs."),
+                 ("Sam Orr", "And prices?"))  # fmt: skip
+    assert dict(of(turns)[1])["Sam Orr"] == "analyst"
+
+
+@pytest.mark.req("TX-06")
+@pytest.mark.code("src/earnings/transcripts.py")
+def test_a_speech_on_a_copy_that_was_not_kept_is_not_carried_to_later_calls(test_db):
+    from earnings.db import get_engine
+
+    engine = get_engine("worker")
+    speech = "Sales grew. " * 60
+    gave_speech = [*CALL[:2], {"speaker": "Zed Kim", "text": speech}, *CALL[3:]]
+    asks_nothing = call(("Ida Row", "Welcome."), (OP, "From the line of Ann Lee."),
+                        ("Ann Lee", "Why?"), ("Zed Kim", "Costs fell."))  # fmt: skip
+    copy = _store(engine, gave_speech, date(2019, 1, 1), "copy")
+    later = _store(engine, asks_nothing, date(2019, 4, 1), "later")
+    with engine.begin() as conn:
+        conn.execute(
+            text("UPDATE transcript SET status = 'duplicate' WHERE transcript_id = :t"), {"t": copy}
+        )
+    tr.rerole(engine)
+    with engine.connect() as conn:
+        turns = conn.execute(
+            text("SELECT turns FROM transcript WHERE transcript_id = :t"), {"t": later}
+        ).scalar_one()
+    assert next(t["role"] for t in turns if t["speaker"] == "Zed Kim") == "analyst"

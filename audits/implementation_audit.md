@@ -58,7 +58,7 @@ At the end of each phase, in this order:
 | P0 | run (every wave commit) | run 23 Nov 2026, see audits/evidence/phase-0-independent.md | not run | PARTIAL |
 | P1 (Waves 1.1 to 1.4 so far) | run on every wave commit | run 24 Nov 2026, see audits/evidence/phase-1-independent.md | not run | PARTIAL |
 | P2 (Waves 2.1, 2.2) | run on every wave commit | run 29 Nov 2026 with the data waves, see audits/evidence/independent-audit-third-2026-11-29.md | not run | FAIL |
-| P3 | not run | not run | not run | NOT STARTED |
+| P3 (Wave 3.1) | run on the wave commit | run 1 Dec 2026 over waves 0.1 to 3.1, see audits/evidence/independent-audit-fourth-2026-12-01.md: 119 PASS, 28 PARTIAL, 4 FAIL, 1 BLOCKED, 21 UNVERIFIED of 175 | not run | FAIL |
 | P4 | not run | not run | not run | NOT STARTED |
 | P5 | not run | not run | not run | NOT STARTED |
 | P6 | not run | not run | not run | NOT STARTED |
@@ -124,6 +124,16 @@ Each row is something where code, a test, a document or the plan does not agree 
 | DR-52 | 30 Nov 2026 | Data FD-01, `financials.py` | One directly reported figure stopped every other figure of that quarter from being derived | CLOSED 30 Nov, table rebuilt |
 | DR-53 | 30 Nov 2026 | Data TX-06 | A middle initial with a full stop never matched the source speaker list. Found by a new test; the research script had the same flaw | CLOSED 30 Nov, before the rule was applied; research figures measured again |
 | DR-54 | 30 Nov 2026 | Project-Wide EQ-08 | pip 25.0.1, which comes with the Python base image, has published advisories. The CI check reads the lock files, which do not list pip. pip is not run by the application | OPEN. Fix needs a dependency change (pin a newer pip in the Dockerfile) |
+| DR-55 | 1 Dec 2026 | Data GATE-4, VL-06; Modelling MD-08; Product ML-02 | The daily data gates compare the labels of every year, 2022 to 2024 included, with the size limits, add rows to quarantine and print pooled counts. Fourth audit F3 | OPEN. Needs John |
+| DR-56 | 1 Dec 2026 | Data VL-09, GATE-4 | The hand-check sheet shows labels of any year, and the sheet committed on 27 November shows 36 events announced in 2022 or later, in the public repository. Found while checking F3 | OPEN. Needs John: the sheet he was asked to check should not be used as it is |
+| DR-57 | 1 Dec 2026 | Feature Engineering FE-02 | 258 disclaimer-like sentences in 242 calls to 2021 still count (all years: 343 in 328, the audit). Some ordinary sentences that say safe harbor are left out. F4 | OPEN. Needs John (rule change) |
+| DR-58 | 1 Dec 2026 | Data FD-01; Feature Engineering FE-19, FE-20 | American Express: the revenue tag chosen is about 0.65 of its stated net revenue. The goods-and-services rule is narrower than its wording. F5 | OPEN. Needs John |
+| DR-59 | 1 Dec 2026 | Product NFR-03 | /health shows no latest transcript date per ticker and no deferrals, and the daily check stores no transcript. F7 | OPEN. Needs John |
+| DR-60 | 1 Dec 2026 | Ingestion IG-15; `financials.eps_rows` | Four companies have one key each with two different EPS values; the first in the list is kept without a stated rule. F11 | OPEN. Needs John |
+| DR-61 | 1 Dec 2026 | Ingestion IG-03; Feature Engineering FE-29 | The three feature stages recorded a run with failures as succeeded, and did not retry. F2 | CLOSED 1 Dec |
+| DR-62 | 1 Dec 2026 | Drift control 3 | Ten changes that broke a guard or a result survived the whole suite. F1 | CLOSED 1 Dec: each is caught |
+| DR-63 | 1 Dec 2026 | Product ML-01 | A training run kept a fingerprint of its rows and not the rows. F8 | CLOSED 1 Dec. The ModelVersion table stays with wave 3.5 |
+| DR-64 | 1 Dec 2026 | Product FR-24 for live scoring (wave 3.4) | Surprise dispersion takes the coming quarter's end from the event row, which comes from that quarter's own filing. No value of the quarter is read, but live scoring needs another source. Fourth audit, observation | OPEN. Wave 3.4 |
 | DR-05 | 23 Nov 2026 | decision-log D-38, Database DB-03 | D-38 lists pool and time-out values as "not approved" but gives none | CLOSED 23 Nov 2026 by decision C-44 (values proposed and approved) |
 | DR-11 | 23 Nov 2026 | `docker-compose.yml`, Database DB-02 | All role passwords were in every service's environment, with the superuser password | PARTLY FIXED 24 Nov 2026: the worker no longer gets the superuser password. The api service keeps it because the CI tests run inside it (a CI change John has not approved). Cloud must give each service only its own secret (DP-06) |
 | DR-04 | 23 Nov 2026 | `requirements-pending.txt`, `requirements.txt` | Alembic (needed for PL-05) is pinned but not installed. Moving it is a dependency change | OPEN. Shown in the Wave 0.2 brief |
@@ -151,6 +161,9 @@ Each row is something where code, a test, a document or the plan does not agree 
 | 30 Nov 2026 | In the Wave 2.3 report I put missing latest-quarter revenue (about 231 events) down to gaps in the data and to tags | Of 225 events later examined, 93 had the revenue under a listed tag and my code erased it (DR-51) | Diagnosis against the stored SEC payloads |
 | 29 Nov 2026 | The speaker research reported the source lists as labelling 67,436 turns, and the rule as 98.66% right against 94.84% | The name matching missed middle initials (DR-53). With it fixed: 94,826 turns, 98.82% against 94.81% on the held-out half | Measured again, 30 November |
 | 30 Nov 2026 | I applied the approved rule for the goods and services tags per period, and tested that | John's wording was "when the filing has no other revenue figure". My reading took parts as whole revenue in some quarters. Corrected before any feature or event was built from it | Comparison of the table before and after loading |
+| 1 Dec 2026 | In the Wave 2.5 and 3.1 reports I said that no labels of 2022 to 2024 had been read for the threshold choice, and left it at that | The choice and the clip limits used 2015 to 2021 only, which the audit confirmed. But other code of mine reads those labels: the daily data gates count extreme ones, and the committed hand-check sheet shows 36 of them (DR-55, DR-56) | Fourth audit, and a read of `validation.py` |
+| 1 Dec 2026 | My local script for the full suite printed an exit code for each module's coverage floor | It printed the exit code of `tail`, so a missed floor would have shown as 0. The CI check was correct, and the floors are met (checked again) | Found while running the suite |
+
 
 ## 7. Wave ledger
 

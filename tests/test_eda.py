@@ -20,7 +20,7 @@ def test_the_smallest_class_share_per_year_is_ten_percent():
     assert eda.MIN_CLASS_SHARE == 0.10
 
 
-@pytest.mark.req("VL-06", "LB-06")
+@pytest.mark.req("VL-06", "LB-06", "TH-07-AC1")
 @pytest.mark.code("src/earnings/eda.py")
 def test_class_shares_are_listed_by_year_with_every_year_under_ten_percent():
     rows = [(2015, s) for s in (-2, -0.5, 0, 0.5, 2, 2, 2, 2, 2, 2)] + [

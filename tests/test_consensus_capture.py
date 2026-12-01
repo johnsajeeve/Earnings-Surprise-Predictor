@@ -128,6 +128,25 @@ def test_sr_10_capture_stores_what_the_source_returned_and_is_idempotent(test_db
     assert captured_at == now
 
 
+@pytest.mark.req("FR-14-AC1")
+@pytest.mark.code("src/earnings/consensus.py")
+def test_a_new_estimate_from_the_capture_adds_a_row_and_leaves_the_earlier_one(test_db):
+    from earnings.db import get_engine
+
+    engine = get_engine("worker")
+    first_day = START + timedelta(days=1, hours=22)
+    consensus.capture_all(engine, UNIVERSE, fetch=_fetch, now=first_day)
+    before = _snapshots(engine)
+    consensus.capture_all(
+        engine, UNIVERSE, fetch=lambda _: {**RECORDED_AAPL, "mean": 3.05},
+        now=first_day + timedelta(days=1),
+    )  # fmt: skip
+    after = sorted(_snapshots(engine), key=lambda r: r.captured_at)
+    assert len(after) == 2 and after[0] == before[0]  # the earlier row is exactly as it was
+    assert float(after[1].mean_estimate) == 3.05
+    assert after[1].captured_at == first_day + timedelta(days=1)
+
+
 @pytest.mark.req("SR-10")
 @pytest.mark.code("src/earnings/consensus.py")
 def test_sr_10_a_source_failure_is_reported_and_stores_no_row(test_db):

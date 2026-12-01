@@ -18,7 +18,7 @@ def need_spacy():
         sn.splitter_version()
         import spacy  # noqa: F401
     except ImportError:  # PackageNotFoundError is a kind of ImportError
-        not_tested("NOT IMPLEMENTED", "spaCy is installed in the worker image only")
+        not_tested("NEEDS ENVIRONMENT", "spaCy is installed in the worker image only")
 
 
 # SYNTHETIC: six sentences, with the decimal points, abbreviations and quotes that trip splitters
@@ -63,9 +63,9 @@ def need_weights():
         get_settings()
         return fb.FinBert(fb.model_dir())
     except ImportError:
-        not_tested("NOT IMPLEMENTED", "PyTorch and Transformers are in the worker image only")
+        not_tested("NEEDS ENVIRONMENT", "PyTorch and Transformers are in the worker image only")
     except OSError:
-        not_tested("NEEDS MEASUREMENT", "the FinBERT weights are not in this environment")
+        not_tested("NEEDS ENVIRONMENT", "the FinBERT weights are not in this environment")
 
 
 @pytest.mark.req("FE-06-AC1", "FE-05")
@@ -119,8 +119,8 @@ def test_the_downloaded_word_list_is_the_pinned_one():
     try:
         words = lg.load_words(lg.list_path())
     except (FileNotFoundError, ImportError):
-        not_tested("NEEDS MEASUREMENT", "the word list is not in this environment")
+        not_tested("NEEDS ENVIRONMENT", "the word list is not in this environment")
     except Exception as exc:  # noqa: BLE001  no settings outside the stack
-        not_tested("NEEDS MEASUREMENT", f"the word list is not in this environment ({exc})")
+        not_tested("NEEDS ENVIRONMENT", f"the word list is not in this environment ({exc})")
     assert len(words) == lg.UNCERTAINTY_WORDS
     assert {"may", "could", "might", "believe", "believes", "uncertain"} <= words

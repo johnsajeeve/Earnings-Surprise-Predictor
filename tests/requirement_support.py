@@ -24,6 +24,7 @@ KINDS = (
     "NEEDS PERSON",  # a sign-off, approval or review by a person
     "NEEDS MEASUREMENT",  # a measured run on real data or hardware
     "NEEDS REPO",  # a file that exists in a full checkout but not in this environment
+    "NEEDS ENVIRONMENT",  # a package or downloaded file that only another image or a setup has
 )
 
 

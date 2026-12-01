@@ -230,7 +230,7 @@ def test_no_record_dated_on_or_after_the_cutoff_changes_any_column(world):
     assert after == before
 
 
-@pytest.mark.req("FE-24", "FE-23")
+@pytest.mark.req("FE-24-AC2", "FE-23")
 @pytest.mark.code("src/earnings/features.py")
 def test_an_unavailable_column_is_empty_with_a_reason_code_and_never_zero(world):
     engine, event, _ = world
@@ -263,7 +263,7 @@ def test_a_call_that_is_not_scored_is_an_error_and_not_a_row_of_missing_values(w
         ft.build(engine, event, "T1", "a-revision-never-scored")
 
 
-@pytest.mark.req("FE-28-AC1")
+@pytest.mark.req("FE-28-AC1", "FE-10-AC2")
 @pytest.mark.code("src/earnings/features.py")
 def test_changing_any_part_gives_a_new_version(monkeypatch, tmp_path):
     parts = ft.version_parts()
@@ -339,7 +339,7 @@ def test_storing_twice_leaves_the_same_rows(world):
     with engine.connect() as conn:
         first = conn.execute(text("SELECT * FROM feature_vector ORDER BY 1, 2, 3")).all()
     assert ft.store_event(engine, event, "r1") == {"new": 0, "same": 2, "changed": 0}
-    again = ft.store_many(engine, [event], "r1")
+    again = ft.store_many(engine, [event], "r1", sleep=lambda _: None)
     assert (again["same"], again["failed"]) == (2, [])
     with engine.connect() as conn:
         assert conn.execute(text("SELECT * FROM feature_vector ORDER BY 1, 2, 3")).all() == first
@@ -362,11 +362,11 @@ def test_a_failure_leaves_no_half_event_and_the_others_are_still_stored(world, m
         return real(conn, record)
 
     monkeypatch.setattr(ft, "store", failing)
-    assert ft.store_many(engine, [event, -1], "r1")["failed"] == [event, -1]
-    assert seen == ["T0", "T1"] and count_records(engine) == 0
+    assert ft.store_many(engine, [event, -1], "r1", lambda _: None)["failed"] == [event, -1]
+    assert seen == ["T0", "T1"] * 4 and count_records(engine) == 0  # the first try and three more
 
 
-@pytest.mark.req("DB-12", "DB-05")
+@pytest.mark.req("DB-12-AC1", "DB-05")
 @pytest.mark.code("src/earnings/migrations/versions")
 def test_a_record_needs_a_version_a_known_point_and_a_free_key(world):
     from sqlalchemy.exc import IntegrityError
@@ -451,3 +451,14 @@ def test_the_pinned_splitter_is_the_one_the_worker_image_installs():
     docker = repo_path("Dockerfile").read_text("utf-8")
     assert "spacy==3.8.18" in lock and "en_core_web_sm-3.8.0" in docker
     assert ft.sn.PINNED_SPLITTER == "spacy 3.8.18; en_core_web_sm 3.8.0"
+
+
+@pytest.mark.req("FE-28")
+@pytest.mark.code("src/earnings/features.py")
+def test_the_version_covers_every_module_that_computes_a_value():
+    assert set(ft.VALUE_MODULES) == {
+        "features.py", "tabular.py", "linguistic.py", "sentences.py", "finbert.py", "label.py",
+        "prices.py", "financials.py", "calendar.py", "events.py", "transcripts.py", "speaker.py",
+        "roles.py",
+    }  # fmt: skip
+    assert len(ft.VALUE_MODULES) == len(set(ft.VALUE_MODULES))

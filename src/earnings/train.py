@@ -13,6 +13,7 @@ import sys
 from collections import Counter
 from collections.abc import Sequence
 from dataclasses import asdict
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -33,6 +34,9 @@ FIXED = {"objective": "multi:softprob", "num_class": len(CLASSES), "tree_method"
          "nthread": 1}  # fmt: skip
 CODE_MODULES = ("split.py", "train.py", "eda.py", "features.py")
 MODEL_FILE, RECORD_FILE, WEIGHTS_FILE = "model.ubj", "record.json", "weights.csv"
+# the rows trained on, kept so the run can be repeated after the database has moved on (ML-01).
+# It holds values derived from private data: it stays on the data volume
+ROWS_FILE = "training_rows.json"
 
 
 class ConfigError(ValueError):
@@ -102,6 +106,44 @@ def snapshot_id(rows: Sequence[split.Row], columns: Sequence[str], found: Sequen
     return hashlib.sha256(json.dumps(body, allow_nan=False).encode()).hexdigest()
 
 
+def rows_body(rows: Sequence[split.Row], columns: Sequence[str]) -> bytes:
+    kept = [[r.event_id, r.announced.isoformat(), r.sue, [r.values[c] for c in columns]]
+            for r in rows]  # fmt: skip
+    return json.dumps({"columns": list(columns), "rows": kept}, allow_nan=False).encode()
+
+
+def stored_rows(folder: Path) -> list[split.Row]:
+    """The rows a run was trained on, after their checksum is verified."""
+    record = json.loads((folder / RECORD_FILE).read_text("utf-8"))
+    body = (folder / ROWS_FILE).read_bytes()
+    if hashlib.sha256(body).hexdigest() != record["rows_sha256"]:
+        raise ArtefactError("checksum mismatch: the stored training rows were changed")
+    kept = json.loads(body)
+    return [
+        split.Row(i, date.fromisoformat(day), sue, dict(zip(kept["columns"], values, strict=True)))
+        for i, day, sue, values in kept["rows"]
+    ]
+
+
+def retrain(folder: Path, out_root: Path) -> Path:
+    """Fit again from a run's stored rows, configuration and cut-offs. No database is read. A
+    different model is an error (ML-01)."""
+    record = json.loads((folder / RECORD_FILE).read_text("utf-8"))
+    kept = record["thresholds"]
+    freeze = thresholds.Freeze(
+        float(kept["low"]), float(kept["high"]), float(kept["clip_low"]),
+        float(kept["clip_high"]), date.fromisoformat(kept["window_from"]),
+        date.fromisoformat(kept["window_to"]), int(kept["events"]), kept["code_version"],
+        kept["record"],
+    )  # fmt: skip
+    again = train_rows(
+        stored_rows(folder), record["config"], freeze, record["feature_set_version"], out_root
+    )
+    if json.loads((again / RECORD_FILE).read_text("utf-8"))["sha256"] != record["sha256"]:
+        raise ArtefactError("retraining from the stored rows gave a different model")
+    return again
+
+
 def code_version() -> str:
     h = hashlib.sha256()
     for name in CODE_MODULES:
@@ -138,6 +180,7 @@ def train_rows(
         num_boost_round=config["rounds"],
     )  # fmt: skip
     body = bytes(booster.save_raw(raw_format="ubj"))
+    kept_rows = rows_body(rows, columns)
     record: dict[str, Any] = {
         "config": config,
         "fixed": FIXED,
@@ -147,6 +190,7 @@ def train_rows(
         "trained_on_from": rows[0].announced.isoformat(),
         "trained_on_to": rows[-1].announced.isoformat(),
         "snapshot": snapshot_id(rows, columns, found),
+        "rows_sha256": hashlib.sha256(kept_rows).hexdigest(),
         "feature_set_version": version,
         "thresholds": {k: str(v) for k, v in asdict(freeze).items()},
         "class_weights": dict(zip(CLASSES, per_class, strict=True)),
@@ -164,6 +208,7 @@ def train_rows(
         return folder
     folder.mkdir(parents=True, exist_ok=True)
     (folder / MODEL_FILE).write_bytes(body)
+    (folder / ROWS_FILE).write_bytes(kept_rows)
     with (folder / WEIGHTS_FILE).open("w", encoding="utf-8", newline="") as fh:
         writer = csv.writer(fh, lineterminator="\n")
         writer.writerow(["event_id", "class", "weight"])

@@ -13,32 +13,6 @@ from requirement_support import not_tested
 
 # Placeholders written by scripts/requirement_tests.py scaffold. Replace the call to
 # not_tested() with a real check when the code this test exercises is built.
-@pytest.mark.req("FE-10-AC2")
-def test_fe_10_ac2_list_version_is_in_the_feature_set():
-    """FE-10-AC2: List version is in the feature-set version."""
-    not_tested("NOT IMPLEMENTED", "decided (D-34 is closed); built with the features, Wave 2")
-
-
-@pytest.mark.req("FE-24-AC1")
-def test_fe_24_ac1_fixture_with_a_null_feature_trains_and():
-    """FE-24-AC1: Fixture with a NULL feature trains and predicts without error on the
-    pinned XGBoost version.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FE-24-AC2")
-def test_fe_24_ac2_no_stored_zero_stands_for_missing():
-    """FE-24-AC2: No stored zero stands for "missing"."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FE-25-AC1")
-def test_fe_25_ac1_test_changing_2023_data_leaves_every_fitted():
-    """FE-25-AC1: Test: changing 2023 data leaves every fitted value unchanged."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FE-30-AC1")
 def test_fe_30_ac1_the_feature_set_version_in_the_test():
     """FE-30-AC1: The feature-set version in the test-read log equals the frozen version."""

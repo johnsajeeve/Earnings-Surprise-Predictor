@@ -333,3 +333,37 @@ def test_ci_reports_coverage_and_holds_each_feature_module_to_the_floor():
     assert "coverage run -m pytest" in ci and "--fail-under=80" in ci
     for module in FEATURE_MODULES:
         assert module.removesuffix(".py") in ci, module
+
+
+@pytest.mark.req("FE-19")
+@pytest.mark.code("src/earnings/tabular.py")
+def test_a_row_that_covers_a_year_is_not_read_as_a_quarter(worker):
+    add_quarter(worker, ENDS[3], 150, date(2020, 4, 30))
+    with worker.begin() as conn:
+        conn.execute(
+            text("INSERT INTO fundamentals_filing (company_id, period_start, period_end, revenue, "
+                 "revenue_tag, derived, accession, filed_at) VALUES (:c, :s, :e, 600, 'Revenues', "
+                 "false, 'year', :f)"),
+            {"c": CID, "s": ENDS[4] - timedelta(days=364), "e": ENDS[4], "f": date(2020, 7, 30)},
+        )  # fmt: skip
+    assert [q.revenue for q in tb.quarters_before(worker, CID, D)] == [150]
+
+
+@pytest.mark.req("FE-26", "LB-04", "FD-03")
+@pytest.mark.code("src/earnings/tabular.py", "src/earnings/migrations/versions")
+def test_the_dispersion_reads_the_first_filed_eps_and_never_a_restatement(worker):
+    def eps(value, filed, tag):
+        with worker.begin() as conn:
+            conn.execute(
+                text("INSERT INTO eps_history (company_id, period_start, period_end, period_kind, "
+                     "eps_diluted, accession, filed_at) VALUES (:c, :s, :e, 'quarter', :v, :a, "
+                     ":f)"),
+                {"c": CID, "s": ENDS[0] - timedelta(days=90), "e": ENDS[0], "v": value, "a": tag,
+                 "f": filed},
+            )  # fmt: skip
+
+    eps(1.0, date(2019, 7, 30), "first")
+    eps(9.0, date(2020, 1, 15), "restated")  # before the day, and still not the one to read
+    eps(5.0, D, "on-the-day")
+    got = tb.eps_before(worker, CID, D)
+    assert [(float(v.value), v.filed) for v in got] == [(1.0, date(2019, 7, 30))]

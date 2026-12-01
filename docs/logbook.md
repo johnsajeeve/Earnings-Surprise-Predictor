@@ -77,6 +77,7 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 11b59c9 | 29 Nov 2026 | A, C and D; feature storage and replay; speaker research; Wave 2.5 start |
 | 11e60e8 | 30 Nov 2026 | Speaker rule, revenue fixes, threshold freeze, model packages, EDA notebook, Wave 3.1 on synthetic rows |
 | 5d3824f | 30 Nov 2026 | Lint errors found by CI fixed |
+| 95b1ea0 | 30 Nov 2026 | Log book entry for that CI failure |
 
 ## Entries
 
@@ -588,6 +589,17 @@ This is a record of what was done and when, with the commit messages. It is not 
 ### 30 Nov 2026: CI failed on 11e60e8, fixed
 
 - The lint job failed on two style errors in test files that I edited after my last lint run: one long line, one import order. The other six jobs passed. Fixed in 5d3824f, where all seven pass.
+
+### 1 Dec 2026: fourth independent audit, not a pass; the plain errors fixed
+
+- John asked for a fresh audit, a check that every requirement up to this wave is built and that its tests reach the code, the recommended fixes (or a question where I cannot fix), and the next wave.
+- **Result:** not a pass. Of 175 requirement IDs up to wave 3.1: 119 pass, 28 partly, 4 fail, 1 blocked, 21 unverified, 2 not applicable. What is built works: every CI job passed on the auditor's own copy, and the labels, feature values and reruns it checked came out the same with no lookahead found. Of 231 checks, 181 had a passing test, 48 were not tested and 2 are expected failures. Report and my own checks: `audits/evidence/independent-audit-fourth-2026-12-01.md`.
+- **The finding that matters most (F3, wider than reported):** the daily data gates read the labels of 2022 to 2024 to count extreme ones. The hand-check sheet has no year filter either: the one committed on 27 November shows the label of 36 events announced in 2022 or later, and the repository is public. The threshold choice and the clip limits used 2015 to 2021 only. Nothing is changed yet; it is a decision for John. **Do not use that sheet for the hand check as it stands.**
+- **Fixed:** ten planted bugs that no test caught are now each caught. A feature run with failures was recorded as succeeded and nothing was retried; the three feature stages now follow the approved retry rule (three more tries, then a dead-letter row) and the run is marked failed. A training run now keeps its rows with a checksum and can be repeated from them. Stale placeholder tests replaced by real ones; skips that need another image or a download say so. README: the commands for an empty database (read from the code, not run on an empty database).
+- Records stored again because three feature modules changed: version f511b2b854754a2d, 3,536 records with the same content as before. Replay on a fresh copy of the database: 30 events, 60 records, 0 differences.
+- Confirmed and waiting for John: disclaimer text that still counts (258 sentences in 242 calls to 2021), American Express revenue being a part of the total (median 0.65), four companies with two EPS values for one key, and what /health should show about freshness.
+- My own mistakes: the two label readers above are my code, and my earlier reports did not mention them. My local full-suite script printed the wrong exit code for the coverage floors (CI's check was right, and the floors are met).
+- Tests (whole repository): 418 passed, 411 skipped, 5 expected failures, 0 failed. No model trained on real data.
 
 ## Where the project stands (30 November 2026)
 
