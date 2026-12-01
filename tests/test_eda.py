@@ -139,4 +139,3 @@ def test_the_frozen_record_of_the_real_data_exists_and_no_year_has_a_class_under
     assert chosen["below_10_percent"] == []
     for year in chosen["per_year"].values():
         assert min(year[c] for c in ("miss", "in-line", "beat")) >= 0.10
-

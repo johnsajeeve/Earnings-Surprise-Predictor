@@ -10,7 +10,6 @@ import pytest
 
 from requirement_support import not_tested
 
-
 # Placeholders written by scripts/requirement_tests.py scaffold. Replace the call to
 # not_tested() with a real check when the code this test exercises is built.
 

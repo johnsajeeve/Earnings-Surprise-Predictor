@@ -269,7 +269,8 @@ def test_changing_any_part_gives_a_new_version(monkeypatch, tmp_path):
     parts = ft.version_parts()
     base = ft.version_of(parts)
     assert set(parts) >= {"registry", "code", "finbert_revision", "splitter", "word_list",
-                          "negation_rule", "guidance_rule", "safe_harbour_rule", "role_rule"}  # fmt: skip
+                          "negation_rule", "guidance_rule", "safe_harbour_rule",
+                          "role_rule"}  # fmt: skip
     for name in parts:
         assert ft.version_of({**parts, name: parts[name] + "x"}) != base, name
     # and each part is read from the thing it stands for
