@@ -188,7 +188,7 @@ One row per wave in the plan. The checker fails if a wave is missing, if a statu
 | W2.4 | Matrix, registry and versioning | PARTIAL | audits/evidence/wave-2.4.md |
 | W2.5 | EDA and feature report | PARTIAL | audits/evidence/wave-2.5.md |
 | W3.1 | Split and baseline | PARTIAL | audits/evidence/wave-3.1.md |
-| W3.2 | Tuning, calibration, freezing | NOT STARTED | - |
+| W3.2 | Tuning, calibration, freezing | IN PROGRESS | audits/evidence/wave-3.2-task-brief.md |
 | W3.3 | Full model, SHAP and metrics | NOT STARTED | - |
 | W3.4 | One-time test read, report, scoring task | NOT STARTED | - |
 | W3.5 | Model governance and promotion | NOT STARTED | - |

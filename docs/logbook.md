@@ -78,6 +78,7 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 11e60e8 | 30 Nov 2026 | Speaker rule, revenue fixes, threshold freeze, model packages, EDA notebook, Wave 3.1 on synthetic rows |
 | 5d3824f | 30 Nov 2026 | Lint errors found by CI fixed |
 | 95b1ea0 | 30 Nov 2026 | Log book entry for that CI failure |
+| a19fa8d | 1 Dec 2026 | Fourth independent audit and the fixes that needed no decision |
 
 ## Entries
 
@@ -601,7 +602,14 @@ This is a record of what was done and when, with the commit messages. It is not 
 - My own mistakes: the two label readers above are my code, and my earlier reports did not mention them. My local full-suite script printed the wrong exit code for the coverage floors (CI's check was right, and the floors are met).
 - Tests (whole repository): 418 passed, 411 skipped, 5 expected failures, 0 failed. No model trained on real data.
 
-## Where the project stands (30 November 2026)
+### 1 Dec 2026: Wave 3.2 started (the part that needs no open decision)
+
+- Brief: `audits/evidence/wave-3.2-task-brief.md`. It also holds a **proposed** search space, number of trials, calibration and multiple-testing method for D-42. None of it is approved or used.
+- Built and tested on synthetic rows: tuning is handed 2015 to 2021 and 2022 only; one fit stops on the 2022 log loss, with the most rounds and the patience given (no default); every fit is written to a ledger before it starts, so a failed one counts. Six planted faults: five caught at first; the dropped class weights survived until a test was added.
+- Not built: the search, calibration, the freeze of the chosen model, the multiple-testing statement. Real tuning would also need records for 2022 (made up to 2021 today). No model trained on real data.
+- CI passed all seven jobs on the audit fixes (a19fa8d).
+
+## Where the project stands (1 December 2026)
 
 **Waves** (39 in the plan): 15 partly done, 2 in progress, 22 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
 
@@ -609,44 +617,50 @@ This is a record of what was done and when, with the commit messages. It is not 
 |---|---|---|
 | 0, foundations | Docker stack, database, CI with seven jobs, source register | Spot-check by John; the daily consensus capture is paused (C-61), so SR-10 is not met |
 | 1, data | SEC earnings and filings, transcripts, events and labels, validation, prices | Transcript coverage 88.2% against 90%; the press-release comparison agreed for 89 of 200; hand labels, reviewer and sign-off not done; survivorship gap investigated, cause not established; no fresh independent audit of the cleaned-up data |
-| 2, features | Sentences, FinBERT scores, linguistic and tabular features, registry and versions, stored records and replay, thresholds frozen, EDA notebook | Third audit FAIL, not re-run. Several of its findings are since fixed. Known open: disclaimer wording still counts (617 sentences); speaker accuracy on calls without lists not measured; some question starts are still late. Hand checks not done |
-| 3, models | The split and the training command, tested on synthetic rows | No model on real data; no tuning (D-42), metrics, test read or registration |
+| 2, features | Sentences, FinBERT scores, linguistic and tabular features, registry and versions, stored records and replay, thresholds frozen, EDA notebook | Fourth audit (1 December): not a pass. Open: sealed-year labels read by the daily gates and the hand-check sheet; part revenue for American Express; disclaimer wording still counts (617 sentences by my wider measure, 343 by the audit's wording); speaker accuracy on calls without lists not measured; some question starts are still late. Hand checks not done |
+| 3, models | The split, the training command (a run can be repeated from its own rows), and the parts of tuning that need no open decision, all on synthetic rows | No model on real data; no search or calibration (D-42), metrics, test read or registration |
 | 4 to 8 | Nothing yet (API, explanation agent, dashboard, hardening, evidence and report) | Not started |
 
 **Data now:** 100 companies in the universe, 93 with transcripts. 3,394 earnings events, 3,228 labelled, 3,040 usable, 1,768 of them from 2015 to 2021 (companies counted only while index members).
 
-**Tests** (whole repository, 30 November): 405 passed, 416 skipped, 5 expected failures, 0 failed. A skip is a check not yet tested, never a pass.
+**Tests** (whole repository, 1 December): see the last entry above and the CI run of the latest commit. A skip is a check not yet tested, never a pass.
 
-**Requirement assessments:** 125 of 502 assessed in `audits/requirements_traceability.md`; the others read UNVERIFIED because nobody has assessed them.
+**Requirement assessments:** 125 of 502 assessed in `audits/requirements_traceability.md`; the others read UNVERIFIED because nobody has assessed them. The fourth audit's lower results now stand there.
 
-**Audits:** three independent audits, all FAIL (26 November twice, 29 November). Much has changed since the last one. No model is trained on real data until John has been told (C-73).
+**Audits:** four independent audits, none a pass (26 November twice, 29 November, 1 December). The fourth covers waves 0.1 to 3.1: 119 pass, 28 partly, 4 fail, 1 blocked, 21 unverified of 175. No model is trained on real data until John has been told (C-73).
 
 **Schedule risk:** the aim is to have the pipeline, models, API, agent and evaluation done by the end of December (C-06). No model has been trained, and DR-03 records that this is at risk.
 
 ## Waiting on John
 
-As of 30 November 2026. John asked on 29 November to be reminded of what needs approval or a check.
+As of 1 December 2026. John asked on 29 November to be reminded of what needs approval or a check.
 
 ### Needs your approval
 
 | # | What | Recommendation | Needed by | Where |
 |---|---|---|---|---|
-| 1 | A fresh independent audit of the work since commit 4bec424 | Yes, before any model on real data | Before the first real training run | `audits/implementation_audit.md` Section 4 |
-| 2 | The modelling choices, with the tuning search space and number of trials | Three classes, temperature scaling; I draft the search space for you to read | Before Wave 3.2 | D-42 |
-| 3 | The test-read log table, and the other new tables still open | The log first | Before Wave 3.4 | D-38 |
-| 4 | Pin a newer pip in the Docker image | Yes | Any time | DR-54 |
-| 5 | The draft requirements (licensing, deployment, modelling, frontend additions) | Read first | Before any deployment | D-49 (a) |
+| 1 | Sealed-year labels read by the daily gates and shown in the hand-check sheet | Limit both to 2021 and earlier until the one test read; record what has been seen; leave the committed sheet and its history, and mark it not to be used | Now | DR-55, DR-56 |
+| 2 | The modelling choices: three classes, temperature scaling, search space and 50 trials, multiple testing | As proposed in the Wave 3.2 brief | Before the rest of Wave 3.2 | D-42 |
+| 3 | A wider disclaimer rule | Yes, with the samples shown first | Before the features are frozen | DR-57 |
+| 4 | American Express revenue | Take its net revenue figure for that company, after the other low cases are read by hand | Before the features are frozen | DR-58 |
+| 5 | Two EPS values for one key (four companies) | Treat the key as unavailable and list it | Before the features are frozen | DR-60 |
+| 6 | Freshness in /health | Leave it to wave 4.2, where /health is finished | Wave 4.2 | DR-59 |
+| 7 | The test-read log table, and the other new tables still open | The log first | Before Wave 3.4 | D-38 |
+| 8 | Pin a newer pip in the Docker image | Yes | Any time | DR-54 |
+| 9 | The draft requirements (licensing, deployment, modelling, frontend additions) | Read first | Before any deployment | D-49 (a) |
 
 ### Readings of mine to confirm or change
 
 - "No other revenue figure" also rules out a goods or services figure beside licence, royalty, other-sales, passenger, or cargo and freight revenue (`audits/evidence/revenue-fix-2026-11-30.md`).
 - Class weight = training rows / (3 x training rows of the class), and which settings a training configuration must state (`audits/evidence/wave-3.1.md`).
+- A feature run with any item that never worked is recorded as failed; the waits of the retry rule come between passes over the batch.
+- 2022 rows are not weighted in the early-stopping loss.
 
 ### Needs your check (only you can)
 
 - Speaker rule samples: `audits/evidence/speaker-rule/examples.md` (the rule is applied now; it can be undone).
 - Disclaimer samples: `audits/evidence/wave-2.4/safe_harbour_v4_examples.md` and `safe_harbour_v3_examples.md`; the older `audits/evidence/wave-2.1/safe_harbour_examples.md`.
-- 50 Q&A boundary labels (`audits/evidence/wave-1.5/boundary_review_sheet.md`) and 100 events (`audits/evidence/wave-1.7/hand_audit_sheet.md`). Both were drawn before later fixes: ask me to draw them again before you start.
+- 50 Q&A boundary labels (`audits/evidence/wave-1.5/boundary_review_sheet.md`) and 100 events (`audits/evidence/wave-1.7/hand_audit_sheet.md`). Both were drawn before later fixes: ask me to draw them again before you start. **Do not use the 100-event sheet as it is:** it shows labels of 36 events from 2022 on (DR-56).
 - A reviewer who did not build the data (D-09); notes on extreme labels (DV-04).
 
 ### Things to do outside the project
@@ -659,4 +673,4 @@ As of 30 November 2026. John asked on 29 November to be reminded of what needs a
 
 ### Open without a decision from you yet
 
-Disclaimer wording that still counts (617 sentences, DR-44). A run killed by a restart stays "running" in the run records (DR-41). The stored data card is older than the data (DR-50). Some calls still start their questions late (DR-43).
+A run killed by a restart stays "running" in the run records (DR-41). The stored data card is older than the data (DR-50). Some calls still start their questions late (DR-43).

@@ -32,7 +32,7 @@ docker run --rm -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD:/work" -w /work python:3.1
 docker compose run --rm --no-deps -v "$PWD/tests:/app/tests:ro" -v "$PWD/requirements-dev.txt:/app/requirements-dev.txt:ro" api sh -c \
   'pip install --user -q -r requirements-dev.txt && python -m pytest -p no:cacheprovider tests'
 docker compose run --rm --no-deps -v "$PWD/tests:/app/tests:ro" -v "$PWD/requirements-dev.txt:/app/requirements-dev.txt:ro" worker sh -c \
-  'pip install --user -q -r requirements-dev.txt && python -m pytest -p no:cacheprovider tests/test_sentence_models.py tests/test_model_packages.py tests/test_train.py'
+  'pip install --user -q -r requirements-dev.txt && python -m pytest -p no:cacheprovider tests/test_sentence_models.py tests/test_model_packages.py tests/test_train.py tests/test_tune.py'
 ```
 
 ## Data and features: loading an empty database

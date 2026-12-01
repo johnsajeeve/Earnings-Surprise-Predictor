@@ -1293,7 +1293,9 @@
         "tests/test_split.py::test_fr_03_ac1_a_training_row_dated_after_2021_fails_and_is_named",
         "tests/test_split.py::test_the_split_boundaries_hold_against_the_feature_matrix",
         "tests/test_split.py::test_the_test_years_cannot_be_loaded",
-        "tests/test_train.py::test_the_weights_are_stored_and_rows_of_2022_cannot_change_them"
+        "tests/test_split.py::test_tuning_is_handed_the_training_years_and_2022_and_nothing_later",
+        "tests/test_train.py::test_the_weights_are_stored_and_rows_of_2022_cannot_change_them",
+        "tests/test_tune.py::test_a_row_of_2023_cannot_be_used_to_tune_and_nothing_is_fitted"
       ]
     },
     "src/earnings/tabular.py": {
@@ -1534,6 +1536,25 @@
         "tests/test_transcripts.py::test_the_loader_rejects_another_companys_call_filed_under_the_ticker",
         "tests/test_transcripts.py::test_the_raw_text_hash_is_identical_before_and_after_cleaning",
         "tests/test_transcripts.py::test_the_review_sheet_draws_the_same_calls_every_time_and_shows_the_boundary"
+      ]
+    },
+    "src/earnings/tune.py": {
+      "requirements": [
+        "MD-04",
+        "MD-05",
+        "MD-19",
+        "ML-02"
+      ],
+      "tests": [
+        "tests/test_split.py::test_tuning_is_handed_the_training_years_and_2022_and_nothing_later",
+        "tests/test_split.py::test_tuning_without_2022_rows_stops",
+        "tests/test_tune.py::test_a_fit_that_fails_is_still_counted",
+        "tests/test_tune.py::test_a_row_of_2023_cannot_be_used_to_tune_and_nothing_is_fitted",
+        "tests/test_tune.py::test_the_class_weights_reach_the_tuning_fit",
+        "tests/test_tune.py::test_the_fit_stops_on_the_2022_loss_and_keeps_the_best_rounds",
+        "tests/test_tune.py::test_the_ledger_only_grows_and_counts_every_line",
+        "tests/test_tune.py::test_the_log_loss_is_the_hand_calculated_one",
+        "tests/test_tune.py::test_the_patience_and_every_setting_must_be_given"
       ]
     },
     "src/earnings/universe.csv": {
@@ -6627,7 +6648,8 @@
       "id_level_tests": [
         "tests/test_split.py::test_the_columns_of_each_model_and_the_class_weights",
         "tests/test_train.py::test_a_class_with_no_training_row_stops_the_run_weighted_or_not",
-        "tests/test_train.py::test_the_class_weights_reach_the_fit"
+        "tests/test_train.py::test_the_class_weights_reach_the_fit",
+        "tests/test_tune.py::test_the_class_weights_reach_the_tuning_fit"
       ]
     },
     "MD-05": {
@@ -6660,7 +6682,14 @@
       "document": "modelling-and-evaluation-requirements.md",
       "id_level_tests": [
         "tests/test_split.py::test_no_value_of_a_configuration_has_a_default",
-        "tests/test_split.py::test_the_test_years_cannot_be_loaded"
+        "tests/test_split.py::test_the_test_years_cannot_be_loaded",
+        "tests/test_split.py::test_tuning_is_handed_the_training_years_and_2022_and_nothing_later",
+        "tests/test_split.py::test_tuning_without_2022_rows_stops",
+        "tests/test_tune.py::test_a_row_of_2023_cannot_be_used_to_tune_and_nothing_is_fitted",
+        "tests/test_tune.py::test_the_class_weights_reach_the_tuning_fit",
+        "tests/test_tune.py::test_the_fit_stops_on_the_2022_loss_and_keeps_the_best_rounds",
+        "tests/test_tune.py::test_the_log_loss_is_the_hand_calculated_one",
+        "tests/test_tune.py::test_the_patience_and_every_setting_must_be_given"
       ]
     },
     "MD-06": {
@@ -6897,7 +6926,11 @@
         }
       ],
       "document": "modelling-and-evaluation-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_tune.py::test_a_fit_that_fails_is_still_counted",
+        "tests/test_tune.py::test_the_fit_stops_on_the_2022_loss_and_keeps_the_best_rounds",
+        "tests/test_tune.py::test_the_ledger_only_grows_and_counts_every_line"
+      ]
     },
     "MD-20": {
       "checks": [
@@ -7058,7 +7091,9 @@
       ],
       "document": "product-requirements.md",
       "id_level_tests": [
-        "tests/test_split.py::test_the_test_years_cannot_be_loaded"
+        "tests/test_split.py::test_the_test_years_cannot_be_loaded",
+        "tests/test_split.py::test_tuning_is_handed_the_training_years_and_2022_and_nothing_later",
+        "tests/test_tune.py::test_a_row_of_2023_cannot_be_used_to_tune_and_nothing_is_fitted"
       ]
     },
     "ML-03": {
@@ -15924,6 +15959,26 @@
         "ML-02"
       ]
     },
+    "tests/test_split.py::test_tuning_is_handed_the_training_years_and_2022_and_nothing_later": {
+      "code": [
+        "src/earnings/split.py",
+        "src/earnings/tune.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-05",
+        "ML-02"
+      ]
+    },
+    "tests/test_split.py::test_tuning_without_2022_rows_stops": {
+      "code": [
+        "src/earnings/tune.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-05"
+      ]
+    },
     "tests/test_stack_integration.py::test_celery_task_round_trip_through_redis_and_worker": {
       "code": [
         "src/earnings/celery_app.py",
@@ -16575,6 +16630,73 @@
       "kind": "real check",
       "requirements": [
         "IG-12-AC2"
+      ]
+    },
+    "tests/test_tune.py::test_a_fit_that_fails_is_still_counted": {
+      "code": [
+        "src/earnings/tune.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-19"
+      ]
+    },
+    "tests/test_tune.py::test_a_row_of_2023_cannot_be_used_to_tune_and_nothing_is_fitted": {
+      "code": [
+        "src/earnings/split.py",
+        "src/earnings/tune.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-05",
+        "ML-02"
+      ]
+    },
+    "tests/test_tune.py::test_the_class_weights_reach_the_tuning_fit": {
+      "code": [
+        "src/earnings/tune.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-04",
+        "MD-05"
+      ]
+    },
+    "tests/test_tune.py::test_the_fit_stops_on_the_2022_loss_and_keeps_the_best_rounds": {
+      "code": [
+        "src/earnings/tune.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-05",
+        "MD-19"
+      ]
+    },
+    "tests/test_tune.py::test_the_ledger_only_grows_and_counts_every_line": {
+      "code": [
+        "src/earnings/tune.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-19"
+      ]
+    },
+    "tests/test_tune.py::test_the_log_loss_is_the_hand_calculated_one": {
+      "code": [
+        "src/earnings/tune.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-05"
+      ]
+    },
+    "tests/test_tune.py::test_the_patience_and_every_setting_must_be_given": {
+      "code": [
+        "src/earnings/tune.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-05"
       ]
     },
     "tests/test_universe.py::test_a_company_that_joined_after_the_end_of_2024_is_never_current": {

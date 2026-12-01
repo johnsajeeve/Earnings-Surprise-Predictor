@@ -8,7 +8,7 @@ import pytest
 from sqlalchemy import text
 
 from earnings import features as ft
-from earnings import split, thresholds, train
+from earnings import split, thresholds, train, tune
 from requirement_support import repo_path
 from test_events import _transcript, synthetic_freeze
 
@@ -203,3 +203,21 @@ def test_md_09_ac2_the_repository_contains_no_artefact():
 def test_records_are_made_for_the_training_years_only(worker):
     ids = _matrix(worker, "v1")
     assert ft.usable_events(worker) == sorted(ids[day] for day in DAYS[1:4])
+
+
+@pytest.mark.req("MD-05", "ML-02")
+@pytest.mark.code("src/earnings/tune.py", "src/earnings/split.py")
+def test_tuning_is_handed_the_training_years_and_2022_and_nothing_later(worker):
+    _matrix(worker, "v1")  # one event on each side of every boundary, up to 2025
+    training, validation = tune.rows_for_tuning(worker, "T0", "v1")
+    assert [r.announced for r in training] == DAYS[1:4]
+    assert [r.announced for r in validation] == DAYS[4:6]
+    assert max(r.announced for r in training + validation) == date(2022, 12, 31)
+
+
+@pytest.mark.req("MD-05")
+@pytest.mark.code("src/earnings/tune.py")
+def test_tuning_without_2022_rows_stops(worker):
+    _matrix(worker, "v1", without=DAYS[4:6])
+    with pytest.raises(split.SplitError):
+        tune.rows_for_tuning(worker, "T0", "v1")
