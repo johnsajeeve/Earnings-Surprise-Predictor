@@ -13,7 +13,7 @@ from typing import Any
 
 from sqlalchemy import Engine, text
 
-from earnings import consensus
+from earnings import consensus, eda
 from earnings.events import (
     _splits,
     _versions,
@@ -37,6 +37,9 @@ SCALE_ERROR_SUE = 1e6
 EXTREME_SUE = 10.0
 SCALE_NOTE = "left out of training, no value changed: John, 26 November 2026 (decision C-51)"
 TARGET_YEARS = range(2015, 2025)
+# No check or sheet reads a label of an event announced after this day until the one test read has
+# been made: 2022 validates and 2023 and 2024 are the test years (decision C-74; Data GATE-4)
+LAST_LABEL_DAY = eda.LAST_DAY
 
 
 def calendar_quarter(start: date, end: date) -> tuple[int, int]:
@@ -216,13 +219,15 @@ def quarantine_row(
 
 
 def schema_failures(engine: Engine) -> list[tuple[int, str]]:
-    """Events that do not match the versioned schema of the dataset (DV-01)."""
+    """Events that do not match the versioned schema of the dataset (DV-01). The size of a label
+    is checked only up to LAST_LABEL_DAY; later labels are not read."""
     with engine.connect() as conn:
         rows = conn.execute(
             text(
-                "SELECT event_id, eps_basis, label_route, sue, status, exclusion_reason FROM "
-                "earnings_event"
-            )
+                "SELECT event_id, eps_basis, label_route, CASE WHEN announcement_date <= :d THEN "
+                "sue END, status, exclusion_reason FROM earnings_event"
+            ),
+            {"d": LAST_LABEL_DAY},
         ).all()
     bad = []
     for event_id, basis, route, sue, status, why in rows:
@@ -239,13 +244,15 @@ def schema_failures(engine: Engine) -> list[tuple[int, str]]:
 
 def scale_suspect_events(engine: Engine) -> list[int]:
     """Events whose label uses an EPS value far out of scale with the company's other values, found
-    by computing each label again from the stored facts (DV-04, DR-27). Flagged, never changed."""
+    by computing each label again from the stored facts (DV-04, DR-27). Flagged, never changed.
+    Events announced after LAST_LABEL_DAY are not computed again."""
     with engine.connect() as conn:
         rows = conn.execute(
             text(
                 "SELECT event_id, company_id, announcement_date FROM earnings_event "
-                "WHERE sue IS NOT NULL ORDER BY company_id, event_id"
-            )
+                "WHERE sue IS NOT NULL AND announcement_date <= :d ORDER BY company_id, event_id"
+            ),
+            {"d": LAST_LABEL_DAY},
         ).all()
     found, cache = [], {}
     for event_id, company, day in rows:
@@ -354,16 +361,16 @@ def run_checks(engine: Engine) -> dict[str, Any]:
 
 
 def extreme_events(engine: Engine, threshold: float = EXTREME_SUE) -> list[tuple[int, str, float]]:
-    """DV-04: labels above the approved size, largest first."""
+    """DV-04: labels above the approved size, largest first, up to LAST_LABEL_DAY."""
     with engine.connect() as conn:
         return [
             (r[0], r[1], float(r[2]))
             for r in conn.execute(
                 text(
                     "SELECT event_id, company_id, sue FROM earnings_event WHERE abs(sue) > :t "
-                    "ORDER BY abs(sue) DESC"
+                    "AND announcement_date <= :d ORDER BY abs(sue) DESC"
                 ),
-                {"t": threshold},
+                {"t": threshold, "d": LAST_LABEL_DAY},
             )
         ]
 
@@ -394,7 +401,9 @@ def coverage_gate(coverage: dict[str, Any], threshold: float = 0.90) -> dict[str
 
 def audit_sheet(engine: Engine, n: int, seed: int, out: Path) -> list[int]:
     """Draw n usable events at random for a person to check against the primary documents
-    (VL-09). The sheet lists the stored values and the SEC links; the person writes the verdict."""
+    (VL-09), from events announced up to LAST_LABEL_DAY only: the sheet shows the label, and
+    later labels are not read before the test read. The sheet lists the stored values and the SEC
+    links; the person writes the verdict."""
     import random
 
     with engine.connect() as conn:
@@ -409,8 +418,10 @@ def audit_sheet(engine: Engine, n: int, seed: int, out: Path) -> list[int]:
                 " AND h.period_end = e.period_end AND h.period_kind = 'quarter' "
                 " ORDER BY filed_at, derived LIMIT 1) AS eps_accession "
                 "FROM earnings_event e JOIN company c USING (company_id) "
-                "WHERE e.sue IS NOT NULL AND e.status = 'included' ORDER BY e.event_id"
-            )
+                "WHERE e.sue IS NOT NULL AND e.status = 'included' "
+                "AND e.announcement_date <= :d ORDER BY e.event_id"
+            ),
+            {"d": LAST_LABEL_DAY},
         ).all()
     chosen = random.Random(seed).sample(rows, min(n, len(rows)))
     lines = [
@@ -419,6 +430,9 @@ def audit_sheet(engine: Engine, n: int, seed: int, out: Path) -> list[int]:
         "For each event, open the two filings and check: the quarter's diluted EPS, the "
         "announcement date, and that the EPS filing date is as stored. Write `ok` or "
         "`error: what` after the arrow. The error rate must be at most 2% (TH-08).",
+        "",
+        f"Drawn from events announced up to {LAST_LABEL_DAY} only: later labels stay unread "
+        "until the test read (decision C-74).",
         "",
     ]
     for k, r in enumerate(chosen, 1):

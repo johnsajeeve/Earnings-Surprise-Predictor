@@ -141,8 +141,8 @@ def test_date_order_errors_are_listed_and_calls_before_the_filing_are_listed_apa
 def test_failing_rows_are_quarantined_once_and_kept_and_extreme_labels_are_flagged(engines):
     worker, api = engines
     _eps(worker, CO, count=1)
-    _event(worker, CO, 1, ann=date(2024, 5, 2), period_end=date(2024, 3, 31), sue="50")
-    _event(worker, CO, 2, ann=date(2024, 8, 1), period_end=date(2024, 6, 30), status="excluded")
+    _event(worker, CO, 1, ann=date(2021, 5, 2), period_end=date(2021, 3, 31), sue="50")
+    _event(worker, CO, 2, ann=date(2021, 8, 1), period_end=date(2021, 6, 30), status="excluded")
     first = val.run_checks(worker)
     second = val.run_checks(worker)
     assert first["quarantined_this_run"] == 2 and second["quarantined_this_run"] == 0
@@ -153,7 +153,7 @@ def test_failing_rows_are_quarantined_once_and_kept_and_extreme_labels_are_flagg
     assert val.EXTREME_SUE == 10.0 and [e[2] for e in val.extreme_events(worker)] == [50.0]
     assert any("extreme label" in r for r in first["quarantine_by_reason"])  # flagged, kept
     # SYNTHETIC scale error of the kind found in the real data (DR-27): quarantined, not removed
-    _event(worker, CO, 3, ann=date(2024, 11, 1), period_end=date(2024, 9, 30), sue="1828351.4")
+    _event(worker, CO, 3, ann=date(2021, 11, 1), period_end=date(2021, 9, 30), sue="1828351.4")
     third = val.run_checks(worker)
     assert third["quarantined_this_run"] == 2  # the scale error rule and the extreme-label flag
     assert third["quarantine_by_reason"]["sue above one million in size"] == 1
@@ -165,6 +165,8 @@ def test_every_label_built_on_a_scaled_value_is_flagged_not_only_the_giant_ones(
     engines, monkeypatch
 ):
     worker, api = engines
+    # these SYNTHETIC events fall after 2021; the limit on reading labels has its own test below
+    monkeypatch.setattr(val, "LAST_LABEL_DAY", date(2030, 1, 1))
     _eps(worker, CO)
     with worker.begin() as conn:  # SYNTHETIC: a company whose history holds one scaled quarter
         conn.execute(
@@ -192,6 +194,9 @@ def test_every_label_built_on_a_scaled_value_is_flagged_not_only_the_giant_ones(
         ).scalars()
         assert all(r[0] == "excluded" and "scale error" in r[1] and r[2] is not None for r in rows)
         assert all("C-51" in n for n in notes)
+    assert len(val.scale_suspect_events(worker)) == 2
+    monkeypatch.setattr(val, "LAST_LABEL_DAY", date(2021, 12, 31))  # the limit in force
+    assert val.scale_suspect_events(worker) == []  # events after 2021 are not computed again
 
 
 @pytest.mark.req("DV-08-AC1")
@@ -342,3 +347,40 @@ def test_the_data_card_states_coverage_sources_gaps_and_that_it_is_not_signed_of
     assert "Label route: time-series; EPS basis: gaap-diluted" in card
     assert "SEC EDGAR" in card and "Licence:" in card and "143 events have no EPS" in card
     assert "Not signed off" in card
+
+
+@pytest.mark.req("DV-04", "VL-09")
+@pytest.mark.code("src/earnings/validation.py")
+def test_no_check_and_no_sheet_reads_a_label_of_an_event_after_2021(engines, tmp_path):
+    worker, _ = engines
+    cid = "0000000021"
+    with worker.begin() as conn:
+        conn.execute(text("INSERT INTO company VALUES (:c, 'Synthetic')"), {"c": cid})
+    # SYNTHETIC labels on each side of the line: two over the size limit, two scale errors
+    cases = [(date(2021, 12, 31), "50"), (date(2022, 1, 1), "50"),
+             (date(2021, 6, 1), "5000000"), (date(2023, 6, 1), "5000000")]  # fmt: skip
+    for n, (day, sue) in enumerate(cases):
+        _event(worker, cid, n, ann=day, period_end=day - timedelta(days=30 + n), sue=sue)
+    with worker.connect() as conn:
+        ids = dict(
+            conn.execute(text("SELECT announcement_date, event_id FROM earnings_event")).all()
+        )
+    early = {ids[date(2021, 12, 31)], ids[date(2021, 6, 1)]}
+    assert {e for e, _, _ in val.extreme_events(worker)} == early
+    flagged = {e for e, why in val.schema_failures(worker) if "one million" in why}
+    assert flagged == {ids[date(2021, 6, 1)]}
+    val.run_checks(worker)
+    with worker.connect() as conn:
+        about_labels = {
+            int(k)
+            for k in conn.execute(
+                text("SELECT row_key FROM quarantine WHERE reason LIKE '%label%' "
+                     "OR reason LIKE 'sue %'")
+            ).scalars()
+        }  # fmt: skip
+    assert about_labels == early
+    drawn = val.audit_sheet(worker, 100, 1, tmp_path / "sheet.md")
+    assert set(drawn) == early
+    sheet = (tmp_path / "sheet.md").read_text("utf-8")
+    assert "announcement 2022" not in sheet and "announcement 2023" not in sheet
+    assert "announcement 2021-12-31" in sheet

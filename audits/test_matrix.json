@@ -1668,6 +1668,7 @@
         "tests/test_validation.py::test_every_label_built_on_a_scaled_value_is_flagged_not_only_the_giant_ones",
         "tests/test_validation.py::test_failing_rows_are_quarantined_once_and_kept_and_extreme_labels_are_flagged",
         "tests/test_validation.py::test_fiscal_periods_map_to_calendar_quarters_for_five_non_calendar_companies",
+        "tests/test_validation.py::test_no_check_and_no_sheet_reads_a_label_of_an_event_after_2021",
         "tests/test_validation.py::test_the_coverage_gate_reports_a_miss_and_keeps_the_threshold",
         "tests/test_validation.py::test_the_dataset_has_one_eps_basis",
         "tests/test_validation.py::test_the_hand_audit_sheet_draws_the_same_events_every_time_without_repeats",
@@ -3443,7 +3444,8 @@
       "id_level_tests": [
         "tests/test_label.py::test_a_label_whose_inputs_hold_a_scale_error_is_marked",
         "tests/test_validation.py::test_every_label_built_on_a_scaled_value_is_flagged_not_only_the_giant_ones",
-        "tests/test_validation.py::test_failing_rows_are_quarantined_once_and_kept_and_extreme_labels_are_flagged"
+        "tests/test_validation.py::test_failing_rows_are_quarantined_once_and_kept_and_extreme_labels_are_flagged",
+        "tests/test_validation.py::test_no_check_and_no_sheet_reads_a_label_of_an_event_after_2021"
       ]
     },
     "DV-05": {
@@ -9906,6 +9908,7 @@
       ],
       "document": "data-requirements.md",
       "id_level_tests": [
+        "tests/test_validation.py::test_no_check_and_no_sheet_reads_a_label_of_an_event_after_2021",
         "tests/test_validation.py::test_the_hand_audit_sheet_draws_the_same_events_every_time_without_repeats"
       ]
     },
@@ -16963,6 +16966,16 @@
       "requirements": [
         "DV-06-AC1",
         "FD-04-AC1"
+      ]
+    },
+    "tests/test_validation.py::test_no_check_and_no_sheet_reads_a_label_of_an_event_after_2021": {
+      "code": [
+        "src/earnings/validation.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DV-04",
+        "VL-09"
       ]
     },
     "tests/test_validation.py::test_the_coverage_gate_reports_a_miss_and_keeps_the_threshold": {

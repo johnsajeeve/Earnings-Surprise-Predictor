@@ -1,5 +1,7 @@
 # Hand audit sheet (VL-09)
 
+> **DO NOT USE THIS SHEET (1 December 2026, decision C-74).** It shows the label of events announced in 2022 or later, which are not to be read before the one test read. It was also drawn before later fixes. A new sheet, drawn from events up to 2021, replaces it. The file is kept as the record of what was exposed.
+
 For each event, open the two filings and check: the quarter's diluted EPS, the announcement date, and that the EPS filing date is as stored. Write `ok` or `error: what` after the arrow. The error rate must be at most 2% (TH-08).
 
 ## 1. BAXTER INTERNATIONAL INC, quarter ended 2018-03-31 (event 62444)

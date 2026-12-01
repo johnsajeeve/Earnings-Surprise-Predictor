@@ -79,6 +79,7 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 5d3824f | 30 Nov 2026 | Lint errors found by CI fixed |
 | 95b1ea0 | 30 Nov 2026 | Log book entry for that CI failure |
 | a19fa8d | 1 Dec 2026 | Fourth independent audit and the fixes that needed no decision |
+| dfd9bdd | 1 Dec 2026 | Wave 3.2, first part: tuning limits, early stopping, ledger of fits |
 
 ## Entries
 
@@ -608,6 +609,14 @@ This is a record of what was done and when, with the commit messages. It is not 
 - Built and tested on synthetic rows: tuning is handed 2015 to 2021 and 2022 only; one fit stops on the 2022 log loss, with the most rounds and the patience given (no default); every fit is written to a ledger before it starts, so a failed one counts. Six planted faults: five caught at first; the dropped class weights survived until a test was added.
 - Not built: the search, calibration, the freeze of the chosen model, the multiple-testing statement. Real tuning would also need records for 2022 (made up to 2021 today). No model trained on real data.
 - CI passed all seven jobs on the audit fixes (a19fa8d).
+
+### 1 Dec 2026: four answers from John (C-74); sealed labels no longer read
+
+- Asked after CI passed on dfd9bdd (all seven jobs). Approved: limit label reading to 2021; the modelling choices (a), (c), (d), (f) of D-42; draft a wider disclaimer rule and show it; read the revenue and EPS cases and show a fix. D-42 (b) and (e) were not asked and stay open. The brief gives no number for the fixed seed; I set 2026.
+- Built: the two size checks and the scale-error check read events announced up to 31 December 2021, and so does the hand-check sheet, which now says so. Tested with planted rows on each side of the line; four planted faults, three caught at first, the fourth after a test was added.
+- **What had been exposed:** the daily job compared every year's labels with the size limits and printed pooled counts, and added rows to the quarantine table, which stay. The sheet committed on 27 November shows the label of 36 events announced in 2022 or later; it is now marked do not use, and stays in the repository and its history. The thresholds and clip limits used 2015 to 2021 only. I did not look up which of those events are extreme.
+- A limit of the new sheet: its 100 events come from 2015 to 2021, so the error rate it measures (VL-09) does not cover 2022 to 2024. Those can be checked after the test read.
+- Not limited, because they show no label value: the table hash (DV-08) and the counts of empty fields. The press-release comparison samples of 26 and 27 November hold EPS values of events after 2021, not labels.
 
 ## Where the project stands (1 December 2026)
 
