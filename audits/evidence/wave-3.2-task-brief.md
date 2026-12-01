@@ -1,6 +1,6 @@
 # Task brief: Wave 3.2, tuning, calibration and freezing (1 December 2026)
 
-Part 1 is built now. Part 2 waits for D-42. Nothing is run on real data: no model is fitted on real data until John has been told (C-73).
+Part 1 and, after John's answers of 1 December (C-74), the search, calibration and freeze are built, on synthetic rows. D-42 (b) and (e) stay open (Wave 3.3). Nothing is run on real data: no model is fitted on real data until John has been told (C-73).
 
 ## Requirements and checks
 

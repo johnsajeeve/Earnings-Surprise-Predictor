@@ -1447,11 +1447,16 @@
         "MD-04-AC1",
         "MD-04-AC2",
         "MD-05",
+        "MD-05-AC2",
+        "MD-05-AC3",
         "MD-06-AC1",
         "MD-07",
+        "MD-08",
         "MD-09",
         "MD-09-AC1",
         "MD-09-AC2",
+        "MD-11",
+        "MD-19",
         "ML-01",
         "ML-03-AC1",
         "SP-01-AC1"
@@ -1469,7 +1474,8 @@
         "tests/test_train.py::test_sp_01_ac1_loader_test_with_a_pickle_file_fails",
         "tests/test_train.py::test_the_class_weights_reach_the_fit",
         "tests/test_train.py::test_the_weights_are_stored_and_rows_of_2022_cannot_change_them",
-        "tests/test_train.py::test_two_runs_give_the_same_model_and_the_run_records_what_made_it"
+        "tests/test_train.py::test_two_runs_give_the_same_model_and_the_run_records_what_made_it",
+        "tests/test_tune.py::test_every_model_gets_the_same_trials_and_the_choices_are_frozen_once"
       ]
     },
     "src/earnings/transcripts.py": {
@@ -1540,8 +1546,15 @@
     },
     "src/earnings/tune.py": {
       "requirements": [
+        "IG-19",
         "MD-04",
         "MD-05",
+        "MD-05-AC1",
+        "MD-05-AC2",
+        "MD-05-AC3",
+        "MD-08",
+        "MD-10",
+        "MD-11",
         "MD-19",
         "ML-02"
       ],
@@ -1550,11 +1563,28 @@
         "tests/test_split.py::test_tuning_without_2022_rows_stops",
         "tests/test_tune.py::test_a_fit_that_fails_is_still_counted",
         "tests/test_tune.py::test_a_row_of_2023_cannot_be_used_to_tune_and_nothing_is_fitted",
+        "tests/test_tune.py::test_a_search_file_without_a_date_or_dated_after_the_run_is_refused",
+        "tests/test_tune.py::test_every_model_gets_the_same_trials_and_the_choices_are_frozen_once",
+        "tests/test_tune.py::test_temperature_scaling_matches_hand_values_and_finds_a_known_temperature",
         "tests/test_tune.py::test_the_class_weights_reach_the_tuning_fit",
+        "tests/test_tune.py::test_the_committed_plan_is_the_approved_one",
         "tests/test_tune.py::test_the_fit_stops_on_the_2022_loss_and_keeps_the_best_rounds",
         "tests/test_tune.py::test_the_ledger_only_grows_and_counts_every_line",
         "tests/test_tune.py::test_the_log_loss_is_the_hand_calculated_one",
-        "tests/test_tune.py::test_the_patience_and_every_setting_must_be_given"
+        "tests/test_tune.py::test_the_patience_and_every_setting_must_be_given",
+        "tests/test_tune.py::test_the_saved_model_has_the_rounds_at_which_the_chosen_trial_was_best",
+        "tests/test_tune.py::test_the_trial_with_the_lowest_2022_loss_is_the_one_chosen",
+        "tests/test_tune.py::test_without_frozen_thresholds_or_with_a_missing_record_nothing_is_fitted"
+      ]
+    },
+    "src/earnings/tuning_plan.json": {
+      "requirements": [
+        "MD-05",
+        "MD-05-AC1"
+      ],
+      "tests": [
+        "tests/test_tune.py::test_a_search_file_without_a_date_or_dated_after_the_run_is_refused",
+        "tests/test_tune.py::test_the_committed_plan_is_the_approved_one"
       ]
     },
     "src/earnings/universe.csv": {
@@ -6095,7 +6125,9 @@
         }
       ],
       "document": "ingestion-and-preparation-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_tune.py::test_without_frozen_thresholds_or_with_a_missing_record_nothing_is_fitted"
+      ]
     },
     "IG-20": {
       "checks": [
@@ -6660,7 +6692,7 @@
           "fingerprint": "c5ea4526feba",
           "ref": "MD-05-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_05_ac1_search_file_is_dated_before_the_run"
+            "tests/test_tune.py::test_a_search_file_without_a_date_or_dated_after_the_run_is_refused"
           ],
           "text": "Search file is dated before the run."
         },
@@ -6668,7 +6700,7 @@
           "fingerprint": "40b75d437da0",
           "ref": "MD-05-AC2",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_05_ac2_every_model_has_the_same_trial_count"
+            "tests/test_tune.py::test_every_model_gets_the_same_trials_and_the_choices_are_frozen_once"
           ],
           "text": "Every model has the same trial count."
         },
@@ -6676,7 +6708,7 @@
           "fingerprint": "f2a7addb2688",
           "ref": "MD-05-AC3",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_05_ac3_test_rows_are_not_read"
+            "tests/test_tune.py::test_every_model_gets_the_same_trials_and_the_choices_are_frozen_once"
           ],
           "text": "Test rows are not read."
         }
@@ -6689,9 +6721,12 @@
         "tests/test_split.py::test_tuning_without_2022_rows_stops",
         "tests/test_tune.py::test_a_row_of_2023_cannot_be_used_to_tune_and_nothing_is_fitted",
         "tests/test_tune.py::test_the_class_weights_reach_the_tuning_fit",
+        "tests/test_tune.py::test_the_committed_plan_is_the_approved_one",
         "tests/test_tune.py::test_the_fit_stops_on_the_2022_loss_and_keeps_the_best_rounds",
         "tests/test_tune.py::test_the_log_loss_is_the_hand_calculated_one",
-        "tests/test_tune.py::test_the_patience_and_every_setting_must_be_given"
+        "tests/test_tune.py::test_the_patience_and_every_setting_must_be_given",
+        "tests/test_tune.py::test_the_saved_model_has_the_rounds_at_which_the_chosen_trial_was_best",
+        "tests/test_tune.py::test_the_trial_with_the_lowest_2022_loss_is_the_one_chosen"
       ]
     },
     "MD-06": {
@@ -6747,7 +6782,9 @@
       ],
       "document": "modelling-and-evaluation-requirements.md",
       "id_level_tests": [
-        "tests/test_split.py::test_the_test_years_cannot_be_loaded"
+        "tests/test_split.py::test_the_test_years_cannot_be_loaded",
+        "tests/test_tune.py::test_every_model_gets_the_same_trials_and_the_choices_are_frozen_once",
+        "tests/test_tune.py::test_without_frozen_thresholds_or_with_a_missing_record_nothing_is_fitted"
       ]
     },
     "MD-09": {
@@ -6786,7 +6823,9 @@
         }
       ],
       "document": "modelling-and-evaluation-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_tune.py::test_temperature_scaling_matches_hand_values_and_finds_a_known_temperature"
+      ]
     },
     "MD-11": {
       "checks": [
@@ -6808,7 +6847,10 @@
         }
       ],
       "document": "modelling-and-evaluation-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_tune.py::test_every_model_gets_the_same_trials_and_the_choices_are_frozen_once",
+        "tests/test_tune.py::test_temperature_scaling_matches_hand_values_and_finds_a_known_temperature"
+      ]
     },
     "MD-12": {
       "checks": [
@@ -6930,6 +6972,7 @@
       "document": "modelling-and-evaluation-requirements.md",
       "id_level_tests": [
         "tests/test_tune.py::test_a_fit_that_fails_is_still_counted",
+        "tests/test_tune.py::test_every_model_gets_the_same_trials_and_the_choices_are_frozen_once",
         "tests/test_tune.py::test_the_fit_stops_on_the_2022_loss_and_keeps_the_best_rounds",
         "tests/test_tune.py::test_the_ledger_only_grows_and_counts_every_line"
       ]
@@ -13572,27 +13615,6 @@
         "MD-02-AC1"
       ]
     },
-    "tests/test_req_modelling_and_evaluation.py::test_md_05_ac1_search_file_is_dated_before_the_run": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "MD-05-AC1"
-      ]
-    },
-    "tests/test_req_modelling_and_evaluation.py::test_md_05_ac2_every_model_has_the_same_trial_count": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "MD-05-AC2"
-      ]
-    },
-    "tests/test_req_modelling_and_evaluation.py::test_md_05_ac3_test_rows_are_not_read": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "MD-05-AC3"
-      ]
-    },
     "tests/test_req_modelling_and_evaluation.py::test_md_07_ac1_two_runs_give_identical_predictions_and_matching": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -16655,6 +16677,40 @@
         "ML-02"
       ]
     },
+    "tests/test_tune.py::test_a_search_file_without_a_date_or_dated_after_the_run_is_refused": {
+      "code": [
+        "src/earnings/tune.py",
+        "src/earnings/tuning_plan.json"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-05-AC1"
+      ]
+    },
+    "tests/test_tune.py::test_every_model_gets_the_same_trials_and_the_choices_are_frozen_once": {
+      "code": [
+        "src/earnings/train.py",
+        "src/earnings/tune.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-05-AC2",
+        "MD-05-AC3",
+        "MD-08",
+        "MD-11",
+        "MD-19"
+      ]
+    },
+    "tests/test_tune.py::test_temperature_scaling_matches_hand_values_and_finds_a_known_temperature": {
+      "code": [
+        "src/earnings/tune.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-10",
+        "MD-11"
+      ]
+    },
     "tests/test_tune.py::test_the_class_weights_reach_the_tuning_fit": {
       "code": [
         "src/earnings/tune.py"
@@ -16662,6 +16718,16 @@
       "kind": "real check",
       "requirements": [
         "MD-04",
+        "MD-05"
+      ]
+    },
+    "tests/test_tune.py::test_the_committed_plan_is_the_approved_one": {
+      "code": [
+        "src/earnings/tune.py",
+        "src/earnings/tuning_plan.json"
+      ],
+      "kind": "real check",
+      "requirements": [
         "MD-05"
       ]
     },
@@ -16700,6 +16766,34 @@
       "kind": "real check",
       "requirements": [
         "MD-05"
+      ]
+    },
+    "tests/test_tune.py::test_the_saved_model_has_the_rounds_at_which_the_chosen_trial_was_best": {
+      "code": [
+        "src/earnings/tune.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-05"
+      ]
+    },
+    "tests/test_tune.py::test_the_trial_with_the_lowest_2022_loss_is_the_one_chosen": {
+      "code": [
+        "src/earnings/tune.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-05"
+      ]
+    },
+    "tests/test_tune.py::test_without_frozen_thresholds_or_with_a_missing_record_nothing_is_fitted": {
+      "code": [
+        "src/earnings/tune.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "IG-19",
+        "MD-08"
       ]
     },
     "tests/test_universe.py::test_a_company_that_joined_after_the_end_of_2024_is_never_current": {

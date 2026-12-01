@@ -618,6 +618,12 @@ This is a record of what was done and when, with the commit messages. It is not 
 - A limit of the new sheet: its 100 events come from 2015 to 2021, so the error rate it measures (VL-09) does not cover 2022 to 2024. Those can be checked after the test read.
 - Not limited, because they show no label value: the table hash (DV-08) and the counts of empty fields. The press-release comparison samples of 26 and 27 November hold EPS values of events after 2021, not labels.
 
+### 1 Dec 2026: Wave 3.2 built on synthetic rows
+
+- `python -m earnings.tune OUT_DIR` (plan: `src/earnings/tuning_plan.json`, dated 1 December, seed 2026): 50 shared draws per model at T0 and T1, each fit stopped on the 2022 log loss, lowest loss chosen, saved with its best number of rounds, one temperature fitted on 2022, everything frozen in `frozen.json` with the plan, thresholds, feature-set version and the number of fits from the ledger. A second run into a frozen folder is refused.
+- Tests on synthetic rows; 11 planted faults, all caught (the first round caught 10). A real bug found by a test: with perfect predictions the temperature search settled inside a flat stretch instead of reporting that it has no minimum.
+- Not done: records for 2022 (the command cannot run on real data until they exist), the test-read log (D-38), SHAP and bootstrap choices (D-42 b and e), the multiple-testing calculation itself (Wave 3.3). No model fitted on real data.
+
 ## Where the project stands (1 December 2026)
 
 **Waves** (39 in the plan): 15 partly done, 2 in progress, 22 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.

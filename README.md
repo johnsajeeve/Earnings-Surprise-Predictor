@@ -96,6 +96,8 @@ docker compose run --rm --no-deps -v "$PWD:/repo" -w /repo -e PYTHONPATH=/repo/s
   'pip install --user -q -r requirements-dev.txt && ~/.local/bin/jupyter execute notebooks/eda.ipynb --output=/tmp/eda-run.ipynb'
 ```
 
+`python -m earnings.tune OUT_DIR` runs the approved search (`src/earnings/tuning_plan.json`) in the worker image, saves and calibrates the chosen models and freezes them in `OUT_DIR/frozen.json`. It counts every fit in `OUT_DIR/variants.jsonl`, so use one folder. It needs feature records for 2022, which are not made yet, and it has not been run on real data.
+
 `python -m earnings.train CONFIG.json OUT_DIR` trains one model from a configuration file in the worker image (training rows only; every value must be stated, none has a default). No configuration for real data is committed, and no model has been trained on it.
 
 `python -m earnings.replay NAME_replay` rebuilds 30 stored records on a copy of the database whose name ends in `_replay`; it deletes rows there and refuses any other database.

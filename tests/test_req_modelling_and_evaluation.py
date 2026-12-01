@@ -22,24 +22,6 @@ def test_md_02_ac1_report_lists_the_three_models_with_the():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("MD-05-AC1")
-def test_md_05_ac1_search_file_is_dated_before_the_run():
-    """MD-05-AC1: Search file is dated before the run."""
-    not_tested("BLOCKED", "waits for open decision D-42")
-
-
-@pytest.mark.req("MD-05-AC2")
-def test_md_05_ac2_every_model_has_the_same_trial_count():
-    """MD-05-AC2: Every model has the same trial count."""
-    not_tested("BLOCKED", "waits for open decision D-42")
-
-
-@pytest.mark.req("MD-05-AC3")
-def test_md_05_ac3_test_rows_are_not_read():
-    """MD-05-AC3: Test rows are not read."""
-    not_tested("BLOCKED", "waits for open decision D-42")
-
-
 @pytest.mark.req("MD-07-AC1")
 def test_md_07_ac1_two_runs_give_identical_predictions_and_matching():
     """MD-07-AC1: Two runs give identical predictions and matching metrics (Product ML-01)."""
