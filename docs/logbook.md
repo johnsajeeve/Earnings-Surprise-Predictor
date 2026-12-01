@@ -75,7 +75,8 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 8be1e99 | 29 Nov 2026 | Wave 2.3 tabular features; coverage in CI; approvals C-71 |
 | f1e8f30 | 29 Nov 2026 | Main audit fixes that need no input; Wave 2.4 registry and versioning |
 | 11b59c9 | 29 Nov 2026 | A, C and D; feature storage and replay; speaker research; Wave 2.5 start |
-| Next commit | 30 Nov 2026 | Speaker rule, revenue fixes, threshold freeze, model packages, EDA notebook, Wave 3.1 on synthetic rows |
+| 11e60e8 | 30 Nov 2026 | Speaker rule, revenue fixes, threshold freeze, model packages, EDA notebook, Wave 3.1 on synthetic rows |
+| 5d3824f | 30 Nov 2026 | Lint errors found by CI fixed |
 
 ## Entries
 
@@ -583,6 +584,10 @@ This is a record of what was done and when, with the commit messages. It is not 
 - **Wave 3.1** (split, training command, saved model with checksum): brief first, then built. **No model has been trained on real data.** PARTIAL. `audits/evidence/wave-3.1.md`.
 - Planted faults on the new code: all caught in the end; four had first slipped through and the tests were strengthened.
 - Tests, whole repository: 405 passed, 416 skipped, 5 expected failures, 0 failed. In the worker image: 14 passed.
+
+### 30 Nov 2026: CI failed on 11e60e8, fixed
+
+- The lint job failed on two style errors in test files that I edited after my last lint run: one long line, one import order. The other six jobs passed. Fixed in 5d3824f, where all seven pass.
 
 ## Where the project stands (30 November 2026)
 
