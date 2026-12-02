@@ -82,6 +82,7 @@ This is a record of what was done and when, with the commit messages. It is not 
 | dfd9bdd | 1 Dec 2026 | Wave 3.2, first part: tuning limits, early stopping, ledger of fits |
 | b6385b3 | 1 Dec 2026 | No check or sheet reads a label of an event after 2021 until the test read (C-74) |
 | b92e03a | 1 Dec 2026 | Wave 3.2: the approved search, temperature scaling and the freeze, on synthetic rows (CI: all seven jobs passed) |
+| f093e77 | 2 Dec 2026 | Wave 3.3 part 1: metrics, baselines and bootstrap on synthetic rows; fifth audit recorded (CI: success) |
 
 ## Entries
 
@@ -638,6 +639,14 @@ This is a record of what was done and when, with the commit messages. It is not 
 
 - `audits/evidence/independent-audit-fifth-2026-12-02.md`. A separate agent audited b92e03a: no high defect, 24 of 24 planted faults caught, generated files regenerate with no difference. It could not run pytest, ruff or mypy (no outside access).
 - New in the drift register: DR-65 (committed evidence files hold EPS of 2022 to 2024 events), DR-66 (weighted fits calibrated on unweighted 2022), DR-67 (Wave 3.2 has no evidence file, never run on real data). DR-65 and DR-66 need John.
+
+### 2 Dec 2026: leftovers and the cutoff check (Wave 3.4, the part that needs no table)
+
+- Wave 3.2 evidence file written (`audits/evidence/wave-3.2.md`, status PARTIAL), closing the fifth audit's D1.
+- A second test for `cutoff_day` (the filing before the call), the fifth audit's D4. The IG-19 guard is covered in `test_thresholds`; the other test files use a synthetic freeze record on purpose, so no change there.
+- New `src/earnings/cutoff_check.py`: per-quarter rank correlation of sentiment and SUE with the cutoff marked, and the statement "cannot show a jump" with its reason (MD-20, FR-25). The cutoff date is a required argument because D-22 is open. 8 planted faults, 1 survived (a constant series), test added. This is the function only: the stored report table needs D-38, and a real run needs the date and a decision on which quarters' labels may be read (sealed years, C-74).
+- Full suite: 440 passed, 404 skipped, 5 xfailed, 0 failed.
+- Not started, and why: the test read, the report tables, the test-read log, the model-version and sign-off tables (D-38 not approved; the test read needs John's written approval); the scoring task and promotion (need those tables and a trained model).
 
 ## Where the project stands (1 December 2026)
 

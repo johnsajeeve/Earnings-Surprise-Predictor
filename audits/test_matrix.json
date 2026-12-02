@@ -473,6 +473,19 @@
         "tests/test_ingestion_framework.py::test_running_the_same_tasks_twice_gives_an_identical_table_hash"
       ]
     },
+    "src/earnings/cutoff_check.py": {
+      "requirements": [
+        "MD-20",
+        "MD-20-AC1",
+        "MD-20-AC2"
+      ],
+      "tests": [
+        "tests/test_cutoff_check.py::test_spearman_matches_hand_values_with_ties",
+        "tests/test_cutoff_check.py::test_the_cutoff_has_no_default_and_a_quarter_starting_on_it_is_after_it",
+        "tests/test_cutoff_check.py::test_the_series_has_one_row_per_quarter_with_the_cutoff_marked",
+        "tests/test_cutoff_check.py::test_with_no_labelled_quarter_before_the_cutoff_the_report_says_it_cannot_show_a_jump"
+      ]
+    },
     "src/earnings/datacard.py": {
       "requirements": [
         "GS-02-AC1"
@@ -559,6 +572,7 @@
       "tests": [
         "tests/test_audit_fixes.py::test_a_call_before_the_filing_moves_the_cutoff_for_snapshots_and_prices",
         "tests/test_audit_fixes.py::test_a_transcript_has_a_call_type_and_an_event_keeps_its_eps_filing",
+        "tests/test_audit_fixes.py::test_the_cutoff_is_the_earlier_day_when_the_filing_came_before_the_call",
         "tests/test_events.py::test_a_call_that_holds_only_name_lists_and_operator_lines_is_excluded",
         "tests/test_events.py::test_a_snapshot_captured_on_or_after_the_announcement_is_not_an_input",
         "tests/test_events.py::test_an_event_announced_while_the_company_was_not_a_member_is_excluded",
@@ -6063,6 +6077,7 @@
       "document": "ingestion-and-preparation-requirements.md",
       "id_level_tests": [
         "tests/test_audit_fixes.py::test_a_call_before_the_filing_moves_the_cutoff_for_snapshots_and_prices",
+        "tests/test_audit_fixes.py::test_the_cutoff_is_the_earlier_day_when_the_filing_came_before_the_call",
         "tests/test_financials.py::test_a_placeholder_call_time_gives_the_filing_time_and_no_time_gives_none",
         "tests/test_financials.py::test_older_submission_pages_are_read_like_the_recent_block"
       ]
@@ -7025,7 +7040,7 @@
           "fingerprint": "a5d25dce6bec",
           "ref": "MD-20-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_20_ac1_per_quarter_series_exists_with_the_cutoff"
+            "tests/test_cutoff_check.py::test_the_series_has_one_row_per_quarter_with_the_cutoff_marked"
           ],
           "text": "Per-quarter series exists with the cutoff marked."
         },
@@ -7033,13 +7048,16 @@
           "fingerprint": "b582f158a760",
           "ref": "MD-20-AC2",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_20_ac2_if_no_labelled_quarter_lies_before_the"
+            "tests/test_cutoff_check.py::test_with_no_labelled_quarter_before_the_cutoff_the_report_says_it_cannot_show_a_jump"
           ],
           "text": "If no labelled quarter lies before the cutoff, the report says the check cannot show a jump and gives the reason."
         }
       ],
       "document": "modelling-and-evaluation-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_cutoff_check.py::test_spearman_matches_hand_values_with_ties",
+        "tests/test_cutoff_check.py::test_the_cutoff_has_no_default_and_a_quarter_starting_on_it_is_after_it"
+      ]
     },
     "MD-21": {
       "checks": [
@@ -10298,6 +10316,15 @@
         "SR-10"
       ]
     },
+    "tests/test_audit_fixes.py::test_the_cutoff_is_the_earlier_day_when_the_filing_came_before_the_call": {
+      "code": [
+        "src/earnings/events.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "IG-15"
+      ]
+    },
     "tests/test_audit_fixes.py::test_the_loaded_splits_keep_unknown_ratios_and_the_load_uses_the_price_sources_splits": {
       "code": [
         "src/earnings/financials.py"
@@ -10619,6 +10646,42 @@
       "kind": "real check",
       "requirements": [
         "SR-10"
+      ]
+    },
+    "tests/test_cutoff_check.py::test_spearman_matches_hand_values_with_ties": {
+      "code": [
+        "src/earnings/cutoff_check.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-20"
+      ]
+    },
+    "tests/test_cutoff_check.py::test_the_cutoff_has_no_default_and_a_quarter_starting_on_it_is_after_it": {
+      "code": [
+        "src/earnings/cutoff_check.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-20"
+      ]
+    },
+    "tests/test_cutoff_check.py::test_the_series_has_one_row_per_quarter_with_the_cutoff_marked": {
+      "code": [
+        "src/earnings/cutoff_check.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-20-AC1"
+      ]
+    },
+    "tests/test_cutoff_check.py::test_with_no_labelled_quarter_before_the_cutoff_the_report_says_it_cannot_show_a_jump": {
+      "code": [
+        "src/earnings/cutoff_check.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-20-AC2"
       ]
     },
     "tests/test_eda.py::test_a_planted_later_row_changes_no_threshold_figure": {
@@ -13865,20 +13928,6 @@
       "kind": "not tested (BLOCKED)",
       "requirements": [
         "MD-19-AC1"
-      ]
-    },
-    "tests/test_req_modelling_and_evaluation.py::test_md_20_ac1_per_quarter_series_exists_with_the_cutoff": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "MD-20-AC1"
-      ]
-    },
-    "tests/test_req_modelling_and_evaluation.py::test_md_20_ac2_if_no_labelled_quarter_lies_before_the": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "MD-20-AC2"
       ]
     },
     "tests/test_req_modelling_and_evaluation.py::test_md_21_ac1_number_on_the_page_equals_the_stored": {

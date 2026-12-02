@@ -539,3 +539,22 @@ def test_the_checks_put_events_in_a_capture_gap_into_quarantine(built, monkeypat
     monkeypatch.setattr(val, "capture_gap_events", lambda engine: [event_id])
     report = val.run_checks(engine)
     assert report["quarantine_by_reason"][val.GAP_REASON] == 1
+
+
+@pytest.mark.req("IG-15")
+@pytest.mark.code("src/earnings/events.py")
+def test_the_cutoff_is_the_earlier_day_when_the_filing_came_before_the_call(test_db, monkeypatch):
+    from earnings.db import get_engine
+
+    engine = get_engine("worker")
+    _eps(engine, CO)
+    announce = ENDS[12] + timedelta(days=25)
+    _transcript(engine, CO, 1, announce, "rel-1")
+    _fake_releases(monkeypatch, {CO: [_release(announce, "rel-1")]})
+    ev.build_events(engine)
+    later = announce + timedelta(days=3)  # SYNTHETIC: the call is dated after the announcement
+    with engine.begin() as conn:
+        conn.execute(text("UPDATE earnings_event SET transcript_date = :d"), {"d": later})
+        conn.execute(text("UPDATE transcript SET call_at = NULL"))
+        event_id = conn.execute(text("SELECT event_id FROM earnings_event")).scalar_one()
+    assert ev.cutoff_day(engine, event_id) == announce  # the earlier of the two, not the later

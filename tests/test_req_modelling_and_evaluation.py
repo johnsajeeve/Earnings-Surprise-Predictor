@@ -98,20 +98,6 @@ def test_md_19_ac1_report_states_the_count_and_the_method():
     not_tested("BLOCKED", "waits for open decision D-42")
 
 
-@pytest.mark.req("MD-20-AC1")
-def test_md_20_ac1_per_quarter_series_exists_with_the_cutoff():
-    """MD-20-AC1: Per-quarter series exists with the cutoff marked."""
-    not_tested("BLOCKED", "waits for open decision D-22")
-
-
-@pytest.mark.req("MD-20-AC2")
-def test_md_20_ac2_if_no_labelled_quarter_lies_before_the():
-    """MD-20-AC2: If no labelled quarter lies before the cutoff, the report says the check
-    cannot show a jump and gives the reason.
-    """
-    not_tested("BLOCKED", "waits for open decision D-22")
-
-
 @pytest.mark.req("MD-21-AC1")
 def test_md_21_ac1_number_on_the_page_equals_the_stored():
     """MD-21-AC1: Number on the page equals the stored row."""
