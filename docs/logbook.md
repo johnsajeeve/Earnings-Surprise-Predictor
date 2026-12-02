@@ -674,6 +674,12 @@ This is a record of what was done and when, with the commit messages. It is not 
 - `python -m earnings.tune` can now run on real data. **It has not been run, and no model is trained, until John is told (C-73).**
 - Disclosure (DR-68): the rebuild printed one sealed-year EPS pair twice. Now filtered.
 
+### 2 Dec 2026: tuning run on real data (C-77); approvals as recommended
+
+- John said to run the tuning and "approve asw". Read as: run it, and approve the items I had recommended (C-77): the two EPS evidence files from 2022 on are marked do not use (DR-65), the report will give both weighted and unweighted calibration (DR-66), the briefs' readings stand, and "pending D-42" is reworded in five requirements. Not covered: the test read, D-22, pip pin, `/health` freshness, presence checks of sealed labels.
+- `python -m earnings.tune` ran: 208 fits counted (200 tuning, 4 refits, 4 temperatures), frozen at 20:12 UTC. 2022 log loss: tabular 1.0235, full T0 1.0088, full T1 1.0134, against 1.0986 for a one-third guess. Temperatures 1.005 to 1.053. Optimistic by construction (2022 chose and calibrated). Details: `audits/evidence/wave-3.2-tuning-run-2026-12-02.md`.
+- Nothing registered, no SHAP on real data, no test row read.
+
 ## Where the project stands (1 December 2026)
 
 **Waves** (39 in the plan): 15 partly done, 2 in progress, 22 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.

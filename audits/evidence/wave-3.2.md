@@ -1,6 +1,6 @@
 # Wave 3.2 evidence: tuning, calibration, freezing (2 December 2026)
 
-Status: PARTIAL. Built and tested on SYNTHETIC rows only. Nothing has run on real data: the 2022 feature records do not exist (records are made up to 2021), and no model is fitted on real data without telling John first (C-73).
+Status: PARTIAL. Built and tested on SYNTHETIC rows, then run once on real data on 2 December 2026 with John's go-ahead (`audits/evidence/wave-3.2-tuning-run-2026-12-02.md`). The test years were not read.
 
 | Requirement | What exists | Verification | Class |
 |---|---|---|---|

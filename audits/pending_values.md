@@ -18,7 +18,6 @@ A requirement listed here cites a decision that is still open. Before a build ta
 | MD-05 | D-42 |
 | MD-11 | D-42 |
 | MD-13 | D-42 |
-| MD-17 | D-42 |
 | MD-19 | D-42 |
 | MD-20 | D-22 |
 | SS-03 | D-40, D-46 |
