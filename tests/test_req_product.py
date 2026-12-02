@@ -34,21 +34,9 @@ def test_nfr_11_ac1_every_request_is_logged_with_id_latency_and_status(request_l
 
 # Placeholders written by scripts/requirement_tests.py scaffold. Replace the call to
 # not_tested() with a real check when the code this test exercises is built.
-@pytest.mark.req("API-03-AC1")
-def test_api_03_ac1_contract_test_checks_the_shape_for_404():
-    """API-03-AC1: Contract test checks the shape for 404, 422, 401, 429 and 503."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("API-04-AC1")
 def test_api_04_ac1_contract_test_on_each_prediction_endpoint():
     """API-04-AC1: Contract test on each prediction endpoint."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("API-05-AC1")
-def test_api_05_ac1_request_for_500_rows_returns_100_with():
-    """API-05-AC1: Request for 500 rows returns 100 with a next-page link."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -462,22 +450,6 @@ def test_fr_08_ac1_given_any_prediction_or_explanation_is_shown():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("FR-09-AC1")
-def test_fr_09_ac1_given_a_ticker_and_a_range_covering():
-    """FR-09-AC1: Given a ticker and a range covering four events, then four rows are
-    returned, each showing the prediction date, class, confidence and realised outcome.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-09-AC2")
-def test_fr_09_ac2_given_a_prediction_whose_outcome_is_not():
-    """FR-09-AC2: Given a prediction whose outcome is not yet known, then the outcome field
-    shows "Pending".
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FR-10-AC1")
 def test_fr_10_ac1_given_the_evaluation_page_then_a_calibration():
     """FR-10-AC1: Given the evaluation page, then a calibration plot and the precision at
@@ -537,23 +509,6 @@ def test_fr_19_ac2_given_the_job_completes_then_the_status():
 def test_fr_19_ac3_given_the_job_fails_then_the_failure():
     """FR-19-AC3: Given the job fails, then the failure reason is stored and returned with
     the status.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-20-AC1")
-def test_fr_20_ac1_given_a_ticker_not_in_the_universe():
-    """FR-20-AC1: Given a ticker not in the universe for any date in the dataset, then the
-    response is 404 with the message "Ticker not in universe".
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-20-AC2")
-def test_fr_20_ac2_given_a_ticker_with_characters_outside_letters():
-    """FR-20-AC2: Given a ticker with characters outside letters, digits, dot or hyphen, or
-    longer than ten characters, then the response is 422 with the message "Invalid ticker
-    format".
     """
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
@@ -851,6 +806,9 @@ EXPECTED_SCHEMA = {
                           "low", "high", "label_route", "created_at"],
     "test_read_log": ["read_id", "read_at", "job", "model_version", "feature_set_version",
                       "row_count"],
+    "prediction": ["prediction_id", "event_id", "prediction_point", "model_version",
+                   "feature_set_version", "predicted_class", "probabilities", "confidence",
+                   "top_features", "input_as_of", "created_at"],
     "model_version": ["model_version", "feature_set_version", "trained_on_from", "trained_on_to",
                       "training_event_count", "metrics", "calibration", "artefact_path",
                       "checksum", "seed", "owner", "purpose", "retrained_at"],
@@ -919,6 +877,7 @@ def test_pl_05_ac1_migration_history_matches_the_deployed_schema_on():
             "test_read_log",
             "signoff",
             "model_version",
+            "prediction",
             "alembic_version",
             "company",
             "estimate_snapshot",

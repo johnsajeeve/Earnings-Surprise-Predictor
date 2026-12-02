@@ -88,6 +88,7 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 5d02ad1 | 2 Dec 2026 | Wave 3.5 part 1: model_version, registration and promotion gate, model card; three data fixes drawn up (CI: success) |
 | 74d1e0c | 2 Dec 2026 | Apply the three approved data fixes (C-76); feature records through 2022 |
 | 02a90c8 | 2 Dec 2026 | Tuning run on real data (2015 to 2022); approvals recorded (C-77) |
+| 200432b | 2 Dec 2026 | Evaluation report job on synthetic data; pip pinned; remaining approvals (C-78) |
 
 ## Entries
 
@@ -687,6 +688,14 @@ This is a record of what was done and when, with the commit messages. It is not 
 - John: "build the report job on synthetic data first and approve all". `src/earnings/report.py`: the six metrics with intervals, both baselines on the same events with the exclusion count, per-class table, class shares by year, Brier before and after calibration, the count of fits and the headline comparison, written to `evaluation_report`. The final job refuses synthetic input and refuses without a decision id for the test read; its whole path was run once on a test database with SYNTHETIC rows. 11 planted faults, one survived, test added. Brief: `audits/evidence/wave-3.4-report-job-brief.md`.
 - "Approve all" was read as the items that still had a recommendation (C-78): draft requirements LC, DP-16 to DP-20, MD-24 to MD-27, UX-12, UX-13 approved; pip pinned to 26.3 (DR-54); `/health` freshness left to wave 4.2; presence checks of sealed labels allowed. **The test read is not approved by it:** it is irreversible, and I will ask for it by name.
 - Still open: the headline metric (John to choose), the seed for the intervals, D-22, the outside tasks and John's own checks.
+
+### 2 Dec 2026: Wave 4.1 started, on synthetic predictions (DR-69)
+
+- John said to start the next wave. The P4 entry gate (P3 exit gate; D-43 approved) is **not met**: the test read and its independent audit have not happened, and D-43 is not approved. Wave 4.1 needs neither a real model nor a D-43 value, so it was built on synthetic predictions; recorded as DR-69. Brief: `audits/evidence/wave-4.1-task-brief.md`.
+- Migration 0020 `prediction` (append-only, unique on event, point and model version; Product Section 11 updated). `src/earnings/api/`: errors (one shape), schemas, repositories (the only SQL), services (the rules), routes (shapes only). Endpoints `GET /v1/predictions/{ticker}`, `/history`, `/v1/universe`.
+- Tests: 15 contract and rule tests with 19 planted faults, 2 survived the first round (the cutoff rule, the model-not-on-record refusal), tests added, all caught. A static test fails if the API imports model or data-source code, or a route holds a query.
+- Six readings of mine are in the brief for John (the status of ER-01, the cutoff day, outcome class, sector fields, no span limit until D-43, page size).
+- Not built: rate limit, /metrics, bounds, authentication (4.2, 4.3). **Nothing here may be exposed**: there is no authentication yet.
 
 ## Where the project stands (1 December 2026)
 

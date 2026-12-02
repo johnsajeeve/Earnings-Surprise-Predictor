@@ -271,16 +271,41 @@
         "tests/test_storage_rules.py::test_no_feature_code_reads_a_versioned_table_directly"
       ]
     },
+    "src/earnings/api": {
+      "requirements": [
+        "SV-01-AC1",
+        "SV-02-AC1"
+      ],
+      "tests": [
+        "tests/test_api_predictions.py::test_the_api_has_no_model_or_data_source_code_and_no_query_outside_the_repository"
+      ]
+    },
+    "src/earnings/api/errors.py": {
+      "requirements": [
+        "API-02-AC1",
+        "API-03-AC1",
+        "ER-14",
+        "SV-14-AC1"
+      ],
+      "tests": [
+        "tests/test_api_predictions.py::test_a_database_failure_gives_the_er_14_message_the_part_and_a_logged_request_id",
+        "tests/test_api_predictions.py::test_every_error_has_code_message_and_request_id_and_unversioned_paths_are_404"
+      ]
+    },
     "src/earnings/api/main.py": {
       "requirements": [
         "API-01-AC1",
+        "API-02",
         "API-02-AC1",
+        "API-03-AC1",
         "DP-01-AC1",
         "NFR-04-AC1",
         "SP-06",
         "SV-01-AC1"
       ],
       "tests": [
+        "tests/test_api_predictions.py::test_every_error_has_code_message_and_request_id_and_unversioned_paths_are_404",
+        "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1",
         "tests/test_health_unit.py::test_all_ok_returns_200",
         "tests/test_health_unit.py::test_any_failure_returns_503_and_names_the_component",
         "tests/test_health_unit.py::test_database_exception_is_reported_not_raised",
@@ -302,6 +327,68 @@
         "tests/test_req_api_and_serving.py::test_sv_01_ac1_the_api_code_imports_no_model_package",
         "tests/test_req_product.py::test_nfr_11_ac1_every_request_is_logged_with_id_latency_and_status",
         "tests/test_req_project_wide.py::test_sp_05_ac1_the_request_log_holds_only_the_allowed_fields"
+      ]
+    },
+    "src/earnings/api/repositories.py": {
+      "requirements": [
+        "API-05-AC1",
+        "EP-10",
+        "FR-09-AC1",
+        "FR-09-AC2",
+        "SV-03",
+        "SV-05",
+        "SV-07"
+      ],
+      "tests": [
+        "tests/test_api_predictions.py::test_a_renamed_ticker_resolves_to_one_company_and_the_old_one_still_does",
+        "tests/test_api_predictions.py::test_history_has_the_realised_outcome_or_pending_and_is_paginated",
+        "tests/test_api_predictions.py::test_the_cutoff_is_the_earlier_of_the_call_day_and_the_announcement_day",
+        "tests/test_api_predictions.py::test_the_universe_lists_the_tickers_held_today_with_names",
+        "tests/test_api_predictions.py::test_when_an_event_has_two_stored_predictions_the_newest_is_served"
+      ]
+    },
+    "src/earnings/api/routes.py": {
+      "requirements": [
+        "API-01-AC1",
+        "API-02",
+        "API-04",
+        "FR-01",
+        "FR-22",
+        "SV-04"
+      ],
+      "tests": [
+        "tests/test_api_predictions.py::test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item",
+        "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1"
+      ]
+    },
+    "src/earnings/api/services.py": {
+      "requirements": [
+        "API-04",
+        "API-05-AC1",
+        "ER-01",
+        "ER-02",
+        "ER-03",
+        "ER-13",
+        "FR-01",
+        "FR-09-AC1",
+        "FR-09-AC2",
+        "FR-20-AC1",
+        "FR-20-AC2",
+        "FR-21",
+        "FR-22",
+        "SV-04",
+        "SV-05",
+        "SV-07",
+        "SV-14"
+      ],
+      "tests": [
+        "tests/test_api_predictions.py::test_a_prediction_whose_model_is_not_on_record_is_not_served",
+        "tests/test_api_predictions.py::test_history_has_the_realised_outcome_or_pending_and_is_paginated",
+        "tests/test_api_predictions.py::test_history_input_is_checked_before_any_lookup",
+        "tests/test_api_predictions.py::test_no_transcript_unknown_ticker_and_bad_format_have_their_messages_and_statuses",
+        "tests/test_api_predictions.py::test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item",
+        "tests/test_api_predictions.py::test_the_outcome_class_rule_is_the_analysis_rule",
+        "tests/test_api_predictions.py::test_three_features_largest_first_and_the_evidence_base_of_the_model"
       ]
     },
     "src/earnings/backfill.py": {
@@ -2500,6 +2587,7 @@
           "fingerprint": "84b91cc171cc",
           "ref": "API-01-AC1",
           "tests": [
+            "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1",
             "tests/test_stack_integration.py::test_openapi_specification_is_served_and_lists_health"
           ],
           "text": "Specification validates and matches every endpoint in Section 13."
@@ -2514,13 +2602,16 @@
           "fingerprint": "be81c26ae498",
           "ref": "API-02-AC1",
           "tests": [
+            "tests/test_api_predictions.py::test_every_error_has_code_message_and_request_id_and_unversioned_paths_are_404",
             "tests/test_stack_integration.py::test_unknown_unversioned_path_returns_404"
           ],
           "text": "Requests to unversioned paths other than /health and /metrics return 404."
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1"
+      ]
     },
     "API-03": {
       "checks": [
@@ -2528,7 +2619,7 @@
           "fingerprint": "bb45eaced9a1",
           "ref": "API-03-AC1",
           "tests": [
-            "tests/test_req_product.py::test_api_03_ac1_contract_test_checks_the_shape_for_404"
+            "tests/test_api_predictions.py::test_every_error_has_code_message_and_request_id_and_unversioned_paths_are_404"
           ],
           "text": "Contract test checks the shape for 404, 422, 401, 429 and 503."
         }
@@ -2548,7 +2639,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_predictions.py::test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item"
+      ]
     },
     "API-05": {
       "checks": [
@@ -2556,7 +2649,7 @@
           "fingerprint": "d61c2ee9e876",
           "ref": "API-05-AC1",
           "tests": [
-            "tests/test_req_product.py::test_api_05_ac1_request_for_500_rows_returns_100_with"
+            "tests/test_api_predictions.py::test_history_has_the_realised_outcome_or_pending_and_is_paginated"
           ],
           "text": "Request for 500 rows returns 100 with a next-page link."
         }
@@ -3820,7 +3913,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_predictions.py::test_the_universe_lists_the_tickers_held_today_with_names"
+      ]
     },
     "EQ-01": {
       "checks": [
@@ -3995,7 +4090,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_predictions.py::test_no_transcript_unknown_ticker_and_bad_format_have_their_messages_and_statuses"
+      ]
     },
     "ER-02": {
       "checks": [
@@ -4017,7 +4114,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_predictions.py::test_no_transcript_unknown_ticker_and_bad_format_have_their_messages_and_statuses"
+      ]
     },
     "ER-03": {
       "checks": [
@@ -4039,7 +4138,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_predictions.py::test_no_transcript_unknown_ticker_and_bad_format_have_their_messages_and_statuses"
+      ]
     },
     "ER-04": {
       "checks": [
@@ -4261,7 +4362,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_predictions.py::test_a_prediction_whose_model_is_not_on_record_is_not_served"
+      ]
     },
     "ER-14": {
       "checks": [
@@ -4283,7 +4386,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_predictions.py::test_a_database_failure_gives_the_er_14_message_the_part_and_a_logged_request_id"
+      ]
     },
     "ET-01": {
       "checks": [
@@ -5183,7 +5288,10 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_predictions.py::test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item",
+        "tests/test_api_predictions.py::test_three_features_largest_first_and_the_evidence_base_of_the_model"
+      ]
     },
     "FR-02": {
       "checks": [
@@ -5362,7 +5470,7 @@
           "fingerprint": "0d8b3f4ad96e",
           "ref": "FR-09-AC1",
           "tests": [
-            "tests/test_req_product.py::test_fr_09_ac1_given_a_ticker_and_a_range_covering"
+            "tests/test_api_predictions.py::test_history_has_the_realised_outcome_or_pending_and_is_paginated"
           ],
           "text": "Given a ticker and a range covering four events, then four rows are returned, each showing the prediction date, class, confidence and realised outcome."
         },
@@ -5370,7 +5478,7 @@
           "fingerprint": "d4d244a87f68",
           "ref": "FR-09-AC2",
           "tests": [
-            "tests/test_req_product.py::test_fr_09_ac2_given_a_prediction_whose_outcome_is_not"
+            "tests/test_api_predictions.py::test_history_has_the_realised_outcome_or_pending_and_is_paginated"
           ],
           "text": "Given a prediction whose outcome is not yet known, then the outcome field shows \"Pending\"."
         }
@@ -5620,7 +5728,7 @@
           "fingerprint": "e5bbe116a2fb",
           "ref": "FR-20-AC1",
           "tests": [
-            "tests/test_req_product.py::test_fr_20_ac1_given_a_ticker_not_in_the_universe"
+            "tests/test_api_predictions.py::test_no_transcript_unknown_ticker_and_bad_format_have_their_messages_and_statuses"
           ],
           "text": "Given a ticker not in the universe for any date in the dataset, then the response is 404 with the message \"Ticker not in universe\"."
         },
@@ -5628,7 +5736,7 @@
           "fingerprint": "6f031c9a9c35",
           "ref": "FR-20-AC2",
           "tests": [
-            "tests/test_req_product.py::test_fr_20_ac2_given_a_ticker_with_characters_outside_letters"
+            "tests/test_api_predictions.py::test_no_transcript_unknown_ticker_and_bad_format_have_their_messages_and_statuses"
           ],
           "text": "Given a ticker with characters outside letters, digits, dot or hyphen, or longer than ten characters, then the response is 422 with the message \"Invalid ticker format\"."
         }
@@ -5648,7 +5756,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_predictions.py::test_three_features_largest_first_and_the_evidence_base_of_the_model"
+      ]
     },
     "FR-22": {
       "checks": [
@@ -5670,7 +5780,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_predictions.py::test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item"
+      ]
     },
     "FR-23": {
       "checks": [
@@ -8955,6 +9067,7 @@
           "fingerprint": "223f07089bdc",
           "ref": "SV-01-AC1",
           "tests": [
+            "tests/test_api_predictions.py::test_the_api_has_no_model_or_data_source_code_and_no_query_outside_the_repository",
             "tests/test_req_api_and_serving.py::test_sv_01_ac1_the_api_code_imports_no_model_package"
           ],
           "text": "A search of the API code finds no import of the model packages."
@@ -8977,7 +9090,7 @@
           "fingerprint": "dff77e5510bf",
           "ref": "SV-02-AC1",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_02_ac1_a_static_check_finds_no_database_call"
+            "tests/test_api_predictions.py::test_the_api_has_no_model_or_data_source_code_and_no_query_outside_the_repository"
           ],
           "text": "A static check finds no database call in a route."
         }
@@ -9005,7 +9118,11 @@
         }
       ],
       "document": "api-and-serving-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_predictions.py::test_a_renamed_ticker_resolves_to_one_company_and_the_old_one_still_does",
+        "tests/test_api_predictions.py::test_the_cutoff_is_the_earlier_of_the_call_day_and_the_announcement_day",
+        "tests/test_api_predictions.py::test_when_an_event_has_two_stored_predictions_the_newest_is_served"
+      ]
     },
     "SV-04": {
       "checks": [
@@ -9019,7 +9136,9 @@
         }
       ],
       "document": "api-and-serving-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_predictions.py::test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item"
+      ]
     },
     "SV-05": {
       "checks": [
@@ -9033,7 +9152,10 @@
         }
       ],
       "document": "api-and-serving-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_predictions.py::test_a_renamed_ticker_resolves_to_one_company_and_the_old_one_still_does",
+        "tests/test_api_predictions.py::test_history_input_is_checked_before_any_lookup"
+      ]
     },
     "SV-06": {
       "checks": [
@@ -9093,7 +9215,10 @@
         }
       ],
       "document": "api-and-serving-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_predictions.py::test_history_has_the_realised_outcome_or_pending_and_is_paginated",
+        "tests/test_api_predictions.py::test_the_outcome_class_rule_is_the_analysis_rule"
+      ]
     },
     "SV-08": {
       "checks": [
@@ -9217,13 +9342,15 @@
           "fingerprint": "9f4323aa4d7d",
           "ref": "SV-14-AC1",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_14_ac1_injected_failure_fixtures_return_the_message_and"
+            "tests/test_api_predictions.py::test_a_database_failure_gives_the_er_14_message_the_part_and_a_logged_request_id"
           ],
           "text": "Injected failure fixtures return the message and are logged."
         }
       ],
       "document": "api-and-serving-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_predictions.py::test_a_prediction_whose_model_is_not_on_record_is_not_served"
+      ]
     },
     "SV-15": {
       "checks": [
@@ -10231,6 +10358,162 @@
     }
   },
   "tests": {
+    "tests/test_api_predictions.py::test_a_database_failure_gives_the_er_14_message_the_part_and_a_logged_request_id": {
+      "code": [
+        "src/earnings/api/errors.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-14",
+        "SV-14-AC1"
+      ]
+    },
+    "tests/test_api_predictions.py::test_a_prediction_whose_model_is_not_on_record_is_not_served": {
+      "code": [
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-13",
+        "SV-14"
+      ]
+    },
+    "tests/test_api_predictions.py::test_a_renamed_ticker_resolves_to_one_company_and_the_old_one_still_does": {
+      "code": [
+        "src/earnings/api/repositories.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SV-03",
+        "SV-05"
+      ]
+    },
+    "tests/test_api_predictions.py::test_every_error_has_code_message_and_request_id_and_unversioned_paths_are_404": {
+      "code": [
+        "src/earnings/api/errors.py",
+        "src/earnings/api/main.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "API-02-AC1",
+        "API-03-AC1"
+      ]
+    },
+    "tests/test_api_predictions.py::test_history_has_the_realised_outcome_or_pending_and_is_paginated": {
+      "code": [
+        "src/earnings/api/repositories.py",
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "API-05-AC1",
+        "FR-09-AC1",
+        "FR-09-AC2",
+        "SV-07"
+      ]
+    },
+    "tests/test_api_predictions.py::test_history_input_is_checked_before_any_lookup": {
+      "code": [
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SV-05"
+      ]
+    },
+    "tests/test_api_predictions.py::test_no_transcript_unknown_ticker_and_bad_format_have_their_messages_and_statuses": {
+      "code": [
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-01",
+        "ER-02",
+        "ER-03",
+        "FR-20-AC1",
+        "FR-20-AC2"
+      ]
+    },
+    "tests/test_api_predictions.py::test_the_api_has_no_model_or_data_source_code_and_no_query_outside_the_repository": {
+      "code": [
+        "src/earnings/api"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SV-01-AC1",
+        "SV-02-AC1"
+      ]
+    },
+    "tests/test_api_predictions.py::test_the_cutoff_is_the_earlier_of_the_call_day_and_the_announcement_day": {
+      "code": [
+        "src/earnings/api/repositories.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SV-03"
+      ]
+    },
+    "tests/test_api_predictions.py::test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item": {
+      "code": [
+        "src/earnings/api/routes.py",
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "API-04",
+        "FR-01",
+        "FR-22",
+        "SV-04"
+      ]
+    },
+    "tests/test_api_predictions.py::test_the_outcome_class_rule_is_the_analysis_rule": {
+      "code": [
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SV-07"
+      ]
+    },
+    "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1": {
+      "code": [
+        "src/earnings/api/main.py",
+        "src/earnings/api/routes.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "API-01-AC1",
+        "API-02"
+      ]
+    },
+    "tests/test_api_predictions.py::test_the_universe_lists_the_tickers_held_today_with_names": {
+      "code": [
+        "src/earnings/api/repositories.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "EP-10"
+      ]
+    },
+    "tests/test_api_predictions.py::test_three_features_largest_first_and_the_evidence_base_of_the_model": {
+      "code": [
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FR-01",
+        "FR-21"
+      ]
+    },
+    "tests/test_api_predictions.py::test_when_an_event_has_two_stored_predictions_the_newest_is_served": {
+      "code": [
+        "src/earnings/api/repositories.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SV-03"
+      ]
+    },
     "tests/test_as_of_periods.py::test_a_later_filing_cannot_change_how_earlier_ones_are_grouped": {
       "code": [
         "src/earnings/migrations/versions/0014_one_quarter_in_the_as_of_reads.py"
@@ -12896,13 +13179,6 @@
         "SV-01-AC2"
       ]
     },
-    "tests/test_req_api_and_serving.py::test_sv_02_ac1_a_static_check_finds_no_database_call": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-02-AC1"
-      ]
-    },
     "tests/test_req_api_and_serving.py::test_sv_03_ac1_fixture_company_with_a_renamed_ticker_resolves": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -13041,13 +13317,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "SV-13-AC2"
-      ]
-    },
-    "tests/test_req_api_and_serving.py::test_sv_14_ac1_injected_failure_fixtures_return_the_message_and": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-14-AC1"
       ]
     },
     "tests/test_req_api_and_serving.py::test_sv_15_ac1_request_without_a_token_returns_401": {
@@ -14297,25 +14566,11 @@
         "MD-27-AC1"
       ]
     },
-    "tests/test_req_product.py::test_api_03_ac1_contract_test_checks_the_shape_for_404": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "API-03-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_api_04_ac1_contract_test_on_each_prediction_endpoint": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "API-04-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_api_05_ac1_request_for_500_rows_returns_100_with": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "API-05-AC1"
       ]
     },
     "tests/test_req_product.py::test_api_06_ac1_request_without_a_token_returns_401": {
@@ -14724,20 +14979,6 @@
         "FR-08-AC1"
       ]
     },
-    "tests/test_req_product.py::test_fr_09_ac1_given_a_ticker_and_a_range_covering": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-09-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_09_ac2_given_a_prediction_whose_outcome_is_not": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-09-AC2"
-      ]
-    },
     "tests/test_req_product.py::test_fr_10_ac1_given_the_evaluation_page_then_a_calibration": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -14792,20 +15033,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FR-19-AC3"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_20_ac1_given_a_ticker_not_in_the_universe": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-20-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_20_ac2_given_a_ticker_with_characters_outside_letters": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-20-AC2"
       ]
     },
     "tests/test_req_product.py::test_fr_21_ac1_given_any_prediction_card_then_all_four": {

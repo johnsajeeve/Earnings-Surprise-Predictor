@@ -30,6 +30,7 @@ def install(app: FastAPI) -> None:
     ) -> Response:
         # A new identifier per request. A client-supplied one is ignored (avoids log injection).
         request_id = uuid.uuid4().hex
+        request.state.request_id = request_id  # for the error body (Product API-03)
         started = time.perf_counter()
         status = 500  # stays 500 if the handler raises, so failures are logged too
         try:

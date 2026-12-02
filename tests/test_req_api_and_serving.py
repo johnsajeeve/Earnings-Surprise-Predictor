@@ -36,12 +36,6 @@ def test_sv_01_ac2_a_request_makes_no_model_call():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("SV-02-AC1")
-def test_sv_02_ac1_a_static_check_finds_no_database_call():
-    """SV-02-AC1: A static check finds no database call in a route."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("SV-03-AC1")
 def test_sv_03_ac1_fixture_company_with_a_renamed_ticker_resolves():
     """SV-03-AC1: Fixture company with a renamed ticker resolves to one company."""
@@ -163,12 +157,6 @@ def test_sv_13_ac1_oversized_body_is_refused():
 @pytest.mark.req("SV-13-AC2")
 def test_sv_13_ac2_a_cross_origin_test_request_from_an():
     """SV-13-AC2: A cross-origin test request from an arbitrary origin is refused."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SV-14-AC1")
-def test_sv_14_ac1_injected_failure_fixtures_return_the_message_and():
-    """SV-14-AC1: Injected failure fixtures return the message and are logged."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 

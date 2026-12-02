@@ -1,4 +1,4 @@
-"""FastAPI application. Only the health check exists so far."""
+"""FastAPI application: the health check and the prediction endpoints (Wave 4.1)."""
 
 import threading
 import time
@@ -8,13 +8,15 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
-from earnings.api import middleware
+from earnings.api import errors, middleware, routes
 from earnings.celery_app import celery_app
 from earnings.config import get_settings
 from earnings.db import get_engine
 
 app = FastAPI(title="Earnings Surprise Predictor", version="0.0.1")
 middleware.install(app)
+errors.install(app)
+app.include_router(routes.router)
 
 
 def _check_postgres() -> str:

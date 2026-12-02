@@ -138,6 +138,7 @@ Each row is something where code, a test, a document or the plan does not agree 
 | DR-66 | 2 Dec 2026 | Modelling MD-04, MD-11 | Class-weighted fits are chosen and calibrated on an unweighted 2022. Weights shift the class priors and one temperature cannot undo that. No requirement text covers it. Fifth audit, D5 | CLOSED as a rule 2 Dec (C-77): the report states both calibrations. To be built with the report job (Wave 3.4) |
 | DR-67 | 2 Dec 2026 | Modelling MD-08, MD-19 | Wave 3.2 had only a task brief. Tuning has never run end to end on real data (no 2022 records). Fifth audit, D1, D2 | Evidence file written 2 Dec (D1 closed). D2 closed 2 Dec: the real-data run was made and recorded |
 | DR-68 | 2 Dec 2026 | Data GATE-4 (C-74) | While drawing up the EPS-conflict proposal I displayed derived and annual EPS of one test-year event (CRH, quarter ended 31 Dec 2023) in my own output. An EPS value, not a surprise label. My code, my mistake | Disclosed. The values are left out of the proposal file and every committed file. It happened twice: the rebuild script printed the changed rows, including the CRH row, on 2 December. The script now leaves rows of 2022 or later out of its printout (fixed, tested) |
+| DR-69 | 2 Dec 2026 | Implementation plan, P4 entry gate | Wave 4.1 was started although the P4 entry gate (P3 exit gate, D-43 approved) is not met: the test read and its independent audit have not happened, and D-43 is not approved. Started on John's instruction to start the next wave, on synthetic predictions, using no D-43 value | OPEN until the P3 gate passes. Nothing may be exposed or reported as served before then |
 | DR-05 | 23 Nov 2026 | decision-log D-38, Database DB-03 | D-38 lists pool and time-out values as "not approved" but gives none | CLOSED 23 Nov 2026 by decision C-44 (values proposed and approved) |
 | DR-11 | 23 Nov 2026 | `docker-compose.yml`, Database DB-02 | All role passwords were in every service's environment, with the superuser password | PARTLY FIXED 24 Nov 2026: the worker no longer gets the superuser password. The api service keeps it because the CI tests run inside it (a CI change John has not approved). Cloud must give each service only its own secret (DP-06) |
 | DR-04 | 23 Nov 2026 | `requirements-pending.txt`, `requirements.txt` | Alembic (needed for PL-05) is pinned but not installed. Moving it is a dependency change | OPEN. Shown in the Wave 0.2 brief |
@@ -196,7 +197,7 @@ One row per wave in the plan. The checker fails if a wave is missing, if a statu
 | W3.3 | Full model, SHAP and metrics | IN PROGRESS | audits/evidence/wave-3.3-task-brief.md |
 | W3.4 | One-time test read, report, scoring task | NOT STARTED | - |
 | W3.5 | Model governance and promotion | IN PROGRESS | audits/evidence/wave-3.5-task-brief.md |
-| W4.1 | Layers and prediction endpoints | NOT STARTED | - |
+| W4.1 | Layers and prediction endpoints | IN PROGRESS | audits/evidence/wave-4.1-task-brief.md |
 | W4.2 | Operability | NOT STARTED | - |
 | W4.3 | Evaluation endpoint and authentication | NOT STARTED | - |
 | W5.1 | Selection and retrieval | NOT STARTED | - |
