@@ -1194,6 +1194,27 @@
         "tests/test_storage_rules.py::test_the_hash_of_each_stored_raw_payload_matches_the_hash_recorded"
       ]
     },
+    "src/earnings/registry.py": {
+      "requirements": [
+        "MD-09",
+        "MD-11",
+        "ML-03",
+        "ML-05",
+        "ML-05-AC1",
+        "ML-06",
+        "ML-06-AC1",
+        "MR-01-AC1",
+        "MR-02-AC1"
+      ],
+      "tests": [
+        "tests/test_registry.py::test_a_test_read_logged_for_another_version_does_not_count",
+        "tests/test_registry.py::test_an_altered_or_foreign_artefact_is_not_registrable",
+        "tests/test_registry.py::test_every_registered_version_has_an_inventory_entry_and_a_model_card",
+        "tests/test_registry.py::test_promotion_needs_the_report_the_test_read_and_a_signoff_by_another_person",
+        "tests/test_registry.py::test_registration_fails_without_the_stored_report_and_then_succeeds",
+        "tests/test_registry.py::test_registration_is_repeatable_and_refuses_a_different_artefact_or_no_calibration"
+      ]
+    },
     "src/earnings/replay.py": {
       "requirements": [
         "VL-02",
@@ -6874,6 +6895,7 @@
       ],
       "document": "modelling-and-evaluation-requirements.md",
       "id_level_tests": [
+        "tests/test_registry.py::test_an_altered_or_foreign_artefact_is_not_registrable",
         "tests/test_train.py::test_a_run_can_be_trained_again_from_its_own_stored_rows"
       ]
     },
@@ -6914,6 +6936,7 @@
       ],
       "document": "modelling-and-evaluation-requirements.md",
       "id_level_tests": [
+        "tests/test_registry.py::test_registration_is_repeatable_and_refuses_a_different_artefact_or_no_calibration",
         "tests/test_tune.py::test_every_model_gets_the_same_trials_and_the_choices_are_frozen_once",
         "tests/test_tune.py::test_temperature_scaling_matches_hand_values_and_finds_a_known_temperature"
       ]
@@ -7244,7 +7267,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_registry.py::test_an_altered_or_foreign_artefact_is_not_registrable"
+      ]
     },
     "ML-04": {
       "checks": [
@@ -7266,13 +7291,15 @@
           "fingerprint": "858dc5e1bd21",
           "ref": "ML-05-AC1",
           "tests": [
-            "tests/test_req_product.py::test_ml_05_ac1_registration_fails_if_the_report_file_is"
+            "tests/test_registry.py::test_registration_fails_without_the_stored_report_and_then_succeeds"
           ],
           "text": "Registration fails if the report file is missing."
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_registry.py::test_registration_is_repeatable_and_refuses_a_different_artefact_or_no_calibration"
+      ]
     },
     "ML-06": {
       "checks": [
@@ -7280,13 +7307,15 @@
           "fingerprint": "ca3f6e8cbb8a",
           "ref": "ML-06-AC1",
           "tests": [
-            "tests/test_req_product.py::test_ml_06_ac1_promotion_step_checks_that_the_comparison_report"
+            "tests/test_registry.py::test_promotion_needs_the_report_the_test_read_and_a_signoff_by_another_person"
           ],
           "text": "Promotion step checks that the comparison report and the sign-off record both exist for the new version."
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_registry.py::test_a_test_read_logged_for_another_version_does_not_count"
+      ]
     },
     "MR-01": {
       "checks": [
@@ -7294,7 +7323,7 @@
           "fingerprint": "fb3c698305ee",
           "ref": "MR-01-AC1",
           "tests": [
-            "tests/test_req_product.py::test_mr_01_ac1_every_registered_version_has_an_entry"
+            "tests/test_registry.py::test_every_registered_version_has_an_inventory_entry_and_a_model_card"
           ],
           "text": "Every registered version has an entry."
         }
@@ -7308,7 +7337,7 @@
           "fingerprint": "86ad1c688869",
           "ref": "MR-02-AC1",
           "tests": [
-            "tests/test_req_product.py::test_mr_02_ac1_model_card_exists_for_every_served_version"
+            "tests/test_registry.py::test_every_registered_version_has_an_inventory_entry_and_a_model_card"
           ],
           "text": "Model card exists for every served version."
         }
@@ -12584,6 +12613,63 @@
         "IG-10"
       ]
     },
+    "tests/test_registry.py::test_a_test_read_logged_for_another_version_does_not_count": {
+      "code": [
+        "src/earnings/registry.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ML-06"
+      ]
+    },
+    "tests/test_registry.py::test_an_altered_or_foreign_artefact_is_not_registrable": {
+      "code": [
+        "src/earnings/registry.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-09",
+        "ML-03"
+      ]
+    },
+    "tests/test_registry.py::test_every_registered_version_has_an_inventory_entry_and_a_model_card": {
+      "code": [
+        "src/earnings/registry.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MR-01-AC1",
+        "MR-02-AC1"
+      ]
+    },
+    "tests/test_registry.py::test_promotion_needs_the_report_the_test_read_and_a_signoff_by_another_person": {
+      "code": [
+        "src/earnings/registry.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ML-06-AC1"
+      ]
+    },
+    "tests/test_registry.py::test_registration_fails_without_the_stored_report_and_then_succeeds": {
+      "code": [
+        "src/earnings/registry.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ML-05-AC1"
+      ]
+    },
+    "tests/test_registry.py::test_registration_is_repeatable_and_refuses_a_different_artefact_or_no_calibration": {
+      "code": [
+        "src/earnings/registry.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-11",
+        "ML-05"
+      ]
+    },
     "tests/test_req_api_and_serving.py::test_sv_01_ac1_the_api_code_imports_no_model_package": {
       "code": [
         "src/earnings/api/main.py",
@@ -14686,34 +14772,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "ML-04-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_ml_05_ac1_registration_fails_if_the_report_file_is": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ML-05-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_ml_06_ac1_promotion_step_checks_that_the_comparison_report": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ML-06-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_mr_01_ac1_every_registered_version_has_an_entry": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MR-01-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_mr_02_ac1_model_card_exists_for_every_served_version": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MR-02-AC1"
       ]
     },
     "tests/test_req_product.py::test_mr_04_ac1_rolling_outcome_table_exists": {

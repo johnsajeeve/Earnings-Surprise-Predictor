@@ -15,6 +15,7 @@ APPEND_ONLY_TABLES: tuple[str, ...] = (
     "evaluation_report",
     "test_read_log",
     "signoff",
+    "model_version",
 )
 
 # The modules that compute features, relative to src/earnings. A new one is added here in the same

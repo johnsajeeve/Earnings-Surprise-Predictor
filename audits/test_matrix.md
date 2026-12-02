@@ -123,10 +123,10 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | ML-02-AC1 | e504b0c165c6 | test_req_product.py::test_ml_02_ac1_access_log_shows_test_rows_read_only | not tested (NOT IMPLEMENTED) |
 | ML-03-AC1 | a6aa127b78dd | test_train.py::test_an_altered_artefact_fails_to_load_with_a_checksum_error | real check |
 | ML-04-AC1 | 5927543e9c75 | test_req_product.py::test_ml_04_ac1_explainer_and_model_share_the_artefact_identifier | not tested (NOT IMPLEMENTED) |
-| ML-05-AC1 | 858dc5e1bd21 | test_req_product.py::test_ml_05_ac1_registration_fails_if_the_report_file_is | not tested (NOT IMPLEMENTED) |
-| ML-06-AC1 | ca3f6e8cbb8a | test_req_product.py::test_ml_06_ac1_promotion_step_checks_that_the_comparison_report | not tested (NOT IMPLEMENTED) |
-| MR-01-AC1 | fb3c698305ee | test_req_product.py::test_mr_01_ac1_every_registered_version_has_an_entry | not tested (NOT IMPLEMENTED) |
-| MR-02-AC1 | 86ad1c688869 | test_req_product.py::test_mr_02_ac1_model_card_exists_for_every_served_version | not tested (NOT IMPLEMENTED) |
+| ML-05-AC1 | 858dc5e1bd21 | test_registry.py::test_registration_fails_without_the_stored_report_and_then_succeeds | real check |
+| ML-06-AC1 | ca3f6e8cbb8a | test_registry.py::test_promotion_needs_the_report_the_test_read_and_a_signoff_by_another_person | real check |
+| MR-01-AC1 | fb3c698305ee | test_registry.py::test_every_registered_version_has_an_inventory_entry_and_a_model_card | real check |
+| MR-02-AC1 | 86ad1c688869 | test_registry.py::test_every_registered_version_has_an_inventory_entry_and_a_model_card | real check |
 | MR-04-AC1 | cc9e98dabfe4 | test_req_product.py::test_mr_04_ac1_rolling_outcome_table_exists | not tested (NOT IMPLEMENTED) |
 | MR-05-AC1 | c4088e8deeaa | test_req_product.py::test_mr_05_ac1_drift_report_runs_on_the_schedule | not tested (NOT IMPLEMENTED) |
 | MR-06-AC1 | ba40744c7673 | test_req_product.py::test_mr_06_ac1_rank_change_flag_fires_on_a_planted | not tested (NOT IMPLEMENTED) |
@@ -886,6 +886,12 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | test_public_client.py::test_it_returns_the_payload_as_received_with_its_origin | IG-10 | src/earnings/clients/public.py | real check |
 | test_public_client.py::test_it_calls_only_its_own_hosts_over_https_and_sends_no_personal_contact | IG-10, SP-06 | src/earnings/clients/public.py | real check |
 | test_public_client.py::test_a_failed_answer_is_an_error_and_not_a_payload | IG-10 | src/earnings/clients/public.py | real check |
+| test_registry.py::test_an_altered_or_foreign_artefact_is_not_registrable | MD-09, ML-03 | src/earnings/registry.py | real check |
+| test_registry.py::test_registration_fails_without_the_stored_report_and_then_succeeds | ML-05-AC1 | src/earnings/registry.py | real check |
+| test_registry.py::test_registration_is_repeatable_and_refuses_a_different_artefact_or_no_calibration | MD-11, ML-05 | src/earnings/registry.py | real check |
+| test_registry.py::test_promotion_needs_the_report_the_test_read_and_a_signoff_by_another_person | ML-06-AC1 | src/earnings/registry.py | real check |
+| test_registry.py::test_a_test_read_logged_for_another_version_does_not_count | ML-06 | src/earnings/registry.py | real check |
+| test_registry.py::test_every_registered_version_has_an_inventory_entry_and_a_model_card | MR-01-AC1, MR-02-AC1 | src/earnings/registry.py | real check |
 | test_req_api_and_serving.py::test_sv_01_ac1_the_api_code_imports_no_model_package | SV-01-AC1 | src/earnings/api/main.py, src/earnings/api/middleware.py | real check |
 | test_req_api_and_serving.py::test_sv_01_ac2_a_request_makes_no_model_call | SV-01-AC2 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_api_and_serving.py::test_sv_02_ac1_a_static_check_finds_no_database_call | SV-02-AC1 | none yet | not tested (NOT IMPLEMENTED) |
@@ -1179,10 +1185,6 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | test_req_product.py::test_ml_01_ac1_two_runs_with_the_same_seed_and | ML-01-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_ml_02_ac1_access_log_shows_test_rows_read_only | ML-02-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_ml_04_ac1_explainer_and_model_share_the_artefact_identifier | ML-04-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_product.py::test_ml_05_ac1_registration_fails_if_the_report_file_is | ML-05-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_product.py::test_ml_06_ac1_promotion_step_checks_that_the_comparison_report | ML-06-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_product.py::test_mr_01_ac1_every_registered_version_has_an_entry | MR-01-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_product.py::test_mr_02_ac1_model_card_exists_for_every_served_version | MR-02-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_mr_04_ac1_rolling_outcome_table_exists | MR-04-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_mr_05_ac1_drift_report_runs_on_the_schedule | MR-05-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_mr_06_ac1_rank_change_flag_fires_on_a_planted | MR-06-AC1 | none yet | not tested (NOT IMPLEMENTED) |
@@ -1562,6 +1564,7 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | src/earnings/pressrelease.py | test_the_derived_quarter_comparison_lists_every_difference_above_one_percent<br>test_a_filing_is_fetched_once_stored_and_then_read_from_the_stored_copy<br>test_adjusted_rows_negatives_and_cut_tables_are_handled<br>test_agreement_is_within_half_a_percent_of_the_stored_value<br>test_events_are_compared_and_the_summary_counts_every_outcome<br>test_the_real_apple_release_gives_the_gaap_diluted_eps_of_the_quarter | AE-02, IG-10-AC1, LB-03-AC2, TH-12 |
 | src/earnings/prices.py | test_a_call_before_the_filing_moves_the_cutoff_for_snapshots_and_prices<br>test_price_coverage_has_its_stated_threshold_and_the_latest_factor_version_wins<br>test_the_price_window_check_fails_when_a_read_lets_the_announcement_day_through<br>test_running_the_transcript_event_price_and_gate_stages_again_changes_no_table<br>test_a_company_the_source_cannot_serve_is_listed_and_gets_no_rows<br>test_a_planted_future_price_never_reaches_the_momentum_window<br>test_a_reused_ticker_is_refused_at_loading_and_stores_no_price<br>test_a_series_that_does_not_cover_the_events_is_refused<br>test_a_series_that_mixes_adjusted_and_raw_prices_fails<br>test_a_spin_off_the_source_lists_twice_is_counted_once<br>test_factors_are_stored_apart_from_raw_prices_with_their_dates_and_a_rerun_adds_nothing<br>test_the_equal_weight_universe_uses_only_the_members_of_the_day<br>test_the_price_windows_of_an_event_do_not_overlap_the_announcement<br>test_the_raw_close_is_rebuilt_from_a_split_adjusted_answer<br>test_total_return_counts_a_split_and_a_dividend_and_not_a_false_fall<br>test_momentum_is_the_total_return_over_63_sessions | DV-05, FE-22-AC1, FE-24, FR-14, IG-15, IG-19-AC1, LB-05, PX-01, PX-02, PX-02-AC1, PX-03-AC1, VL-05 |
 | src/earnings/rawstore.py | test_a_payload_is_stored_as_received_and_parsed_from_the_database_offline<br>test_fetching_the_same_payload_twice_leaves_an_identical_table_hash<br>test_rebuilding_the_tables_from_the_stored_payload_gives_identical_hashes<br>test_the_hash_of_each_stored_raw_payload_matches_the_hash_recorded | DB-11, DB-11-AC1, IG-01, IG-10, SR-04-AC1 |
+| src/earnings/registry.py | test_a_test_read_logged_for_another_version_does_not_count<br>test_an_altered_or_foreign_artefact_is_not_registrable<br>test_every_registered_version_has_an_inventory_entry_and_a_model_card<br>test_promotion_needs_the_report_the_test_read_and_a_signoff_by_another_person<br>test_registration_fails_without_the_stored_report_and_then_succeeds<br>test_registration_is_repeatable_and_refuses_a_different_artefact_or_no_calibration | MD-09, MD-11, ML-03, ML-05, ML-05-AC1, ML-06, ML-06-AC1, MR-01-AC1, MR-02-AC1 |
 | src/earnings/replay.py | test_a_record_built_from_a_later_price_is_reported_as_a_leak<br>test_records_rebuilt_without_anything_from_the_cutoff_on_match_the_stored_ones<br>test_replay_refuses_a_database_that_is_not_a_copy | VL-02, VL-02-AC1, VL-02-AC2 |
 | src/earnings/reviewed_links.csv | test_a_reviewed_link_joins_the_old_ticker_the_rules_could_not | IG-13, IM-03 |
 | src/earnings/roles.py | test_only_long_statements_without_a_question_are_carried_to_later_calls<br>test_roles_come_from_the_operators_introductions_and_how_a_person_takes_part<br>test_someone_who_asks_in_half_of_what_they_say_stays_a_caller<br>test_someone_who_never_asks_and_speaks_twice_is_management<br>test_the_introduction_and_the_presence_across_blocks_decide_where_nothing_else_does<br>test_the_sources_own_lists_decide_for_the_people_on_them | FR-15, TX-06 |

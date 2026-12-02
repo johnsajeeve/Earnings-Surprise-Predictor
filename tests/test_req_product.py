@@ -720,32 +720,6 @@ def test_ml_04_ac1_explainer_and_model_share_the_artefact_identifier():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("ML-05-AC1")
-def test_ml_05_ac1_registration_fails_if_the_report_file_is():
-    """ML-05-AC1: Registration fails if the report file is missing."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ML-06-AC1")
-def test_ml_06_ac1_promotion_step_checks_that_the_comparison_report():
-    """ML-06-AC1: Promotion step checks that the comparison report and the sign-off record
-    both exist for the new version.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MR-01-AC1")
-def test_mr_01_ac1_every_registered_version_has_an_entry():
-    """MR-01-AC1: Every registered version has an entry."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MR-02-AC1")
-def test_mr_02_ac1_model_card_exists_for_every_served_version():
-    """MR-02-AC1: Model card exists for every served version."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("MR-04-AC1")
 def test_mr_04_ac1_rolling_outcome_table_exists():
     """MR-04-AC1: Rolling outcome table exists."""
@@ -877,6 +851,9 @@ EXPECTED_SCHEMA = {
                           "low", "high", "label_route", "created_at"],
     "test_read_log": ["read_id", "read_at", "job", "model_version", "feature_set_version",
                       "row_count"],
+    "model_version": ["model_version", "feature_set_version", "trained_on_from", "trained_on_to",
+                      "training_event_count", "metrics", "calibration", "artefact_path",
+                      "checksum", "seed", "owner", "purpose", "retrained_at"],
     "signoff": ["signoff_id", "subject_kind", "subject", "reviewer", "signed_on", "record",
                 "created_at"],
     "threshold_freeze": ["freeze_id", "low", "high", "clip_low", "clip_high", "window_from",
@@ -941,6 +918,7 @@ def test_pl_05_ac1_migration_history_matches_the_deployed_schema_on():
             "evaluation_report",
             "test_read_log",
             "signoff",
+            "model_version",
             "alembic_version",
             "company",
             "estimate_snapshot",

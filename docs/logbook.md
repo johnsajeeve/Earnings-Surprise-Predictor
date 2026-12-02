@@ -84,6 +84,7 @@ This is a record of what was done and when, with the commit messages. It is not 
 | b92e03a | 1 Dec 2026 | Wave 3.2: the approved search, temperature scaling and the freeze, on synthetic rows (CI: all seven jobs passed) |
 | f093e77 | 2 Dec 2026 | Wave 3.3 part 1: metrics, baselines and bootstrap on synthetic rows; fifth audit recorded (CI: success) |
 | 596a024 | 2 Dec 2026 | Pretraining-cutoff check as a function; Wave 3.2 evidence; second cutoff_day test |
+| 49bda3d | 2 Dec 2026 | D-38 and D-42 approved (C-75): SHAP, three append-only tables, the one-read guard |
 
 ## Entries
 
@@ -657,6 +658,12 @@ This is a record of what was done and when, with the commit messages. It is not 
 - `src/earnings/explain.py`: SHAP values and base value of the predicted class (checked to sum to the raw score within 1e-4), direction labels, global importance. 6 planted faults, 2 survived the first round, tests added, all caught.
 - Brief and four readings for John: `audits/evidence/wave-3.3-3.4-part2-brief.md`.
 
+### 2 Dec 2026: Wave 3.5 part 1 and the three data fixes drawn up
+
+- Migration 0019 `model_version` (append-only). `src/earnings/registry.py`: registration refused without a stored report or with a failing checksum; promotion check needs the report, a logged test read for that version and a sign-off by someone other than the owner; model card written from the stored record and report. 8 planted faults, all caught. Brief and five readings: `audits/evidence/wave-3.5-task-brief.md`.
+- `audits/evidence/data-fix-proposals-2026-12-02.md`: the wider disclaimer rule (259 more sentences, "materially different" deliberately not added), American Express revenue (stored 0.65 of its net revenue; a tag fix touching that one company) and the four EPS conflicts. **Nothing applied.** A correction to the fourth audit: stored data keeps the later conflicting value, not the first. Private samples: `audits/evidence/disclaimer_rule_examples.md` (not committed).
+- DR-68: while doing this I displayed EPS values of one sealed-year event (CRH, December 2023 quarter) in my own output. Left out of all files.
+
 ## Where the project stands (1 December 2026)
 
 **Waves** (39 in the plan): 15 partly done, 2 in progress, 22 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
@@ -693,6 +700,7 @@ As of 1 December 2026. John asked on 29 November to be reminded of what needs ap
 | 5 | Two EPS values for one key (four companies) | Treat the key as unavailable and list it | Before the features are frozen | DR-60 |
 | 6 | Freshness in /health | Leave it to wave 4.2, where /health is finished | Wave 4.2 | DR-59 |
 | 10 | Committed EPS evidence files of 2022 to 2024 events (DR-65); calibration of weighted fits (DR-66) | Mark both files do not use; report both calibrations | Before the test read | DR-65, DR-66 |
+| 11 | The three data fixes in `audits/evidence/data-fix-proposals-2026-12-02.md`: disclaimer rule v5, AmEx revenue tag, earliest-filed EPS. Do all three or none before the 2022 records are made | Approve all three | Before the 2022 records | DR-57, DR-58, DR-60 |
 | 8 | Pin a newer pip in the Docker image | Yes | Any time | DR-54 |
 | 9 | The draft requirements (licensing, deployment, modelling, frontend additions) | Read first | Before any deployment | D-49 (a) |
 
@@ -702,6 +710,7 @@ As of 1 December 2026. John asked on 29 November to be reminded of what needs ap
 - Class weight = training rows / (3 x training rows of the class), and which settings a training configuration must state (`audits/evidence/wave-3.1.md`).
 - A feature run with any item that never worked is recorded as failed; the waits of the retry rule come between passes over the batch.
 - 2022 rows are not weighted in the early-stopping loss.
+- Wave 3.5 readings (version name, what counts as the report, the reviewer check by name): `audits/evidence/wave-3.5-task-brief.md`.
 - Wave 3.3 to 3.4 readings: one test-read row for both points; the per-class SHAP table; zero SHAP label (`audits/evidence/wave-3.3-3.4-part2-brief.md`).
 - Wave 3.3 metric readings (Brier, weighted F1, ties, events with no previous event, undefined draws): `audits/evidence/wave-3.3-task-brief.md`.
 
