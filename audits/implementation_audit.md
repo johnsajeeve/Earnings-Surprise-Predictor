@@ -134,6 +134,9 @@ Each row is something where code, a test, a document or the plan does not agree 
 | DR-62 | 1 Dec 2026 | Drift control 3 | Ten changes that broke a guard or a result survived the whole suite. F1 | CLOSED 1 Dec: each is caught |
 | DR-63 | 1 Dec 2026 | Product ML-01 | A training run kept a fingerprint of its rows and not the rows. F8 | CLOSED 1 Dec. The ModelVersion table stays with wave 3.5 |
 | DR-64 | 1 Dec 2026 | Product FR-24 for live scoring (wave 3.4) | Surprise dispersion takes the coming quarter's end from the event row, which comes from that quarter's own filing. No value of the quarter is read, but live scoring needs another source. Fourth audit, observation | OPEN. Wave 3.4 |
+| DR-65 | 2 Dec 2026 | Data GATE-4, DV-04 (C-74) | Committed evidence files hold EPS values of events after 2021: `audits/evidence/wave-1.7/ae02_sample.csv` (64 of 200 rows dated 2022 to 2024) and `lb03_sample.csv` (12 rows). A SUE could be recomputed from them. Fifth audit, D3. Also `null_rates`, the data card and the canary sample still test whether a label exists for every year (presence, not value) | OPEN. John to say whether to mark both files do not use, as was done for the 100-event sheet, and whether presence checks are allowed |
+| DR-66 | 2 Dec 2026 | Modelling MD-04, MD-11 | Class-weighted fits are chosen and calibrated on an unweighted 2022. Weights shift the class priors and one temperature cannot undo that. No requirement text covers it. Fifth audit, D5 | OPEN. A reading for John: report both the weighted and the unweighted variants' calibration (they already count as variants) |
+| DR-67 | 2 Dec 2026 | Modelling MD-08, MD-19 | Wave 3.2 has only a task brief, no evidence file; its checks stay UNVERIFIED. Tuning has never run end to end on real data (no 2022 records). Fifth audit, D1, D2 | OPEN until 2022 records exist and a run is approved |
 | DR-05 | 23 Nov 2026 | decision-log D-38, Database DB-03 | D-38 lists pool and time-out values as "not approved" but gives none | CLOSED 23 Nov 2026 by decision C-44 (values proposed and approved) |
 | DR-11 | 23 Nov 2026 | `docker-compose.yml`, Database DB-02 | All role passwords were in every service's environment, with the superuser password | PARTLY FIXED 24 Nov 2026: the worker no longer gets the superuser password. The api service keeps it because the CI tests run inside it (a CI change John has not approved). Cloud must give each service only its own secret (DP-06) |
 | DR-04 | 23 Nov 2026 | `requirements-pending.txt`, `requirements.txt` | Alembic (needed for PL-05) is pinned but not installed. Moving it is a dependency change | OPEN. Shown in the Wave 0.2 brief |
@@ -189,7 +192,7 @@ One row per wave in the plan. The checker fails if a wave is missing, if a statu
 | W2.5 | EDA and feature report | PARTIAL | audits/evidence/wave-2.5.md |
 | W3.1 | Split and baseline | PARTIAL | audits/evidence/wave-3.1.md |
 | W3.2 | Tuning, calibration, freezing | IN PROGRESS | audits/evidence/wave-3.2-task-brief.md |
-| W3.3 | Full model, SHAP and metrics | NOT STARTED | - |
+| W3.3 | Full model, SHAP and metrics | IN PROGRESS | audits/evidence/wave-3.3-task-brief.md |
 | W3.4 | One-time test read, report, scoring task | NOT STARTED | - |
 | W3.5 | Model governance and promotion | NOT STARTED | - |
 | W4.1 | Layers and prediction endpoints | NOT STARTED | - |

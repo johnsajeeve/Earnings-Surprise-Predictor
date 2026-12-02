@@ -40,12 +40,6 @@ def test_md_08_ac2_access_log_shows_one_test_read():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("MD-10-AC1")
-def test_md_10_ac1_fixture_confidence_equals_the_largest_calibrated_probability():
-    """MD-10-AC1: Fixture confidence equals the largest calibrated probability."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("MD-11-AC1")
 def test_md_11_ac1_calibration_parameters_are_in_the_modelversion_record():
     """MD-11-AC1: Calibration parameters are in the ModelVersion record."""
@@ -84,22 +78,10 @@ def test_md_14_ac1_evaluation_page_lists_every_feature_with_its():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("MD-15-AC1")
-def test_md_15_ac1_hand_calculated_fixture_matches_each_metric():
-    """MD-15-AC1: Hand-calculated fixture matches each metric."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("MD-16-AC1")
 def test_md_16_ac1_evaluation_report_has_the_per_class_table():
     """MD-16-AC1: Evaluation report has the per-class table."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MD-17-AC1")
-def test_md_17_ac1_interval_code_run_twice_gives_identical_bounds():
-    """MD-17-AC1: Interval code run twice gives identical bounds."""
-    not_tested("BLOCKED", "waits for open decision D-42")
 
 
 @pytest.mark.req("MD-18-AC1")

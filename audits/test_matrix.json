@@ -917,6 +917,33 @@
         "tests/test_universe.py::test_the_stored_source_files_parse_offline"
       ]
     },
+    "src/earnings/metrics.py": {
+      "requirements": [
+        "MD-10-AC1",
+        "MD-15",
+        "MD-15-AC1",
+        "MD-16",
+        "MD-17",
+        "MD-17-AC1",
+        "MD-18"
+      ],
+      "tests": [
+        "tests/test_metrics.py::test_a_draw_is_whole_events_with_replacement_and_the_percentiles_are_interpolated",
+        "tests/test_metrics.py::test_a_perfect_and_a_reversed_ranking_give_auc_one_and_zero_and_ties_one_half",
+        "tests/test_metrics.py::test_an_undefined_metric_is_refused_and_not_returned_as_a_number",
+        "tests/test_metrics.py::test_baselines_use_the_training_majority_and_the_same_companys_previous_class",
+        "tests/test_metrics.py::test_beat_against_miss_ranks_by_beat_over_beat_plus_miss_not_by_the_beat_probability",
+        "tests/test_metrics.py::test_confidence_is_the_largest_probability_and_the_class_is_its_index",
+        "tests/test_metrics.py::test_events_with_no_previous_event_are_listed_and_left_out_for_every_model",
+        "tests/test_metrics.py::test_every_metric_matches_the_hand_calculated_value",
+        "tests/test_metrics.py::test_no_default_number_of_resamples_and_undefined_draws_are_counted",
+        "tests/test_metrics.py::test_per_class_precision_recall_and_the_class_shares",
+        "tests/test_metrics.py::test_precision_at_the_top_takes_the_next_whole_number_and_breaks_ties_by_position",
+        "tests/test_metrics.py::test_the_difference_interval_scores_both_models_on_the_same_events_in_each_draw",
+        "tests/test_metrics.py::test_the_interval_run_twice_gives_identical_bounds_and_a_new_seed_changes_them",
+        "tests/test_metrics.py::test_the_top_20_percent_of_seven_events_is_two_events_not_one"
+      ]
+    },
     "src/earnings/migrate.py": {
       "requirements": [
         "DB-01-AC2",
@@ -6817,7 +6844,7 @@
           "fingerprint": "68ae67662141",
           "ref": "MD-10-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_10_ac1_fixture_confidence_equals_the_largest_calibrated_probability"
+            "tests/test_metrics.py::test_confidence_is_the_largest_probability_and_the_class_is_its_index"
           ],
           "text": "Fixture confidence equals the largest calibrated probability."
         }
@@ -6908,13 +6935,19 @@
           "fingerprint": "c37f1734f2e7",
           "ref": "MD-15-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_15_ac1_hand_calculated_fixture_matches_each_metric"
+            "tests/test_metrics.py::test_every_metric_matches_the_hand_calculated_value"
           ],
           "text": "Hand-calculated fixture matches each metric."
         }
       ],
       "document": "modelling-and-evaluation-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_metrics.py::test_a_perfect_and_a_reversed_ranking_give_auc_one_and_zero_and_ties_one_half",
+        "tests/test_metrics.py::test_an_undefined_metric_is_refused_and_not_returned_as_a_number",
+        "tests/test_metrics.py::test_beat_against_miss_ranks_by_beat_over_beat_plus_miss_not_by_the_beat_probability",
+        "tests/test_metrics.py::test_precision_at_the_top_takes_the_next_whole_number_and_breaks_ties_by_position",
+        "tests/test_metrics.py::test_the_top_20_percent_of_seven_events_is_two_events_not_one"
+      ]
     },
     "MD-16": {
       "checks": [
@@ -6928,7 +6961,9 @@
         }
       ],
       "document": "modelling-and-evaluation-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_metrics.py::test_per_class_precision_recall_and_the_class_shares"
+      ]
     },
     "MD-17": {
       "checks": [
@@ -6936,13 +6971,17 @@
           "fingerprint": "4eca15afff1e",
           "ref": "MD-17-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_17_ac1_interval_code_run_twice_gives_identical_bounds"
+            "tests/test_metrics.py::test_the_interval_run_twice_gives_identical_bounds_and_a_new_seed_changes_them"
           ],
           "text": "Interval code run twice gives identical bounds."
         }
       ],
       "document": "modelling-and-evaluation-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_metrics.py::test_a_draw_is_whole_events_with_replacement_and_the_percentiles_are_interpolated",
+        "tests/test_metrics.py::test_no_default_number_of_resamples_and_undefined_draws_are_counted",
+        "tests/test_metrics.py::test_the_difference_interval_scores_both_models_on_the_same_events_in_each_draw"
+      ]
     },
     "MD-18": {
       "checks": [
@@ -6956,7 +6995,10 @@
         }
       ],
       "document": "modelling-and-evaluation-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_metrics.py::test_baselines_use_the_training_majority_and_the_same_companys_previous_class",
+        "tests/test_metrics.py::test_events_with_no_previous_event_are_listed_and_left_out_for_every_model"
+      ]
     },
     "MD-19": {
       "checks": [
@@ -12047,6 +12089,132 @@
         "DO-03"
       ]
     },
+    "tests/test_metrics.py::test_a_draw_is_whole_events_with_replacement_and_the_percentiles_are_interpolated": {
+      "code": [
+        "src/earnings/metrics.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-17"
+      ]
+    },
+    "tests/test_metrics.py::test_a_perfect_and_a_reversed_ranking_give_auc_one_and_zero_and_ties_one_half": {
+      "code": [
+        "src/earnings/metrics.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-15"
+      ]
+    },
+    "tests/test_metrics.py::test_an_undefined_metric_is_refused_and_not_returned_as_a_number": {
+      "code": [
+        "src/earnings/metrics.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-15"
+      ]
+    },
+    "tests/test_metrics.py::test_baselines_use_the_training_majority_and_the_same_companys_previous_class": {
+      "code": [
+        "src/earnings/metrics.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-18"
+      ]
+    },
+    "tests/test_metrics.py::test_beat_against_miss_ranks_by_beat_over_beat_plus_miss_not_by_the_beat_probability": {
+      "code": [
+        "src/earnings/metrics.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-15"
+      ]
+    },
+    "tests/test_metrics.py::test_confidence_is_the_largest_probability_and_the_class_is_its_index": {
+      "code": [
+        "src/earnings/metrics.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-10-AC1"
+      ]
+    },
+    "tests/test_metrics.py::test_events_with_no_previous_event_are_listed_and_left_out_for_every_model": {
+      "code": [
+        "src/earnings/metrics.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-18"
+      ]
+    },
+    "tests/test_metrics.py::test_every_metric_matches_the_hand_calculated_value": {
+      "code": [
+        "src/earnings/metrics.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-15-AC1"
+      ]
+    },
+    "tests/test_metrics.py::test_no_default_number_of_resamples_and_undefined_draws_are_counted": {
+      "code": [
+        "src/earnings/metrics.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-17"
+      ]
+    },
+    "tests/test_metrics.py::test_per_class_precision_recall_and_the_class_shares": {
+      "code": [
+        "src/earnings/metrics.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-16"
+      ]
+    },
+    "tests/test_metrics.py::test_precision_at_the_top_takes_the_next_whole_number_and_breaks_ties_by_position": {
+      "code": [
+        "src/earnings/metrics.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-15"
+      ]
+    },
+    "tests/test_metrics.py::test_the_difference_interval_scores_both_models_on_the_same_events_in_each_draw": {
+      "code": [
+        "src/earnings/metrics.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-17"
+      ]
+    },
+    "tests/test_metrics.py::test_the_interval_run_twice_gives_identical_bounds_and_a_new_seed_changes_them": {
+      "code": [
+        "src/earnings/metrics.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-17-AC1"
+      ]
+    },
+    "tests/test_metrics.py::test_the_top_20_percent_of_seven_events_is_two_events_not_one": {
+      "code": [
+        "src/earnings/metrics.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-15"
+      ]
+    },
     "tests/test_model_packages.py::test_a_three_class_model_with_missing_values_trains_the_same_twice": {
       "code": [
         "requirements-worker.txt"
@@ -13636,13 +13804,6 @@
         "MD-08-AC2"
       ]
     },
-    "tests/test_req_modelling_and_evaluation.py::test_md_10_ac1_fixture_confidence_equals_the_largest_calibrated_probability": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MD-10-AC1"
-      ]
-    },
     "tests/test_req_modelling_and_evaluation.py::test_md_11_ac1_calibration_parameters_are_in_the_modelversion_record": {
       "code": [],
       "kind": "not tested (BLOCKED)",
@@ -13685,25 +13846,11 @@
         "MD-14-AC1"
       ]
     },
-    "tests/test_req_modelling_and_evaluation.py::test_md_15_ac1_hand_calculated_fixture_matches_each_metric": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MD-15-AC1"
-      ]
-    },
     "tests/test_req_modelling_and_evaluation.py::test_md_16_ac1_evaluation_report_has_the_per_class_table": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "MD-16-AC1"
-      ]
-    },
-    "tests/test_req_modelling_and_evaluation.py::test_md_17_ac1_interval_code_run_twice_gives_identical_bounds": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "MD-17-AC1"
       ]
     },
     "tests/test_req_modelling_and_evaluation.py::test_md_18_ac1_both_appear_in_the_fr_06_table": {

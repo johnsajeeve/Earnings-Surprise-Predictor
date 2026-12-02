@@ -80,6 +80,8 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 95b1ea0 | 30 Nov 2026 | Log book entry for that CI failure |
 | a19fa8d | 1 Dec 2026 | Fourth independent audit and the fixes that needed no decision |
 | dfd9bdd | 1 Dec 2026 | Wave 3.2, first part: tuning limits, early stopping, ledger of fits |
+| b6385b3 | 1 Dec 2026 | No check or sheet reads a label of an event after 2021 until the test read (C-74) |
+| b92e03a | 1 Dec 2026 | Wave 3.2: the approved search, temperature scaling and the freeze, on synthetic rows (CI: all seven jobs passed) |
 
 ## Entries
 
@@ -624,6 +626,19 @@ This is a record of what was done and when, with the commit messages. It is not 
 - Tests on synthetic rows; 11 planted faults, all caught (the first round caught 10). A real bug found by a test: with perfect predictions the temperature search settled inside a flat stretch instead of reporting that it has no minimum.
 - Not done: records for 2022 (the command cannot run on real data until they exist), the test-read log (D-38), SHAP and bootstrap choices (D-42 b and e), the multiple-testing calculation itself (Wave 3.3). No model fitted on real data.
 
+### 2 Dec 2026: Wave 3.3 part 1, metrics and baselines on synthetic rows
+
+- Brief: `audits/evidence/wave-3.3-task-brief.md`. New `src/earnings/metrics.py`: accuracy, weighted F1, three-class and beat-against-miss AUC, Brier, precision at the top 20%, confusion matrix, per-class precision and recall with class shares, the two naive baselines, and a bootstrap by event (single interval and paired difference) with a fixed seed.
+- The number of resamples has no default (D-42 e is open). Tests use a small number of their own. SHAP and global importance (D-42 b) are not built.
+- Tests: a five-event table worked out by hand. 12 planted faults, 2 survived the first round (rounding of the top 20%, and ranking by beat over beat plus miss); tests added, all caught.
+- Five readings of mine are in the brief for John to confirm (Brier sum over classes, weighted F1, ties, events with no previous event, undefined draws). MD-16-AC1 and MD-18-AC1 need the report table, so they stay untested until Wave 3.4.
+- Full suite after the change: 435 passed, 406 skipped, 5 xfailed, 0 failed. (An earlier run of the same day showed 33 failures and 109 errors because the audit agent was using the shared test database at the same time.)
+
+### 2 Dec 2026: fifth independent audit (not a pass)
+
+- `audits/evidence/independent-audit-fifth-2026-12-02.md`. A separate agent audited b92e03a: no high defect, 24 of 24 planted faults caught, generated files regenerate with no difference. It could not run pytest, ruff or mypy (no outside access).
+- New in the drift register: DR-65 (committed evidence files hold EPS of 2022 to 2024 events), DR-66 (weighted fits calibrated on unweighted 2022), DR-67 (Wave 3.2 has no evidence file, never run on real data). DR-65 and DR-66 need John.
+
 ## Where the project stands (1 December 2026)
 
 **Waves** (39 in the plan): 15 partly done, 2 in progress, 22 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
@@ -655,7 +670,7 @@ As of 1 December 2026. John asked on 29 November to be reminded of what needs ap
 | # | What | Recommendation | Needed by | Where |
 |---|---|---|---|---|
 | 1 | Sealed-year labels read by the daily gates and shown in the hand-check sheet | Limit both to 2021 and earlier until the one test read; record what has been seen; leave the committed sheet and its history, and mark it not to be used | Now | DR-55, DR-56 |
-| 2 | The modelling choices: three classes, temperature scaling, search space and 50 trials, multiple testing | As proposed in the Wave 3.2 brief | Before the rest of Wave 3.2 | D-42 |
+| 2 | D-42 (b) SHAP on the predicted class, and (e) the number of bootstrap resamples (1,000 proposed). (a), (c), (d), (f) were approved on 1 December (C-74) | Approve both as proposed | Before the rest of Wave 3.3 | D-42 |
 | 3 | A wider disclaimer rule | Yes, with the samples shown first | Before the features are frozen | DR-57 |
 | 4 | American Express revenue | Take its net revenue figure for that company, after the other low cases are read by hand | Before the features are frozen | DR-58 |
 | 5 | Two EPS values for one key (four companies) | Treat the key as unavailable and list it | Before the features are frozen | DR-60 |
@@ -670,6 +685,7 @@ As of 1 December 2026. John asked on 29 November to be reminded of what needs ap
 - Class weight = training rows / (3 x training rows of the class), and which settings a training configuration must state (`audits/evidence/wave-3.1.md`).
 - A feature run with any item that never worked is recorded as failed; the waits of the retry rule come between passes over the batch.
 - 2022 rows are not weighted in the early-stopping loss.
+- Wave 3.3 metric readings (Brier, weighted F1, ties, events with no previous event, undefined draws): `audits/evidence/wave-3.3-task-brief.md`.
 
 ### Needs your check (only you can)
 
