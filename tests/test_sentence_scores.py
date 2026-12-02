@@ -113,7 +113,7 @@ def test_the_safe_harbour_span_starts_and_ends_on_the_approved_phrases():
     assert sn.safe_harbour_span(["Safe harbor applies.", "No obligation to update."]) == range(0, 2)
     # a closing phrase alone starts nothing
     assert sn.safe_harbour_span(["Actual results beat the plan.", "Risk factors fell."]) == range(0)
-    assert sn.SAFE_HARBOUR_RULE_VERSION == "4"
+    assert sn.SAFE_HARBOUR_RULE_VERSION == "5"
     filler = [f"Point {i}." for i in range(20)]
     for distance, last in ((12, 12), (13, 0)):  # the closing phrase counts up to 12 sentences on
         texts = ["Safe harbor applies.", *filler]
@@ -383,3 +383,37 @@ def test_the_two_forms_of_version_4_are_left_out_and_ordinary_sentences_are_not(
     for sentence in out:
         in_qa = sn.sentences([turn("Ann Lee", "analyst", "qa", sentence)], split_on_stops)
         assert all(f.analytic for f in in_qa), sentence
+
+
+@pytest.mark.req("FE-02")
+@pytest.mark.code("src/earnings/sentences.py")
+def test_the_four_forms_of_version_5_are_left_out_and_ordinary_sentences_are_not():
+    out = [  # SYNTHETIC, in the four approved forms (decision C-76)
+        "Significant factors that could cause results to move are in our release.",
+        "We undertake no duty to update them.",
+        "There is no obligation to revise these remarks.",
+        "As you know, our future results are subject to risks.",
+        "These estimates are subject to some risks and uncertainties.",
+        "These matters involve risks and uncertainties described in our filings.",
+        "Risks and uncertainties could make results differ.",
+        "See the SEC list of risks and uncertainties.",
+    ]
+    kept = [  # ordinary text that holds a near form
+        "Our credit profile is not materially different from a year ago.",
+        "There are more risks and uncertainties inherent in any such program.",
+        "Significant risks and uncertainties remain and could temper growth.",
+        "The second quarter risks and uncertainties are small.",  # "second" is not "SEC"
+        "We are subject to the same tax rules as before.",
+        "Actual results for the quarter were strong.",
+        "We have a duty to our customers.",
+    ]
+    for sentence in out:
+        assert sn.is_disclaimer(sentence), sentence
+    assert [s for s in kept if sn.is_disclaimer(s)] == []
+    for sentence in out:  # the rule is for prepared remarks only
+        in_qa = sn.sentences([turn("Ann Lee", "analyst", "qa", sentence)], split_on_stops)
+        assert all(f.analytic for f in in_qa), sentence
+        prepared = sn.sentences(
+            [turn("Max Poe", "management", "prepared", sentence)], split_on_stops
+        )
+        assert not any(f.analytic for f in prepared), sentence

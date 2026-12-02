@@ -85,6 +85,7 @@ This is a record of what was done and when, with the commit messages. It is not 
 | f093e77 | 2 Dec 2026 | Wave 3.3 part 1: metrics, baselines and bootstrap on synthetic rows; fifth audit recorded (CI: success) |
 | 596a024 | 2 Dec 2026 | Pretraining-cutoff check as a function; Wave 3.2 evidence; second cutoff_day test |
 | 49bda3d | 2 Dec 2026 | D-38 and D-42 approved (C-75): SHAP, three append-only tables, the one-read guard |
+| 5d02ad1 | 2 Dec 2026 | Wave 3.5 part 1: model_version, registration and promotion gate, model card; three data fixes drawn up (CI: success) |
 
 ## Entries
 
@@ -664,6 +665,15 @@ This is a record of what was done and when, with the commit messages. It is not 
 - `audits/evidence/data-fix-proposals-2026-12-02.md`: the wider disclaimer rule (259 more sentences, "materially different" deliberately not added), American Express revenue (stored 0.65 of its net revenue; a tag fix touching that one company) and the four EPS conflicts. **Nothing applied.** A correction to the fourth audit: stored data keeps the later conflicting value, not the first. Private samples: `audits/evidence/disclaimer_rule_examples.md` (not committed).
 - DR-68: while doing this I displayed EPS values of one sealed-year event (CRH, December 2023 quarter) in my own output. Left out of all files.
 
+### 2 Dec 2026: the three fixes applied (C-76); records made again, through 2022
+
+- John approved the disclaimer rule, the American Express tag and the earliest-filed EPS row. Code and tests: `sentences.py` (rule version 5; 332 calls re-marked), `financials.py` (tag and earliest-filed row), new `correct_data.py` (rebuilds the stored rows of named companies from the stored SEC payload, as the migrator, because the tables are append-only for the worker; it leaves rows of 2022 or later out of its printout).
+- Rebuilt: American Express revenue (61 rows replaced by 89), and one EPS row each for Host, CRH, Iron Mountain and Capri.
+- Events rebuilt. Of 2,433 events up to 2021, two labels moved (Host Hotels, by about 0.004; no class changed). The frozen thresholds and clip limits are unchanged (1,768 events).
+- Feature records made again: version **7bf08536c7c497a3**, 2,067 events (2015 to 2022), 4,134 records. The record limit moved from 2021 to 2022 (`LAST_YEAR_BEFORE_FREEZE`), because tuning needs 2022 and the thresholds are frozen; 2023 and 2024 stay unmade. Replay of 30 records on a copy: 0 mismatches. Older versions stay stored.
+- `python -m earnings.tune` can now run on real data. **It has not been run, and no model is trained, until John is told (C-73).**
+- Disclosure (DR-68): the rebuild printed one sealed-year EPS pair twice. Now filtered.
+
 ## Where the project stands (1 December 2026)
 
 **Waves** (39 in the plan): 15 partly done, 2 in progress, 22 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
@@ -700,7 +710,6 @@ As of 1 December 2026. John asked on 29 November to be reminded of what needs ap
 | 5 | Two EPS values for one key (four companies) | Treat the key as unavailable and list it | Before the features are frozen | DR-60 |
 | 6 | Freshness in /health | Leave it to wave 4.2, where /health is finished | Wave 4.2 | DR-59 |
 | 10 | Committed EPS evidence files of 2022 to 2024 events (DR-65); calibration of weighted fits (DR-66) | Mark both files do not use; report both calibrations | Before the test read | DR-65, DR-66 |
-| 11 | The three data fixes in `audits/evidence/data-fix-proposals-2026-12-02.md`: disclaimer rule v5, AmEx revenue tag, earliest-filed EPS. Do all three or none before the 2022 records are made | Approve all three | Before the 2022 records | DR-57, DR-58, DR-60 |
 | 8 | Pin a newer pip in the Docker image | Yes | Any time | DR-54 |
 | 9 | The draft requirements (licensing, deployment, modelling, frontend additions) | Read first | Before any deployment | D-49 (a) |
 

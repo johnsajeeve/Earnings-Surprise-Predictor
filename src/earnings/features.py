@@ -29,9 +29,11 @@ from earnings import tabular as tb
 
 log = logging.getLogger(__name__)
 HERE = Path(__file__).parent
-# the last year records are made for until the class thresholds are frozen: the surprise trend
-# reads earlier labels, and no labels of 2022 to 2024 are read before then (decision C-71 f)
-LAST_YEAR_BEFORE_FREEZE = 2021
+# the last year records are made for. It was 2021 until the class thresholds were frozen
+# (decision C-71 f). The thresholds are frozen, and the validation year 2022 is now included
+# because tuning needs it (decision C-76); 2023 and 2024 are the sealed test years and no record
+# is made for them before the one test read
+LAST_YEAR_BEFORE_FREEZE = 2022
 REGISTRY = HERE / "feature_registry.csv"
 POINTS = ("T0", "T1")  # T0 before the release, the headline; T1 after the call (C-17)
 # every module whose code can change a value; part of the version (FE-28)

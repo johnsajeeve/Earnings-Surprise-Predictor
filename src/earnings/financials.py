@@ -33,6 +33,7 @@ START_TOLERANCE_DAYS = 7  # cumulative figures of one fiscal year may start a fe
 # (decision in the evidence file of Wave 1.4). The tag that was used is stored.
 REVENUE_TAGS = (
     "Revenues",
+    "RevenuesNetOfInterestExpense",  # a card or bank's total (decision C-76: American Express)
     "RevenueFromContractWithCustomerExcludingAssessedTax",
     "RevenueFromContractWithCustomerIncludingAssessedTax",
     "SalesRevenueNet",
@@ -324,7 +325,20 @@ def eps_rows(payload: bytes, splits: "Sequence[label.Split] | None" = None) -> l
                     d.filed,
                 )  # fmt: skip
             )
-    return rows
+    return _earliest_filed(rows)
+
+
+def _earliest_filed(rows: list[EpsRow]) -> list[EpsRow]:
+    """One row for each stored key (period, derived, accession): the one filed first (decision
+    C-76). A derived fourth quarter is the year less nine months, and a later filing can restate
+    the nine months; the figure known first stays and the later one is not a second version of the
+    same key. The stored SEC payload still holds the later figure."""
+    best: dict[tuple[date, date, bool, str], EpsRow] = {}
+    for r in rows:
+        key = (r.period_start, r.period_end, r.derived, r.accession)
+        if key not in best or r.filed < best[key].filed:
+            best[key] = r
+    return list(best.values())
 
 
 @dataclass(frozen=True)

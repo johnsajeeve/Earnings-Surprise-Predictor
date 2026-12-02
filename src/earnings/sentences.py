@@ -19,8 +19,9 @@ SPACY_MODEL = "en_core_web_sm"
 # the versions the worker image pins; part of the feature-set version (FE-01, FE-28)
 PINNED_SPLITTER = "spacy 3.8.18; en_core_web_sm 3.8.0"
 # approved by John: the passage rule on 27 November 2026 (decision C-67), its reach limit (C-68),
-# single disclaimer sentences on 29 November (C-71 c) and two more forms (C-72)
-SAFE_HARBOUR_RULE_VERSION = "4"
+# single disclaimer sentences on 29 November (C-71 c), two more forms (C-72) and, on 2 December,
+# four more (version 5, the proposal in audits/evidence/data-fix-proposals-2026-12-02.md)
+SAFE_HARBOUR_RULE_VERSION = "5"
 SAFE_HARBOUR_REACH = 12  # a closing phrase counts only this many sentences after the opening one
 _HARBOUR_START = re.compile(r"forward-looking statement|safe harbor|safe harbour", re.IGNORECASE)
 _HARBOUR_END = re.compile(
@@ -43,6 +44,18 @@ _ACTUAL_TO_DIFFER = re.compile(
 )
 _FORWARD_LOOKING = re.compile(r"forward[\s-]looking", re.IGNORECASE)
 _BESIDE_IT = re.compile(r"risk|uncertaint|differ", re.IGNORECASE)
+# version 5 adds four forms. "materially different" and "actual results" alone are NOT added: they
+# are ordinary business wording
+_FACTORS = re.compile(r"factors that could cause", re.IGNORECASE)
+_NO_DUTY = re.compile(
+    r"\b(?:no|any) (?:obligation|duty) to (?:update|revise|publicly)", re.IGNORECASE
+)
+_SUBJECT_TO_RISKS = re.compile(r"subject to (?:\w+ ){0,2}?(?:risks|uncertainties)", re.IGNORECASE)
+_RISKS_AND_UNCERTAINTIES = re.compile(r"risks and uncertainties", re.IGNORECASE)
+_DISCLAIMER_WORD = re.compile(
+    r"statement|filing|\bSEC\b|differ|forward|press release|10-K|10-Q|annual report",
+    re.IGNORECASE,
+)
 
 
 def is_disclaimer(sentence: str) -> bool:
@@ -51,6 +64,10 @@ def is_disclaimer(sentence: str) -> bool:
         _DISCLAIMER.search(sentence)
         or _ACTUAL_TO_DIFFER.search(sentence)
         or (_FORWARD_LOOKING.search(sentence) and _BESIDE_IT.search(sentence))
+        or _FACTORS.search(sentence)
+        or _NO_DUTY.search(sentence)
+        or _SUBJECT_TO_RISKS.search(sentence)
+        or (_RISKS_AND_UNCERTAINTIES.search(sentence) and _DISCLAIMER_WORD.search(sentence))
     )
 
 

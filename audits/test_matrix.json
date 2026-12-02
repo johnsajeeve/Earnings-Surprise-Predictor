@@ -473,6 +473,16 @@
         "tests/test_ingestion_framework.py::test_running_the_same_tasks_twice_gives_an_identical_table_hash"
       ]
     },
+    "src/earnings/correct_data.py": {
+      "requirements": [
+        "DB-11",
+        "FD-01"
+      ],
+      "tests": [
+        "tests/test_financials.py::test_a_stale_row_is_replaced_from_the_stored_payload_and_the_change_is_reported",
+        "tests/test_financials.py::test_the_printout_leaves_out_rows_of_the_sealed_years"
+      ]
+    },
     "src/earnings/cutoff_check.py": {
       "requirements": [
         "MD-20",
@@ -664,7 +674,7 @@
         "tests/test_features.py::test_storing_twice_leaves_the_same_rows",
         "tests/test_features.py::test_the_version_covers_every_module_that_computes_a_value",
         "tests/test_features.py::test_two_runs_give_the_same_version_and_the_same_values",
-        "tests/test_split.py::test_records_are_made_for_the_training_years_only"
+        "tests/test_split.py::test_records_are_made_for_2015_to_2022_and_never_for_the_test_years"
       ]
     },
     "src/earnings/financials.py": {
@@ -706,6 +716,7 @@
         "tests/test_calendar.py::test_real_apple_releases_filed_after_the_close_count_for_the_next_session",
         "tests/test_events.py::test_the_announcement_date_is_the_new_york_day_of_acceptance_not_the_sec_filing_day",
         "tests/test_financials.py::test_a_call_before_the_filing_and_one_after_both_give_the_earlier_time_as_the_cutoff",
+        "tests/test_financials.py::test_a_card_issuers_total_net_revenue_beats_its_revenue_from_contracts",
         "tests/test_financials.py::test_a_directly_reported_revenue_does_not_hide_a_derived_gross_profit",
         "tests/test_financials.py::test_a_goods_figure_never_enters_the_working_out_of_another_quarter",
         "tests/test_financials.py::test_a_goods_or_services_figure_counts_only_when_it_is_the_filings_one_revenue_figure",
@@ -717,6 +728,7 @@
         "tests/test_financials.py::test_every_row_has_a_filing_date_and_the_eps_basis_is_one_value",
         "tests/test_financials.py::test_first_filed_value_survives_a_restatement_and_the_as_of_read_follows_the_filing_date",
         "tests/test_financials.py::test_older_submission_pages_are_read_like_the_recent_block",
+        "tests/test_financials.py::test_one_row_for_a_key_the_one_filed_first_and_other_keys_untouched",
         "tests/test_financials.py::test_rebuilding_the_tables_from_the_stored_payload_gives_identical_hashes",
         "tests/test_financials.py::test_revenue_uses_the_first_tag_a_company_reports_and_names_it",
         "tests/test_financials.py::test_stored_filing_dates_are_the_ones_in_the_payload_and_the_same_period_keeps_every_version",
@@ -1320,6 +1332,7 @@
         "tests/test_sentence_scores.py::test_a_single_disclaimer_sentence_does_not_count_wherever_it_stands_in_the_prepared_part",
         "tests/test_sentence_scores.py::test_lists_of_who_is_on_the_call_do_not_count_for_text_features",
         "tests/test_sentence_scores.py::test_operator_turns_and_the_safe_harbour_passage_do_not_count_for_text_features",
+        "tests/test_sentence_scores.py::test_the_four_forms_of_version_5_are_left_out_and_ordinary_sentences_are_not",
         "tests/test_sentence_scores.py::test_the_safe_harbour_span_starts_and_ends_on_the_approved_phrases",
         "tests/test_sentence_scores.py::test_the_two_forms_of_version_4_are_left_out_and_ordinary_sentences_are_not"
       ]
@@ -2978,7 +2991,9 @@
       "document": "database-requirements.md",
       "id_level_tests": [
         "tests/test_edgar_client.py::test_a_payload_is_stored_as_received_and_parsed_from_the_database_offline",
-        "tests/test_edgar_client.py::test_raw_payloads_are_insert_only_and_the_length_is_checked"
+        "tests/test_edgar_client.py::test_raw_payloads_are_insert_only_and_the_length_is_checked",
+        "tests/test_financials.py::test_a_stale_row_is_replaced_from_the_stored_payload_and_the_change_is_reported",
+        "tests/test_financials.py::test_the_printout_leaves_out_rows_of_the_sealed_years"
       ]
     },
     "DB-12": {
@@ -4414,10 +4429,12 @@
       ],
       "document": "data-requirements.md",
       "id_level_tests": [
+        "tests/test_financials.py::test_a_card_issuers_total_net_revenue_beats_its_revenue_from_contracts",
         "tests/test_financials.py::test_a_directly_reported_revenue_does_not_hide_a_derived_gross_profit",
         "tests/test_financials.py::test_a_goods_figure_never_enters_the_working_out_of_another_quarter",
         "tests/test_financials.py::test_a_goods_or_services_figure_counts_only_when_it_is_the_filings_one_revenue_figure",
         "tests/test_financials.py::test_a_later_filing_under_another_revenue_tag_never_erases_the_first_filed_value",
+        "tests/test_financials.py::test_a_stale_row_is_replaced_from_the_stored_payload_and_the_change_is_reported",
         "tests/test_financials.py::test_revenue_uses_the_first_tag_a_company_reports_and_names_it",
         "tests/test_financials.py::test_stored_filing_dates_are_the_ones_in_the_payload_and_the_same_period_keeps_every_version"
       ]
@@ -4456,6 +4473,7 @@
         "tests/test_financials.py::test_a_goods_figure_never_enters_the_working_out_of_another_quarter",
         "tests/test_financials.py::test_a_goods_or_services_figure_counts_only_when_it_is_the_filings_one_revenue_figure",
         "tests/test_financials.py::test_a_later_filing_under_another_revenue_tag_never_erases_the_first_filed_value",
+        "tests/test_financials.py::test_one_row_for_a_key_the_one_filed_first_and_other_keys_untouched",
         "tests/test_financials.py::test_the_same_filing_cannot_be_stored_twice_but_a_later_filing_adds_a_version",
         "tests/test_tabular.py::test_only_filings_before_the_day_are_read_and_the_first_filed_value_is_kept",
         "tests/test_tabular.py::test_the_dispersion_reads_the_first_filed_eps_and_never_a_restatement"
@@ -4516,6 +4534,7 @@
         "tests/test_sentence_scores.py::test_lists_of_who_is_on_the_call_do_not_count_for_text_features",
         "tests/test_sentence_scores.py::test_new_marking_rules_reach_stored_calls_without_scoring_anything",
         "tests/test_sentence_scores.py::test_operator_turns_and_the_safe_harbour_passage_do_not_count_for_text_features",
+        "tests/test_sentence_scores.py::test_the_four_forms_of_version_5_are_left_out_and_ordinary_sentences_are_not",
         "tests/test_sentence_scores.py::test_the_safe_harbour_span_starts_and_ends_on_the_approved_phrases",
         "tests/test_sentence_scores.py::test_the_two_forms_of_version_4_are_left_out_and_ordinary_sentences_are_not"
       ]
@@ -5073,7 +5092,7 @@
       ],
       "document": "feature-engineering-requirements.md",
       "id_level_tests": [
-        "tests/test_split.py::test_records_are_made_for_the_training_years_only"
+        "tests/test_split.py::test_records_are_made_for_2015_to_2022_and_never_for_the_test_years"
       ]
     },
     "FE-32": {
@@ -6347,6 +6366,7 @@
         "tests/test_audit_fixes.py::test_a_sixteen_week_fourth_quarter_is_a_quarter",
         "tests/test_audit_fixes.py::test_a_target_value_first_filed_long_after_the_announcement_gives_no_label",
         "tests/test_audit_fixes.py::test_the_ten_day_and_twenty_day_limits_are_where_they_were_approved",
+        "tests/test_financials.py::test_one_row_for_a_key_the_one_filed_first_and_other_keys_untouched",
         "tests/test_label.py::test_when_the_announced_quarter_is_missing_the_previous_one_is_not_used_instead",
         "tests/test_tabular.py::test_the_dispersion_is_the_number_the_label_divides_by"
       ]
@@ -6743,7 +6763,7 @@
       "document": "modelling-and-evaluation-requirements.md",
       "id_level_tests": [
         "tests/test_split.py::test_an_event_without_a_record_stops_the_load_and_other_versions_do_not_count",
-        "tests/test_split.py::test_records_are_made_for_the_training_years_only"
+        "tests/test_split.py::test_records_are_made_for_2015_to_2022_and_never_for_the_test_years"
       ]
     },
     "MD-04": {
@@ -11262,6 +11282,15 @@
         "IG-15-AC1"
       ]
     },
+    "tests/test_financials.py::test_a_card_issuers_total_net_revenue_beats_its_revenue_from_contracts": {
+      "code": [
+        "src/earnings/financials.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FD-01"
+      ]
+    },
     "tests/test_financials.py::test_a_directly_reported_revenue_does_not_hide_a_derived_gross_profit": {
       "code": [
         "src/earnings/financials.py"
@@ -11347,6 +11376,16 @@
         "AE-04"
       ]
     },
+    "tests/test_financials.py::test_a_stale_row_is_replaced_from_the_stored_payload_and_the_change_is_reported": {
+      "code": [
+        "src/earnings/correct_data.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DB-11",
+        "FD-01"
+      ]
+    },
     "tests/test_financials.py::test_a_year_is_not_derived_when_the_fourth_quarter_is_reported_or_quarters_do_not_line_up": {
       "code": [
         "src/earnings/financials.py"
@@ -11395,6 +11434,16 @@
         "IG-15"
       ]
     },
+    "tests/test_financials.py::test_one_row_for_a_key_the_one_filed_first_and_other_keys_untouched": {
+      "code": [
+        "src/earnings/financials.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FD-03",
+        "LB-01"
+      ]
+    },
     "tests/test_financials.py::test_rebuilding_the_tables_from_the_stored_payload_gives_identical_hashes": {
       "code": [
         "src/earnings/financials.py",
@@ -11430,6 +11479,15 @@
       "kind": "real check",
       "requirements": [
         "LB-03"
+      ]
+    },
+    "tests/test_financials.py::test_the_printout_leaves_out_rows_of_the_sealed_years": {
+      "code": [
+        "src/earnings/correct_data.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DB-11"
       ]
     },
     "tests/test_financials.py::test_the_same_filing_cannot_be_stored_twice_but_a_later_filing_adds_a_version": {
@@ -16140,6 +16198,15 @@
         "FE-05-AC1"
       ]
     },
+    "tests/test_sentence_scores.py::test_the_four_forms_of_version_5_are_left_out_and_ordinary_sentences_are_not": {
+      "code": [
+        "src/earnings/sentences.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-02"
+      ]
+    },
     "tests/test_sentence_scores.py::test_the_safe_harbour_span_starts_and_ends_on_the_approved_phrases": {
       "code": [
         "src/earnings/sentences.py"
@@ -16256,7 +16323,7 @@
         "MD-07"
       ]
     },
-    "tests/test_split.py::test_records_are_made_for_the_training_years_only": {
+    "tests/test_split.py::test_records_are_made_for_2015_to_2022_and_never_for_the_test_years": {
       "code": [
         "src/earnings/features.py"
       ],

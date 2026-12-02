@@ -200,9 +200,10 @@ def test_md_09_ac2_the_repository_contains_no_artefact():
 
 @pytest.mark.req("FE-31", "MD-03")
 @pytest.mark.code("src/earnings/features.py")
-def test_records_are_made_for_the_training_years_only(worker):
+def test_records_are_made_for_2015_to_2022_and_never_for_the_test_years(worker):
     ids = _matrix(worker, "v1")
-    assert ft.usable_events(worker) == sorted(ids[day] for day in DAYS[1:4])
+    assert ft.LAST_YEAR_BEFORE_FREEZE == 2022
+    assert ft.usable_events(worker) == sorted(ids[day] for day in DAYS[1:6])  # to 31 Dec 2022
 
 
 @pytest.mark.req("MD-05", "ML-02")

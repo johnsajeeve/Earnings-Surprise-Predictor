@@ -579,3 +579,108 @@ def test_a_goods_figure_never_enters_the_working_out_of_another_quarter():
 
     assert derived("Revenues") == [150]
     assert derived("SalesRevenueGoodsNet") == []
+
+
+def _eps_row(end, eps, filed, accession="a4", derived=True):
+    return fin.EpsRow(date(2020, 10, 1), end, "quarter", 2020, "Q4", Decimal(eps), derived, "10-K",
+                      accession, filed)  # fmt: skip
+
+
+@pytest.mark.req("LB-01", "FD-03")
+@pytest.mark.code("src/earnings/financials.py")
+def test_one_row_for_a_key_the_one_filed_first_and_other_keys_untouched():
+    """SYNTHETIC rows in the shape of the four real conflicts (decision C-76)."""
+    end = date(2020, 12, 31)
+    later = _eps_row(end, "0.99", date(2021, 11, 7))
+    earlier = _eps_row(end, "0.96", date(2021, 2, 26))
+    other_filing = _eps_row(end, "0.50", date(2021, 5, 1), accession="a9")
+    reported = _eps_row(end, "4.33", date(2021, 2, 26), derived=False)
+    got = fin._earliest_filed([later, earlier, other_filing, reported])
+    assert got == [earlier, other_filing, reported]  # the later row of the same key is gone
+    assert fin._earliest_filed([earlier, later]) == [earlier]  # whichever comes first in the list
+    same_day = _eps_row(end, "0.97", date(2021, 2, 26))
+    assert fin._earliest_filed([earlier, same_day]) == [earlier]  # a tie keeps the first
+    assert fin._earliest_filed([]) == []
+
+
+@pytest.mark.req("FD-01")
+@pytest.mark.code("src/earnings/financials.py")
+def test_a_card_issuers_total_net_revenue_beats_its_revenue_from_contracts():
+    """SYNTHETIC, in the shape of the American Express case (decision C-76): the contract tag
+    holds part of the revenue and the net-of-interest tag the total."""
+    s, e = "2020-01-01", "2020-03-31"
+    doc = {"facts": {"us-gaap": {
+        "RevenueFromContractWithCustomerExcludingAssessedTax":
+            {"units": {"USD": [_row(s, e, 6697, "2020-04-30", "a1")]}},
+        "RevenuesNetOfInterestExpense": {"units": {"USD": [_row(s, e, 10364, "2020-04-30", "a1")]}},
+    }}}  # fmt: skip
+    (row,) = fin.fundamentals_rows(json.dumps(doc).encode())
+    assert (row.revenue, row.revenue_tag) == (Decimal("10364"), "RevenuesNetOfInterestExpense")
+    # `Revenues` still comes first, and the contract tag is the fallback when the total is absent
+    assert fin.REVENUE_TAGS.index("Revenues") < fin.REVENUE_TAGS.index(
+        "RevenuesNetOfInterestExpense"
+    )
+    doc["facts"]["us-gaap"]["Revenues"] = {"units": {"USD": [_row(s, e, 9000, "2020-04-30", "a1")]}}
+    (row,) = fin.fundamentals_rows(json.dumps(doc).encode())
+    assert (row.revenue, row.revenue_tag) == (Decimal("9000"), "Revenues")
+    del doc["facts"]["us-gaap"]["RevenuesNetOfInterestExpense"]
+    (row,) = fin.fundamentals_rows(json.dumps(doc).encode())
+    assert row.revenue_tag == "Revenues"
+
+
+@pytest.mark.req("DB-11", "FD-01")
+@pytest.mark.code("src/earnings/correct_data.py")
+def test_a_stale_row_is_replaced_from_the_stored_payload_and_the_change_is_reported(
+    test_db, test_db_name
+):
+    """SYNTHETIC: stored rows made under an old rule are rebuilt from the stored payload by the
+    migrator, which is the only role allowed to delete from these tables."""
+    from sqlalchemy import create_engine
+    from sqlalchemy.pool import NullPool
+
+    from earnings import correct_data, migrate
+    from earnings.db import get_engine
+
+    s, e = "2020-01-01", "2020-03-31"
+    doc = {"facts": {"us-gaap": {
+        "RevenueFromContractWithCustomerExcludingAssessedTax":
+            {"units": {"USD": [_row(s, e, 6697, "2020-04-30", "a1")]}},
+        "RevenuesNetOfInterestExpense": {"units": {"USD": [_row(s, e, 10364, "2020-04-30", "a1")]}},
+    }}}  # fmt: skip
+    worker = get_engine("worker")
+    with worker.begin() as conn:
+        conn.execute(text("INSERT INTO company VALUES ('0000000042', 'Synthetic Card Co')"))
+    _store(worker, "0000000042", json.dumps(doc).encode())
+    fin.load_financials(worker, "0000000042")
+    migrator = create_engine(migrate.migrator_url(test_db_name), poolclass=NullPool)
+    with migrator.begin() as conn:  # make the row look as the old rule stored it
+        conn.execute(
+            text("UPDATE fundamentals_filing SET revenue = 6697, revenue_tag = :t"),
+            {"t": "RevenueFromContractWithCustomerExcludingAssessedTax"},
+        )
+    # the worker cannot do this repair itself: it may not delete from the table
+    with pytest.raises(Exception, match="permission denied"):
+        with worker.begin() as conn:
+            conn.execute(text("DELETE FROM fundamentals_filing"))
+    result = correct_data.reload_company(migrator, "0000000042")
+    assert result["fundamentals"]["before"] == result["fundamentals"]["after"] == 1
+    assert len(result["fundamentals"]["removed"]) == len(result["fundamentals"]["added"]) == 1
+    with worker.connect() as conn:
+        got = conn.execute(text("SELECT revenue, revenue_tag FROM fundamentals_filing")).one()
+    assert (got[0], got[1]) == (Decimal("10364"), "RevenuesNetOfInterestExpense")
+    again = correct_data.reload_company(migrator, "0000000042")  # a second run changes nothing
+    assert again["fundamentals"]["removed"] == again["fundamentals"]["added"] == []
+    with pytest.raises(LookupError):
+        correct_data.reload_company(migrator, "0000000043")  # no stored payload: nothing deleted
+    migrator.dispose()
+
+
+@pytest.mark.req("DB-11")
+@pytest.mark.code("src/earnings/correct_data.py")
+def test_the_printout_leaves_out_rows_of_the_sealed_years():
+    from earnings import correct_data
+
+    rows = [(date(2020, 1, 1), date(2021, 12, 31), 1), (date(2021, 10, 1), date(2022, 1, 1), 2),
+            (date(2023, 10, 1), date(2023, 12, 31), 3)]  # fmt: skip
+    shown, hidden = correct_data.visible(rows)
+    assert shown == [rows[0]] and hidden == 2
