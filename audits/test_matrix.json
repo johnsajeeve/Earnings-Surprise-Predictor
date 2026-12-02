@@ -1208,8 +1208,10 @@
     },
     "src/earnings/registry.py": {
       "requirements": [
+        "MD-08-AC1",
         "MD-09",
         "MD-11",
+        "MD-21",
         "ML-03",
         "ML-05",
         "ML-05-AC1",
@@ -1224,7 +1226,8 @@
         "tests/test_registry.py::test_every_registered_version_has_an_inventory_entry_and_a_model_card",
         "tests/test_registry.py::test_promotion_needs_the_report_the_test_read_and_a_signoff_by_another_person",
         "tests/test_registry.py::test_registration_fails_without_the_stored_report_and_then_succeeds",
-        "tests/test_registry.py::test_registration_is_repeatable_and_refuses_a_different_artefact_or_no_calibration"
+        "tests/test_registry.py::test_registration_is_repeatable_and_refuses_a_different_artefact_or_no_calibration",
+        "tests/test_report.py::test_the_rows_are_stored_and_a_registered_version_reads_them_back"
       ]
     },
     "src/earnings/replay.py": {
@@ -1237,6 +1240,37 @@
         "tests/test_features.py::test_a_record_built_from_a_later_price_is_reported_as_a_leak",
         "tests/test_features.py::test_records_rebuilt_without_anything_from_the_cutoff_on_match_the_stored_ones",
         "tests/test_features.py::test_replay_refuses_a_database_that_is_not_a_copy"
+      ]
+    },
+    "src/earnings/report.py": {
+      "requirements": [
+        "FR-06",
+        "MD-08",
+        "MD-08-AC2",
+        "MD-09",
+        "MD-11",
+        "MD-11-AC2",
+        "MD-15-AC1",
+        "MD-16-AC1",
+        "MD-17",
+        "MD-18-AC1",
+        "MD-19-AC1",
+        "MD-21",
+        "ML-02",
+        "SC-04",
+        "TR-01"
+      ],
+      "tests": [
+        "tests/test_report.py::test_both_the_uncalibrated_and_the_calibrated_brier_score_are_reported",
+        "tests/test_report.py::test_every_model_and_both_baselines_are_scored_on_the_same_events_with_the_exclusion_count",
+        "tests/test_report.py::test_the_evaluation_job_refuses_synthetic_input_before_it_touches_anything",
+        "tests/test_report.py::test_the_final_job_reads_the_test_years_once_and_a_second_run_is_refused",
+        "tests/test_report.py::test_the_headline_metric_has_no_default_and_the_comparison_needs_both_models",
+        "tests/test_report.py::test_the_job_refuses_models_frozen_under_other_thresholds_before_reading_the_test_years",
+        "tests/test_report.py::test_the_report_has_the_per_class_table_the_class_shares_and_an_interval_on_each_metric",
+        "tests/test_report.py::test_the_report_states_the_count_of_fits_and_the_headline_comparison_and_its_interval",
+        "tests/test_report.py::test_the_rows_are_stored_and_a_registered_version_reads_them_back",
+        "tests/test_report_models.py::test_the_frozen_models_give_raw_and_calibrated_probabilities_that_keep_the_class"
       ]
     },
     "src/earnings/reviewed_links.csv": {
@@ -1382,9 +1416,11 @@
         "MD-05",
         "MD-08",
         "MD-08-AC2",
+        "MD-21",
         "ML-02"
       ],
       "tests": [
+        "tests/test_report.py::test_the_final_job_reads_the_test_years_once_and_a_second_run_is_refused",
         "tests/test_split.py::test_a_database_with_no_test_event_gives_no_read_and_no_log_row",
         "tests/test_split.py::test_a_read_that_fails_leaves_no_log_row_and_returns_nothing",
         "tests/test_split.py::test_an_event_without_a_record_stops_the_load_and_other_versions_do_not_count",
@@ -5272,7 +5308,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_report.py::test_every_model_and_both_baselines_are_scored_on_the_same_events_with_the_exclusion_count"
+      ]
     },
     "FR-07": {
       "checks": [
@@ -6874,7 +6912,7 @@
           "fingerprint": "64c67868f478",
           "ref": "MD-08-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_08_ac1_registration_fails_without_the_report"
+            "tests/test_registry.py::test_registration_fails_without_the_stored_report_and_then_succeeds"
           ],
           "text": "Registration fails without the report."
         },
@@ -6882,6 +6920,7 @@
           "fingerprint": "969a5f1e61e9",
           "ref": "MD-08-AC2",
           "tests": [
+            "tests/test_report.py::test_the_final_job_reads_the_test_years_once_and_a_second_run_is_refused",
             "tests/test_split.py::test_the_test_years_are_read_once_and_the_log_shows_that_one_read"
           ],
           "text": "Access log shows one test read."
@@ -6889,6 +6928,7 @@
       ],
       "document": "modelling-and-evaluation-requirements.md",
       "id_level_tests": [
+        "tests/test_report.py::test_the_job_refuses_models_frozen_under_other_thresholds_before_reading_the_test_years",
         "tests/test_split.py::test_the_test_years_cannot_be_loaded",
         "tests/test_tune.py::test_every_model_gets_the_same_trials_and_the_choices_are_frozen_once",
         "tests/test_tune.py::test_without_frozen_thresholds_or_with_a_missing_record_nothing_is_fitted"
@@ -6916,6 +6956,7 @@
       "document": "modelling-and-evaluation-requirements.md",
       "id_level_tests": [
         "tests/test_registry.py::test_an_altered_or_foreign_artefact_is_not_registrable",
+        "tests/test_report_models.py::test_the_frozen_models_give_raw_and_calibrated_probabilities_that_keep_the_class",
         "tests/test_train.py::test_a_run_can_be_trained_again_from_its_own_stored_rows"
       ]
     },
@@ -6949,7 +6990,7 @@
           "fingerprint": "11cb7beaf54d",
           "ref": "MD-11-AC2",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_11_ac2_both_brier_scores_appear_in_the_report"
+            "tests/test_report.py::test_both_the_uncalibrated_and_the_calibrated_brier_score_are_reported"
           ],
           "text": "Both Brier scores appear in the report."
         }
@@ -6957,6 +6998,7 @@
       "document": "modelling-and-evaluation-requirements.md",
       "id_level_tests": [
         "tests/test_registry.py::test_registration_is_repeatable_and_refuses_a_different_artefact_or_no_calibration",
+        "tests/test_report_models.py::test_the_frozen_models_give_raw_and_calibrated_probabilities_that_keep_the_class",
         "tests/test_tune.py::test_every_model_gets_the_same_trials_and_the_choices_are_frozen_once",
         "tests/test_tune.py::test_temperature_scaling_matches_hand_values_and_finds_a_known_temperature"
       ]
@@ -7021,7 +7063,8 @@
           "fingerprint": "c37f1734f2e7",
           "ref": "MD-15-AC1",
           "tests": [
-            "tests/test_metrics.py::test_every_metric_matches_the_hand_calculated_value"
+            "tests/test_metrics.py::test_every_metric_matches_the_hand_calculated_value",
+            "tests/test_report.py::test_the_report_has_the_per_class_table_the_class_shares_and_an_interval_on_each_metric"
           ],
           "text": "Hand-calculated fixture matches each metric."
         }
@@ -7041,7 +7084,7 @@
           "fingerprint": "9093885ca0b8",
           "ref": "MD-16-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_16_ac1_evaluation_report_has_the_per_class_table"
+            "tests/test_report.py::test_the_report_has_the_per_class_table_the_class_shares_and_an_interval_on_each_metric"
           ],
           "text": "Evaluation report has the per-class table."
         }
@@ -7066,7 +7109,8 @@
       "id_level_tests": [
         "tests/test_metrics.py::test_a_draw_is_whole_events_with_replacement_and_the_percentiles_are_interpolated",
         "tests/test_metrics.py::test_no_default_number_of_resamples_and_undefined_draws_are_counted",
-        "tests/test_metrics.py::test_the_difference_interval_scores_both_models_on_the_same_events_in_each_draw"
+        "tests/test_metrics.py::test_the_difference_interval_scores_both_models_on_the_same_events_in_each_draw",
+        "tests/test_report.py::test_the_headline_metric_has_no_default_and_the_comparison_needs_both_models"
       ]
     },
     "MD-18": {
@@ -7075,7 +7119,7 @@
           "fingerprint": "1543b0d2e092",
           "ref": "MD-18-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_18_ac1_both_appear_in_the_fr_06_table"
+            "tests/test_report.py::test_every_model_and_both_baselines_are_scored_on_the_same_events_with_the_exclusion_count"
           ],
           "text": "Both appear in the FR-06 table with the exclusion count."
         }
@@ -7092,7 +7136,7 @@
           "fingerprint": "76ff0fe6cb02",
           "ref": "MD-19-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_19_ac1_report_states_the_count_and_the_method"
+            "tests/test_report.py::test_the_report_states_the_count_of_fits_and_the_headline_comparison_and_its_interval"
           ],
           "text": "Report states the count and the method, and both are dated before the test read."
         }
@@ -7142,7 +7186,10 @@
         }
       ],
       "document": "modelling-and-evaluation-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_report.py::test_the_final_job_reads_the_test_years_once_and_a_second_run_is_refused",
+        "tests/test_report.py::test_the_rows_are_stored_and_a_registered_version_reads_them_back"
+      ]
     },
     "MD-22": {
       "checks": [
@@ -7267,6 +7314,7 @@
       ],
       "document": "product-requirements.md",
       "id_level_tests": [
+        "tests/test_report.py::test_the_final_job_reads_the_test_years_once_and_a_second_run_is_refused",
         "tests/test_split.py::test_a_database_with_no_test_event_gives_no_read_and_no_log_row",
         "tests/test_split.py::test_a_read_that_fails_leaves_no_log_row_and_returns_nothing",
         "tests/test_split.py::test_the_test_years_are_read_once_and_the_log_shows_that_one_read",
@@ -7910,7 +7958,9 @@
         }
       ],
       "document": "project-wide-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_report.py::test_the_evaluation_job_refuses_synthetic_input_before_it_touches_anything"
+      ]
     },
     "SC-05": {
       "checks": [
@@ -9449,7 +9499,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_report.py::test_the_report_has_the_per_class_table_the_class_shares_and_an_interval_on_each_metric"
+      ]
     },
     "TR-02": {
       "checks": [
@@ -12715,6 +12767,7 @@
       ],
       "kind": "real check",
       "requirements": [
+        "MD-08-AC1",
         "ML-05-AC1"
       ]
     },
@@ -12726,6 +12779,104 @@
       "requirements": [
         "MD-11",
         "ML-05"
+      ]
+    },
+    "tests/test_report.py::test_both_the_uncalibrated_and_the_calibrated_brier_score_are_reported": {
+      "code": [
+        "src/earnings/report.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-11-AC2"
+      ]
+    },
+    "tests/test_report.py::test_every_model_and_both_baselines_are_scored_on_the_same_events_with_the_exclusion_count": {
+      "code": [
+        "src/earnings/report.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FR-06",
+        "MD-18-AC1"
+      ]
+    },
+    "tests/test_report.py::test_the_evaluation_job_refuses_synthetic_input_before_it_touches_anything": {
+      "code": [
+        "src/earnings/report.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SC-04"
+      ]
+    },
+    "tests/test_report.py::test_the_final_job_reads_the_test_years_once_and_a_second_run_is_refused": {
+      "code": [
+        "src/earnings/report.py",
+        "src/earnings/split.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-08-AC2",
+        "MD-21",
+        "ML-02"
+      ]
+    },
+    "tests/test_report.py::test_the_headline_metric_has_no_default_and_the_comparison_needs_both_models": {
+      "code": [
+        "src/earnings/report.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-17"
+      ]
+    },
+    "tests/test_report.py::test_the_job_refuses_models_frozen_under_other_thresholds_before_reading_the_test_years": {
+      "code": [
+        "src/earnings/report.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-08"
+      ]
+    },
+    "tests/test_report.py::test_the_report_has_the_per_class_table_the_class_shares_and_an_interval_on_each_metric": {
+      "code": [
+        "src/earnings/report.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-15-AC1",
+        "MD-16-AC1",
+        "TR-01"
+      ]
+    },
+    "tests/test_report.py::test_the_report_states_the_count_of_fits_and_the_headline_comparison_and_its_interval": {
+      "code": [
+        "src/earnings/report.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-19-AC1"
+      ]
+    },
+    "tests/test_report.py::test_the_rows_are_stored_and_a_registered_version_reads_them_back": {
+      "code": [
+        "src/earnings/registry.py",
+        "src/earnings/report.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-21"
+      ]
+    },
+    "tests/test_report_models.py::test_the_frozen_models_give_raw_and_calibrated_probabilities_that_keep_the_class": {
+      "code": [
+        "src/earnings/report.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-09",
+        "MD-11"
       ]
     },
     "tests/test_req_api_and_serving.py::test_sv_01_ac1_the_api_code_imports_no_model_package": {
@@ -14083,46 +14234,11 @@
         "MD-07-AC1"
       ]
     },
-    "tests/test_req_modelling_and_evaluation.py::test_md_08_ac1_registration_fails_without_the_report": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MD-08-AC1"
-      ]
-    },
     "tests/test_req_modelling_and_evaluation.py::test_md_11_ac1_calibration_parameters_are_in_the_modelversion_record": {
       "code": [],
       "kind": "not tested (BLOCKED)",
       "requirements": [
         "MD-11-AC1"
-      ]
-    },
-    "tests/test_req_modelling_and_evaluation.py::test_md_11_ac2_both_brier_scores_appear_in_the_report": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "MD-11-AC2"
-      ]
-    },
-    "tests/test_req_modelling_and_evaluation.py::test_md_16_ac1_evaluation_report_has_the_per_class_table": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MD-16-AC1"
-      ]
-    },
-    "tests/test_req_modelling_and_evaluation.py::test_md_18_ac1_both_appear_in_the_fr_06_table": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MD-18-AC1"
-      ]
-    },
-    "tests/test_req_modelling_and_evaluation.py::test_md_19_ac1_report_states_the_count_and_the_method": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "MD-19-AC1"
       ]
     },
     "tests/test_req_modelling_and_evaluation.py::test_md_21_ac1_number_on_the_page_equals_the_stored": {

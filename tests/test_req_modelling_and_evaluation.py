@@ -28,41 +28,9 @@ def test_md_07_ac1_two_runs_give_identical_predictions_and_matching():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("MD-08-AC1")
-def test_md_08_ac1_registration_fails_without_the_report():
-    """MD-08-AC1: Registration fails without the report."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("MD-11-AC1")
 def test_md_11_ac1_calibration_parameters_are_in_the_modelversion_record():
     """MD-11-AC1: Calibration parameters are in the ModelVersion record."""
-    not_tested("BLOCKED", "waits for open decision D-42")
-
-
-@pytest.mark.req("MD-11-AC2")
-def test_md_11_ac2_both_brier_scores_appear_in_the_report():
-    """MD-11-AC2: Both Brier scores appear in the report."""
-    not_tested("BLOCKED", "waits for open decision D-42")
-
-
-@pytest.mark.req("MD-16-AC1")
-def test_md_16_ac1_evaluation_report_has_the_per_class_table():
-    """MD-16-AC1: Evaluation report has the per-class table."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MD-18-AC1")
-def test_md_18_ac1_both_appear_in_the_fr_06_table():
-    """MD-18-AC1: Both appear in the FR-06 table with the exclusion count."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MD-19-AC1")
-def test_md_19_ac1_report_states_the_count_and_the_method():
-    """MD-19-AC1: Report states the count and the method, and both are dated before the test
-    read.
-    """
     not_tested("BLOCKED", "waits for open decision D-42")
 
 

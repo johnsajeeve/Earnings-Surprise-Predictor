@@ -86,6 +86,8 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 596a024 | 2 Dec 2026 | Pretraining-cutoff check as a function; Wave 3.2 evidence; second cutoff_day test |
 | 49bda3d | 2 Dec 2026 | D-38 and D-42 approved (C-75): SHAP, three append-only tables, the one-read guard |
 | 5d02ad1 | 2 Dec 2026 | Wave 3.5 part 1: model_version, registration and promotion gate, model card; three data fixes drawn up (CI: success) |
+| 74d1e0c | 2 Dec 2026 | Apply the three approved data fixes (C-76); feature records through 2022 |
+| 02a90c8 | 2 Dec 2026 | Tuning run on real data (2015 to 2022); approvals recorded (C-77) |
 
 ## Entries
 
@@ -680,6 +682,12 @@ This is a record of what was done and when, with the commit messages. It is not 
 - `python -m earnings.tune` ran: 208 fits counted (200 tuning, 4 refits, 4 temperatures), frozen at 20:12 UTC. 2022 log loss: tabular 1.0235, full T0 1.0088, full T1 1.0134, against 1.0986 for a one-third guess. Temperatures 1.005 to 1.053. Optimistic by construction (2022 chose and calibrated). Details: `audits/evidence/wave-3.2-tuning-run-2026-12-02.md`.
 - Nothing registered, no SHAP on real data, no test row read.
 
+### 2 Dec 2026: the report job on synthetic data; remaining approvals (C-78)
+
+- John: "build the report job on synthetic data first and approve all". `src/earnings/report.py`: the six metrics with intervals, both baselines on the same events with the exclusion count, per-class table, class shares by year, Brier before and after calibration, the count of fits and the headline comparison, written to `evaluation_report`. The final job refuses synthetic input and refuses without a decision id for the test read; its whole path was run once on a test database with SYNTHETIC rows. 11 planted faults, one survived, test added. Brief: `audits/evidence/wave-3.4-report-job-brief.md`.
+- "Approve all" was read as the items that still had a recommendation (C-78): draft requirements LC, DP-16 to DP-20, MD-24 to MD-27, UX-12, UX-13 approved; pip pinned to 26.3 (DR-54); `/health` freshness left to wave 4.2; presence checks of sealed labels allowed. **The test read is not approved by it:** it is irreversible, and I will ask for it by name.
+- Still open: the headline metric (John to choose), the seed for the intervals, D-22, the outside tasks and John's own checks.
+
 ## Where the project stands (1 December 2026)
 
 **Waves** (39 in the plan): 15 partly done, 2 in progress, 22 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
@@ -704,20 +712,16 @@ This is a record of what was done and when, with the commit messages. It is not 
 
 ## Waiting on John
 
-As of 1 December 2026. John asked on 29 November to be reminded of what needs approval or a check.
+As of 2 December 2026. John asked on 29 November to be reminded of what needs approval or a check. Done on 2 December: D-38, D-42, D-49 (a), the three data fixes, the tuning run, pip pin, DR-65, DR-66 (C-75 to C-78).
 
 ### Needs your approval
 
 | # | What | Recommendation | Needed by | Where |
 |---|---|---|---|---|
-| 1 | Sealed-year labels read by the daily gates and shown in the hand-check sheet | Limit both to 2021 and earlier until the one test read; record what has been seen; leave the committed sheet and its history, and mark it not to be used | Now | DR-55, DR-56 |
-| 3 | A wider disclaimer rule | Yes, with the samples shown first | Before the features are frozen | DR-57 |
-| 4 | American Express revenue | Take its net revenue figure for that company, after the other low cases are read by hand | Before the features are frozen | DR-58 |
-| 5 | Two EPS values for one key (four companies) | Treat the key as unavailable and list it | Before the features are frozen | DR-60 |
-| 6 | Freshness in /health | Leave it to wave 4.2, where /health is finished | Wave 4.2 | DR-59 |
-| 10 | Committed EPS evidence files of 2022 to 2024 events (DR-65); calibration of weighted fits (DR-66) | Mark both files do not use; report both calibrations | Before the test read | DR-65, DR-66 |
-| 8 | Pin a newer pip in the Docker image | Yes | Any time | DR-54 |
-| 9 | The draft requirements (licensing, deployment, modelling, frontend additions) | Read first | Before any deployment | D-49 (a) |
+| 1 | **The one test read.** Irreversible. Needs your written approval of that read, by name, with the frozen models and the report job as they are | Approve only when the headline metric (row 2) is chosen | Before Wave 3.4 | MD-08, ML-02 |
+| 2 | The headline metric for the full-against-tabular comparison at T0, and the seed for the intervals | Multiclass Brier score; any fixed seed | Before the test read | C-74 (f), `audits/evidence/wave-3.4-report-job-brief.md` |
+| 3 | D-22: FinBERT's pretraining cutoff date (your research), for the cutoff check | Find it from the model's documentation | Before the report | MD-20, FR-25 |
+| 4 | The other low-revenue cases from C-73 (EQT, Devon, Targa, Williams and the 236 rows) | I read them and show a fix first, as for American Express | Before the model is called final | DR-58 |
 
 ### Readings of mine to confirm or change
 

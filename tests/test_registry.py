@@ -58,7 +58,7 @@ def test_an_altered_or_foreign_artefact_is_not_registrable(tmp_path):
         registry.verify_artefact(tmp_path / "missing")
 
 
-@pytest.mark.req("ML-05-AC1")
+@pytest.mark.req("ML-05-AC1", "MD-08-AC1")
 @pytest.mark.code("src/earnings/registry.py")
 def test_registration_fails_without_the_stored_report_and_then_succeeds(worker, tmp_path):
     folder = run_folder(tmp_path)

@@ -10,6 +10,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+# The pip that comes with the base image has published advisories (DR-54, approved 2 December 2026).
+# Pinned to an exact version like every other package (EQ-04).
+RUN pip install "pip==26.3"
+
 # Run as a normal user, not root.
 RUN useradd --create-home --uid 1000 app
 # A volume mounted here (docker-compose.yml, `data`) starts with this owner.

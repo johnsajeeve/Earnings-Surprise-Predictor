@@ -2,7 +2,7 @@
 
 Authority: the [SSOT](../SSOT.md) is the single source of truth. Only the owner edits it. These documents must agree with it. If one does not, the document is corrected, not the SSOT. Open and pending items are in the [decision log](../decision-log.md).
 
-Status: draft, restructured 15 November 2026. Eight component documents added 18 November 2026 (feature engineering, explanation agent, database, frontend, ingestion and preparation, modelling and evaluation, API and serving, deployment and operations), awaiting the owner's approval.
+Status: draft, restructured 15 November 2026. Draft requirements LC-01 to LC-11, DP-16 to DP-20, MD-24 to MD-27, UX-12 and UX-13 approved by John on 2 December 2026 (decision C-78). Eight component documents added 18 November 2026 (feature engineering, explanation agent, database, frontend, ingestion and preparation, modelling and evaluation, API and serving, deployment and operations), awaiting the owner's approval.
 
 ## Documents
 
