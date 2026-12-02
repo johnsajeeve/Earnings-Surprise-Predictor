@@ -83,6 +83,7 @@ This is a record of what was done and when, with the commit messages. It is not 
 | b6385b3 | 1 Dec 2026 | No check or sheet reads a label of an event after 2021 until the test read (C-74) |
 | b92e03a | 1 Dec 2026 | Wave 3.2: the approved search, temperature scaling and the freeze, on synthetic rows (CI: all seven jobs passed) |
 | f093e77 | 2 Dec 2026 | Wave 3.3 part 1: metrics, baselines and bootstrap on synthetic rows; fifth audit recorded (CI: success) |
+| 596a024 | 2 Dec 2026 | Pretraining-cutoff check as a function; Wave 3.2 evidence; second cutoff_day test |
 
 ## Entries
 
@@ -648,6 +649,14 @@ This is a record of what was done and when, with the commit messages. It is not 
 - Full suite: 440 passed, 404 skipped, 5 xfailed, 0 failed.
 - Not started, and why: the test read, the report tables, the test-read log, the model-version and sign-off tables (D-38 not approved; the test read needs John's written approval); the scoring task and promotion (need those tables and a trained model).
 
+### 2 Dec 2026: D-38 and D-42 approved (C-75); SHAP, three tables, the one-read guard
+
+- John approved D-38 (remaining schema additions) and D-42 (b) SHAP on the predicted class and (e) 1,000 bootstrap resamples. Recorded as C-75; D-38 and D-42 are closed. The words "pending D-42" in the Modelling requirement texts are out of date and wait for John's approval of a text change.
+- Migration 0018: `evaluation_report`, `test_read_log`, `signoff`, all append-only. `test_read_log` can hold one row, enforced by a unique index. Product Section 11 updated in the same change (DB-17).
+- `split.read_test_once`: the one read of 2023 to 2024 (both points), logged in the same transaction; a second call is refused, and so is a second insert by any route. Tested on synthetic rows only. **Not run on real data: it needs John's written approval.**
+- `src/earnings/explain.py`: SHAP values and base value of the predicted class (checked to sum to the raw score within 1e-4), direction labels, global importance. 6 planted faults, 2 survived the first round, tests added, all caught.
+- Brief and four readings for John: `audits/evidence/wave-3.3-3.4-part2-brief.md`.
+
 ## Where the project stands (1 December 2026)
 
 **Waves** (39 in the plan): 15 partly done, 2 in progress, 22 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
@@ -679,12 +688,11 @@ As of 1 December 2026. John asked on 29 November to be reminded of what needs ap
 | # | What | Recommendation | Needed by | Where |
 |---|---|---|---|---|
 | 1 | Sealed-year labels read by the daily gates and shown in the hand-check sheet | Limit both to 2021 and earlier until the one test read; record what has been seen; leave the committed sheet and its history, and mark it not to be used | Now | DR-55, DR-56 |
-| 2 | D-42 (b) SHAP on the predicted class, and (e) the number of bootstrap resamples (1,000 proposed). (a), (c), (d), (f) were approved on 1 December (C-74) | Approve both as proposed | Before the rest of Wave 3.3 | D-42 |
 | 3 | A wider disclaimer rule | Yes, with the samples shown first | Before the features are frozen | DR-57 |
 | 4 | American Express revenue | Take its net revenue figure for that company, after the other low cases are read by hand | Before the features are frozen | DR-58 |
 | 5 | Two EPS values for one key (four companies) | Treat the key as unavailable and list it | Before the features are frozen | DR-60 |
 | 6 | Freshness in /health | Leave it to wave 4.2, where /health is finished | Wave 4.2 | DR-59 |
-| 7 | The test-read log table, and the other new tables still open | The log first | Before Wave 3.4 | D-38 |
+| 10 | Committed EPS evidence files of 2022 to 2024 events (DR-65); calibration of weighted fits (DR-66) | Mark both files do not use; report both calibrations | Before the test read | DR-65, DR-66 |
 | 8 | Pin a newer pip in the Docker image | Yes | Any time | DR-54 |
 | 9 | The draft requirements (licensing, deployment, modelling, frontend additions) | Read first | Before any deployment | D-49 (a) |
 
@@ -694,6 +702,7 @@ As of 1 December 2026. John asked on 29 November to be reminded of what needs ap
 - Class weight = training rows / (3 x training rows of the class), and which settings a training configuration must state (`audits/evidence/wave-3.1.md`).
 - A feature run with any item that never worked is recorded as failed; the waits of the retry rule come between passes over the batch.
 - 2022 rows are not weighted in the early-stopping loss.
+- Wave 3.3 to 3.4 readings: one test-read row for both points; the per-class SHAP table; zero SHAP label (`audits/evidence/wave-3.3-3.4-part2-brief.md`).
 - Wave 3.3 metric readings (Brier, weighted F1, ties, events with no previous event, undefined draws): `audits/evidence/wave-3.3-task-brief.md`.
 
 ### Needs your check (only you can)

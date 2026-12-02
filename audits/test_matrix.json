@@ -595,6 +595,23 @@
         "tests/test_validation.py::test_building_events_twice_from_the_same_rows_gives_the_same_table_hash"
       ]
     },
+    "src/earnings/explain.py": {
+      "requirements": [
+        "MD-12",
+        "MD-12-AC1",
+        "MD-12-AC2",
+        "MD-13-AC1",
+        "MD-14-AC1"
+      ],
+      "tests": [
+        "tests/test_explain.py::test_a_sum_that_does_not_match_the_raw_score_is_refused",
+        "tests/test_explain.py::test_an_unexpected_layout_is_refused",
+        "tests/test_explain.py::test_every_label_in_a_real_explanation_agrees_with_the_sign_and_the_class",
+        "tests/test_explain.py::test_global_importance_lists_every_feature_with_its_mean_absolute_value",
+        "tests/test_explain.py::test_the_direction_is_relative_to_the_predicted_class_for_each_class",
+        "tests/test_explain.py::test_the_values_plus_the_base_equal_the_raw_score_of_the_predicted_class"
+      ]
+    },
     "src/earnings/feature_registry.csv": {
       "requirements": [
         "FE-27-AC1",
@@ -1025,6 +1042,8 @@
         "IG-14-AC2",
         "IM-03-AC1",
         "LB-04",
+        "MD-08-AC2",
+        "ML-02",
         "PL-01-AC1",
         "PL-02-AC1",
         "PL-05-AC1",
@@ -1068,6 +1087,7 @@
         "tests/test_req_product.py::test_pl_05_ac1_migration_history_matches_the_deployed_schema_on",
         "tests/test_sentence_scores.py::test_scoring_twice_writes_nothing_and_scores_no_sentence_again",
         "tests/test_sentence_scores.py::test_the_database_refuses_a_score_without_a_model_revision",
+        "tests/test_split.py::test_the_test_years_are_read_once_and_the_log_shows_that_one_read",
         "tests/test_storage_rules.py::test_a_date_on_a_boundary_resolves_to_exactly_one_period",
         "tests/test_storage_rules.py::test_a_planted_version_dated_d_or_later_is_not_returned",
         "tests/test_storage_rules.py::test_an_overlapping_membership_insert_fails",
@@ -1327,12 +1347,16 @@
         "MD-04-AC2",
         "MD-05",
         "MD-08",
+        "MD-08-AC2",
         "ML-02"
       ],
       "tests": [
+        "tests/test_split.py::test_a_database_with_no_test_event_gives_no_read_and_no_log_row",
+        "tests/test_split.py::test_a_read_that_fails_leaves_no_log_row_and_returns_nothing",
         "tests/test_split.py::test_an_event_without_a_record_stops_the_load_and_other_versions_do_not_count",
         "tests/test_split.py::test_fr_03_ac1_a_training_row_dated_after_2021_fails_and_is_named",
         "tests/test_split.py::test_the_split_boundaries_hold_against_the_feature_matrix",
+        "tests/test_split.py::test_the_test_years_are_read_once_and_the_log_shows_that_one_read",
         "tests/test_split.py::test_the_test_years_cannot_be_loaded",
         "tests/test_split.py::test_tuning_is_handed_the_training_years_and_2022_and_nothing_later",
         "tests/test_train.py::test_the_weights_are_stored_and_rows_of_2022_cannot_change_them",
@@ -6817,7 +6841,7 @@
           "fingerprint": "969a5f1e61e9",
           "ref": "MD-08-AC2",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_08_ac2_access_log_shows_one_test_read"
+            "tests/test_split.py::test_the_test_years_are_read_once_and_the_log_shows_that_one_read"
           ],
           "text": "Access log shows one test read."
         }
@@ -6900,7 +6924,7 @@
           "fingerprint": "65351b678efe",
           "ref": "MD-12-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_12_ac1_fixture_prediction_s_shap_values_plus_base"
+            "tests/test_explain.py::test_the_values_plus_the_base_equal_the_raw_score_of_the_predicted_class"
           ],
           "text": "Fixture prediction's SHAP values plus base value equal the predicted class's raw score to 1e-4."
         },
@@ -6908,13 +6932,16 @@
           "fingerprint": "546cd2611a51",
           "ref": "MD-12-AC2",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_12_ac2_a_shape_test_passes"
+            "tests/test_explain.py::test_an_unexpected_layout_is_refused",
+            "tests/test_explain.py::test_the_values_plus_the_base_equal_the_raw_score_of_the_predicted_class"
           ],
           "text": "A shape test passes."
         }
       ],
       "document": "modelling-and-evaluation-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_explain.py::test_a_sum_that_does_not_match_the_raw_score_is_refused"
+      ]
     },
     "MD-13": {
       "checks": [
@@ -6922,7 +6949,8 @@
           "fingerprint": "74a875992687",
           "ref": "MD-13-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_13_ac1_fixtures_for_each_of_the_three_predicted"
+            "tests/test_explain.py::test_every_label_in_a_real_explanation_agrees_with_the_sign_and_the_class",
+            "tests/test_explain.py::test_the_direction_is_relative_to_the_predicted_class_for_each_class"
           ],
           "text": "Fixtures for each of the three predicted classes give the expected label."
         }
@@ -6936,7 +6964,7 @@
           "fingerprint": "80834e1eaf85",
           "ref": "MD-14-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_14_ac1_evaluation_page_lists_every_feature_with_its"
+            "tests/test_explain.py::test_global_importance_lists_every_feature_with_its_mean_absolute_value"
           ],
           "text": "Evaluation page lists every feature with its mean absolute value."
         }
@@ -7196,6 +7224,9 @@
       ],
       "document": "product-requirements.md",
       "id_level_tests": [
+        "tests/test_split.py::test_a_database_with_no_test_event_gives_no_read_and_no_log_row",
+        "tests/test_split.py::test_a_read_that_fails_leaves_no_log_row_and_returns_nothing",
+        "tests/test_split.py::test_the_test_years_are_read_once_and_the_log_shows_that_one_read",
         "tests/test_split.py::test_the_test_years_cannot_be_loaded",
         "tests/test_split.py::test_tuning_is_handed_the_training_years_and_2022_and_nothing_later",
         "tests/test_tune.py::test_a_row_of_2023_cannot_be_used_to_tune_and_nothing_is_fitted"
@@ -10977,6 +11008,61 @@
         "DB-15-AC1"
       ]
     },
+    "tests/test_explain.py::test_a_sum_that_does_not_match_the_raw_score_is_refused": {
+      "code": [
+        "src/earnings/explain.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-12"
+      ]
+    },
+    "tests/test_explain.py::test_an_unexpected_layout_is_refused": {
+      "code": [
+        "src/earnings/explain.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-12-AC2"
+      ]
+    },
+    "tests/test_explain.py::test_every_label_in_a_real_explanation_agrees_with_the_sign_and_the_class": {
+      "code": [
+        "src/earnings/explain.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-13-AC1"
+      ]
+    },
+    "tests/test_explain.py::test_global_importance_lists_every_feature_with_its_mean_absolute_value": {
+      "code": [
+        "src/earnings/explain.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-14-AC1"
+      ]
+    },
+    "tests/test_explain.py::test_the_direction_is_relative_to_the_predicted_class_for_each_class": {
+      "code": [
+        "src/earnings/explain.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-13-AC1"
+      ]
+    },
+    "tests/test_explain.py::test_the_values_plus_the_base_equal_the_raw_score_of_the_predicted_class": {
+      "code": [
+        "src/earnings/explain.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-12-AC1",
+        "MD-12-AC2"
+      ]
+    },
     "tests/test_features.py::test_a_call_that_is_not_scored_is_an_error_and_not_a_row_of_missing_values": {
       "code": [
         "src/earnings/features.py"
@@ -13860,13 +13946,6 @@
         "MD-08-AC1"
       ]
     },
-    "tests/test_req_modelling_and_evaluation.py::test_md_08_ac2_access_log_shows_one_test_read": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MD-08-AC2"
-      ]
-    },
     "tests/test_req_modelling_and_evaluation.py::test_md_11_ac1_calibration_parameters_are_in_the_modelversion_record": {
       "code": [],
       "kind": "not tested (BLOCKED)",
@@ -13879,34 +13958,6 @@
       "kind": "not tested (BLOCKED)",
       "requirements": [
         "MD-11-AC2"
-      ]
-    },
-    "tests/test_req_modelling_and_evaluation.py::test_md_12_ac1_fixture_prediction_s_shap_values_plus_base": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MD-12-AC1"
-      ]
-    },
-    "tests/test_req_modelling_and_evaluation.py::test_md_12_ac2_a_shape_test_passes": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MD-12-AC2"
-      ]
-    },
-    "tests/test_req_modelling_and_evaluation.py::test_md_13_ac1_fixtures_for_each_of_the_three_predicted": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "MD-13-AC1"
-      ]
-    },
-    "tests/test_req_modelling_and_evaluation.py::test_md_14_ac1_evaluation_page_lists_every_feature_with_its": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MD-14-AC1"
       ]
     },
     "tests/test_req_modelling_and_evaluation.py::test_md_16_ac1_evaluation_report_has_the_per_class_table": {
@@ -16089,6 +16140,24 @@
         "TX-06"
       ]
     },
+    "tests/test_split.py::test_a_database_with_no_test_event_gives_no_read_and_no_log_row": {
+      "code": [
+        "src/earnings/split.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ML-02"
+      ]
+    },
+    "tests/test_split.py::test_a_read_that_fails_leaves_no_log_row_and_returns_nothing": {
+      "code": [
+        "src/earnings/split.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ML-02"
+      ]
+    },
     "tests/test_split.py::test_an_event_without_a_record_stops_the_load_and_other_versions_do_not_count": {
       "code": [
         "src/earnings/split.py"
@@ -16167,6 +16236,17 @@
       "requirements": [
         "FR-03-AC2",
         "MD-03-AC1"
+      ]
+    },
+    "tests/test_split.py::test_the_test_years_are_read_once_and_the_log_shows_that_one_read": {
+      "code": [
+        "src/earnings/migrations/versions",
+        "src/earnings/split.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-08-AC2",
+        "ML-02"
       ]
     },
     "tests/test_split.py::test_the_test_years_cannot_be_loaded": {

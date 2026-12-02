@@ -12,6 +12,9 @@ APPEND_ONLY_TABLES: tuple[str, ...] = (
     "price_daily",
     "adjustment_factor",
     "threshold_freeze",
+    "evaluation_report",
+    "test_read_log",
+    "signoff",
 )
 
 # The modules that compute features, relative to src/earnings. A new one is added here in the same

@@ -221,3 +221,49 @@ def test_tuning_without_2022_rows_stops(worker):
     _matrix(worker, "v1", without=DAYS[4:6])
     with pytest.raises(split.SplitError):
         tune.rows_for_tuning(worker, "T0", "v1")
+
+
+@pytest.mark.req("MD-08-AC2", "ML-02")
+@pytest.mark.code("src/earnings/split.py", "src/earnings/migrations/versions")
+def test_the_test_years_are_read_once_and_the_log_shows_that_one_read(worker):
+    ids = _matrix(worker, "v1")
+    got = split.read_test_once(worker, "v1", "SYNTHETIC-model", "synthetic-job")
+    assert set(got) == {"T0", "T1"}
+    for point in ("T0", "T1"):
+        assert [r.event_id for r in got[point]] == [ids[DAYS[6]], ids[DAYS[7]]]  # 2023 and 2024
+        assert all(date(2023, 1, 1) <= r.announced <= date(2024, 12, 31) for r in got[point])
+    with worker.connect() as conn:
+        log = conn.execute(
+            text("SELECT job, model_version, feature_set_version, row_count FROM test_read_log")
+        ).all()
+    assert [tuple(r) for r in log] == [("synthetic-job", "SYNTHETIC-model", "v1", 2)]
+    with pytest.raises(split.AlreadyRead):
+        split.read_test_once(worker, "v1", "SYNTHETIC-model", "second-job")
+    # the database itself allows one row, so a second insert by any other route fails too
+    with pytest.raises(Exception, match="test_read_log_once"):
+        with worker.begin() as conn:
+            conn.execute(
+                text("INSERT INTO test_read_log (job, model_version, feature_set_version, "
+                     "row_count) VALUES ('x', 'x', 'x', 1)")
+            )  # fmt: skip
+    with worker.connect() as conn:
+        assert conn.execute(text("SELECT count(*) FROM test_read_log")).scalar() == 1
+
+
+@pytest.mark.req("ML-02")
+@pytest.mark.code("src/earnings/split.py")
+def test_a_read_that_fails_leaves_no_log_row_and_returns_nothing(worker):
+    _matrix(worker, "v1", without=(DAYS[7],))  # one test event has no record
+    with pytest.raises(split.SplitError):
+        split.read_test_once(worker, "v1", "m", "j")
+    with worker.connect() as conn:
+        assert conn.execute(text("SELECT count(*) FROM test_read_log")).scalar() == 0
+
+
+@pytest.mark.req("ML-02")
+@pytest.mark.code("src/earnings/split.py")
+def test_a_database_with_no_test_event_gives_no_read_and_no_log_row(worker):
+    with pytest.raises(split.SplitError, match="no test event"):
+        split.read_test_once(worker, "v1", "m", "j")
+    with worker.connect() as conn:
+        assert conn.execute(text("SELECT count(*) FROM test_read_log")).scalar() == 0

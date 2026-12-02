@@ -34,12 +34,6 @@ def test_md_08_ac1_registration_fails_without_the_report():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("MD-08-AC2")
-def test_md_08_ac2_access_log_shows_one_test_read():
-    """MD-08-AC2: Access log shows one test read."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("MD-11-AC1")
 def test_md_11_ac1_calibration_parameters_are_in_the_modelversion_record():
     """MD-11-AC1: Calibration parameters are in the ModelVersion record."""
@@ -50,32 +44,6 @@ def test_md_11_ac1_calibration_parameters_are_in_the_modelversion_record():
 def test_md_11_ac2_both_brier_scores_appear_in_the_report():
     """MD-11-AC2: Both Brier scores appear in the report."""
     not_tested("BLOCKED", "waits for open decision D-42")
-
-
-@pytest.mark.req("MD-12-AC1")
-def test_md_12_ac1_fixture_prediction_s_shap_values_plus_base():
-    """MD-12-AC1: Fixture prediction's SHAP values plus base value equal the predicted
-    class's raw score to 1e-4.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MD-12-AC2")
-def test_md_12_ac2_a_shape_test_passes():
-    """MD-12-AC2: A shape test passes."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MD-13-AC1")
-def test_md_13_ac1_fixtures_for_each_of_the_three_predicted():
-    """MD-13-AC1: Fixtures for each of the three predicted classes give the expected label."""
-    not_tested("BLOCKED", "waits for open decision D-42")
-
-
-@pytest.mark.req("MD-14-AC1")
-def test_md_14_ac1_evaluation_page_lists_every_feature_with_its():
-    """MD-14-AC1: Evaluation page lists every feature with its mean absolute value."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
 @pytest.mark.req("MD-16-AC1")
