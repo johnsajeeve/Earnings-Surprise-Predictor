@@ -4,6 +4,7 @@ The secret and every token here are SYNTHETIC, made for the test."""
 import base64
 import json
 import logging
+import secrets
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
@@ -13,8 +14,9 @@ from fastapi.testclient import TestClient
 
 from earnings.api import auth, issue_token, main, middleware
 
-KEY = "SYNTHETIC-test-secret-0123456789abcdef"  # 38 bytes
-OTHER_KEY = "SYNTHETIC-another-secret-0123456789abc"
+# SYNTHETIC secrets, made fresh for each run so that none is written in the repository (SP-06)
+KEY = secrets.token_hex(24)  # 48 bytes
+OTHER_KEY = secrets.token_hex(24)
 
 
 @pytest.fixture

@@ -96,6 +96,7 @@ This is a record of what was done and when, with the commit messages. It is not 
 | e4966da | 3 Dec 2026 | Test read approved (C-79); report job made resumable, rank AUC, test-year records |
 | bd8a12d | 3 Dec 2026 | The one test read: report written, four models registered, none promoted (CI: success) |
 | 21cad05 | 3 Dec 2026 | Wave 4.3 part 1: evaluation endpoint from the stored report (CI: success) |
+| 70ed32d | 3 Dec 2026 | Wave 4.3 part 2: demo token on every endpoint but /health (CI: secret scan failed, DR-70) |
 
 ## Entries
 
@@ -740,6 +741,7 @@ This is a record of what was done and when, with the commit messages. It is not 
 - John: "approve all and start the next wave". Recorded as C-80: PyJWT 2.15.1, HS256, the five readings of the brief. The token lifetime was not given, so none is built in: the owner states it each time a token is issued.
 - Every path but /health now needs a bearer token, /metrics and the documentation pages included (API-06, SV-15, C-40). Bad tokens of eight kinds are refused with 401; no usable secret gives 503. Token and secret never logged (SV-16, tested and checked on the live API log). 8 tests and a stack test; 9 planted faults, 1 survived the first round, test fixed, all caught. Full suite 529 passed, 0 failed.
 - OWASP first pass (SP-02), not a sign-off: `audits/evidence/owasp-api-first-pass-2026-12-03.md`. Gaps named there: no TLS, no security headers, no token revocation, latency under load not measured.
+- CI on 70ed32d: six checks passed; the secret scan failed on a made-up test value I committed (`OTHER_KEY`, DR-70). Not a real secret. The test keys are now made at run time; clearing the finding in history needs John (an ignore line as in C-68). The scan stays red until then.
 - P5 (the explanation agent) cannot start: its entry gate needs D-27 (LLM provider, budget, licence check), which only John can choose.
 
 ## Where the project stands (1 December 2026)
@@ -773,6 +775,7 @@ As of 2 December 2026. John asked on 29 November to be reminded of what needs ap
 | # | What | Recommendation | Needed by | Where |
 |---|---|---|---|---|
 | 1 | **A reviewer who did not build the models (D-09)** to sign off the four registered models. Without it no model is promoted, and no real prediction is stored or served | Name the person (supervisor or a peer) | Before any prediction is served | ML-06, D-09 |
+| 1b | **DR-70: the secret-scan finding** on a made-up test value in commit 70ed32d | Approve one `.gitleaksignore` line for that finding, as in C-68 | Now: the Secret scan check is red | `audits/implementation_audit.md` DR-70 |
 | 2 | **D-27: the LLM provider, monthly budget and licence check** for the explanation agent; and D-37 (evidence sentences per feature, temperature, call timeout, sample size) | Needed before P5 starts | Now: P5 is next | SP-04, AI-01, AG-06, AG-13, AG-22, AG-24 |
 | 3 | D-22: FinBERT's pretraining cutoff date (your research), for the cutoff check | Find it from the model's documentation | Before the report | MD-20, FR-25 |
 
