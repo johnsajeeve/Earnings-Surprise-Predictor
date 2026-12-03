@@ -86,12 +86,6 @@ def test_sv_07_ac1_fixture_with_an_unreleased_event_shows_pending():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("SV-07-AC2")
-def test_sv_07_ac2_unknown_model_name_returns_422():
-    """SV-07-AC2: Unknown model name returns 422."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("SV-08-AC2")
 def test_sv_08_ac2_the_error_log_line_exists():
     """SV-08-AC2: The error log line exists."""

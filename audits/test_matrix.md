@@ -23,7 +23,7 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | EP-04-AC1 | 451f997accd4 | test_req_product.py::test_ep_04_ac1_post_v1_predictions_ticker_explanation_jobs_starts | not tested (NOT IMPLEMENTED) |
 | EP-05-AC1 | fcfabab367d3 | test_req_product.py::test_ep_05_ac1_get_v1_jobs_job_id_status_of | not tested (NOT IMPLEMENTED) |
 | EP-06-AC1 | 32bc0ebe7e46 | test_req_product.py::test_ep_06_ac1_get_v1_predictions_ticker_history_from_to | not tested (NOT IMPLEMENTED) |
-| EP-07-AC1 | 39b92a854cfe | test_req_product.py::test_ep_07_ac1_get_v1_evaluation_metrics_model_full_tabular | not tested (NOT IMPLEMENTED) |
+| EP-07-AC1 | 39b92a854cfe | test_api_evaluation.py::test_a_model_with_no_stored_report_is_404<br>test_api_evaluation.py::test_a_model_without_a_sign_off_is_reported_as_not_promoted<br>test_api_evaluation.py::test_each_baseline_gives_only_its_own_rows<br>test_api_evaluation.py::test_the_full_model_gives_its_stored_rows_with_their_ids_and_the_scored_events | real check |
 | EP-08-AC1 | 956dbf3e0cce | test_req_product.py::test_ep_08_ac1_get_health_service_data_freshness_and_ingestion | not tested (NOT IMPLEMENTED) |
 | EP-09-AC1 | cc90caf74ed8 | test_req_product.py::test_ep_09_ac1_get_metrics_service_metrics_for_scraping | not tested (NOT IMPLEMENTED) |
 | EP-10-AC1 | 6f3961e37f69 | test_req_product.py::test_ep_10_ac1_get_v1_universe_tickers_in_the_universe | not tested (NOT IMPLEMENTED) |
@@ -578,7 +578,7 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | SV-06-AC3 | c49fea608fe0 | test_req_api_and_serving.py::test_sv_06_ac3_a_queue_failure_leaves_a_failed_row | not tested (NOT IMPLEMENTED) |
 | SV-06-AC4 | 54873082a78c | test_req_api_and_serving.py::test_sv_06_ac4_an_unknown_identifier_returns_404 | not tested (NOT IMPLEMENTED) |
 | SV-07-AC1 | 79dda1057e85 | test_req_api_and_serving.py::test_sv_07_ac1_fixture_with_an_unreleased_event_shows_pending | not tested (NOT IMPLEMENTED) |
-| SV-07-AC2 | 0a093185e625 | test_req_api_and_serving.py::test_sv_07_ac2_unknown_model_name_returns_422 | not tested (NOT IMPLEMENTED) |
+| SV-07-AC2 | 0a093185e625 | test_api_evaluation.py::test_an_unknown_or_missing_model_name_is_422_before_any_lookup | real check |
 | SV-08-AC1 | 8ff727d8112c | test_api_operability.py::test_an_altered_artefact_stops_the_prediction_endpoint_and_fails_health | real check |
 | SV-08-AC2 | b70b8af7fb58 | test_req_api_and_serving.py::test_sv_08_ac2_the_error_log_line_exists | not tested (NOT IMPLEMENTED) |
 | SV-09-AC1 | f8dfad5bd77e | test_req_api_and_serving.py::test_sv_09_ac1_load_test_report_states_the_95th_percentile | not tested (NEEDS MEASUREMENT) |
@@ -635,6 +635,14 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 
 | Test | Requirement checks | Code | Kind |
 |---|---|---|---|
+| test_api_evaluation.py::test_the_full_model_gives_its_stored_rows_with_their_ids_and_the_scored_events | EP-07-AC1, FR-06, MD-21 | src/earnings/api/repositories.py, src/earnings/api/services.py | real check |
+| test_api_evaluation.py::test_each_baseline_gives_only_its_own_rows | EP-07-AC1, FR-06 | src/earnings/api/services.py | real check |
+| test_api_evaluation.py::test_the_consensus_baseline_is_stated_unavailable_with_its_reason | FR-06, SV-07 | src/earnings/api/services.py | real check |
+| test_api_evaluation.py::test_a_stored_consensus_report_would_be_served | FR-06, SV-07 | src/earnings/api/services.py | real check |
+| test_api_evaluation.py::test_an_unknown_or_missing_model_name_is_422_before_any_lookup | SV-05, SV-07-AC2 | src/earnings/api/services.py | real check |
+| test_api_evaluation.py::test_a_model_with_no_stored_report_is_404 | EP-07-AC1 | src/earnings/api/services.py | real check |
+| test_api_evaluation.py::test_a_model_without_a_sign_off_is_reported_as_not_promoted | EP-07-AC1, ML-06 | src/earnings/api/repositories.py, src/earnings/api/services.py | real check |
+| test_api_evaluation.py::test_the_endpoint_writes_nothing_and_computes_no_metric | MD-21, SV-01 | src/earnings/api/repositories.py | real check |
 | test_api_operability.py::test_an_altered_artefact_stops_the_prediction_endpoint_and_fails_health | ER-13, MD-23-AC1, SV-08-AC1 | src/earnings/api/artefacts.py, src/earnings/api/services.py | real check |
 | test_api_operability.py::test_a_missing_artefact_fails_and_no_stored_prediction_is_not_a_failure | SV-08 | src/earnings/api/artefacts.py | real check |
 | test_api_operability.py::test_health_lists_the_latest_transcript_date_per_ticker_and_the_ingestion_runs | NFR-03, PL-03-AC1, SV-12-AC1 | src/earnings/api/main.py | real check |
@@ -945,7 +953,6 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | test_req_api_and_serving.py::test_sv_06_ac3_a_queue_failure_leaves_a_failed_row | SV-06-AC3 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_api_and_serving.py::test_sv_06_ac4_an_unknown_identifier_returns_404 | SV-06-AC4 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_api_and_serving.py::test_sv_07_ac1_fixture_with_an_unreleased_event_shows_pending | SV-07-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_api_and_serving.py::test_sv_07_ac2_unknown_model_name_returns_422 | SV-07-AC2 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_api_and_serving.py::test_sv_08_ac2_the_error_log_line_exists | SV-08-AC2 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_api_and_serving.py::test_sv_09_ac1_load_test_report_states_the_95th_percentile | SV-09-AC1 | none yet | not tested (NEEDS MEASUREMENT) |
 | test_req_api_and_serving.py::test_sv_10_ac2_redis_stopped_requests_pass_and_a_warning | SV-10-AC2 | none yet | not tested (BLOCKED) |
@@ -1127,7 +1134,6 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | test_req_product.py::test_ep_04_ac1_post_v1_predictions_ticker_explanation_jobs_starts | EP-04-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_ep_05_ac1_get_v1_jobs_job_id_status_of | EP-05-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_ep_06_ac1_get_v1_predictions_ticker_history_from_to | EP-06-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_product.py::test_ep_07_ac1_get_v1_evaluation_metrics_model_full_tabular | EP-07-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_ep_08_ac1_get_health_service_data_freshness_and_ingestion | EP-08-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_ep_09_ac1_get_metrics_service_metrics_for_scraping | EP-09-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_ep_10_ac1_get_v1_universe_tickers_in_the_universe | EP-10-AC1 | none yet | not tested (NOT IMPLEMENTED) |
@@ -1562,9 +1568,9 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | src/earnings/api/metrics.py | test_metrics_count_by_route_template_and_never_name_a_ticker<br>test_the_histogram_counts_each_request_in_every_bucket_at_or_above_it | NFR-12-AC1, SV-11, SV-11-AC1 |
 | src/earnings/api/middleware.py | test_an_oversized_body_is_refused_and_no_origin_is_allowed_across_sites<br>test_metrics_count_by_route_template_and_never_name_a_ticker<br>test_over_the_limit_a_request_gets_429_with_retry_after<br>test_sv_01_ac1_the_api_code_imports_no_model_package<br>test_nfr_11_ac1_every_request_is_logged_with_id_latency_and_status<br>test_sp_05_ac1_the_request_log_holds_only_the_allowed_fields | API-07-AC1, ER-05, NFR-11-AC1, NFR-12-AC1, SP-05-AC1, SV-01-AC1, SV-10-AC1, SV-11-AC1, SV-13-AC1 |
 | src/earnings/api/ratelimit.py | test_over_the_limit_a_request_gets_429_with_retry_after<br>test_redis_down_lets_the_request_through_and_logs_a_warning<br>test_the_values_are_the_approved_ones_and_the_address_is_hashed | API-07-AC1, ER-05, SP-05, SV-10, SV-10-AC1 |
-| src/earnings/api/repositories.py | test_a_renamed_ticker_resolves_to_one_company_and_the_old_one_still_does<br>test_history_has_the_realised_outcome_or_pending_and_is_paginated<br>test_the_cutoff_is_the_earlier_of_the_call_day_and_the_announcement_day<br>test_the_universe_lists_the_tickers_held_today_with_names<br>test_when_an_event_has_two_stored_predictions_the_newest_is_served | API-05-AC1, EP-10, FR-09-AC1, FR-09-AC2, SV-03, SV-05, SV-07 |
+| src/earnings/api/repositories.py | test_a_model_without_a_sign_off_is_reported_as_not_promoted<br>test_the_endpoint_writes_nothing_and_computes_no_metric<br>test_the_full_model_gives_its_stored_rows_with_their_ids_and_the_scored_events<br>test_a_renamed_ticker_resolves_to_one_company_and_the_old_one_still_does<br>test_history_has_the_realised_outcome_or_pending_and_is_paginated<br>test_the_cutoff_is_the_earlier_of_the_call_day_and_the_announcement_day<br>test_the_universe_lists_the_tickers_held_today_with_names<br>test_when_an_event_has_two_stored_predictions_the_newest_is_served | API-05-AC1, EP-07-AC1, EP-10, FR-06, FR-09-AC1, FR-09-AC2, MD-21, ML-06, SV-01, SV-03, SV-05, SV-07 |
 | src/earnings/api/routes.py | test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item<br>test_the_specification_is_generated_and_lists_every_endpoint_under_v1 | API-01-AC1, API-02, API-04, FR-01, FR-22, SV-04 |
-| src/earnings/api/services.py | test_an_altered_artefact_stops_the_prediction_endpoint_and_fails_health<br>test_a_prediction_whose_model_is_not_on_record_is_not_served<br>test_history_has_the_realised_outcome_or_pending_and_is_paginated<br>test_history_input_is_checked_before_any_lookup<br>test_no_transcript_unknown_ticker_and_bad_format_have_their_messages_and_statuses<br>test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item<br>test_the_outcome_class_rule_is_the_analysis_rule<br>test_three_features_largest_first_and_the_evidence_base_of_the_model<br>test_a_range_over_ten_years_is_refused_and_ten_years_is_allowed | API-04, API-05-AC1, ER-01, ER-02, ER-03, ER-13, FR-01, FR-09-AC1, FR-09-AC2, FR-20-AC1, FR-20-AC2, FR-21, FR-22, MD-23-AC1, SV-04, SV-05, SV-05-AC1, SV-07, SV-08-AC1, SV-14 |
+| src/earnings/api/services.py | test_a_model_with_no_stored_report_is_404<br>test_a_model_without_a_sign_off_is_reported_as_not_promoted<br>test_a_stored_consensus_report_would_be_served<br>test_an_unknown_or_missing_model_name_is_422_before_any_lookup<br>test_each_baseline_gives_only_its_own_rows<br>test_the_consensus_baseline_is_stated_unavailable_with_its_reason<br>test_the_full_model_gives_its_stored_rows_with_their_ids_and_the_scored_events<br>test_an_altered_artefact_stops_the_prediction_endpoint_and_fails_health<br>test_a_prediction_whose_model_is_not_on_record_is_not_served<br>test_history_has_the_realised_outcome_or_pending_and_is_paginated<br>test_history_input_is_checked_before_any_lookup<br>test_no_transcript_unknown_ticker_and_bad_format_have_their_messages_and_statuses<br>test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item<br>test_the_outcome_class_rule_is_the_analysis_rule<br>test_three_features_largest_first_and_the_evidence_base_of_the_model<br>test_a_range_over_ten_years_is_refused_and_ten_years_is_allowed | API-04, API-05-AC1, EP-07-AC1, ER-01, ER-02, ER-03, ER-13, FR-01, FR-06, FR-09-AC1, FR-09-AC2, FR-20-AC1, FR-20-AC2, FR-21, FR-22, MD-21, MD-23-AC1, ML-06, SV-04, SV-05, SV-05-AC1, SV-07, SV-07-AC2, SV-08-AC1, SV-14 |
 | src/earnings/backfill.py | test_backfill_counts_requests_skips_stored_payloads_and_reads_only_pages_that_can_matter | IG-09 |
 | src/earnings/batches.py | test_a_count_run_with_a_failed_call_is_recorded_as_failed<br>test_a_failed_item_is_tried_three_more_times_with_waits_between_the_passes<br>test_a_feature_run_with_failed_events_is_recorded_as_failed_and_dead_lettered<br>test_a_run_without_failures_gets_no_dead_letter | FE-29, IG-02, IG-03, IG-03-AC2 |
 | src/earnings/calendar.py | test_a_timestamp_without_a_time_zone_is_refused<br>test_known_exchange_holidays_and_open_days<br>test_pre_open_and_after_close_releases_map_to_the_right_session<br>test_real_apple_releases_filed_after_the_close_count_for_the_next_session<br>test_one_trading_day_is_counted_with_exchange_holidays | DV-07-AC1, TX-02 |

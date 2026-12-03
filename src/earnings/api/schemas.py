@@ -93,3 +93,30 @@ class ErrorBody(BaseModel):
     message: str
     request_id: str
     part: str | None = None
+
+
+class ReportRow(BaseModel):
+    """One stored row of the evaluation report; `report_id` links the number to it (MD-21)."""
+
+    report_id: int
+    model_version: str
+    prediction_point: str
+    metric: str
+    value: float
+    low: float | None
+    high: float | None
+    label_route: str
+    created_at: datetime
+
+
+class EvaluationData(BaseModel):
+    model: str
+    available: bool
+    rows: list[ReportRow]
+    context: list[ReportRow]
+
+
+class EvaluationResponse(BaseModel):
+    data: EvaluationData
+    warnings: list[str]
+    model_version: str | None

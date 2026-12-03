@@ -94,6 +94,7 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 4d4855b | 3 Dec 2026 | Wave 4.2, the parts with no open value (CI failed: a stack test) |
 | 862d7c0 | 3 Dec 2026 | Stack test: /health now has the artefact check (CI: success) |
 | e4966da | 3 Dec 2026 | Test read approved (C-79); report job made resumable, rank AUC, test-year records |
+| bd8a12d | 3 Dec 2026 | The one test read: report written, four models registered, none promoted (CI: success) |
 
 ## Entries
 
@@ -726,6 +727,13 @@ This is a record of what was done and when, with the commit messages. It is not 
 - The four models registered with model cards. None promoted: no independent sign-off (D-09). Fixed on the way: the promotion check could never match the real log row, which names all four models; and the scoring task now refuses a model that has not passed the gate, because stored predictions are served.
 - Also built: the rate limit (60 a minute, Redis, fail open with a warning) and the 10-year span cap (C-79), with tests; the test suite switches the limit off except in its own tests.
 
+### 3 Dec 2026: Wave 4.3 part 1, the evaluation endpoint
+
+- `GET /v1/evaluation/metrics?model=full|tabular|majority|previous|consensus` (EP-07, SV-07): returns the stored report rows with their ids and intervals, never recomputes (MD-21). An unknown name is 422 before any lookup; the consensus baseline is stated unavailable with its reason; the report of a model with no sign-off carries a "not promoted" warning. Run on the real report: full T0 Brier 0.6029, headline +0.0150.
+- 12 tests; 5 planted faults, all caught. Full suite 520 passed, 0 failed; worker-image tests 8 passed. Brief with five readings: `audits/evidence/wave-4.3-task-brief.md`.
+- Not built: authentication (SV-15, SV-16). It needs John to approve adding PyJWT, the token lifetime and the algorithm. Until then the ports stay on 127.0.0.1 and nothing may be exposed.
+- John asked whether the requirements are in the database: they are not. They are the documents in `docs/requirements/` and the SSOT, read at the start of each session. The memory folder holds only working notes and reminders.
+
 ## Where the project stands (1 December 2026)
 
 **Waves** (39 in the plan): 15 partly done, 2 in progress, 22 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
@@ -757,6 +765,7 @@ As of 2 December 2026. John asked on 29 November to be reminded of what needs ap
 | # | What | Recommendation | Needed by | Where |
 |---|---|---|---|---|
 | 1 | **A reviewer who did not build the models (D-09)** to sign off the four registered models. Without it no model is promoted, and no real prediction is stored or served | Name the person (supervisor or a peer) | Before any prediction is served | ML-06, D-09 |
+| 2 | **Authentication (Wave 4.3):** add PyJWT 2.15.1, the token lifetime, the algorithm | PyJWT 2.15.1, HS256; lifetime is your call | Before the API is exposed | SV-15, `audits/evidence/wave-4.3-task-brief.md` |
 | 3 | D-22: FinBERT's pretraining cutoff date (your research), for the cutoff check | Find it from the model's documentation | Before the report | MD-20, FR-25 |
 
 ### Readings of mine to confirm or change
@@ -765,6 +774,7 @@ As of 2 December 2026. John asked on 29 November to be reminded of what needs ap
 - Class weight = training rows / (3 x training rows of the class), and which settings a training configuration must state (`audits/evidence/wave-3.1.md`).
 - A feature run with any item that never worked is recorded as failed; the waits of the retry rule come between passes over the batch.
 - 2022 rows are not weighted in the early-stopping loss.
+- Wave 4.3 readings (how full and tabular are found, an unpromoted report is served with a warning, 404 when no report): `audits/evidence/wave-4.3-task-brief.md`.
 - Wave 3.5 readings (version name, what counts as the report, the reviewer check by name): `audits/evidence/wave-3.5-task-brief.md`.
 - Wave 3.3 to 3.4 readings: one test-read row for both points; the per-class SHAP table; zero SHAP label (`audits/evidence/wave-3.3-3.4-part2-brief.md`).
 - Wave 3.3 metric readings (Brier, weighted F1, ties, events with no previous event, undefined draws): `audits/evidence/wave-3.3-task-brief.md`.

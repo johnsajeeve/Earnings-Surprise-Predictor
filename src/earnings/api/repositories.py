@@ -106,3 +106,40 @@ def universe(conn: Connection, today: date) -> list[tuple[str, str]]:
         {"d": today},
     ).all()  # fmt: skip
     return [(r[0], r[1]) for r in rows]
+
+
+# the evaluation report (EP-07, MD-21): read only, never recomputed
+
+REPORT_COLUMNS = ("report_id, model_version, prediction_point, metric, value, low, high, "
+                  "label_route, created_at")  # fmt: skip
+
+
+def report_rows_of(conn: Connection, versions: list[str]) -> list[dict[str, Any]]:
+    """Every stored report row of the given report names, in a fixed order."""
+    rows = conn.execute(
+        text(f"SELECT {REPORT_COLUMNS} FROM evaluation_report "
+             f"WHERE model_version = ANY(:v) ORDER BY prediction_point, model_version, metric, "
+             f"report_id"),
+        {"v": versions},
+    ).mappings().all()  # fmt: skip
+    return [dict(r) for r in rows]
+
+
+def versions_marked(conn: Connection, marker: str) -> list[str]:
+    """The model versions the report job marked as the full or the tabular model, by the row
+    `n_full` or `n_tabular` it stored for them."""
+    rows = conn.execute(
+        text("SELECT DISTINCT model_version FROM evaluation_report WHERE metric = :m "
+             "ORDER BY model_version"),
+        {"m": marker},
+    ).all()  # fmt: skip
+    return [r[0] for r in rows]
+
+
+def signed_off(conn: Connection, versions: list[str]) -> set[str]:
+    rows = conn.execute(
+        text("SELECT DISTINCT subject FROM signoff WHERE subject_kind = 'model version' "
+             "AND subject = ANY(:v)"),
+        {"v": versions},
+    ).all()  # fmt: skip
+    return {r[0] for r in rows}

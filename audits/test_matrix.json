@@ -382,14 +382,22 @@
     "src/earnings/api/repositories.py": {
       "requirements": [
         "API-05-AC1",
+        "EP-07-AC1",
         "EP-10",
+        "FR-06",
         "FR-09-AC1",
         "FR-09-AC2",
+        "MD-21",
+        "ML-06",
+        "SV-01",
         "SV-03",
         "SV-05",
         "SV-07"
       ],
       "tests": [
+        "tests/test_api_evaluation.py::test_a_model_without_a_sign_off_is_reported_as_not_promoted",
+        "tests/test_api_evaluation.py::test_the_endpoint_writes_nothing_and_computes_no_metric",
+        "tests/test_api_evaluation.py::test_the_full_model_gives_its_stored_rows_with_their_ids_and_the_scored_events",
         "tests/test_api_predictions.py::test_a_renamed_ticker_resolves_to_one_company_and_the_old_one_still_does",
         "tests/test_api_predictions.py::test_history_has_the_realised_outcome_or_pending_and_is_paginated",
         "tests/test_api_predictions.py::test_the_cutoff_is_the_earlier_of_the_call_day_and_the_announcement_day",
@@ -415,26 +423,38 @@
       "requirements": [
         "API-04",
         "API-05-AC1",
+        "EP-07-AC1",
         "ER-01",
         "ER-02",
         "ER-03",
         "ER-13",
         "FR-01",
+        "FR-06",
         "FR-09-AC1",
         "FR-09-AC2",
         "FR-20-AC1",
         "FR-20-AC2",
         "FR-21",
         "FR-22",
+        "MD-21",
         "MD-23-AC1",
+        "ML-06",
         "SV-04",
         "SV-05",
         "SV-05-AC1",
         "SV-07",
+        "SV-07-AC2",
         "SV-08-AC1",
         "SV-14"
       ],
       "tests": [
+        "tests/test_api_evaluation.py::test_a_model_with_no_stored_report_is_404",
+        "tests/test_api_evaluation.py::test_a_model_without_a_sign_off_is_reported_as_not_promoted",
+        "tests/test_api_evaluation.py::test_a_stored_consensus_report_would_be_served",
+        "tests/test_api_evaluation.py::test_an_unknown_or_missing_model_name_is_422_before_any_lookup",
+        "tests/test_api_evaluation.py::test_each_baseline_gives_only_its_own_rows",
+        "tests/test_api_evaluation.py::test_the_consensus_baseline_is_stated_unavailable_with_its_reason",
+        "tests/test_api_evaluation.py::test_the_full_model_gives_its_stored_rows_with_their_ids_and_the_scored_events",
         "tests/test_api_operability.py::test_an_altered_artefact_stops_the_prediction_endpoint_and_fails_health",
         "tests/test_api_predictions.py::test_a_prediction_whose_model_is_not_on_record_is_not_served",
         "tests/test_api_predictions.py::test_history_has_the_realised_outcome_or_pending_and_is_paginated",
@@ -3958,7 +3978,10 @@
           "fingerprint": "39b92a854cfe",
           "ref": "EP-07-AC1",
           "tests": [
-            "tests/test_req_product.py::test_ep_07_ac1_get_v1_evaluation_metrics_model_full_tabular"
+            "tests/test_api_evaluation.py::test_a_model_with_no_stored_report_is_404",
+            "tests/test_api_evaluation.py::test_a_model_without_a_sign_off_is_reported_as_not_promoted",
+            "tests/test_api_evaluation.py::test_each_baseline_gives_only_its_own_rows",
+            "tests/test_api_evaluation.py::test_the_full_model_gives_its_stored_rows_with_their_ids_and_the_scored_events"
           ],
           "text": "GET /v1/evaluation/metrics?model=full|tabular|majority|previous|consensus: Test-set metrics for a model version."
         }
@@ -5516,6 +5539,10 @@
       ],
       "document": "product-requirements.md",
       "id_level_tests": [
+        "tests/test_api_evaluation.py::test_a_stored_consensus_report_would_be_served",
+        "tests/test_api_evaluation.py::test_each_baseline_gives_only_its_own_rows",
+        "tests/test_api_evaluation.py::test_the_consensus_baseline_is_stated_unavailable_with_its_reason",
+        "tests/test_api_evaluation.py::test_the_full_model_gives_its_stored_rows_with_their_ids_and_the_scored_events",
         "tests/test_report.py::test_every_model_and_both_baselines_are_scored_on_the_same_events_with_the_exclusion_count"
       ]
     },
@@ -7403,6 +7430,8 @@
       ],
       "document": "modelling-and-evaluation-requirements.md",
       "id_level_tests": [
+        "tests/test_api_evaluation.py::test_the_endpoint_writes_nothing_and_computes_no_metric",
+        "tests/test_api_evaluation.py::test_the_full_model_gives_its_stored_rows_with_their_ids_and_the_scored_events",
         "tests/test_report.py::test_the_final_job_reads_the_test_years_once_and_a_second_run_is_refused",
         "tests/test_report.py::test_the_rows_are_stored_and_a_registered_version_reads_them_back"
       ]
@@ -7612,6 +7641,7 @@
       ],
       "document": "product-requirements.md",
       "id_level_tests": [
+        "tests/test_api_evaluation.py::test_a_model_without_a_sign_off_is_reported_as_not_promoted",
         "tests/test_registry.py::test_a_test_read_logged_for_another_version_does_not_count",
         "tests/test_registry.py::test_the_one_read_names_every_model_frozen_together_and_each_one_counts"
       ]
@@ -9204,7 +9234,9 @@
         }
       ],
       "document": "api-and-serving-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_evaluation.py::test_the_endpoint_writes_nothing_and_computes_no_metric"
+      ]
     },
     "SV-02": {
       "checks": [
@@ -9275,6 +9307,7 @@
       ],
       "document": "api-and-serving-requirements.md",
       "id_level_tests": [
+        "tests/test_api_evaluation.py::test_an_unknown_or_missing_model_name_is_422_before_any_lookup",
         "tests/test_api_predictions.py::test_a_renamed_ticker_resolves_to_one_company_and_the_old_one_still_does",
         "tests/test_api_predictions.py::test_history_input_is_checked_before_any_lookup"
       ]
@@ -9331,13 +9364,15 @@
           "fingerprint": "0a093185e625",
           "ref": "SV-07-AC2",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_07_ac2_unknown_model_name_returns_422"
+            "tests/test_api_evaluation.py::test_an_unknown_or_missing_model_name_is_422_before_any_lookup"
           ],
           "text": "Unknown model name returns 422."
         }
       ],
       "document": "api-and-serving-requirements.md",
       "id_level_tests": [
+        "tests/test_api_evaluation.py::test_a_stored_consensus_report_would_be_served",
+        "tests/test_api_evaluation.py::test_the_consensus_baseline_is_stated_unavailable_with_its_reason",
         "tests/test_api_predictions.py::test_history_has_the_realised_outcome_or_pending_and_is_paginated",
         "tests/test_api_predictions.py::test_the_outcome_class_rule_is_the_analysis_rule"
       ]
@@ -10487,6 +10522,88 @@
     }
   },
   "tests": {
+    "tests/test_api_evaluation.py::test_a_model_with_no_stored_report_is_404": {
+      "code": [
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "EP-07-AC1"
+      ]
+    },
+    "tests/test_api_evaluation.py::test_a_model_without_a_sign_off_is_reported_as_not_promoted": {
+      "code": [
+        "src/earnings/api/repositories.py",
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "EP-07-AC1",
+        "ML-06"
+      ]
+    },
+    "tests/test_api_evaluation.py::test_a_stored_consensus_report_would_be_served": {
+      "code": [
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FR-06",
+        "SV-07"
+      ]
+    },
+    "tests/test_api_evaluation.py::test_an_unknown_or_missing_model_name_is_422_before_any_lookup": {
+      "code": [
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SV-05",
+        "SV-07-AC2"
+      ]
+    },
+    "tests/test_api_evaluation.py::test_each_baseline_gives_only_its_own_rows": {
+      "code": [
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "EP-07-AC1",
+        "FR-06"
+      ]
+    },
+    "tests/test_api_evaluation.py::test_the_consensus_baseline_is_stated_unavailable_with_its_reason": {
+      "code": [
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FR-06",
+        "SV-07"
+      ]
+    },
+    "tests/test_api_evaluation.py::test_the_endpoint_writes_nothing_and_computes_no_metric": {
+      "code": [
+        "src/earnings/api/repositories.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-21",
+        "SV-01"
+      ]
+    },
+    "tests/test_api_evaluation.py::test_the_full_model_gives_its_stored_rows_with_their_ids_and_the_scored_events": {
+      "code": [
+        "src/earnings/api/repositories.py",
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "EP-07-AC1",
+        "FR-06",
+        "MD-21"
+      ]
+    },
     "tests/test_api_operability.py::test_a_missing_artefact_fails_and_no_stored_prediction_is_not_a_failure": {
       "code": [
         "src/earnings/api/artefacts.py"
@@ -13503,13 +13620,6 @@
         "SV-07-AC1"
       ]
     },
-    "tests/test_req_api_and_serving.py::test_sv_07_ac2_unknown_model_name_returns_422": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-07-AC2"
-      ]
-    },
     "tests/test_req_api_and_serving.py::test_sv_08_ac2_the_error_log_line_exists": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -14825,13 +14935,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "EP-06-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_ep_07_ac1_get_v1_evaluation_metrics_model_full_tabular": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "EP-07-AC1"
       ]
     },
     "tests/test_req_product.py::test_ep_08_ac1_get_health_service_data_freshness_and_ingestion": {

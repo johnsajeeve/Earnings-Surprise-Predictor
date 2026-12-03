@@ -92,14 +92,6 @@ def test_ep_06_ac1_get_v1_predictions_ticker_history_from_to():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("EP-07-AC1")
-def test_ep_07_ac1_get_v1_evaluation_metrics_model_full_tabular():
-    """EP-07-AC1: GET /v1/evaluation/metrics?model=full|tabular|majority|previous|consensus:
-    Test-set metrics for a model version.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("EP-08-AC1")
 def test_ep_08_ac1_get_health_service_data_freshness_and_ingestion():
     """EP-08-AC1: GET /health: Service, data freshness and ingestion status."""

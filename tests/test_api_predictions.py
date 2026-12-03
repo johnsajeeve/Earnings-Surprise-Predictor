@@ -351,7 +351,7 @@ def test_the_specification_is_generated_and_lists_every_endpoint_under_v1(client
     spec = client.get("/openapi.json").json()
     assert set(spec["paths"]) == {
         "/health", "/metrics", "/v1/predictions/{ticker}", "/v1/predictions/{ticker}/history",
-        "/v1/universe",
+        "/v1/universe", "/v1/evaluation/metrics",
     }  # fmt: skip
     schemas_ = spec["components"]["schemas"]
     assert {"PredictionResponse", "HistoryResponse", "UniverseResponse", "ErrorBody"} <= set(

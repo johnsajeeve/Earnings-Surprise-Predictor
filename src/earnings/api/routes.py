@@ -48,3 +48,8 @@ def history(
 @router.get("/universe", response_model=schemas.UniverseResponse, responses=ERRORS)
 def universe(conn: Conn) -> dict[str, Any]:
     return services.universe(conn)
+
+
+@router.get("/evaluation/metrics", response_model=schemas.EvaluationResponse, responses=ERRORS)
+def evaluation(model: str, conn: Conn) -> dict[str, Any]:
+    return services.evaluation(conn, model)

@@ -144,3 +144,47 @@ def universe(conn: Connection, now: date | None = None) -> dict[str, Any]:
     """EP-10: the tickers held today, with company names."""
     return {"data": [{"ticker": t, "name": n} for t, n in repo.universe(conn, now or today())],
             "warnings": [], "model_version": None}  # fmt: skip
+
+
+# EP-07: the stored evaluation report (SV-07, MD-21). Nothing is recomputed here.
+
+EVALUATED = ("full", "tabular", "majority", "previous", "consensus")  # Product EP-07
+MARKERS = {"full": "n_full", "tabular": "n_tabular"}  # rows the report job stores per model
+BASELINES = {"majority": "baseline:majority", "previous": "baseline:previous",
+             "consensus": "baseline:consensus"}  # fmt: skip
+CONTEXT = ["baselines", "report"]  # events scored and left out, resamples, fits counted
+CONSENSUS_REASON = (
+    "Consensus-revision baseline unavailable: no historical estimate revisions are held "
+    "(Data CE-01), and with the time-series label it exists only for the prospective set."
+)
+NOT_PROMOTED = "Not promoted to serving: no reviewer sign-off is recorded for {}."
+
+
+def valid_model(raw: str) -> str:
+    """One of the five names of EP-07, or 422 (SV-07)."""
+    if raw not in EVALUATED:
+        raise ApiError(422, "invalid_model", "Unknown model. Use one of: " + ", ".join(EVALUATED))
+    return raw
+
+
+def evaluation(conn: Connection, raw_model: str) -> dict[str, Any]:
+    """EP-07: every stored report row of the model, with its interval and its report_id, and the
+    rows that say which events were scored. A model with no stored report is 404; the consensus
+    baseline with none is stated as unavailable with its reason (SV-07)."""
+    model = valid_model(raw_model)
+    names = repo.versions_marked(conn, MARKERS[model]) if model in MARKERS else [BASELINES[model]]
+    rows = repo.report_rows_of(conn, names) if names else []
+    warnings: list[str] = []
+    if not rows:
+        if model != "consensus":
+            raise ApiError(404, "no_report", "No evaluation report is stored for this model.")
+        warnings.append(CONSENSUS_REASON)
+    if model in MARKERS:
+        unsigned = sorted(set(names) - repo.signed_off(conn, names))
+        warnings += [NOT_PROMOTED.format(v) for v in unsigned]
+    context = repo.report_rows_of(conn, CONTEXT) if rows else []
+    return {
+        "data": {"model": model, "available": bool(rows), "rows": rows, "context": context},
+        "warnings": warnings,
+        "model_version": ",".join(names) if model in MARKERS and names else None,
+    }
