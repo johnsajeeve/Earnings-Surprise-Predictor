@@ -238,3 +238,58 @@ def test_the_job_refuses_models_frozen_under_other_thresholds_before_reading_the
         report.run(worker, d, "real", "C-TEST", "accuracy", 20, 3)
     with worker.connect() as conn:
         assert conn.execute(text("SELECT count(*) FROM test_read_log")).scalar() == 0
+
+
+@pytest.mark.req("ML-02", "MD-08-AC2")
+@pytest.mark.code("src/earnings/report.py")
+def test_a_failure_after_the_read_resumes_from_the_saved_rows_without_a_second_read(
+    worker, tmp_path, monkeypatch
+):
+    _matrix(worker, "v1")
+    synthetic_freeze(worker)
+    d = frozen_dir(tmp_path, "v1")
+    calls = {"n": 0}
+
+    def failing(frozen, rows_by_point):
+        calls["n"] += 1
+        raise RuntimeError("SYNTHETIC failure after the read")
+
+    monkeypatch.setattr(report, "predict_all", failing)
+    with pytest.raises(RuntimeError):
+        report.run(worker, d, "real", "C-TEST", "accuracy", 20, 3, label_route="SYNTHETIC")
+    assert (d / report.SAVED_READ).exists()
+
+    reads = {"n": 0}
+    real_read = split.read_test_once
+
+    def counted(*a, **k):
+        reads["n"] += 1
+        return real_read(*a, **k)
+
+    monkeypatch.setattr(split, "read_test_once", counted)
+
+    def fake_predict(frozen, rows_by_point):
+        out = []
+        for model, point in (("tabular", "T0"), ("full", "T0"), ("tabular", "T1"), ("full", "T1")):
+            probs = [[0.2, 0.3, 0.5]] * len(rows_by_point[point])
+            out.append(report.Scored(model, point, f"{model}-{point}", probs, probs))
+        return out
+
+    monkeypatch.setattr(report, "predict_all", fake_predict)
+    n = report.run(worker, d, "real", "C-TEST", "accuracy", 20, 3, label_route="SYNTHETIC")
+    assert n > 0 and reads["n"] == 0  # resumed from the saved rows: no second read
+    with worker.connect() as conn:
+        assert conn.execute(text("SELECT count(*) FROM test_read_log")).scalar() == 1
+    with pytest.raises(split.AlreadyRead, match="report is written"):
+        report.run(worker, d, "real", "C-TEST", "accuracy", 20, 3)
+
+
+@pytest.mark.req("ML-02")
+@pytest.mark.code("src/earnings/report.py")
+def test_a_saved_file_without_a_logged_read_is_refused(worker, tmp_path):
+    _matrix(worker, "v1")
+    synthetic_freeze(worker)
+    d = frozen_dir(tmp_path, "v1")
+    (d / report.SAVED_READ).write_text("{}", encoding="utf-8")
+    with pytest.raises(report.ReportError, match="log holds no read"):
+        report.run(worker, d, "real", "C-TEST", "accuracy", 20, 3)

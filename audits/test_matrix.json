@@ -1106,6 +1106,7 @@
         "tests/test_metrics.py::test_precision_at_the_top_takes_the_next_whole_number_and_breaks_ties_by_position",
         "tests/test_metrics.py::test_the_difference_interval_scores_both_models_on_the_same_events_in_each_draw",
         "tests/test_metrics.py::test_the_interval_run_twice_gives_identical_bounds_and_a_new_seed_changes_them",
+        "tests/test_metrics.py::test_the_rank_auc_equals_the_pairwise_count_with_ties",
         "tests/test_metrics.py::test_the_top_20_percent_of_seven_events_is_two_events_not_one"
       ]
     },
@@ -1383,6 +1384,8 @@
         "TR-01"
       ],
       "tests": [
+        "tests/test_report.py::test_a_failure_after_the_read_resumes_from_the_saved_rows_without_a_second_read",
+        "tests/test_report.py::test_a_saved_file_without_a_logged_read_is_refused",
         "tests/test_report.py::test_both_the_uncalibrated_and_the_calibrated_brier_score_are_reported",
         "tests/test_report.py::test_every_model_and_both_baselines_are_scored_on_the_same_events_with_the_exclusion_count",
         "tests/test_report.py::test_the_evaluation_job_refuses_synthetic_input_before_it_touches_anything",
@@ -1672,6 +1675,16 @@
         "tests/test_req_project_wide.py::test_eq_07_load_companies_twice_leaves_the_same_rows",
         "tests/test_sentence_scores.py::test_the_scoring_task_run_twice_leaves_the_same_rows",
         "tests/test_stack_integration.py::test_celery_task_round_trip_through_redis_and_worker"
+      ]
+    },
+    "src/earnings/test_records.py": {
+      "requirements": [
+        "FE-30",
+        "MD-08"
+      ],
+      "tests": [
+        "tests/test_test_records.py::test_records_are_made_only_under_the_frozen_version_and_with_a_decision",
+        "tests/test_test_records.py::test_the_events_chosen_are_those_of_2023_and_2024_only"
       ]
     },
     "src/earnings/third_party_register.csv": {
@@ -5274,7 +5287,10 @@
         }
       ],
       "document": "feature-engineering-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_test_records.py::test_records_are_made_only_under_the_frozen_version_and_with_a_decision",
+        "tests/test_test_records.py::test_the_events_chosen_are_those_of_2023_and_2024_only"
+      ]
     },
     "FE-31": {
       "checks": [
@@ -7090,6 +7106,7 @@
           "fingerprint": "969a5f1e61e9",
           "ref": "MD-08-AC2",
           "tests": [
+            "tests/test_report.py::test_a_failure_after_the_read_resumes_from_the_saved_rows_without_a_second_read",
             "tests/test_report.py::test_the_final_job_reads_the_test_years_once_and_a_second_run_is_refused",
             "tests/test_split.py::test_the_test_years_are_read_once_and_the_log_shows_that_one_read"
           ],
@@ -7100,6 +7117,7 @@
       "id_level_tests": [
         "tests/test_report.py::test_the_job_refuses_models_frozen_under_other_thresholds_before_reading_the_test_years",
         "tests/test_split.py::test_the_test_years_cannot_be_loaded",
+        "tests/test_test_records.py::test_records_are_made_only_under_the_frozen_version_and_with_a_decision",
         "tests/test_tune.py::test_every_model_gets_the_same_trials_and_the_choices_are_frozen_once",
         "tests/test_tune.py::test_without_frozen_thresholds_or_with_a_missing_record_nothing_is_fitted"
       ]
@@ -7246,6 +7264,7 @@
         "tests/test_metrics.py::test_an_undefined_metric_is_refused_and_not_returned_as_a_number",
         "tests/test_metrics.py::test_beat_against_miss_ranks_by_beat_over_beat_plus_miss_not_by_the_beat_probability",
         "tests/test_metrics.py::test_precision_at_the_top_takes_the_next_whole_number_and_breaks_ties_by_position",
+        "tests/test_metrics.py::test_the_rank_auc_equals_the_pairwise_count_with_ties",
         "tests/test_metrics.py::test_the_top_20_percent_of_seven_events_is_two_events_not_one"
       ]
     },
@@ -7493,6 +7512,8 @@
       ],
       "document": "product-requirements.md",
       "id_level_tests": [
+        "tests/test_report.py::test_a_failure_after_the_read_resumes_from_the_saved_rows_without_a_second_read",
+        "tests/test_report.py::test_a_saved_file_without_a_logged_read_is_refused",
         "tests/test_report.py::test_the_final_job_reads_the_test_years_once_and_a_second_run_is_refused",
         "tests/test_split.py::test_a_database_with_no_test_event_gives_no_read_and_no_log_row",
         "tests/test_split.py::test_a_read_that_fails_leaves_no_log_row_and_returns_nothing",
@@ -12911,6 +12932,15 @@
         "MD-17-AC1"
       ]
     },
+    "tests/test_metrics.py::test_the_rank_auc_equals_the_pairwise_count_with_ties": {
+      "code": [
+        "src/earnings/metrics.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-15"
+      ]
+    },
     "tests/test_metrics.py::test_the_top_20_percent_of_seven_events_is_two_events_not_one": {
       "code": [
         "src/earnings/metrics.py"
@@ -13196,6 +13226,25 @@
       "requirements": [
         "MD-11",
         "ML-05"
+      ]
+    },
+    "tests/test_report.py::test_a_failure_after_the_read_resumes_from_the_saved_rows_without_a_second_read": {
+      "code": [
+        "src/earnings/report.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-08-AC2",
+        "ML-02"
+      ]
+    },
+    "tests/test_report.py::test_a_saved_file_without_a_logged_read_is_refused": {
+      "code": [
+        "src/earnings/report.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ML-02"
       ]
     },
     "tests/test_report.py::test_both_the_uncalibrated_and_the_calibrated_brier_score_are_reported": {
@@ -17206,6 +17255,25 @@
       "kind": "real check",
       "requirements": [
         "FE-21-AC2"
+      ]
+    },
+    "tests/test_test_records.py::test_records_are_made_only_under_the_frozen_version_and_with_a_decision": {
+      "code": [
+        "src/earnings/test_records.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-30",
+        "MD-08"
+      ]
+    },
+    "tests/test_test_records.py::test_the_events_chosen_are_those_of_2023_and_2024_only": {
+      "code": [
+        "src/earnings/test_records.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FE-30"
       ]
     },
     "tests/test_thresholds.py::test_a_call_in_2022_with_an_earlier_release_still_needs_the_freeze": {

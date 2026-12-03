@@ -98,11 +98,21 @@ def precision_at_top(
 
 
 def auc(positive: Sequence[float], negative: Sequence[float]) -> float:
-    """The chance a positive scores above a negative; equal scores count one half."""
+    """The chance a positive scores above a negative; equal scores count one half. Worked out from
+    the ranks (Mann-Whitney), so it takes n log n time; the result equals the pairwise count."""
     if not positive or not negative:
         raise MetricUndefined("AUC needs at least one event of each side")
-    wins = sum((p > n) + 0.5 * (p == n) for p in positive for n in negative)
-    return wins / (len(positive) * len(negative))
+    scores = sorted([(v, 1) for v in positive] + [(v, 0) for v in negative])
+    rank_sum, i = 0.0, 0
+    while i < len(scores):
+        j = i
+        while j + 1 < len(scores) and scores[j + 1][0] == scores[i][0]:
+            j += 1
+        average = (i + j) / 2 + 1  # tied scores share their average rank
+        rank_sum += average * sum(flag for _, flag in scores[i : j + 1])
+        i = j + 1
+    n_pos, n_neg = len(positive), len(negative)
+    return (rank_sum - n_pos * (n_pos + 1) / 2) / (n_pos * n_neg)
 
 
 def auc_one_against_rest(y: Sequence[int], probs: Sequence[Sequence[float]]) -> float:

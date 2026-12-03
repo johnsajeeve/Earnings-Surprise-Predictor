@@ -91,6 +91,8 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 200432b | 2 Dec 2026 | Evaluation report job on synthetic data; pip pinned; remaining approvals (C-78) |
 | 203fedb | 2 Dec 2026 | Wave 4.1: API layers and prediction endpoints, on synthetic predictions (CI: success) |
 | 2b34cd8 | 3 Dec 2026 | Scoring task on synthetic data (MD-22); low-revenue cases read (DR-58 still open) |
+| 4d4855b | 3 Dec 2026 | Wave 4.2, the parts with no open value (CI failed: a stack test) |
+| 862d7c0 | 3 Dec 2026 | Stack test: /health now has the artefact check (CI: success) |
 
 ## Entries
 
@@ -710,6 +712,11 @@ This is a record of what was done and when, with the commit messages. It is not 
 - 7 planted faults, 1 survived (the log level), test tightened, all caught.
 - Not built: the rate limit and the date-span cap (D-43 not approved), the latency load test (needs real stored predictions).
 - CI failed on 4d4855b: the stack test `test_health_reports_all_services_ok`, which skips on my machine, still expected three checks. Fixed in the next commit.
+
+### 3 Dec 2026: the test read approved (C-79); the job made safe before it runs
+
+- John: "approve all and start the next wave", in answer to a list whose first item was the one test read, asked for by name. Recorded as C-79 with the headline metric (multiclass Brier), seed 2026, the D-43 values (60 a minute, fail open, 10-year span) and the energy-revenue choice (stated total).
+- Before the read: the AUC is now worked out from ranks (it was pairwise, too slow at real size; equal results tested on 200 random cases); the report job saves the rows of the read the moment they are read and can resume from them after a failure without a second read; `earnings.test_records` makes the 2023 and 2024 feature records under the frozen version and refuses under any other. Full suite: 502 passed, 0 failed. The worker image computes the frozen version `7bf08536c7c497a3`.
 
 ## Where the project stands (1 December 2026)
 

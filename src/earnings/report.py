@@ -21,6 +21,10 @@ from earnings import metrics as m
 from earnings import split, thresholds, train, tune
 
 SOURCES = ("real", "synthetic")
+# The rows of the one test read, saved beside the frozen models the moment they are read, so that a
+# failure later in the job can be resumed from them without reading the test years again. They hold
+# private data and stay on the data volume.
+SAVED_READ = "test_read_rows.json"
 BASELINES = ("majority", "previous")
 
 
@@ -189,6 +193,49 @@ def companies_of(engine: Engine, event_ids: Sequence[int]) -> dict[int, str]:
     return {int(i): c for i, c in found}
 
 
+def _save(path: Path, got: dict[str, list[split.Row]]) -> None:
+    body = {p: [{"event_id": r.event_id, "announced": r.announced.isoformat(), "sue": r.sue,
+                 "values": r.values} for r in rows] for p, rows in got.items()}  # fmt: skip
+    with path.open("x", encoding="utf-8") as fh:  # never overwritten
+        json.dump(body, fh)
+
+
+def _load(path: Path) -> dict[str, list[split.Row]]:
+    from datetime import date
+
+    body = json.loads(path.read_text("utf-8"))
+    return {p: [split.Row(r["event_id"], date.fromisoformat(r["announced"]), float(r["sue"]),
+                          r["values"]) for r in rows] for p, rows in body.items()}  # fmt: skip
+
+
+def _read_or_resume(
+    engine: Engine, saved: Path, version: str, runs: str, job: str
+) -> dict[str, list[split.Row]]:
+    """The one read, saved at once; or, after a failure later in the job, the saved rows, but only
+    when the log holds the read for these models and no report row has been written for them."""
+    with engine.connect() as conn:
+        logged = conn.execute(text("SELECT model_version, row_count FROM test_read_log")).first()
+    if logged is None:
+        if saved.exists():
+            raise ReportError(f"{saved} exists but the log holds no read: it is not used")
+        got = split.read_test_once(engine, version, runs, job)
+        _save(saved, got)
+        return got
+    if logged[0] != runs or not saved.exists():
+        raise split.AlreadyRead("the test years were read once already (ML-02)")
+    with engine.connect() as conn:
+        done = conn.execute(
+            text("SELECT 1 FROM evaluation_report WHERE model_version = ANY(:m) LIMIT 1"),
+            {"m": runs.split(",")},
+        ).first()
+    if done:
+        raise split.AlreadyRead("the test years were read and the report is written")
+    got = _load(saved)
+    if len(got.get("T0", [])) != logged[1]:
+        raise ReportError("the saved read does not match the logged row count")
+    return got
+
+
 def run(
     engine: Engine,
     frozen_dir: Path,
@@ -215,7 +262,7 @@ def run(
         raise ReportError("the thresholds in force are not the ones frozen with the models")
     version = frozen["feature_set_version"]
     runs = ",".join(sorted(e["run"] for e in frozen["models"]))
-    got = split.read_test_once(engine, version, runs, f"report ({approval})")
+    got = _read_or_resume(engine, frozen_dir / SAVED_READ, version, runs, f"report ({approval})")
     earlier = split.load(engine, "train", "T0", version) + split.load(
         engine, "validation", "T0", version
     )

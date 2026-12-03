@@ -203,3 +203,16 @@ def test_beat_against_miss_ranks_by_beat_over_beat_plus_miss_not_by_the_beat_pro
     # (.2 / .3 = .67 against .3 / .9 = .33), so the ratio gives 1.0 and the raw value gives 0.0
     probs = [[0.1, 0.7, 0.2], [0.6, 0.1, 0.3]]
     assert m.auc_beat_against_miss([2, 0], probs) == 1.0
+
+
+@pytest.mark.req("MD-15")
+@pytest.mark.code("src/earnings/metrics.py")
+def test_the_rank_auc_equals_the_pairwise_count_with_ties():
+    import random
+
+    rng = random.Random(4)
+    for _ in range(200):
+        pos = [rng.choice([0.1, 0.2, 0.3, 0.5, rng.random()]) for _ in range(rng.randint(1, 30))]
+        neg = [rng.choice([0.1, 0.2, 0.3, 0.5, rng.random()]) for _ in range(rng.randint(1, 30))]
+        pairwise = sum((p > n) + 0.5 * (p == n) for p in pos for n in neg) / (len(pos) * len(neg))
+        assert m.auc(pos, neg) == pytest.approx(pairwise, abs=1e-12)
