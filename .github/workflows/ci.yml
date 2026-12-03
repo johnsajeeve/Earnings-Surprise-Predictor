@@ -38,6 +38,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - run: cp .env.example .env
+      # a fresh secret for the API's demo token in each run (SV-15); never printed
+      - run: echo "API_TOKEN_SECRET=$(openssl rand -hex 32)" >> .env
       - run: docker compose up --build -d --wait --wait-timeout 300
       - run: >
           docker compose run --rm --no-deps
@@ -65,6 +67,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - run: cp .env.example .env
+      # a fresh secret for the API's demo token in each run (SV-15); never printed
+      - run: echo "API_TOKEN_SECRET=$(openssl rand -hex 32)" >> .env
       - run: docker compose up --build -d --wait --wait-timeout 300
       # The tests, with line coverage. Each feature module and the split logic must keep at least 80%
       # (EQ-09). Sector scoring, which the requirement also names, is not built.

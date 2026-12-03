@@ -95,6 +95,7 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 862d7c0 | 3 Dec 2026 | Stack test: /health now has the artefact check (CI: success) |
 | e4966da | 3 Dec 2026 | Test read approved (C-79); report job made resumable, rank AUC, test-year records |
 | bd8a12d | 3 Dec 2026 | The one test read: report written, four models registered, none promoted (CI: success) |
+| 21cad05 | 3 Dec 2026 | Wave 4.3 part 1: evaluation endpoint from the stored report (CI: success) |
 
 ## Entries
 
@@ -734,6 +735,13 @@ This is a record of what was done and when, with the commit messages. It is not 
 - Not built: authentication (SV-15, SV-16). It needs John to approve adding PyJWT, the token lifetime and the algorithm. Until then the ports stay on 127.0.0.1 and nothing may be exposed.
 - John asked whether the requirements are in the database: they are not. They are the documents in `docs/requirements/` and the SSOT, read at the start of each session. The memory folder holds only working notes and reminders.
 
+### 3 Dec 2026: Wave 4.3 part 2, authentication (C-80)
+
+- John: "approve all and start the next wave". Recorded as C-80: PyJWT 2.15.1, HS256, the five readings of the brief. The token lifetime was not given, so none is built in: the owner states it each time a token is issued.
+- Every path but /health now needs a bearer token, /metrics and the documentation pages included (API-06, SV-15, C-40). Bad tokens of eight kinds are refused with 401; no usable secret gives 503. Token and secret never logged (SV-16, tested and checked on the live API log). 8 tests and a stack test; 9 planted faults, 1 survived the first round, test fixed, all caught. Full suite 529 passed, 0 failed.
+- OWASP first pass (SP-02), not a sign-off: `audits/evidence/owasp-api-first-pass-2026-12-03.md`. Gaps named there: no TLS, no security headers, no token revocation, latency under load not measured.
+- P5 (the explanation agent) cannot start: its entry gate needs D-27 (LLM provider, budget, licence check), which only John can choose.
+
 ## Where the project stands (1 December 2026)
 
 **Waves** (39 in the plan): 15 partly done, 2 in progress, 22 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
@@ -765,7 +773,7 @@ As of 2 December 2026. John asked on 29 November to be reminded of what needs ap
 | # | What | Recommendation | Needed by | Where |
 |---|---|---|---|---|
 | 1 | **A reviewer who did not build the models (D-09)** to sign off the four registered models. Without it no model is promoted, and no real prediction is stored or served | Name the person (supervisor or a peer) | Before any prediction is served | ML-06, D-09 |
-| 2 | **Authentication (Wave 4.3):** add PyJWT 2.15.1, the token lifetime, the algorithm | PyJWT 2.15.1, HS256; lifetime is your call | Before the API is exposed | SV-15, `audits/evidence/wave-4.3-task-brief.md` |
+| 2 | **D-27: the LLM provider, monthly budget and licence check** for the explanation agent; and D-37 (evidence sentences per feature, temperature, call timeout, sample size) | Needed before P5 starts | Now: P5 is next | SP-04, AI-01, AG-06, AG-13, AG-22, AG-24 |
 | 3 | D-22: FinBERT's pretraining cutoff date (your research), for the cutoff check | Find it from the model's documentation | Before the report | MD-20, FR-25 |
 
 ### Readings of mine to confirm or change

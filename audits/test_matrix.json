@@ -94,16 +94,19 @@
     },
     "docker-compose.yml": {
       "requirements": [
+        "API-06-AC1",
         "DB-02",
         "DP-01-AC1",
         "EQ-04",
-        "NFR-04-AC1"
+        "NFR-04-AC1",
+        "SV-15-AC1"
       ],
       "tests": [
         "tests/test_req_database.py::test_the_worker_service_does_not_receive_the_superuser_password",
         "tests/test_req_project_wide.py::test_eq_04_images_are_pinned_to_exact_tags",
         "tests/test_stack_integration.py::test_health_reports_all_services_ok",
-        "tests/test_stack_integration.py::test_postgres_accepts_a_query_with_the_app_credentials"
+        "tests/test_stack_integration.py::test_postgres_accepts_a_query_with_the_app_credentials",
+        "tests/test_stack_integration.py::test_the_running_api_refuses_a_request_without_a_token_and_health_is_open"
       ]
     },
     "docs/adr": {
@@ -292,6 +295,28 @@
         "tests/test_api_operability.py::test_an_altered_artefact_stops_the_prediction_endpoint_and_fails_health"
       ]
     },
+    "src/earnings/api/auth.py": {
+      "requirements": [
+        "API-06",
+        "API-06-AC1",
+        "SP-06",
+        "SV-15",
+        "SV-15-AC1",
+        "SV-15-AC2",
+        "SV-16",
+        "SV-16-AC2"
+      ],
+      "tests": [
+        "tests/test_api_auth.py::test_a_good_token_is_let_through",
+        "tests/test_api_auth.py::test_every_path_but_health_refuses_a_request_without_a_token",
+        "tests/test_api_auth.py::test_expired_altered_none_and_otherwise_wrong_tokens_are_refused",
+        "tests/test_api_auth.py::test_neither_the_token_nor_the_secret_reaches_a_log_or_a_response",
+        "tests/test_api_auth.py::test_the_algorithm_is_fixed_and_a_lifetime_must_be_positive",
+        "tests/test_api_auth.py::test_the_owner_command_needs_a_lifetime_and_prints_a_token_that_works",
+        "tests/test_api_auth.py::test_with_no_usable_secret_every_protected_request_is_refused",
+        "tests/test_stack_integration.py::test_the_running_api_refuses_a_request_without_a_token_and_health_is_open"
+      ]
+    },
     "src/earnings/api/errors.py": {
       "requirements": [
         "API-02-AC1",
@@ -302,6 +327,14 @@
       "tests": [
         "tests/test_api_predictions.py::test_a_database_failure_gives_the_er_14_message_the_part_and_a_logged_request_id",
         "tests/test_api_predictions.py::test_every_error_has_code_message_and_request_id_and_unversioned_paths_are_404"
+      ]
+    },
+    "src/earnings/api/issue_token.py": {
+      "requirements": [
+        "SV-15"
+      ],
+      "tests": [
+        "tests/test_api_auth.py::test_the_owner_command_needs_a_lifetime_and_prints_a_token_that_works"
       ]
     },
     "src/earnings/api/main.py": {
@@ -346,17 +379,30 @@
     },
     "src/earnings/api/middleware.py": {
       "requirements": [
+        "API-06",
+        "API-06-AC1",
         "API-07-AC1",
         "ER-05",
         "NFR-11-AC1",
         "NFR-12-AC1",
         "SP-05-AC1",
+        "SP-06",
         "SV-01-AC1",
         "SV-10-AC1",
         "SV-11-AC1",
-        "SV-13-AC1"
+        "SV-13-AC1",
+        "SV-15",
+        "SV-15-AC1",
+        "SV-15-AC2",
+        "SV-16",
+        "SV-16-AC2"
       ],
       "tests": [
+        "tests/test_api_auth.py::test_a_good_token_is_let_through",
+        "tests/test_api_auth.py::test_every_path_but_health_refuses_a_request_without_a_token",
+        "tests/test_api_auth.py::test_expired_altered_none_and_otherwise_wrong_tokens_are_refused",
+        "tests/test_api_auth.py::test_neither_the_token_nor_the_secret_reaches_a_log_or_a_response",
+        "tests/test_api_auth.py::test_with_no_usable_secret_every_protected_request_is_refused",
         "tests/test_api_operability.py::test_an_oversized_body_is_refused_and_no_origin_is_allowed_across_sites",
         "tests/test_api_operability.py::test_metrics_count_by_route_template_and_never_name_a_ticker",
         "tests/test_api_ratelimit.py::test_over_the_limit_a_request_gets_429_with_retry_after",
@@ -2776,13 +2822,17 @@
           "fingerprint": "fb4a9b914e4e",
           "ref": "API-06-AC1",
           "tests": [
-            "tests/test_req_product.py::test_api_06_ac1_request_without_a_token_returns_401"
+            "tests/test_api_auth.py::test_every_path_but_health_refuses_a_request_without_a_token",
+            "tests/test_api_auth.py::test_expired_altered_none_and_otherwise_wrong_tokens_are_refused",
+            "tests/test_stack_integration.py::test_the_running_api_refuses_a_request_without_a_token_and_health_is_open"
           ],
           "text": "Request without a token returns 401."
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_auth.py::test_a_good_token_is_let_through"
+      ]
     },
     "API-07": {
       "checks": [
@@ -8701,6 +8751,7 @@
       ],
       "document": "project-wide-requirements.md",
       "id_level_tests": [
+        "tests/test_api_auth.py::test_neither_the_token_nor_the_secret_reaches_a_log_or_a_response",
         "tests/test_config.py::test_missing_required_setting_raises",
         "tests/test_config.py::test_sec_user_agent_is_optional",
         "tests/test_edgar_client.py::test_the_contact_goes_only_to_sec_gov_hosts",
@@ -9522,7 +9573,8 @@
           "fingerprint": "fb4a9b914e4e",
           "ref": "SV-15-AC1",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_15_ac1_request_without_a_token_returns_401"
+            "tests/test_api_auth.py::test_every_path_but_health_refuses_a_request_without_a_token",
+            "tests/test_stack_integration.py::test_the_running_api_refuses_a_request_without_a_token_and_health_is_open"
           ],
           "text": "Request without a token returns 401."
         },
@@ -9530,13 +9582,18 @@
           "fingerprint": "ac91f6961cb9",
           "ref": "SV-15-AC2",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_15_ac2_expired_tampered_and_none_tokens_return_401"
+            "tests/test_api_auth.py::test_expired_altered_none_and_otherwise_wrong_tokens_are_refused"
           ],
           "text": "Expired, tampered and \"none\" tokens return 401."
         }
       ],
       "document": "api-and-serving-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_auth.py::test_a_good_token_is_let_through",
+        "tests/test_api_auth.py::test_the_algorithm_is_fixed_and_a_lifetime_must_be_positive",
+        "tests/test_api_auth.py::test_the_owner_command_needs_a_lifetime_and_prints_a_token_that_works",
+        "tests/test_api_auth.py::test_with_no_usable_secret_every_protected_request_is_refused"
+      ]
     },
     "SV-16": {
       "checks": [
@@ -9552,13 +9609,15 @@
           "fingerprint": "ae920c11ed0d",
           "ref": "SV-16-AC2",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_16_ac2_logs_contain_no_token"
+            "tests/test_api_auth.py::test_neither_the_token_nor_the_secret_reaches_a_log_or_a_response"
           ],
           "text": "Logs contain no token."
         }
       ],
       "document": "api-and-serving-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_auth.py::test_neither_the_token_nor_the_secret_reaches_a_log_or_a_response"
+      ]
     },
     "TH-01": {
       "checks": [
@@ -10522,6 +10581,80 @@
     }
   },
   "tests": {
+    "tests/test_api_auth.py::test_a_good_token_is_let_through": {
+      "code": [
+        "src/earnings/api/auth.py",
+        "src/earnings/api/middleware.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "API-06",
+        "SV-15"
+      ]
+    },
+    "tests/test_api_auth.py::test_every_path_but_health_refuses_a_request_without_a_token": {
+      "code": [
+        "src/earnings/api/auth.py",
+        "src/earnings/api/middleware.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "API-06-AC1",
+        "SV-15-AC1"
+      ]
+    },
+    "tests/test_api_auth.py::test_expired_altered_none_and_otherwise_wrong_tokens_are_refused": {
+      "code": [
+        "src/earnings/api/auth.py",
+        "src/earnings/api/middleware.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "API-06-AC1",
+        "SV-15-AC2"
+      ]
+    },
+    "tests/test_api_auth.py::test_neither_the_token_nor_the_secret_reaches_a_log_or_a_response": {
+      "code": [
+        "src/earnings/api/auth.py",
+        "src/earnings/api/middleware.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SP-06",
+        "SV-16",
+        "SV-16-AC2"
+      ]
+    },
+    "tests/test_api_auth.py::test_the_algorithm_is_fixed_and_a_lifetime_must_be_positive": {
+      "code": [
+        "src/earnings/api/auth.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SV-15"
+      ]
+    },
+    "tests/test_api_auth.py::test_the_owner_command_needs_a_lifetime_and_prints_a_token_that_works": {
+      "code": [
+        "src/earnings/api/auth.py",
+        "src/earnings/api/issue_token.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SV-15"
+      ]
+    },
+    "tests/test_api_auth.py::test_with_no_usable_secret_every_protected_request_is_refused": {
+      "code": [
+        "src/earnings/api/auth.py",
+        "src/earnings/api/middleware.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SV-15"
+      ]
+    },
     "tests/test_api_evaluation.py::test_a_model_with_no_stored_report_is_404": {
       "code": [
         "src/earnings/api/services.py"
@@ -13655,32 +13788,11 @@
         "SV-13-AC2"
       ]
     },
-    "tests/test_req_api_and_serving.py::test_sv_15_ac1_request_without_a_token_returns_401": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-15-AC1"
-      ]
-    },
-    "tests/test_req_api_and_serving.py::test_sv_15_ac2_expired_tampered_and_none_tokens_return_401": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-15-AC2"
-      ]
-    },
     "tests/test_req_api_and_serving.py::test_sv_16_ac1_secret_scan_passes": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "SV-16-AC1"
-      ]
-    },
-    "tests/test_req_api_and_serving.py::test_sv_16_ac2_logs_contain_no_token": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-16-AC2"
       ]
     },
     "tests/test_req_data.py::test_ae_02_ac1_at_least_98_agreement_on_a_sample": {
@@ -14886,13 +14998,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "API-04-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_api_06_ac1_request_without_a_token_returns_401": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "API-06-AC1"
       ]
     },
     "tests/test_req_product.py::test_ep_01_ac1_get_v1_predictions_ticker_latest_prediction_top": {
@@ -17161,6 +17266,17 @@
       "kind": "real check",
       "requirements": [
         "DP-01-AC1"
+      ]
+    },
+    "tests/test_stack_integration.py::test_the_running_api_refuses_a_request_without_a_token_and_health_is_open": {
+      "code": [
+        "docker-compose.yml",
+        "src/earnings/api/auth.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "API-06-AC1",
+        "SV-15-AC1"
       ]
     },
     "tests/test_stack_integration.py::test_unknown_unversioned_path_returns_404": {

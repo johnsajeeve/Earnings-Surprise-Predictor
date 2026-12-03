@@ -16,9 +16,20 @@ import pytest
 API_URL = os.environ.get("TEST_API_URL", "http://api:8000")
 
 
-def _get(path):
+def _token():
+    """A short-lived token signed with the stack's secret, read from the environment (SV-16)."""
+    from datetime import timedelta
+
+    from earnings.api import auth
+
+    return auth.issue(auth.secret(), timedelta(minutes=5))
+
+
+def _get(path, token=True):
+    headers = {"Authorization": f"Bearer {_token()}"} if token else {}
+    request = urllib.request.Request(API_URL + path, headers=headers)
     try:
-        with urllib.request.urlopen(API_URL + path, timeout=10) as response:
+        with urllib.request.urlopen(request, timeout=10) as response:
             return response.status, response.read().decode()
     except urllib.error.HTTPError as err:
         return err.code, err.read().decode()
@@ -65,3 +76,11 @@ def test_openapi_specification_is_served_and_lists_health():
 def test_unknown_unversioned_path_returns_404():
     status, _ = _get("/not-a-real-path")
     assert status == 404
+
+
+@pytest.mark.req("API-06-AC1", "SV-15-AC1")
+@pytest.mark.code("src/earnings/api/auth.py", "docker-compose.yml")
+def test_the_running_api_refuses_a_request_without_a_token_and_health_is_open():
+    assert _get("/v1/universe", token=False)[0] == 401
+    assert _get("/metrics", token=False)[0] == 401
+    assert _get("/health", token=False)[0] == 200

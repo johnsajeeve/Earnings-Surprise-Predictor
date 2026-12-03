@@ -146,3 +146,17 @@ def _no_rate_limit(request, monkeypatch):
     except ImportError:
         return
     monkeypatch.setattr(ratelimit, "wait_for", lambda address: 0.0)
+
+
+@pytest.fixture(autouse=True)
+def _no_token_check(request, monkeypatch):
+    """The token check (SV-15, decision C-80) is switched off for every test except the ones that
+    test it, which go through every route of the specification (test_api_auth), and the stack
+    tests, which send a real token to the running API."""
+    if request.module.__name__ in {"test_api_auth", "test_stack_integration"}:
+        return
+    try:
+        from earnings.api import auth
+    except ImportError:
+        return
+    monkeypatch.setattr(auth, "check", lambda header: None)

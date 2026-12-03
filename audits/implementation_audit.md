@@ -199,7 +199,7 @@ One row per wave in the plan. The checker fails if a wave is missing, if a statu
 | W3.5 | Model governance and promotion | IN PROGRESS | audits/evidence/wave-3.5-task-brief.md |
 | W4.1 | Layers and prediction endpoints | IN PROGRESS | audits/evidence/wave-4.1-task-brief.md |
 | W4.2 | Operability | IN PROGRESS | audits/evidence/wave-4.2-task-brief.md |
-| W4.3 | Evaluation endpoint and authentication | IN PROGRESS (endpoint built; authentication waits on John) | audits/evidence/wave-4.3-task-brief.md |
+| W4.3 | Evaluation endpoint and authentication | IN PROGRESS (endpoint and authentication built; OWASP first pass done, sign-off before release) | audits/evidence/wave-4.3-task-brief.md |
 | W5.1 | Selection and retrieval | NOT STARTED | - |
 | W5.2 | Generation | NOT STARTED | - |
 | W5.3 | Verification and safety | NOT STARTED | - |

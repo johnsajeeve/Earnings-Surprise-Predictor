@@ -55,6 +55,7 @@ A licence class records what the source's pages said when checked. It is not leg
 - pydantic 2.14.3 (python-package): MIT
 - pydantic-settings 2.16.3 (python-package): MIT
 - pydantic_core 2.50.4 (python-package): MIT
+- PyJWT 2.15.1 (python-package): MIT
 - python-dateutil 2.9.0.post0 (python-package): BSD OR Apache-2.0
 - python-dotenv 1.2.4 (python-package): BSD-3-Clause
 - pytz 2026.6 (python-package): MIT

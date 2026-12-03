@@ -1,4 +1,5 @@
-"""Request logging (Product NFR-11, audit finding F-03).
+"""Request logging (Product NFR-11, audit finding F-03), body limit, rate limit and the token check
+(SV-15). The Authorization header is read by auth.check only and never logged.
 
 Every request is logged with a request identifier, latency and status code. Per Project-Wide SP-05
 the log carries only those fields plus the method and path (which holds the requested ticker). It
@@ -16,7 +17,8 @@ from collections.abc import Awaitable, Callable
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 
-from earnings.api import metrics, ratelimit
+from earnings.api import auth, metrics, ratelimit
+from earnings.api.errors import UNAVAILABLE
 
 logger = logging.getLogger("earnings.request")
 # No endpoint takes a request body (all are GET), so any body above this is refused (SV-13)
@@ -58,6 +60,26 @@ def install(app: FastAPI) -> None:
                     status_code=429,
                     headers={"X-Request-ID": request_id, "Retry-After": str(math.ceil(wait))},
                 )  # fmt: skip
+            if auth.required(request.url.path):
+                try:
+                    auth.check(request.headers.get("authorization"))
+                except auth.NotConfigured:
+                    status = 503
+                    logger.error("request_id=%s error=auth part=auth reason=not_configured",
+                                 request_id)  # fmt: skip
+                    return JSONResponse(
+                        {"code": "service_unavailable", "message": UNAVAILABLE,
+                         "request_id": request_id, "part": "auth"},
+                        status_code=503, headers={"X-Request-ID": request_id},
+                    )  # fmt: skip
+                except auth.BadToken:
+                    status = 401
+                    return JSONResponse(
+                        {"code": "unauthorized", "message": auth.MESSAGE,
+                         "request_id": request_id},
+                        status_code=401,
+                        headers={"X-Request-ID": request_id, "WWW-Authenticate": "Bearer"},
+                    )  # fmt: skip
             response = await call_next(request)
             status = response.status_code
             response.headers["X-Request-ID"] = request_id

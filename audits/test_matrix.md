@@ -15,7 +15,7 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | API-03-AC1 | bb45eaced9a1 | test_api_predictions.py::test_every_error_has_code_message_and_request_id_and_unversioned_paths_are_404 | real check |
 | API-04-AC1 | 31af49257988 | test_req_product.py::test_api_04_ac1_contract_test_on_each_prediction_endpoint | not tested (NOT IMPLEMENTED) |
 | API-05-AC1 | d61c2ee9e876 | test_api_predictions.py::test_history_has_the_realised_outcome_or_pending_and_is_paginated | real check |
-| API-06-AC1 | fb4a9b914e4e | test_req_product.py::test_api_06_ac1_request_without_a_token_returns_401 | not tested (NOT IMPLEMENTED) |
+| API-06-AC1 | fb4a9b914e4e | test_api_auth.py::test_every_path_but_health_refuses_a_request_without_a_token<br>test_api_auth.py::test_expired_altered_none_and_otherwise_wrong_tokens_are_refused<br>test_stack_integration.py::test_the_running_api_refuses_a_request_without_a_token_and_health_is_open | real check |
 | API-07-AC1 | 32ba5e0fe3c3 | test_api_ratelimit.py::test_over_the_limit_a_request_gets_429_with_retry_after | real check |
 | EP-01-AC1 | 922da7f943ad | test_req_product.py::test_ep_01_ac1_get_v1_predictions_ticker_latest_prediction_top | not tested (NOT IMPLEMENTED) |
 | EP-02-AC1 | a631e4c986fa | test_req_product.py::test_ep_02_ac1_get_v1_predictions_ticker_sector_peer_list | not tested (NOT IMPLEMENTED) |
@@ -590,10 +590,10 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | SV-13-AC1 | 67c7d2c3bd4a | test_api_operability.py::test_an_oversized_body_is_refused_and_no_origin_is_allowed_across_sites | real check |
 | SV-13-AC2 | 3f3e3e77269e | test_req_api_and_serving.py::test_sv_13_ac2_a_cross_origin_test_request_from_an | not tested (NOT IMPLEMENTED) |
 | SV-14-AC1 | 9f4323aa4d7d | test_api_predictions.py::test_a_database_failure_gives_the_er_14_message_the_part_and_a_logged_request_id | real check |
-| SV-15-AC1 | fb4a9b914e4e | test_req_api_and_serving.py::test_sv_15_ac1_request_without_a_token_returns_401 | not tested (NOT IMPLEMENTED) |
-| SV-15-AC2 | ac91f6961cb9 | test_req_api_and_serving.py::test_sv_15_ac2_expired_tampered_and_none_tokens_return_401 | not tested (NOT IMPLEMENTED) |
+| SV-15-AC1 | fb4a9b914e4e | test_api_auth.py::test_every_path_but_health_refuses_a_request_without_a_token<br>test_stack_integration.py::test_the_running_api_refuses_a_request_without_a_token_and_health_is_open | real check |
+| SV-15-AC2 | ac91f6961cb9 | test_api_auth.py::test_expired_altered_none_and_otherwise_wrong_tokens_are_refused | real check |
 | SV-16-AC1 | 8558795d2861 | test_req_api_and_serving.py::test_sv_16_ac1_secret_scan_passes | not tested (NOT IMPLEMENTED) |
-| SV-16-AC2 | ae920c11ed0d | test_req_api_and_serving.py::test_sv_16_ac2_logs_contain_no_token | not tested (NOT IMPLEMENTED) |
+| SV-16-AC2 | ae920c11ed0d | test_api_auth.py::test_neither_the_token_nor_the_secret_reaches_a_log_or_a_response | real check |
 | DP-01-AC1 | c604e7b325d0 | test_stack_integration.py::test_health_reports_all_services_ok<br>test_stack_integration.py::test_postgres_accepts_a_query_with_the_app_credentials | real check |
 | DP-01-AC2 | dc236f7e260d | test_req_deployment_and_operations.py::test_dp_01_ac2_timed_run_is_recorded | not tested (NEEDS MEASUREMENT) |
 | DP-02-AC1 | b1ccd35cbb4a | test_req_deployment_and_operations.py::test_dp_02_ac1_the_100_company_pipeline_finishes_with_no | not tested (NEEDS MEASUREMENT) |
@@ -635,6 +635,13 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 
 | Test | Requirement checks | Code | Kind |
 |---|---|---|---|
+| test_api_auth.py::test_every_path_but_health_refuses_a_request_without_a_token | API-06-AC1, SV-15-AC1 | src/earnings/api/auth.py, src/earnings/api/middleware.py | real check |
+| test_api_auth.py::test_expired_altered_none_and_otherwise_wrong_tokens_are_refused | API-06-AC1, SV-15-AC2 | src/earnings/api/auth.py, src/earnings/api/middleware.py | real check |
+| test_api_auth.py::test_a_good_token_is_let_through | API-06, SV-15 | src/earnings/api/auth.py, src/earnings/api/middleware.py | real check |
+| test_api_auth.py::test_with_no_usable_secret_every_protected_request_is_refused | SV-15 | src/earnings/api/auth.py, src/earnings/api/middleware.py | real check |
+| test_api_auth.py::test_neither_the_token_nor_the_secret_reaches_a_log_or_a_response | SP-06, SV-16, SV-16-AC2 | src/earnings/api/auth.py, src/earnings/api/middleware.py | real check |
+| test_api_auth.py::test_the_owner_command_needs_a_lifetime_and_prints_a_token_that_works | SV-15 | src/earnings/api/auth.py, src/earnings/api/issue_token.py | real check |
+| test_api_auth.py::test_the_algorithm_is_fixed_and_a_lifetime_must_be_positive | SV-15 | src/earnings/api/auth.py | real check |
 | test_api_evaluation.py::test_the_full_model_gives_its_stored_rows_with_their_ids_and_the_scored_events | EP-07-AC1, FR-06, MD-21 | src/earnings/api/repositories.py, src/earnings/api/services.py | real check |
 | test_api_evaluation.py::test_each_baseline_gives_only_its_own_rows | EP-07-AC1, FR-06 | src/earnings/api/services.py | real check |
 | test_api_evaluation.py::test_the_consensus_baseline_is_stated_unavailable_with_its_reason | FR-06, SV-07 | src/earnings/api/services.py | real check |
@@ -958,10 +965,7 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | test_req_api_and_serving.py::test_sv_10_ac2_redis_stopped_requests_pass_and_a_warning | SV-10-AC2 | none yet | not tested (BLOCKED) |
 | test_req_api_and_serving.py::test_sv_12_ac2_secret_scan_of_the_response_passes | SV-12-AC2 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_api_and_serving.py::test_sv_13_ac2_a_cross_origin_test_request_from_an | SV-13-AC2 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_api_and_serving.py::test_sv_15_ac1_request_without_a_token_returns_401 | SV-15-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_api_and_serving.py::test_sv_15_ac2_expired_tampered_and_none_tokens_return_401 | SV-15-AC2 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_api_and_serving.py::test_sv_16_ac1_secret_scan_passes | SV-16-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_api_and_serving.py::test_sv_16_ac2_logs_contain_no_token | SV-16-AC2 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_data.py::test_ae_02_ac1_at_least_98_agreement_on_a_sample | AE-02-AC1 | none yet | not tested (NEEDS MEASUREMENT) |
 | test_req_data.py::test_ae_03_ac2_test_in_vl_07 | AE-03-AC2 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_data.py::test_ce_03_ac1_basis_test_vl_07_passes | CE-03-AC1 | none yet | not tested (NOT IMPLEMENTED) |
@@ -1127,7 +1131,6 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | test_req_modelling_and_evaluation.py::test_md_27_ac1_placeholder | MD-27-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_nfr_11_ac1_every_request_is_logged_with_id_latency_and_status | NFR-11-AC1 | src/earnings/api/middleware.py | real check |
 | test_req_product.py::test_api_04_ac1_contract_test_on_each_prediction_endpoint | API-04-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_product.py::test_api_06_ac1_request_without_a_token_returns_401 | API-06-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_ep_01_ac1_get_v1_predictions_ticker_latest_prediction_top | EP-01-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_ep_02_ac1_get_v1_predictions_ticker_sector_peer_list | EP-02-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_ep_03_ac1_get_v1_predictions_ticker_explanation_explanation_with | EP-03-AC1 | none yet | not tested (NOT IMPLEMENTED) |
@@ -1417,6 +1420,7 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | test_stack_integration.py::test_postgres_accepts_a_query_with_the_app_credentials | DP-01-AC1 | docker-compose.yml, src/earnings/db.py | real check |
 | test_stack_integration.py::test_openapi_specification_is_served_and_lists_health | API-01-AC1 | src/earnings/api/main.py | real check |
 | test_stack_integration.py::test_unknown_unversioned_path_returns_404 | API-02-AC1 | src/earnings/api/main.py | real check |
+| test_stack_integration.py::test_the_running_api_refuses_a_request_without_a_token_and_health_is_open | API-06-AC1, SV-15-AC1 | docker-compose.yml, src/earnings/api/auth.py | real check |
 | test_storage_rules.py::test_the_worker_role_cannot_update_or_delete_an_append_only_table | DB-08-AC1 | src/earnings/migrations/versions, src/earnings/schema.py | real check |
 | test_storage_rules.py::test_the_append_only_registry_matches_the_privileges_in_the_database | DB-08 | src/earnings/migrations/versions, src/earnings/schema.py | real check |
 | test_storage_rules.py::test_a_planted_version_dated_d_or_later_is_not_returned | DB-09-AC1 | src/earnings/migrations/versions, src/earnings/schema.py | real check |
@@ -1542,7 +1546,7 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | audits/evidence/wave-2.5/freeze_record.json | test_the_frozen_record_of_the_real_data_exists_and_no_year_has_a_class_under_10_percent | LB-06-AC1, VL-06-AC1 |
 | audits/test_matrix.json | test_do_03_the_committed_matrix_is_what_the_markers_produce_now | DO-03 |
 | audits/test_matrix.md | test_do_03_the_committed_matrix_is_what_the_markers_produce_now | DO-03 |
-| docker-compose.yml | test_the_worker_service_does_not_receive_the_superuser_password<br>test_eq_04_images_are_pinned_to_exact_tags<br>test_health_reports_all_services_ok<br>test_postgres_accepts_a_query_with_the_app_credentials | DB-02, DP-01-AC1, EQ-04, NFR-04-AC1 |
+| docker-compose.yml | test_the_worker_service_does_not_receive_the_superuser_password<br>test_eq_04_images_are_pinned_to_exact_tags<br>test_health_reports_all_services_ok<br>test_postgres_accepts_a_query_with_the_app_credentials<br>test_the_running_api_refuses_a_request_without_a_token_and_health_is_open | API-06-AC1, DB-02, DP-01-AC1, EQ-04, NFR-04-AC1, SV-15-AC1 |
 | docs/adr | test_sc_06_ac1_an_adr_records_plain_sql_retrieval_with_the_licence_check<br>test_sc_07_ac1_an_adr_records_the_label_route | SC-06-AC1, SC-07-AC1 |
 | docs/adr/0001-celery-redis-task-queue.md | test_sc_01_ac1_adr_records_celery_with_redis_as_accepted | SC-01-AC1 |
 | docs/adr/0002-streamlit-frontend.md | test_sc_02_ac1_adr_records_streamlit_as_accepted | SC-02-AC1 |
@@ -1563,10 +1567,12 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | src/earnings | test_no_feature_code_reads_a_versioned_table_directly | DB-09-AC2 |
 | src/earnings/api | test_the_api_has_no_model_or_data_source_code_and_no_query_outside_the_repository | SV-01-AC1, SV-02-AC1 |
 | src/earnings/api/artefacts.py | test_a_missing_artefact_fails_and_no_stored_prediction_is_not_a_failure<br>test_an_altered_artefact_stops_the_prediction_endpoint_and_fails_health | ER-13, MD-23-AC1, SV-08, SV-08-AC1 |
+| src/earnings/api/auth.py | test_a_good_token_is_let_through<br>test_every_path_but_health_refuses_a_request_without_a_token<br>test_expired_altered_none_and_otherwise_wrong_tokens_are_refused<br>test_neither_the_token_nor_the_secret_reaches_a_log_or_a_response<br>test_the_algorithm_is_fixed_and_a_lifetime_must_be_positive<br>test_the_owner_command_needs_a_lifetime_and_prints_a_token_that_works<br>test_with_no_usable_secret_every_protected_request_is_refused<br>test_the_running_api_refuses_a_request_without_a_token_and_health_is_open | API-06, API-06-AC1, SP-06, SV-15, SV-15-AC1, SV-15-AC2, SV-16, SV-16-AC2 |
 | src/earnings/api/errors.py | test_a_database_failure_gives_the_er_14_message_the_part_and_a_logged_request_id<br>test_every_error_has_code_message_and_request_id_and_unversioned_paths_are_404 | API-02-AC1, API-03-AC1, ER-14, SV-14-AC1 |
+| src/earnings/api/issue_token.py | test_the_owner_command_needs_a_lifetime_and_prints_a_token_that_works | SV-15 |
 | src/earnings/api/main.py | test_health_lists_the_latest_transcript_date_per_ticker_and_the_ingestion_runs<br>test_every_error_has_code_message_and_request_id_and_unversioned_paths_are_404<br>test_the_specification_is_generated_and_lists_every_endpoint_under_v1<br>test_all_ok_returns_200<br>test_any_failure_returns_503_and_names_the_component<br>test_database_exception_is_reported_not_raised<br>test_sec_user_agent_unset_is_reported_false<br>test_sec_user_agent_value_is_never_returned<br>test_sv_01_ac1_the_api_code_imports_no_model_package<br>test_health_reports_all_services_ok<br>test_openapi_specification_is_served_and_lists_health<br>test_unknown_unversioned_path_returns_404 | API-01-AC1, API-02, API-02-AC1, API-03-AC1, DP-01-AC1, NFR-03, NFR-04-AC1, PL-03-AC1, SP-06, SV-01-AC1, SV-12-AC1 |
 | src/earnings/api/metrics.py | test_metrics_count_by_route_template_and_never_name_a_ticker<br>test_the_histogram_counts_each_request_in_every_bucket_at_or_above_it | NFR-12-AC1, SV-11, SV-11-AC1 |
-| src/earnings/api/middleware.py | test_an_oversized_body_is_refused_and_no_origin_is_allowed_across_sites<br>test_metrics_count_by_route_template_and_never_name_a_ticker<br>test_over_the_limit_a_request_gets_429_with_retry_after<br>test_sv_01_ac1_the_api_code_imports_no_model_package<br>test_nfr_11_ac1_every_request_is_logged_with_id_latency_and_status<br>test_sp_05_ac1_the_request_log_holds_only_the_allowed_fields | API-07-AC1, ER-05, NFR-11-AC1, NFR-12-AC1, SP-05-AC1, SV-01-AC1, SV-10-AC1, SV-11-AC1, SV-13-AC1 |
+| src/earnings/api/middleware.py | test_a_good_token_is_let_through<br>test_every_path_but_health_refuses_a_request_without_a_token<br>test_expired_altered_none_and_otherwise_wrong_tokens_are_refused<br>test_neither_the_token_nor_the_secret_reaches_a_log_or_a_response<br>test_with_no_usable_secret_every_protected_request_is_refused<br>test_an_oversized_body_is_refused_and_no_origin_is_allowed_across_sites<br>test_metrics_count_by_route_template_and_never_name_a_ticker<br>test_over_the_limit_a_request_gets_429_with_retry_after<br>test_sv_01_ac1_the_api_code_imports_no_model_package<br>test_nfr_11_ac1_every_request_is_logged_with_id_latency_and_status<br>test_sp_05_ac1_the_request_log_holds_only_the_allowed_fields | API-06, API-06-AC1, API-07-AC1, ER-05, NFR-11-AC1, NFR-12-AC1, SP-05-AC1, SP-06, SV-01-AC1, SV-10-AC1, SV-11-AC1, SV-13-AC1, SV-15, SV-15-AC1, SV-15-AC2, SV-16, SV-16-AC2 |
 | src/earnings/api/ratelimit.py | test_over_the_limit_a_request_gets_429_with_retry_after<br>test_redis_down_lets_the_request_through_and_logs_a_warning<br>test_the_values_are_the_approved_ones_and_the_address_is_hashed | API-07-AC1, ER-05, SP-05, SV-10, SV-10-AC1 |
 | src/earnings/api/repositories.py | test_a_model_without_a_sign_off_is_reported_as_not_promoted<br>test_the_endpoint_writes_nothing_and_computes_no_metric<br>test_the_full_model_gives_its_stored_rows_with_their_ids_and_the_scored_events<br>test_a_renamed_ticker_resolves_to_one_company_and_the_old_one_still_does<br>test_history_has_the_realised_outcome_or_pending_and_is_paginated<br>test_the_cutoff_is_the_earlier_of_the_call_day_and_the_announcement_day<br>test_the_universe_lists_the_tickers_held_today_with_names<br>test_when_an_event_has_two_stored_predictions_the_newest_is_served | API-05-AC1, EP-07-AC1, EP-10, FR-06, FR-09-AC1, FR-09-AC2, MD-21, ML-06, SV-01, SV-03, SV-05, SV-07 |
 | src/earnings/api/routes.py | test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item<br>test_the_specification_is_generated_and_lists_every_endpoint_under_v1 | API-01-AC1, API-02, API-04, FR-01, FR-22, SV-04 |

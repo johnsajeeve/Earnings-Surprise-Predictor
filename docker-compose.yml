@@ -27,6 +27,8 @@ x-app-env: &app-env
   <<: *common-env
   POSTGRES_USER: ${POSTGRES_USER:-earnings}
   POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env first}
+  # Signs the API's demo token (SV-15). From your .env only; never written to the repository.
+  API_TOKEN_SECRET: ${API_TOKEN_SECRET:-}
 
 services:
   db:

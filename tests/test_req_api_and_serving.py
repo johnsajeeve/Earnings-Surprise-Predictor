@@ -116,25 +116,7 @@ def test_sv_13_ac2_a_cross_origin_test_request_from_an():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("SV-15-AC1")
-def test_sv_15_ac1_request_without_a_token_returns_401():
-    """SV-15-AC1: Request without a token returns 401."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SV-15-AC2")
-def test_sv_15_ac2_expired_tampered_and_none_tokens_return_401():
-    """SV-15-AC2: Expired, tampered and "none" tokens return 401."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("SV-16-AC1")
 def test_sv_16_ac1_secret_scan_passes():
     """SV-16-AC1: Secret scan passes."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SV-16-AC2")
-def test_sv_16_ac2_logs_contain_no_token():
-    """SV-16-AC2: Logs contain no token."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")

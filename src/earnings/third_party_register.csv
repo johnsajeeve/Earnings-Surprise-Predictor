@@ -38,6 +38,7 @@ pycparser,python-package,3.12,BSD-3-Clause,permissive,,yes,installed package met
 pydantic,python-package,2.14.3,MIT,permissive,,yes,installed package metadata in the project image,2026-11-26,
 pydantic-settings,python-package,2.16.3,MIT,permissive,,yes,installed package metadata in the project image,2026-11-26,
 pydantic_core,python-package,2.50.4,MIT,permissive,,yes,installed package metadata in the project image,2026-11-26,
+PyJWT,python-package,2.15.1,MIT,permissive,,yes,installed package metadata in the project image (License-Expression),2026-12-03,decision C-80
 python-dateutil,python-package,2.9.0.post0,BSD OR Apache-2.0,permissive,,yes,installed package metadata in the project image,2026-11-26,
 python-dotenv,python-package,1.2.4,BSD-3-Clause,permissive,,yes,installed package metadata in the project image,2026-11-26,
 pytz,python-package,2026.6,MIT,permissive,,yes,installed package metadata in the project image,2026-11-26,

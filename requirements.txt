@@ -10,6 +10,9 @@
 fastapi==0.163.1
 uvicorn[standard]==0.54.0
 pydantic-settings==2.16.3
+# Demo token for every endpoint but /health (API and Serving SV-15, Product API-06). Approved by
+# John on 3 December 2026 (decision C-80). HS256 needs no other package.
+PyJWT==2.15.1
 
 # Task queue (Proposal 4.2: Celery + Redis). The redis package is the client Celery's Redis transport needs.
 celery==5.7.0

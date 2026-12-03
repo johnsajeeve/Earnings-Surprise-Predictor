@@ -46,6 +46,10 @@ class Settings(BaseSettings):
     # Optional here, because the health check must work before it is set.
     sec_user_agent: str = ""
 
+    # Signs the API's demo token (SV-15, decision C-80). At least 32 bytes; set only in your own
+    # .env. Unset or short: every endpoint but /health refuses requests (fail closed).
+    api_token_secret: str = ""
+
     # How long a /health result is reused, in seconds (audit finding F-07).
     health_cache_seconds: float = 5.0
 
