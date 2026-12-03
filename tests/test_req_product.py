@@ -521,17 +521,6 @@ def test_fr_21_ac1_given_any_prediction_card_then_all_four():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("FR-22-AC1")
-def test_fr_22_ac1_given_a_t0_prediction_for_an_event():
-    """FR-22-AC1: Given a T0 prediction for an event with cutoff C (the earlier of the call
-    time and the 8-K Item 2.02 acceptance time), then every stored as-of timestamp is before
-    C. A test fails the build if any is not. A T1 prediction is labelled "post-call" and
-    records its own transcript time, which is after C. Every other input of a T1 prediction
-    is still before C.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FR-22-AC2")
 def test_fr_22_ac2_given_the_prediction_card_then_the_timestamps():
     """FR-22-AC2: Given the prediction card, then the timestamps are visible in the same

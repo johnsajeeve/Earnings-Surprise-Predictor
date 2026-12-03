@@ -89,6 +89,7 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 74d1e0c | 2 Dec 2026 | Apply the three approved data fixes (C-76); feature records through 2022 |
 | 02a90c8 | 2 Dec 2026 | Tuning run on real data (2015 to 2022); approvals recorded (C-77) |
 | 200432b | 2 Dec 2026 | Evaluation report job on synthetic data; pip pinned; remaining approvals (C-78) |
+| 203fedb | 2 Dec 2026 | Wave 4.1: API layers and prediction endpoints, on synthetic predictions (CI: success) |
 
 ## Entries
 
@@ -697,6 +698,11 @@ This is a record of what was done and when, with the commit messages. It is not 
 - Six readings of mine are in the brief for John (the status of ER-01, the cutoff day, outcome class, sector fields, no span limit until D-43, page size).
 - Not built: rate limit, /metrics, bounds, authentication (4.2, 4.3). **Nothing here may be exposed**: there is no authentication yet.
 
+### 3 Dec 2026: the scoring task on synthetic data; low-revenue cases read
+
+- `src/earnings/scoring.py` and task `earnings.score_predictions` (MD-22): stores one prediction per event, point and model, with calibrated probabilities, the top three SHAP values and the as-of times; a second run adds none; a T0 input dated on or after the cutoff stops the run (FR-22). 9 planted faults, 3 survived the first round, tests added, all caught. Not run on real data (no registered model).
+- DR-58 follow-up (`audits/evidence/data-fix-proposals-2026-12-02.md`, section 4): Devon's stated revenue swings from 0.52 to 4.33 times its contract revenue; the cause is not established; EQT and Targa not read yet; no fix proposed. It is a definition for John (stated total, or contract revenue without hedging).
+
 ## Where the project stands (1 December 2026)
 
 **Waves** (39 in the plan): 15 partly done, 2 in progress, 22 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
@@ -730,7 +736,7 @@ As of 2 December 2026. John asked on 29 November to be reminded of what needs ap
 | 1 | **The one test read.** Irreversible. Needs your written approval of that read, by name, with the frozen models and the report job as they are | Approve only when the headline metric (row 2) is chosen | Before Wave 3.4 | MD-08, ML-02 |
 | 2 | The headline metric for the full-against-tabular comparison at T0, and the seed for the intervals | Multiclass Brier score; any fixed seed | Before the test read | C-74 (f), `audits/evidence/wave-3.4-report-job-brief.md` |
 | 3 | D-22: FinBERT's pretraining cutoff date (your research), for the cutoff check | Find it from the model's documentation | Before the report | MD-20, FR-25 |
-| 4 | The other low-revenue cases from C-73 (EQT, Devon, Targa, Williams and the 236 rows) | I read them and show a fix first, as for American Express | Before the model is called final | DR-58 |
+| 4 | Energy revenue: keep each company's stated total (it includes hedging results; Devon swings from 0.52 to 4.33 times its contract revenue), or use contract revenue | Keep the stated total and say so in the report. EQT, Targa and the 236 rows are still to be read | Before the model is called final | DR-58 |
 
 ### Readings of mine to confirm or change
 

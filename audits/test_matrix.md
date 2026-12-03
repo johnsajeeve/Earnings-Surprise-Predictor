@@ -103,7 +103,7 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | FR-20-AC1 | e5bbe116a2fb | test_api_predictions.py::test_no_transcript_unknown_ticker_and_bad_format_have_their_messages_and_statuses | real check |
 | FR-20-AC2 | 6f031c9a9c35 | test_api_predictions.py::test_no_transcript_unknown_ticker_and_bad_format_have_their_messages_and_statuses | real check |
 | FR-21-AC1 | e78883e25a40 | test_req_product.py::test_fr_21_ac1_given_any_prediction_card_then_all_four | not tested (NOT IMPLEMENTED) |
-| FR-22-AC1 | 431c7af24ef5 | test_req_product.py::test_fr_22_ac1_given_a_t0_prediction_for_an_event | not tested (NOT IMPLEMENTED) |
+| FR-22-AC1 | 431c7af24ef5 | test_scoring.py::test_a_t0_input_dated_on_or_after_the_cutoff_is_refused_and_a_t1_call_is_allowed<br>test_scoring.py::test_nothing_is_stored_when_one_record_breaks_the_as_of_rule | real check |
 | FR-22-AC2 | d36ab68f476a | test_req_product.py::test_fr_22_ac2_given_the_prediction_card_then_the_timestamps | not tested (NOT IMPLEMENTED) |
 | FR-23-AC1 | 63f4fcc5a834 | test_req_product.py::test_fr_23_ac1_given_the_evaluation_page_then_the_thresholds | not tested (NOT IMPLEMENTED) |
 | FR-24-AC1 | 3d1e68d2c13e | test_req_product.py::test_fr_24_ac1_given_the_feature_set_version_then_every | not tested (NOT IMPLEMENTED) |
@@ -559,8 +559,8 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | MD-20-AC1 | a5d25dce6bec | test_cutoff_check.py::test_the_series_has_one_row_per_quarter_with_the_cutoff_marked | real check |
 | MD-20-AC2 | b582f158a760 | test_cutoff_check.py::test_with_no_labelled_quarter_before_the_cutoff_the_report_says_it_cannot_show_a_jump | real check |
 | MD-21-AC1 | 169bf1a3d358 | test_req_modelling_and_evaluation.py::test_md_21_ac1_number_on_the_page_equals_the_stored | not tested (NOT IMPLEMENTED) |
-| MD-22-AC1 | 2dae63eb5b49 | test_req_modelling_and_evaluation.py::test_md_22_ac1_event_with_features_gets_one_stored_prediction | not tested (NOT IMPLEMENTED) |
-| MD-22-AC2 | 24bc2d3e6966 | test_req_modelling_and_evaluation.py::test_md_22_ac2_a_second_run_adds_none | not tested (NOT IMPLEMENTED) |
+| MD-22-AC1 | 2dae63eb5b49 | test_scoring.py::test_each_event_gets_one_stored_prediction_and_a_second_run_adds_none | real check |
+| MD-22-AC2 | 24bc2d3e6966 | test_scoring.py::test_a_prediction_stored_meanwhile_by_another_run_is_not_stored_twice<br>test_scoring.py::test_each_event_gets_one_stored_prediction_and_a_second_run_adds_none | real check |
 | MD-23-AC1 | edc214a96b2b | test_req_modelling_and_evaluation.py::test_md_23_ac1_altered_artefact_makes_the_endpoint_return_503 | not tested (NOT IMPLEMENTED) |
 | MD-24-AC1 | 84b32dc1b464 | test_req_modelling_and_evaluation.py::test_md_24_ac1_placeholder | not tested (NOT IMPLEMENTED) |
 | MD-25-AC1 | 1a3089e5a65e | test_req_modelling_and_evaluation.py::test_md_25_ac1_placeholder | not tested (NOT IMPLEMENTED) |
@@ -1106,8 +1106,6 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | test_req_modelling_and_evaluation.py::test_md_07_ac1_two_runs_give_identical_predictions_and_matching | MD-07-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_modelling_and_evaluation.py::test_md_11_ac1_calibration_parameters_are_in_the_modelversion_record | MD-11-AC1 | none yet | not tested (BLOCKED) |
 | test_req_modelling_and_evaluation.py::test_md_21_ac1_number_on_the_page_equals_the_stored | MD-21-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_modelling_and_evaluation.py::test_md_22_ac1_event_with_features_gets_one_stored_prediction | MD-22-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_modelling_and_evaluation.py::test_md_22_ac2_a_second_run_adds_none | MD-22-AC2 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_modelling_and_evaluation.py::test_md_23_ac1_altered_artefact_makes_the_endpoint_return_503 | MD-23-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_modelling_and_evaluation.py::test_md_24_ac1_placeholder | MD-24-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_modelling_and_evaluation.py::test_md_25_ac1_placeholder | MD-25-AC1 | none yet | not tested (NOT IMPLEMENTED) |
@@ -1182,7 +1180,6 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | test_req_product.py::test_fr_19_ac2_given_the_job_completes_then_the_status | FR-19-AC2 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_fr_19_ac3_given_the_job_fails_then_the_failure | FR-19-AC3 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_fr_21_ac1_given_any_prediction_card_then_all_four | FR-21-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_product.py::test_fr_22_ac1_given_a_t0_prediction_for_an_event | FR-22-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_fr_22_ac2_given_the_prediction_card_then_the_timestamps | FR-22-AC2 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_fr_23_ac1_given_the_evaluation_page_then_the_thresholds | FR-23-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_fr_24_ac1_given_the_feature_set_version_then_every | FR-24-AC1 | none yet | not tested (NOT IMPLEMENTED) |
@@ -1355,6 +1352,15 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | test_roles.py::test_the_introduction_and_the_presence_across_blocks_decide_where_nothing_else_does | TX-06 | src/earnings/roles.py | real check |
 | test_roles.py::test_someone_who_asks_in_half_of_what_they_say_stays_a_caller | TX-06 | src/earnings/roles.py | real check |
 | test_roles.py::test_a_speech_on_a_copy_that_was_not_kept_is_not_carried_to_later_calls | TX-06 | src/earnings/transcripts.py | real check |
+| test_scoring.py::test_each_event_gets_one_stored_prediction_and_a_second_run_adds_none | MD-22-AC1, MD-22-AC2 | src/earnings/scoring.py | real check |
+| test_scoring.py::test_only_a_registered_model_with_a_temperature_scores | MD-22, ML-03 | src/earnings/scoring.py | real check |
+| test_scoring.py::test_a_t0_input_dated_on_or_after_the_cutoff_is_refused_and_a_t1_call_is_allowed | FR-22-AC1 | src/earnings/scoring.py | real check |
+| test_scoring.py::test_nothing_is_stored_when_one_record_breaks_the_as_of_rule | FR-22-AC1, MD-22 | src/earnings/scoring.py | real check |
+| test_scoring.py::test_the_warnings_name_limited_history_and_the_unavailable_count | MD-22 | src/earnings/scoring.py | real check |
+| test_scoring.py::test_another_registered_model_scores_the_same_events_for_itself | MD-22 | src/earnings/scoring.py | real check |
+| test_scoring.py::test_a_prediction_stored_meanwhile_by_another_run_is_not_stored_twice | MD-22-AC2 | src/earnings/scoring.py | real check |
+| test_scoring.py::test_results_returned_for_other_events_are_refused | MD-22 | src/earnings/scoring.py | real check |
+| test_scoring_models.py::test_the_scorer_gives_calibrated_probabilities_and_the_three_largest_shap_values | MD-12, MD-22 | src/earnings/scoring.py | real check |
 | test_sentence_models.py::test_a_known_text_gives_the_known_number_of_sentences_every_time | FE-01-AC1, FE-01-AC2 | src/earnings/sentences.py | real check |
 | test_sentence_models.py::test_every_sentence_is_found_in_the_cleaned_text_by_exact_match | FE-03-AC1 | src/earnings/sentences.py, src/earnings/transcripts.py | real check |
 | test_sentence_models.py::test_a_sentence_longer_than_the_model_accepts_is_cut_and_flagged | FE-05, FE-06-AC1 | src/earnings/finbert.py | real check |
@@ -1595,6 +1601,7 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | src/earnings/runlog.py | test_a_feature_run_with_failed_events_is_recorded_as_failed_and_dead_lettered<br>test_a_run_without_failures_gets_no_dead_letter<br>test_a_forced_error_gives_status_failed<br>test_a_job_with_no_success_for_more_than_three_days_is_reported<br>test_a_run_that_reports_failure_with_zero_rows_is_not_a_success<br>test_each_run_produces_a_queryable_row | FE-29, IG-02, IG-03, IG-03-AC1, IG-03-AC2, IG-06, PL-01-AC1 |
 | src/earnings/schedule.py | test_the_schedule_file_lists_the_four_daily_jobs_with_the_approved_times<br>test_a_job_missing_from_the_schedule_file_does_not_run<br>test_every_listed_job_has_a_utc_time_and_a_registered_task<br>test_every_scheduled_job_declares_what_it_collects_and_a_barred_source_is_found<br>test_no_scheduled_job_collects_from_a_source_whose_terms_bar_automation | IG-05, IG-05-AC1, IG-05-AC2, LC-08-AC1, NFR-03-AC1 |
 | src/earnings/schema.py | test_a_planted_version_dated_d_or_later_is_not_returned<br>test_the_append_only_registry_matches_the_privileges_in_the_database<br>test_the_worker_role_cannot_update_or_delete_an_append_only_table<br>test_ci_reports_coverage_and_holds_each_feature_module_to_the_floor | DB-08, DB-08-AC1, DB-09-AC1, EQ-09-AC1 |
+| src/earnings/scoring.py | test_a_prediction_stored_meanwhile_by_another_run_is_not_stored_twice<br>test_a_t0_input_dated_on_or_after_the_cutoff_is_refused_and_a_t1_call_is_allowed<br>test_another_registered_model_scores_the_same_events_for_itself<br>test_each_event_gets_one_stored_prediction_and_a_second_run_adds_none<br>test_nothing_is_stored_when_one_record_breaks_the_as_of_rule<br>test_only_a_registered_model_with_a_temperature_scores<br>test_results_returned_for_other_events_are_refused<br>test_the_warnings_name_limited_history_and_the_unavailable_count<br>test_the_scorer_gives_calibrated_probabilities_and_the_three_largest_shap_values | FR-22-AC1, MD-12, MD-22, MD-22-AC1, MD-22-AC2, ML-03 |
 | src/earnings/sentences.py | test_the_pinned_splitter_is_the_one_the_worker_image_installs<br>test_the_hedge_count_is_the_same_with_and_without_the_safe_harbour_passage<br>test_a_known_text_gives_the_known_number_of_sentences_every_time<br>test_every_sentence_is_found_in_the_cleaned_text_by_exact_match<br>test_a_call_without_speaker_roles_still_gets_scores_and_says_the_roles_are_unknown<br>test_a_single_disclaimer_sentence_does_not_count_wherever_it_stands_in_the_prepared_part<br>test_lists_of_who_is_on_the_call_do_not_count_for_text_features<br>test_operator_turns_and_the_safe_harbour_passage_do_not_count_for_text_features<br>test_the_four_forms_of_version_5_are_left_out_and_ordinary_sentences_are_not<br>test_the_safe_harbour_span_starts_and_ends_on_the_approved_phrases<br>test_the_two_forms_of_version_4_are_left_out_and_ordinary_sentences_are_not | FE-01, FE-01-AC1, FE-01-AC2, FE-02, FE-02-AC1, FE-03-AC1, FE-04, FE-28, TX-06 |
 | src/earnings/source_register.csv | test_every_dataset_the_project_imports_may_be_deployed<br>test_the_gap_in_dataset_licences_is_exactly_the_one_recorded<br>test_every_source_the_code_fetches_from_has_a_register_row<br>test_sr_01_ac1_register_has_one_row_per_dataset_each<br>test_sr_06_ac1_register_lists_a_fallback_per_dataset_and<br>test_sr_09_ac1_source_register_has_a_cost_column_and<br>test_th_14_ac1_zero<br>test_or_02_ac1_source_register_shows_zero_cost_for_every | LC-03, LC-03-AC1, OR-02-AC1, SR-01, SR-01-AC1, SR-06-AC1, SR-09-AC1, TH-14-AC1 |
 | src/earnings/speaker.py | test_a_call_is_the_companys_when_its_opening_names_it_not_when_another_does<br>test_a_call_that_never_says_the_name_needs_two_of_the_companys_own_managers<br>test_the_loader_rejects_another_companys_call_filed_under_the_ticker | IG-14, TX-01 |

@@ -1432,6 +1432,27 @@
         "tests/test_tabular.py::test_ci_reports_coverage_and_holds_each_feature_module_to_the_floor"
       ]
     },
+    "src/earnings/scoring.py": {
+      "requirements": [
+        "FR-22-AC1",
+        "MD-12",
+        "MD-22",
+        "MD-22-AC1",
+        "MD-22-AC2",
+        "ML-03"
+      ],
+      "tests": [
+        "tests/test_scoring.py::test_a_prediction_stored_meanwhile_by_another_run_is_not_stored_twice",
+        "tests/test_scoring.py::test_a_t0_input_dated_on_or_after_the_cutoff_is_refused_and_a_t1_call_is_allowed",
+        "tests/test_scoring.py::test_another_registered_model_scores_the_same_events_for_itself",
+        "tests/test_scoring.py::test_each_event_gets_one_stored_prediction_and_a_second_run_adds_none",
+        "tests/test_scoring.py::test_nothing_is_stored_when_one_record_breaks_the_as_of_rule",
+        "tests/test_scoring.py::test_only_a_registered_model_with_a_temperature_scores",
+        "tests/test_scoring.py::test_results_returned_for_other_events_are_refused",
+        "tests/test_scoring.py::test_the_warnings_name_limited_history_and_the_unavailable_count",
+        "tests/test_scoring_models.py::test_the_scorer_gives_calibrated_probabilities_and_the_three_largest_shap_values"
+      ]
+    },
     "src/earnings/sentences.py": {
       "requirements": [
         "FE-01",
@@ -5766,7 +5787,8 @@
           "fingerprint": "431c7af24ef5",
           "ref": "FR-22-AC1",
           "tests": [
-            "tests/test_req_product.py::test_fr_22_ac1_given_a_t0_prediction_for_an_event"
+            "tests/test_scoring.py::test_a_t0_input_dated_on_or_after_the_cutoff_is_refused_and_a_t1_call_is_allowed",
+            "tests/test_scoring.py::test_nothing_is_stored_when_one_record_breaks_the_as_of_rule"
           ],
           "text": "Given a T0 prediction for an event with cutoff C (the earlier of the call time and the 8-K Item 2.02 acceptance time), then every stored as-of timestamp is before C. A test fails the build if any is not. A T1 prediction is labelled \"post-call\" and records its own transcript time, which is after C. Every other input of a T1 prediction is still before C."
         },
@@ -7137,7 +7159,8 @@
       ],
       "document": "modelling-and-evaluation-requirements.md",
       "id_level_tests": [
-        "tests/test_explain.py::test_a_sum_that_does_not_match_the_raw_score_is_refused"
+        "tests/test_explain.py::test_a_sum_that_does_not_match_the_raw_score_is_refused",
+        "tests/test_scoring_models.py::test_the_scorer_gives_calibrated_probabilities_and_the_three_largest_shap_values"
       ]
     },
     "MD-13": {
@@ -7309,7 +7332,7 @@
           "fingerprint": "2dae63eb5b49",
           "ref": "MD-22-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_22_ac1_event_with_features_gets_one_stored_prediction"
+            "tests/test_scoring.py::test_each_event_gets_one_stored_prediction_and_a_second_run_adds_none"
           ],
           "text": "Event with features gets one stored prediction per point."
         },
@@ -7317,13 +7340,21 @@
           "fingerprint": "24bc2d3e6966",
           "ref": "MD-22-AC2",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_22_ac2_a_second_run_adds_none"
+            "tests/test_scoring.py::test_a_prediction_stored_meanwhile_by_another_run_is_not_stored_twice",
+            "tests/test_scoring.py::test_each_event_gets_one_stored_prediction_and_a_second_run_adds_none"
           ],
           "text": "A second run adds none."
         }
       ],
       "document": "modelling-and-evaluation-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_scoring.py::test_another_registered_model_scores_the_same_events_for_itself",
+        "tests/test_scoring.py::test_nothing_is_stored_when_one_record_breaks_the_as_of_rule",
+        "tests/test_scoring.py::test_only_a_registered_model_with_a_temperature_scores",
+        "tests/test_scoring.py::test_results_returned_for_other_events_are_refused",
+        "tests/test_scoring.py::test_the_warnings_name_limited_history_and_the_unavailable_count",
+        "tests/test_scoring_models.py::test_the_scorer_gives_calibrated_probabilities_and_the_three_largest_shap_values"
+      ]
     },
     "MD-23": {
       "checks": [
@@ -7448,7 +7479,8 @@
       ],
       "document": "product-requirements.md",
       "id_level_tests": [
-        "tests/test_registry.py::test_an_altered_or_foreign_artefact_is_not_registrable"
+        "tests/test_registry.py::test_an_altered_or_foreign_artefact_is_not_registrable",
+        "tests/test_scoring.py::test_only_a_registered_model_with_a_temperature_scores"
       ]
     },
     "ML-04": {
@@ -14517,20 +14549,6 @@
         "MD-21-AC1"
       ]
     },
-    "tests/test_req_modelling_and_evaluation.py::test_md_22_ac1_event_with_features_gets_one_stored_prediction": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MD-22-AC1"
-      ]
-    },
-    "tests/test_req_modelling_and_evaluation.py::test_md_22_ac2_a_second_run_adds_none": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MD-22-AC2"
-      ]
-    },
     "tests/test_req_modelling_and_evaluation.py::test_md_23_ac1_altered_artefact_makes_the_endpoint_return_503": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -15040,13 +15058,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FR-21-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_22_ac1_given_a_t0_prediction_for_an_event": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-22-AC1"
       ]
     },
     "tests/test_req_product.py::test_fr_22_ac2_given_the_prediction_card_then_the_timestamps": {
@@ -16352,6 +16363,91 @@
       "kind": "real check",
       "requirements": [
         "TX-06"
+      ]
+    },
+    "tests/test_scoring.py::test_a_prediction_stored_meanwhile_by_another_run_is_not_stored_twice": {
+      "code": [
+        "src/earnings/scoring.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-22-AC2"
+      ]
+    },
+    "tests/test_scoring.py::test_a_t0_input_dated_on_or_after_the_cutoff_is_refused_and_a_t1_call_is_allowed": {
+      "code": [
+        "src/earnings/scoring.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FR-22-AC1"
+      ]
+    },
+    "tests/test_scoring.py::test_another_registered_model_scores_the_same_events_for_itself": {
+      "code": [
+        "src/earnings/scoring.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-22"
+      ]
+    },
+    "tests/test_scoring.py::test_each_event_gets_one_stored_prediction_and_a_second_run_adds_none": {
+      "code": [
+        "src/earnings/scoring.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-22-AC1",
+        "MD-22-AC2"
+      ]
+    },
+    "tests/test_scoring.py::test_nothing_is_stored_when_one_record_breaks_the_as_of_rule": {
+      "code": [
+        "src/earnings/scoring.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FR-22-AC1",
+        "MD-22"
+      ]
+    },
+    "tests/test_scoring.py::test_only_a_registered_model_with_a_temperature_scores": {
+      "code": [
+        "src/earnings/scoring.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-22",
+        "ML-03"
+      ]
+    },
+    "tests/test_scoring.py::test_results_returned_for_other_events_are_refused": {
+      "code": [
+        "src/earnings/scoring.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-22"
+      ]
+    },
+    "tests/test_scoring.py::test_the_warnings_name_limited_history_and_the_unavailable_count": {
+      "code": [
+        "src/earnings/scoring.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-22"
+      ]
+    },
+    "tests/test_scoring_models.py::test_the_scorer_gives_calibrated_probabilities_and_the_three_largest_shap_values": {
+      "code": [
+        "src/earnings/scoring.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-12",
+        "MD-22"
       ]
     },
     "tests/test_sentence_models.py::test_a_known_text_gives_the_known_number_of_sentences_every_time": {

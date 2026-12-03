@@ -40,18 +40,6 @@ def test_md_21_ac1_number_on_the_page_equals_the_stored():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("MD-22-AC1")
-def test_md_22_ac1_event_with_features_gets_one_stored_prediction():
-    """MD-22-AC1: Event with features gets one stored prediction per point."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MD-22-AC2")
-def test_md_22_ac2_a_second_run_adds_none():
-    """MD-22-AC2: A second run adds none."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("MD-23-AC1")
 def test_md_23_ac1_altered_artefact_makes_the_endpoint_return_503():
     """MD-23-AC1: Altered artefact makes the endpoint return 503 with the Section 12 message."""

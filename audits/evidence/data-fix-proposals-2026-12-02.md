@@ -48,3 +48,14 @@ Sentences of the transcripts are private and stay out of the repository: the sam
 **Proposed fix:** keep the row with the earliest filing date for a key, as the first-filed rule (Data LB-01) says elsewhere. Four rows change: Host 0.16 to 0.15, Capri 0.49 to 0.50, CRH (the later value to the earlier, by about 0.03) and Iron Mountain (its date only). The later value is not lost: it is still in the stored SEC payload.
 
 **Disclosure:** While reading this I displayed EPS values of one event after 2021 (CRH, quarter ended 31 December 2023) in my own output, and left them out of this file. It is an EPS figure, not a surprise label, but it is one more value of a sealed year seen outside the test read. Recorded in DR-65.
+
+## 4. Follow-up, 3 December 2026: the other low-revenue cases (DR-58, still open)
+
+Read from the stored SEC payloads; nothing fetched, nothing changed.
+
+- **Devon Energy:** its stated `Revenues` ranges from 0.52 to 4.33 times its contract revenue over 12 quarters to 2021 (median 1.9). A difference that large in both directions looks like hedging gains and losses inside the stated total, but I could not match the difference to any of its derivative gain or loss tags for the same quarters, so the cause is **not established**.
+- **Williams:** 0.66 to 1.01 (median 1.01): one or two quarters differ, the rest agree.
+- **EQT and Targa:** my reading script stopped on a stored payload without the usual facts section, so they are **not read yet**.
+- **The 236 rows under C-73:** not read.
+
+**No fix is proposed yet.** For Devon the question is which figure the project calls revenue: the company's stated total (now stored), or contract revenue without hedging. That is a definition for John to choose, not a parsing error. My recommendation is to keep the stated total, as the code does now, and say in the report that energy revenue includes hedging results.

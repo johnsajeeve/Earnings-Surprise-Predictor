@@ -234,3 +234,13 @@ def queue_catch_up(**_: Any) -> None:
         log.info("capture catch-up is off (CAPTURE_CATCH_UP)")
         return
     capture_catch_up.delay()
+
+
+@celery_app.task(name="earnings.score_predictions", base=IdempotentTask, bind=True)
+def score_predictions(self: IdempotentTask, model_dir: str) -> dict[str, int]:
+    """Score every event with features and no prediction from this registered model (MD-22)."""
+    from pathlib import Path
+
+    from earnings import scoring
+
+    return scoring.score_new(get_engine("worker"), Path(model_dir))

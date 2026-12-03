@@ -444,6 +444,9 @@ RUN_TWICE_TESTS = {
         "test_fetching_the_same_payload_twice_leaves_an_identical_table_hash"
     ),
     "earnings.score_transcript": "test_the_scoring_task_run_twice_leaves_the_same_rows",
+    "earnings.score_predictions": (
+        "test_each_event_gets_one_stored_prediction_and_a_second_run_adds_none"
+    ),
 }
 
 
@@ -467,6 +470,7 @@ def test_eq_07_ac1_every_registered_task_has_a_run_twice_test():
             "test_consensus_capture",
             "test_gaps",
             "test_sentence_scores",
+            "test_scoring",
         )
     }
     for task, test in RUN_TWICE_TESTS.items():
