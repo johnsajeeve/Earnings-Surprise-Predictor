@@ -40,12 +40,6 @@ def test_md_21_ac1_number_on_the_page_equals_the_stored():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("MD-23-AC1")
-def test_md_23_ac1_altered_artefact_makes_the_endpoint_return_503():
-    """MD-23-AC1: Altered artefact makes the endpoint return 503 with the Section 12 message."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("MD-24-AC1")
 def test_md_24_ac1_placeholder():
     """MD-24-AC1: The card has sections for direct use, out-of-scope use, and limitations each

@@ -7,6 +7,7 @@ from typing import Any
 
 from sqlalchemy import Connection
 
+from earnings.api import artefacts
 from earnings.api import repositories as repo
 from earnings.api.errors import ApiError
 
@@ -70,6 +71,10 @@ def latest_prediction(conn: Connection, raw_ticker: str, now: date | None = None
     record = repo.model_record(conn, t0["model_version"])
     if record is None:  # a prediction whose model is not on record is not served
         raise ApiError(503, "service_unavailable", "Service temporarily unavailable.", "model")
+    for version in {p["model_version"] for p in found}:
+        if not artefacts.served_ok(conn, version):  # SV-08, ER-13: logged by the check
+            raise ApiError(503, "service_unavailable", "Service temporarily unavailable.",
+                           "artefact")  # fmt: skip
     warnings = list(STANDING_WARNINGS)
     items = []
     for p in sorted(found, key=lambda x: x["prediction_point"]):

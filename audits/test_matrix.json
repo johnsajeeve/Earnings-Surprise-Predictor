@@ -280,6 +280,18 @@
         "tests/test_api_predictions.py::test_the_api_has_no_model_or_data_source_code_and_no_query_outside_the_repository"
       ]
     },
+    "src/earnings/api/artefacts.py": {
+      "requirements": [
+        "ER-13",
+        "MD-23-AC1",
+        "SV-08",
+        "SV-08-AC1"
+      ],
+      "tests": [
+        "tests/test_api_operability.py::test_a_missing_artefact_fails_and_no_stored_prediction_is_not_a_failure",
+        "tests/test_api_operability.py::test_an_altered_artefact_stops_the_prediction_endpoint_and_fails_health"
+      ]
+    },
     "src/earnings/api/errors.py": {
       "requirements": [
         "API-02-AC1",
@@ -299,11 +311,15 @@
         "API-02-AC1",
         "API-03-AC1",
         "DP-01-AC1",
+        "NFR-03",
         "NFR-04-AC1",
+        "PL-03-AC1",
         "SP-06",
-        "SV-01-AC1"
+        "SV-01-AC1",
+        "SV-12-AC1"
       ],
       "tests": [
+        "tests/test_api_operability.py::test_health_lists_the_latest_transcript_date_per_ticker_and_the_ingestion_runs",
         "tests/test_api_predictions.py::test_every_error_has_code_message_and_request_id_and_unversioned_paths_are_404",
         "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1",
         "tests/test_health_unit.py::test_all_ok_returns_200",
@@ -317,13 +333,29 @@
         "tests/test_stack_integration.py::test_unknown_unversioned_path_returns_404"
       ]
     },
+    "src/earnings/api/metrics.py": {
+      "requirements": [
+        "NFR-12-AC1",
+        "SV-11",
+        "SV-11-AC1"
+      ],
+      "tests": [
+        "tests/test_api_operability.py::test_metrics_count_by_route_template_and_never_name_a_ticker",
+        "tests/test_api_operability.py::test_the_histogram_counts_each_request_in_every_bucket_at_or_above_it"
+      ]
+    },
     "src/earnings/api/middleware.py": {
       "requirements": [
         "NFR-11-AC1",
+        "NFR-12-AC1",
         "SP-05-AC1",
-        "SV-01-AC1"
+        "SV-01-AC1",
+        "SV-11-AC1",
+        "SV-13-AC1"
       ],
       "tests": [
+        "tests/test_api_operability.py::test_an_oversized_body_is_refused_and_no_origin_is_allowed_across_sites",
+        "tests/test_api_operability.py::test_metrics_count_by_route_template_and_never_name_a_ticker",
         "tests/test_req_api_and_serving.py::test_sv_01_ac1_the_api_code_imports_no_model_package",
         "tests/test_req_product.py::test_nfr_11_ac1_every_request_is_logged_with_id_latency_and_status",
         "tests/test_req_project_wide.py::test_sp_05_ac1_the_request_log_holds_only_the_allowed_fields"
@@ -376,12 +408,15 @@
         "FR-20-AC2",
         "FR-21",
         "FR-22",
+        "MD-23-AC1",
         "SV-04",
         "SV-05",
         "SV-07",
+        "SV-08-AC1",
         "SV-14"
       ],
       "tests": [
+        "tests/test_api_operability.py::test_an_altered_artefact_stops_the_prediction_endpoint_and_fails_health",
         "tests/test_api_predictions.py::test_a_prediction_whose_model_is_not_on_record_is_not_served",
         "tests/test_api_predictions.py::test_history_has_the_realised_outcome_or_pending_and_is_paginated",
         "tests/test_api_predictions.py::test_history_input_is_checked_before_any_lookup",
@@ -4384,6 +4419,7 @@
       ],
       "document": "product-requirements.md",
       "id_level_tests": [
+        "tests/test_api_operability.py::test_an_altered_artefact_stops_the_prediction_endpoint_and_fails_health",
         "tests/test_api_predictions.py::test_a_prediction_whose_model_is_not_on_record_is_not_served"
       ]
     },
@@ -7362,7 +7398,7 @@
           "fingerprint": "edc214a96b2b",
           "ref": "MD-23-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_23_ac1_altered_artefact_makes_the_endpoint_return_503"
+            "tests/test_api_operability.py::test_an_altered_artefact_stops_the_prediction_endpoint_and_fails_health"
           ],
           "text": "Altered artefact makes the endpoint return 503 with the Section 12 message."
         }
@@ -7640,6 +7676,7 @@
       ],
       "document": "product-requirements.md",
       "id_level_tests": [
+        "tests/test_api_operability.py::test_health_lists_the_latest_transcript_date_per_ticker_and_the_ingestion_runs",
         "tests/test_gaps.py::test_the_transcript_check_run_twice_changes_no_data"
       ]
     },
@@ -7722,7 +7759,7 @@
           "fingerprint": "0bb3caa3b092",
           "ref": "NFR-12-AC1",
           "tests": [
-            "tests/test_req_product.py::test_nfr_12_ac1_available_at_metrics"
+            "tests/test_api_operability.py::test_metrics_count_by_route_template_and_never_name_a_ticker"
           ],
           "text": "Available at /metrics"
         }
@@ -7912,7 +7949,7 @@
           "fingerprint": "794642428c88",
           "ref": "PL-03-AC1",
           "tests": [
-            "tests/test_req_product.py::test_pl_03_ac1_health_response_lists_the_date_for_a"
+            "tests/test_api_operability.py::test_health_lists_the_latest_transcript_date_per_ticker_and_the_ingestion_runs"
           ],
           "text": "Health response lists the date for a test ticker."
         }
@@ -9258,7 +9295,7 @@
           "fingerprint": "8ff727d8112c",
           "ref": "SV-08-AC1",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_08_ac1_altered_artefact_makes_the_prediction_endpoint_return"
+            "tests/test_api_operability.py::test_an_altered_artefact_stops_the_prediction_endpoint_and_fails_health"
           ],
           "text": "Altered artefact makes the prediction endpoint return 503 with the Section 12 message."
         },
@@ -9272,7 +9309,9 @@
         }
       ],
       "document": "api-and-serving-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_operability.py::test_a_missing_artefact_fails_and_no_stored_prediction_is_not_a_failure"
+      ]
     },
     "SV-09": {
       "checks": [
@@ -9316,13 +9355,15 @@
           "fingerprint": "c9b5437ff52c",
           "ref": "SV-11-AC1",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_11_ac1_scrape_output_contains_route_templates_and_no"
+            "tests/test_api_operability.py::test_metrics_count_by_route_template_and_never_name_a_ticker"
           ],
           "text": "Scrape output contains route templates and no ticker values."
         }
       ],
       "document": "api-and-serving-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_operability.py::test_the_histogram_counts_each_request_in_every_bucket_at_or_above_it"
+      ]
     },
     "SV-12": {
       "checks": [
@@ -9330,7 +9371,7 @@
           "fingerprint": "7ad7e5e46169",
           "ref": "SV-12-AC1",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_12_ac1_health_response_lists_the_date_for_a"
+            "tests/test_api_operability.py::test_health_lists_the_latest_transcript_date_per_ticker_and_the_ingestion_runs"
           ],
           "text": "Health response lists the date for a test ticker and the artefact status."
         },
@@ -9352,7 +9393,7 @@
           "fingerprint": "67c7d2c3bd4a",
           "ref": "SV-13-AC1",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_13_ac1_oversized_body_is_refused"
+            "tests/test_api_operability.py::test_an_oversized_body_is_refused_and_no_origin_is_allowed_across_sites"
           ],
           "text": "Oversized body is refused."
         },
@@ -10390,6 +10431,67 @@
     }
   },
   "tests": {
+    "tests/test_api_operability.py::test_a_missing_artefact_fails_and_no_stored_prediction_is_not_a_failure": {
+      "code": [
+        "src/earnings/api/artefacts.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SV-08"
+      ]
+    },
+    "tests/test_api_operability.py::test_an_altered_artefact_stops_the_prediction_endpoint_and_fails_health": {
+      "code": [
+        "src/earnings/api/artefacts.py",
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-13",
+        "MD-23-AC1",
+        "SV-08-AC1"
+      ]
+    },
+    "tests/test_api_operability.py::test_an_oversized_body_is_refused_and_no_origin_is_allowed_across_sites": {
+      "code": [
+        "src/earnings/api/middleware.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SV-13-AC1"
+      ]
+    },
+    "tests/test_api_operability.py::test_health_lists_the_latest_transcript_date_per_ticker_and_the_ingestion_runs": {
+      "code": [
+        "src/earnings/api/main.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "NFR-03",
+        "PL-03-AC1",
+        "SV-12-AC1"
+      ]
+    },
+    "tests/test_api_operability.py::test_metrics_count_by_route_template_and_never_name_a_ticker": {
+      "code": [
+        "src/earnings/api/metrics.py",
+        "src/earnings/api/middleware.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "NFR-12-AC1",
+        "SV-11-AC1"
+      ]
+    },
+    "tests/test_api_operability.py::test_the_histogram_counts_each_request_in_every_bucket_at_or_above_it": {
+      "code": [
+        "src/earnings/api/metrics.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SV-11"
+      ]
+    },
     "tests/test_api_predictions.py::test_a_database_failure_gives_the_er_14_message_the_part_and_a_logged_request_id": {
       "code": [
         "src/earnings/api/errors.py"
@@ -13281,13 +13383,6 @@
         "SV-07-AC2"
       ]
     },
-    "tests/test_req_api_and_serving.py::test_sv_08_ac1_altered_artefact_makes_the_prediction_endpoint_return": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-08-AC1"
-      ]
-    },
     "tests/test_req_api_and_serving.py::test_sv_08_ac2_the_error_log_line_exists": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -13316,32 +13411,11 @@
         "SV-10-AC2"
       ]
     },
-    "tests/test_req_api_and_serving.py::test_sv_11_ac1_scrape_output_contains_route_templates_and_no": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-11-AC1"
-      ]
-    },
-    "tests/test_req_api_and_serving.py::test_sv_12_ac1_health_response_lists_the_date_for_a": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-12-AC1"
-      ]
-    },
     "tests/test_req_api_and_serving.py::test_sv_12_ac2_secret_scan_of_the_response_passes": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "SV-12-AC2"
-      ]
-    },
-    "tests/test_req_api_and_serving.py::test_sv_13_ac1_oversized_body_is_refused": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-13-AC1"
       ]
     },
     "tests/test_req_api_and_serving.py::test_sv_13_ac2_a_cross_origin_test_request_from_an": {
@@ -14549,13 +14623,6 @@
         "MD-21-AC1"
       ]
     },
-    "tests/test_req_modelling_and_evaluation.py::test_md_23_ac1_altered_artefact_makes_the_endpoint_return_503": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MD-23-AC1"
-      ]
-    },
     "tests/test_req_modelling_and_evaluation.py::test_md_24_ac1_placeholder": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -15251,25 +15318,11 @@
         "NFR-11-AC1"
       ]
     },
-    "tests/test_req_product.py::test_nfr_12_ac1_available_at_metrics": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "NFR-12-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_nfr_13_ac1_five_minutes": {
       "code": [],
       "kind": "not tested (NEEDS MEASUREMENT)",
       "requirements": [
         "NFR-13-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_pl_03_ac1_health_response_lists_the_date_for_a": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "PL-03-AC1"
       ]
     },
     "tests/test_req_product.py::test_pl_05_ac1_migration_history_matches_the_deployed_schema_on": {

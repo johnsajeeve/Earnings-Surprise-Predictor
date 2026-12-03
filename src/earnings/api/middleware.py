@@ -13,8 +13,13 @@ import uuid
 from collections.abc import Awaitable, Callable
 
 from fastapi import FastAPI, Request, Response
+from fastapi.responses import JSONResponse
+
+from earnings.api import metrics
 
 logger = logging.getLogger("earnings.request")
+# No endpoint takes a request body (all are GET), so any body above this is refused (SV-13)
+MAX_BODY_BYTES = 1024
 if not logger.handlers:
     _handler = logging.StreamHandler(sys.stdout)
     _handler.setFormatter(logging.Formatter("%(asctime)s %(message)s"))
@@ -34,12 +39,24 @@ def install(app: FastAPI) -> None:
         started = time.perf_counter()
         status = 500  # stays 500 if the handler raises, so failures are logged too
         try:
+            size = request.headers.get("content-length", "0")
+            if not size.isdigit() or int(size) > MAX_BODY_BYTES:
+                status = 413
+                return JSONResponse(
+                    {"code": "too_large", "message": "Request body too large.",
+                     "request_id": request_id},
+                    status_code=413, headers={"X-Request-ID": request_id},
+                )  # fmt: skip
             response = await call_next(request)
             status = response.status_code
             response.headers["X-Request-ID"] = request_id
             return response
         finally:
-            latency_ms = (time.perf_counter() - started) * 1000
+            elapsed = time.perf_counter() - started
+            latency_ms = elapsed * 1000
+            # the route template, never the raw path: a ticker is never a label (SV-11)
+            route = getattr(request.scope.get("route"), "path", "unmatched")
+            metrics.observe(request.method, route, status, elapsed)
             logger.info(
                 "request_id=%s method=%s path=%s status=%d latency_ms=%.1f",
                 request_id,

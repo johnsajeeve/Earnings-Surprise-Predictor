@@ -712,22 +712,10 @@ def test_nfr_09_ac1_completes_within_24_hours():
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
 
 
-@pytest.mark.req("NFR-12-AC1")
-def test_nfr_12_ac1_available_at_metrics():
-    """NFR-12-AC1: Available at /metrics"""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("NFR-13-AC1")
 def test_nfr_13_ac1_five_minutes():
     """NFR-13-AC1: Five minutes"""
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
-
-
-@pytest.mark.req("PL-03-AC1")
-def test_pl_03_ac1_health_response_lists_the_date_for_a():
-    """PL-03-AC1: Health response lists the date for a test ticker."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
 EXPECTED_SCHEMA = {

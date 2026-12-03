@@ -4,6 +4,7 @@ API and Serving SV-01 to SV-05, SV-07, SV-14). Every company, event, model and p
 SYNTHETIC."""
 
 import ast
+import hashlib
 import json
 import logging
 from datetime import date
@@ -15,7 +16,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
 
 from earnings import eda, split
-from earnings.api import main, repositories, services
+from earnings.api import artefacts, main, metrics, repositories, services
 from test_events import _transcript
 
 API = Path(__file__).resolve().parents[1] / "src" / "earnings" / "api"
@@ -36,6 +37,8 @@ def worker(test_db):
 
 @pytest.fixture
 def client(test_db):
+    artefacts.reset()
+    metrics.reset()
     return TestClient(main.app)
 
 
@@ -74,14 +77,22 @@ def seed_event(engine, cid, i, day, sue, announced=None):
         ).scalar_one()
 
 
-def seed_model(engine, version="run-1"):
+def seed_model(engine, version="run-1", folder=None):
+    """A registered model. With `folder`, a SYNTHETIC model file is written there and its real
+    checksum stored, so the artefact check (SV-08) passes; without it the check fails."""
+    checksum = "a" * 64
+    if folder is not None:
+        folder.mkdir(parents=True, exist_ok=True)
+        body = b'{"SYNTHETIC": "' + version.encode() + b'"}'
+        (folder / artefacts.MODEL_FILE).write_bytes(body)
+        checksum = hashlib.sha256(body).hexdigest()
     with engine.begin() as conn:
         conn.execute(
             text("INSERT INTO model_version (model_version, feature_set_version, trained_on_from, "
                  "trained_on_to, training_event_count, metrics, calibration, artefact_path, "
                  "checksum, seed, owner, purpose) VALUES (:m, 'fv1', '2015-01-05', '2021-12-20', "
-                 "1768, '{}', '{}', '/x', :h, 1, 'John', 'SYNTHETIC')"),
-            {"m": version, "h": "a" * 64},
+                 "1768, '{}', '{}', :p, :h, 1, 'John', 'SYNTHETIC')"),
+            {"m": version, "h": checksum, "p": str(folder) if folder else "/x"},
         )  # fmt: skip
 
 
@@ -109,14 +120,14 @@ def freeze(engine, low=-0.25, high=0.25):
 
 
 @pytest.fixture
-def world(worker):
+def world(worker, tmp_path):
     """Company 1 (ticker SYN) with three events and T0 predictions, a T1 on the newest; company 2
     renamed OLD to NEW; company 3 in the universe with no prediction."""
     seed_company(worker, CO1, "Synthetic One", [("SYN", date(2010, 1, 1), None)])
     seed_company(worker, CO2, "Synthetic Two", [("OLD", date(2010, 1, 1), date(2020, 1, 1)),
                                                 ("NEW", date(2020, 1, 1), None)])  # fmt: skip
     seed_company(worker, CO3, "Synthetic Three", [("NOP", date(2010, 1, 1), None)])
-    seed_model(worker)
+    seed_model(worker, folder=tmp_path / "run-1")
     freeze(worker)
     ids = {
         "a": seed_event(worker, CO1, 1, date(2023, 2, 1), 0.9),  # beat
@@ -339,7 +350,8 @@ def test_the_api_has_no_model_or_data_source_code_and_no_query_outside_the_repos
 def test_the_specification_is_generated_and_lists_every_endpoint_under_v1(client):
     spec = client.get("/openapi.json").json()
     assert set(spec["paths"]) == {
-        "/health", "/v1/predictions/{ticker}", "/v1/predictions/{ticker}/history", "/v1/universe",
+        "/health", "/metrics", "/v1/predictions/{ticker}", "/v1/predictions/{ticker}/history",
+        "/v1/universe",
     }  # fmt: skip
     schemas_ = spec["components"]["schemas"]
     assert {"PredictionResponse", "HistoryResponse", "UniverseResponse", "ErrorBody"} <= set(
@@ -356,8 +368,10 @@ def test_the_outcome_class_rule_is_the_analysis_rule():
 
 @pytest.mark.req("SV-03")
 @pytest.mark.code("src/earnings/api/repositories.py")
-def test_when_an_event_has_two_stored_predictions_the_newest_is_served(client, world, worker):
-    seed_model(worker, "run-2")
+def test_when_an_event_has_two_stored_predictions_the_newest_is_served(
+    client, world, worker, tmp_path
+):
+    seed_model(worker, "run-2", folder=tmp_path / "run-2")
     seed_prediction(worker, world["c"], "T0", cls="miss", version="run-2")
     body = client.get("/v1/predictions/SYN").json()
     t0 = next(p for p in body["data"]["predictions"] if p["prediction_point"] == "T0")

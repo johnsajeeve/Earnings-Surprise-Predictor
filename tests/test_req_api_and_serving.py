@@ -98,14 +98,6 @@ def test_sv_07_ac2_unknown_model_name_returns_422():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("SV-08-AC1")
-def test_sv_08_ac1_altered_artefact_makes_the_prediction_endpoint_return():
-    """SV-08-AC1: Altered artefact makes the prediction endpoint return 503 with the Section
-    12 message.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("SV-08-AC2")
 def test_sv_08_ac2_the_error_log_line_exists():
     """SV-08-AC2: The error log line exists."""
@@ -130,27 +122,9 @@ def test_sv_10_ac2_redis_stopped_requests_pass_and_a_warning():
     not_tested("BLOCKED", "waits for open decision D-43")
 
 
-@pytest.mark.req("SV-11-AC1")
-def test_sv_11_ac1_scrape_output_contains_route_templates_and_no():
-    """SV-11-AC1: Scrape output contains route templates and no ticker values."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SV-12-AC1")
-def test_sv_12_ac1_health_response_lists_the_date_for_a():
-    """SV-12-AC1: Health response lists the date for a test ticker and the artefact status."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("SV-12-AC2")
 def test_sv_12_ac2_secret_scan_of_the_response_passes():
     """SV-12-AC2: Secret scan of the response passes."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SV-13-AC1")
-def test_sv_13_ac1_oversized_body_is_refused():
-    """SV-13-AC1: Oversized body is refused."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 

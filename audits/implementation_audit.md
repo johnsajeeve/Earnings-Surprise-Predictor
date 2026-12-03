@@ -128,7 +128,7 @@ Each row is something where code, a test, a document or the plan does not agree 
 | DR-56 | 1 Dec 2026 | Data VL-09, GATE-4 | The hand-check sheet shows labels of any year, and the sheet committed on 27 November shows 36 events announced in 2022 or later, in the public repository. Found while checking F3 | CLOSED 1 Dec (C-74): the sheet is drawn from events to 2021, and the committed one is marked do not use. It stays in the repository and its history, so the 36 labels remain readable there |
 | DR-57 | 1 Dec 2026 | Feature Engineering FE-02 | 258 disclaimer-like sentences in 242 calls to 2021 still count (all years: 343 in 328, the audit). Some ordinary sentences that say safe harbor are left out. F4 | CLOSED 2 Dec (C-76): rule version 5 applied |
 | DR-58 | 1 Dec 2026 | Data FD-01; Feature Engineering FE-19, FE-20 | American Express: the revenue tag chosen is about 0.65 of its stated net revenue. The goods-and-services rule is narrower than its wording. F5 | PARTLY CLOSED 2 Dec (C-76): the net-revenue tag is applied, which fixes American Express. The other low-revenue cases are not read and stay OPEN |
-| DR-59 | 1 Dec 2026 | Product NFR-03 | /health shows no latest transcript date per ticker and no deferrals, and the daily check stores no transcript. F7 | DEFERRED to wave 4.2 (C-78, as recommended) |
+| DR-59 | 1 Dec 2026 | Product NFR-03 | /health shows no latest transcript date per ticker and no deferrals, and the daily check stores no transcript. F7 | CLOSED 3 Dec: /health lists the latest transcript date per ticker and the job runs (Wave 4.2). Deferrals per source are not stored; the dead-letter count stands in |
 | DR-60 | 1 Dec 2026 | Ingestion IG-15; `financials.eps_rows` | Four companies have one key each with two different EPS values; the first in the list is kept without a stated rule. F11 | CLOSED 2 Dec (C-76): the earliest-filed row is kept; the four keys are rebuilt |
 | DR-61 | 1 Dec 2026 | Ingestion IG-03; Feature Engineering FE-29 | The three feature stages recorded a run with failures as succeeded, and did not retry. F2 | CLOSED 1 Dec |
 | DR-62 | 1 Dec 2026 | Drift control 3 | Ten changes that broke a guard or a result survived the whole suite. F1 | CLOSED 1 Dec: each is caught |
@@ -198,7 +198,7 @@ One row per wave in the plan. The checker fails if a wave is missing, if a statu
 | W3.4 | One-time test read, report, scoring task | NOT STARTED | - |
 | W3.5 | Model governance and promotion | IN PROGRESS | audits/evidence/wave-3.5-task-brief.md |
 | W4.1 | Layers and prediction endpoints | IN PROGRESS | audits/evidence/wave-4.1-task-brief.md |
-| W4.2 | Operability | NOT STARTED | - |
+| W4.2 | Operability | IN PROGRESS | audits/evidence/wave-4.2-task-brief.md |
 | W4.3 | Evaluation endpoint and authentication | NOT STARTED | - |
 | W5.1 | Selection and retrieval | NOT STARTED | - |
 | W5.2 | Generation | NOT STARTED | - |

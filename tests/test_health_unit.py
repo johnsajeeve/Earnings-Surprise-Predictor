@@ -29,6 +29,8 @@ def _stub(monkeypatch, postgres="ok", redis="ok", worker="ok"):
     monkeypatch.setattr(main, "_check_postgres", lambda: postgres)
     monkeypatch.setattr(main, "_check_redis", lambda: redis)
     monkeypatch.setattr(main, "_check_worker", lambda: worker)
+    monkeypatch.setattr(main, "_check_artefacts", lambda: {"status": "none"})
+    monkeypatch.setattr(main, "_ingestion", lambda: {})
 
 
 @pytest.mark.req("NFR-04-AC1")
@@ -39,7 +41,7 @@ def test_all_ok_returns_200(client, monkeypatch):
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "ok"
-    assert body["checks"] == {"postgres": "ok", "redis": "ok", "worker": "ok"}
+    assert body["checks"] == {"postgres": "ok", "redis": "ok", "worker": "ok", "artefact": "ok"}
 
 
 @pytest.mark.req("NFR-04-AC1")

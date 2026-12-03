@@ -90,6 +90,7 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 02a90c8 | 2 Dec 2026 | Tuning run on real data (2015 to 2022); approvals recorded (C-77) |
 | 200432b | 2 Dec 2026 | Evaluation report job on synthetic data; pip pinned; remaining approvals (C-78) |
 | 203fedb | 2 Dec 2026 | Wave 4.1: API layers and prediction endpoints, on synthetic predictions (CI: success) |
+| 2b34cd8 | 3 Dec 2026 | Scoring task on synthetic data (MD-22); low-revenue cases read (DR-58 still open) |
 
 ## Entries
 
@@ -703,6 +704,12 @@ This is a record of what was done and when, with the commit messages. It is not 
 - `src/earnings/scoring.py` and task `earnings.score_predictions` (MD-22): stores one prediction per event, point and model, with calibrated probabilities, the top three SHAP values and the as-of times; a second run adds none; a T0 input dated on or after the cutoff stops the run (FR-22). 9 planted faults, 3 survived the first round, tests added, all caught. Not run on real data (no registered model).
 - DR-58 follow-up (`audits/evidence/data-fix-proposals-2026-12-02.md`, section 4): Devon's stated revenue swings from 0.52 to 4.33 times its contract revenue; the cause is not established; EQT and Targa not read yet; no fix proposed. It is a definition for John (stated total, or contract revenue without hedging).
 
+### 3 Dec 2026: Wave 4.2, the parts with no open value
+
+- Artefact check at start-up, in /health and before serving (SV-08): an altered or missing model file makes the prediction endpoints answer 503 with the Section 12 message, fails /health and is logged at error level with the artefact named. /health now also lists the latest transcript date per ticker, the last run of each job and the dead letters of the last day, without changing its status (SV-12, PL-03; DR-59). `/metrics` by route template (SV-11). Body limit and no cross-origin access (SV-13). Brief: `audits/evidence/wave-4.2-task-brief.md`.
+- 7 planted faults, 1 survived (the log level), test tightened, all caught.
+- Not built: the rate limit and the date-span cap (D-43 not approved), the latency load test (needs real stored predictions).
+
 ## Where the project stands (1 December 2026)
 
 **Waves** (39 in the plan): 15 partly done, 2 in progress, 22 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
@@ -736,6 +743,7 @@ As of 2 December 2026. John asked on 29 November to be reminded of what needs ap
 | 1 | **The one test read.** Irreversible. Needs your written approval of that read, by name, with the frozen models and the report job as they are | Approve only when the headline metric (row 2) is chosen | Before Wave 3.4 | MD-08, ML-02 |
 | 2 | The headline metric for the full-against-tabular comparison at T0, and the seed for the intervals | Multiclass Brier score; any fixed seed | Before the test read | C-74 (f), `audits/evidence/wave-3.4-report-job-brief.md` |
 | 3 | D-22: FinBERT's pretraining cutoff date (your research), for the cutoff check | Find it from the model's documentation | Before the report | MD-20, FR-25 |
+| 5 | D-43: the rate limit per client and window, what happens when Redis is down (recommended: let requests through and log), and the maximum date span for history | My suggestion: 60 requests a minute per client, fail open, a 10-year span | Wave 4.2, before the API is exposed | SV-05, SV-10 |
 | 4 | Energy revenue: keep each company's stated total (it includes hedging results; Devon swings from 0.52 to 4.33 times its contract revenue), or use contract revenue | Keep the stated total and say so in the report. EQT, Targa and the 236 rows are still to be read | Before the model is called final | DR-58 |
 
 ### Readings of mine to confirm or change
