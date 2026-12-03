@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - run: python3 scripts/check_pins.py requirements.txt requirements.lock requirements-pending.txt requirements-dev.txt
+      - run: python3 scripts/check_pins.py requirements.txt requirements.lock requirements-worker.txt requirements-worker.lock requirements-pending.txt requirements-dev.txt
 
   lint-and-types:
     name: Lint, format, types (EQ-02)
@@ -38,12 +38,48 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - run: cp .env.example .env
+      # a fresh secret for the API's demo token in each run (SV-15); never printed
+      - run: echo "API_TOKEN_SECRET=$(openssl rand -hex 32)" >> .env
       - run: docker compose up --build -d --wait --wait-timeout 300
       - run: >
           docker compose run --rm --no-deps
           -v "$PWD/tests:/app/tests:ro"
           -v "$PWD/requirements-dev.txt:/app/requirements-dev.txt:ro"
           api sh -c 'pip install --user -q -r requirements-dev.txt && python -m pytest -p no:cacheprovider tests'
+      # spaCy is in the worker image only (DP-03). The FinBERT weights and the word list are not
+      # downloaded here, so the three tests that need them are skipped and counted as not tested.
+      - run: >
+          docker compose run --rm --no-deps
+          -v "$PWD/tests:/app/tests:ro"
+          -v "$PWD/requirements-dev.txt:/app/requirements-dev.txt:ro"
+          worker sh -c 'pip install --user -q -r requirements-dev.txt && python -m pytest -p no:cacheprovider -rs tests/test_sentence_models.py tests/test_model_packages.py tests/test_train.py tests/test_tune.py tests/test_explain.py tests/test_report_models.py tests/test_scoring_models.py'
+      - if: failure()
+        run: docker compose logs --no-color
+      - if: always()
+        run: docker compose down -v
+
+  # The tests above mount only tests/, so the checks that read documents, scripts and this workflow
+  # skip there. This job runs the suite with the whole repository (DR-08, decision C-51). It is not
+  # a required check yet.
+  document-tests:
+    name: Tests with the whole repository (DO-03, DO-05)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: cp .env.example .env
+      # a fresh secret for the API's demo token in each run (SV-15); never printed
+      - run: echo "API_TOKEN_SECRET=$(openssl rand -hex 32)" >> .env
+      - run: docker compose up --build -d --wait --wait-timeout 300
+      # The tests, with line coverage. Each feature module and the split logic must keep at least 80%
+      # (EQ-09). Sector scoring, which the requirement also names, is not built.
+      - run: >
+          docker compose run --rm --no-deps
+          -v "$PWD:/repo:ro" -w /repo -e PYTHONPATH=/repo/src -e COVERAGE_FILE=/tmp/.coverage
+          api sh -c 'pip install --user -q -r requirements-dev.txt &&
+          python -m coverage run -m pytest -p no:cacheprovider tests &&
+          python -m coverage report &&
+          for m in sentences finbert linguistic tabular features roles split batches metrics cutoff_check; do
+          python -m coverage report --include="src/earnings/$m.py" --fail-under=80 || exit 1; done'
       - if: failure()
         run: docker compose logs --no-color
       - if: always()
@@ -84,3 +120,6 @@ jobs:
           python-version: "3.12.16"
       - run: pip install -r requirements-dev.txt
       - run: pip-audit -r requirements.lock --no-deps --disable-pip
+      # the CPU build of PyTorch carries a local version label that the advisory database does not
+      # list, so it is checked under its release number
+      - run: sed 's/+cpu$//' requirements-worker.lock > /tmp/worker.lock && pip-audit -r /tmp/worker.lock --no-deps --disable-pip

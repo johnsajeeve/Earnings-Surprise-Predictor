@@ -34,33 +34,9 @@ def test_nfr_11_ac1_every_request_is_logged_with_id_latency_and_status(request_l
 
 # Placeholders written by scripts/requirement_tests.py scaffold. Replace the call to
 # not_tested() with a real check when the code this test exercises is built.
-@pytest.mark.req("API-03-AC1")
-def test_api_03_ac1_contract_test_checks_the_shape_for_404():
-    """API-03-AC1: Contract test checks the shape for 404, 422, 401, 429 and 503."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("API-04-AC1")
 def test_api_04_ac1_contract_test_on_each_prediction_endpoint():
     """API-04-AC1: Contract test on each prediction endpoint."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("API-05-AC1")
-def test_api_05_ac1_request_for_500_rows_returns_100_with():
-    """API-05-AC1: Request for 500 rows returns 100 with a next-page link."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("API-06-AC1")
-def test_api_06_ac1_request_without_a_token_returns_401():
-    """API-06-AC1: Request without a token returns 401."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("API-07-AC1")
-def test_api_07_ac1_load_test_exceeding_the_limit_returns_429():
-    """API-07-AC1: Load test exceeding the limit returns 429 with the header present."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -106,14 +82,6 @@ def test_ep_05_ac1_get_v1_jobs_job_id_status_of():
 def test_ep_06_ac1_get_v1_predictions_ticker_history_from_to():
     """EP-06-AC1: GET /v1/predictions/{ticker}/history?from=&to=&page=: Past predictions
     with outcomes and realised sector scores.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("EP-07-AC1")
-def test_ep_07_ac1_get_v1_evaluation_metrics_model_full_tabular():
-    """EP-07-AC1: GET /v1/evaluation/metrics?model=full|tabular|majority|previous|consensus:
-    Test-set metrics for a model version.
     """
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
@@ -217,12 +185,6 @@ def test_er_06_ac2_system_marks_trailing_features_as_unavailable():
 @pytest.mark.req("ER-07-AC1")
 def test_er_07_ac1_user_sees_q_a_analysis_unavailable_for():
     """ER-07-AC1: User sees "Q&A analysis unavailable for this call." """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ER-07-AC2")
-def test_er_07_ac2_system_stores_q_a_features_as_unavailable():
-    """ER-07-AC2: System: Stores Q&A features as unavailable."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -367,39 +329,6 @@ def test_fr_01_ac3_given_a_ticker_with_no_earlier_transcript():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("FR-02-AC1")
-def test_fr_02_ac1_given_any_event_in_the_database_when():
-    """FR-02-AC1: Given any event in the database, when its record is read, then all three
-    date fields are present and non-null, or the event is marked incomplete. The label route
-    is stored beside them.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-02-AC2")
-def test_fr_02_ac2_given_a_transcript_dated_after_its_announcement():
-    """FR-02-AC2: Given a transcript dated after its announcement by more than the window in
-    Data TX-02, then the event is flagged for review and excluded from training.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-03-AC1")
-def test_fr_03_ac1_given_the_training_pipeline_runs_when_any():
-    """FR-03-AC1: Given the training pipeline runs, when any training row has a date after
-    31 December 2021, then the pipeline fails with an error naming the row.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-03-AC2")
-def test_fr_03_ac2_given_the_test_suite_runs_then_a():
-    """FR-03-AC2: Given the test suite runs, then a test confirms the split boundaries
-    against the feature matrix.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FR-04-AC1")
 def test_fr_04_ac1_given_a_prediction_when_the_explanation_is():
     """FR-04-AC1: Given a prediction, when the explanation is requested, then three features
@@ -501,22 +430,6 @@ def test_fr_08_ac1_given_any_prediction_or_explanation_is_shown():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("FR-09-AC1")
-def test_fr_09_ac1_given_a_ticker_and_a_range_covering():
-    """FR-09-AC1: Given a ticker and a range covering four events, then four rows are
-    returned, each showing the prediction date, class, confidence and realised outcome.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-09-AC2")
-def test_fr_09_ac2_given_a_prediction_whose_outcome_is_not():
-    """FR-09-AC2: Given a prediction whose outcome is not yet known, then the outcome field
-    shows "Pending".
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FR-10-AC1")
 def test_fr_10_ac1_given_the_evaluation_page_then_a_calibration():
     """FR-10-AC1: Given the evaluation page, then a calibration plot and the precision at
@@ -544,102 +457,6 @@ def test_fr_11_ac1_given_a_prediction_is_stored_then_both():
 @pytest.mark.req("FR-12-AC1")
 def test_fr_12_ac1_srs_01_to_srs_14_pass():
     """FR-12-AC1: SRS-01 to SRS-14 pass."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-13-AC1")
-def test_fr_13_ac1_given_the_same_transcript_is_ingested_twice():
-    """FR-13-AC1: Given the same transcript is ingested twice, then exactly one transcript
-    row exists for it.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-13-AC2")
-def test_fr_13_ac2_given_an_ingestion_job_fails_halfway_and():
-    """FR-13-AC2: Given an ingestion job fails halfway and is re-run, then the final row
-    count equals the count of a clean run.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-14-AC1")
-def test_fr_14_ac1_given_a_new_consensus_estimate_arrives_for():
-    """FR-14-AC1: Given a new consensus estimate arrives for an event, then a new snapshot
-    row is added with its capture timestamp and the earlier snapshot is unchanged.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-14-AC2")
-def test_fr_14_ac2_given_a_prediction_for_an_event_announced():
-    """FR-14-AC2: Given a prediction for an event announced on date D, then any snapshot
-    captured on or after D is excluded from its inputs.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-15-AC1")
-def test_fr_15_ac1_given_a_transcript_with_a_recognised_q():
-    """FR-15-AC1: Given a transcript with a recognised Q&A marker, then prepared and Q&A
-    sections are stored separately.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-15-AC2")
-def test_fr_15_ac2_given_no_q_a_marker_is_found():
-    """FR-15-AC2: Given no Q&A marker is found, then the event is flagged "Segmentation
-    failed" and the Q&A features are stored as unavailable, not as zero.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-16-AC1")
-def test_fr_16_ac1_given_a_transcript_is_already_scored_with():
-    """FR-16-AC1: Given a transcript is already scored with the current FinBERT version,
-    when the batch runs, then no sentence is rescored.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-16-AC2")
-def test_fr_16_ac2_given_the_finbert_version_changes_then_every():
-    """FR-16-AC2: Given the FinBERT version changes, then every affected transcript is
-    rescored and the old scores are retained with their version.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-17-AC1")
-def test_fr_17_ac1_given_a_fixture_transcript_with_a_known():
-    """FR-17-AC1: Given a fixture transcript with a known hedge-word count, then the
-    uncertainty score equals hedge count divided by word count to four decimal places.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-17-AC2")
-def test_fr_17_ac2_given_a_transcript_with_zero_words_then():
-    """FR-17-AC2: Given a transcript with zero words, then the feature is stored as
-    unavailable and no division is attempted.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-18-AC1")
-def test_fr_18_ac1_given_four_prior_quarters_of_scores_then():
-    """FR-18-AC1: Given four prior quarters of scores, then the z-score equals (current
-    minus the mean of the four) divided by their standard deviation.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-18-AC2")
-def test_fr_18_ac2_given_the_standard_deviation_of_the_four():
-    """FR-18-AC2: Given the standard deviation of the four prior quarters is zero, then the
-    feature is stored as unavailable, not as infinity.
-    """
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -676,38 +493,10 @@ def test_fr_19_ac3_given_the_job_fails_then_the_failure():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("FR-20-AC1")
-def test_fr_20_ac1_given_a_ticker_not_in_the_universe():
-    """FR-20-AC1: Given a ticker not in the universe for any date in the dataset, then the
-    response is 404 with the message "Ticker not in universe".
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-20-AC2")
-def test_fr_20_ac2_given_a_ticker_with_characters_outside_letters():
-    """FR-20-AC2: Given a ticker with characters outside letters, digits, dot or hyphen, or
-    longer than ten characters, then the response is 422 with the message "Invalid ticker
-    format".
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FR-21-AC1")
 def test_fr_21_ac1_given_any_prediction_card_then_all_four():
     """FR-21-AC1: Given any prediction card, then all four values are shown and match the
     ModelVersion record of the model that produced it.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-22-AC1")
-def test_fr_22_ac1_given_a_t0_prediction_for_an_event():
-    """FR-22-AC1: Given a T0 prediction for an event with cutoff C (the earlier of the call
-    time and the 8-K Item 2.02 acceptance time), then every stored as-of timestamp is before
-    C. A test fails the build if any is not. A T1 prediction is labelled "post-call" and
-    records its own transcript time, which is after C. Every other input of a T1 prediction
-    is still before C.
     """
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
@@ -849,41 +638,9 @@ def test_ml_02_ac1_access_log_shows_test_rows_read_only():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("ML-03-AC1")
-def test_ml_03_ac1_altered_artefact_fails_to_load_with_a():
-    """ML-03-AC1: Altered artefact fails to load with a checksum error."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("ML-04-AC1")
 def test_ml_04_ac1_explainer_and_model_share_the_artefact_identifier():
     """ML-04-AC1: Explainer and model share the artefact identifier."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ML-05-AC1")
-def test_ml_05_ac1_registration_fails_if_the_report_file_is():
-    """ML-05-AC1: Registration fails if the report file is missing."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ML-06-AC1")
-def test_ml_06_ac1_promotion_step_checks_that_the_comparison_report():
-    """ML-06-AC1: Promotion step checks that the comparison report and the sign-off record
-    both exist for the new version.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MR-01-AC1")
-def test_mr_01_ac1_every_registered_version_has_an_entry():
-    """MR-01-AC1: Every registered version has an entry."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MR-02-AC1")
-def test_mr_02_ac1_model_card_exists_for_every_served_version():
-    """MR-02-AC1: Model card exists for every served version."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -917,12 +674,6 @@ def test_nfr_02_ac1_under_10_s_or_returned_as_pending():
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
 
 
-@pytest.mark.req("NFR-03-AC1")
-def test_nfr_03_ac1_check_runs_every_24_hours():
-    """NFR-03-AC1: Check runs every 24 hours"""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("NFR-07-AC1")
 def test_nfr_07_ac1_automated_check_passes():
     """NFR-07-AC1: Automated check passes"""
@@ -941,52 +692,179 @@ def test_nfr_09_ac1_completes_within_24_hours():
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
 
 
-@pytest.mark.req("NFR-12-AC1")
-def test_nfr_12_ac1_available_at_metrics():
-    """NFR-12-AC1: Available at /metrics"""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("NFR-13-AC1")
 def test_nfr_13_ac1_five_minutes():
     """NFR-13-AC1: Five minutes"""
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
 
 
-@pytest.mark.req("PL-01-AC1")
-def test_pl_01_ac1_each_run_produces_a_log_row_that():
-    """PL-01-AC1: Each run produces a log row that can be queried."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
+EXPECTED_SCHEMA = {
+    "alembic_version": ["version_num"],
+    "company": ["company_id", "name"],
+    "dead_letter": [
+        "dead_letter_id", "task_name", "args_hash", "error_class", "failed_at", "attempt_count",
+        "run_id",
+    ],
+    "eps_history": [
+        "eps_id", "company_id", "period_start", "period_end", "period_kind",
+        "filing_fiscal_year", "filing_fiscal_period", "eps_diluted", "derived", "basis", "form",
+        "accession", "filed_at",
+        "payload_id",
+    ],
+    "fundamentals_filing": [
+        "fundamentals_id", "company_id", "period_start", "period_end",
+        "filing_fiscal_year", "filing_fiscal_period", "revenue", "revenue_tag", "gross_profit",
+        "operating_income", "derived",
+        "form", "accession", "filed_at", "payload_id",
+    ],
+    "earnings_event": [
+        "event_id", "company_id", "transcript_id", "period_end", "fiscal_period",
+        "transcript_date", "information_date", "announcement_date", "announcement_time_utc",
+        "release_accession", "eps_basis", "label_route", "sue", "sue_reason", "differences_used",
+        "splits_applied", "incomplete", "status", "exclusion_reason", "eps_accession",
+        "eps_filed_at",
+    ],
+    "estimate_snapshot": [
+        "snapshot_id", "company_id", "event_id", "mean_estimate", "low_estimate", "high_estimate",
+        "std_estimate", "estimate_count", "eps_basis", "period_label", "source", "source_version",
+        "captured_at", "raw_payload",
+    ],
+    "index_membership": [
+        "index_membership_id", "company_id", "valid_from", "valid_to", "removal_reason",
+    ],
+    "ingestion_run": [
+        "run_id", "job_name", "source", "started_at", "ended_at", "status", "rows_read",
+        "rows_written", "error_class", "task_id",
+    ],
+    "adjustment_factor": [
+        "factor_id", "company_id", "ex_date", "kind", "value", "source", "source_version",
+        "captured_at", "payload_id",
+    ],
+    "price_daily": [
+        "price_id", "company_id", "ticker", "price_date", "close_raw", "volume", "source",
+        "source_version", "captured_at", "payload_id",
+    ],
+    "quarantine": [
+        "quarantine_id", "source_table", "row_key", "reason", "detail", "first_seen_at",
+        "reviewer_note",
+    ],
+    "raw_payload": [
+        "payload_id", "source", "url", "retrieved_at", "sha256", "content_type", "byte_length",
+        "body", "source_version",
+    ],
+    "ticker_history": ["ticker_history_id", "company_id", "ticker", "valid_from", "valid_to"],
+    "transcript": [
+        "transcript_id", "company_id", "ticker", "fiscal_year", "fiscal_quarter", "call_date",
+        "call_at", "source", "source_ref", "payload_id", "release_accession",
+        "release_accepted_at", "raw_text", "raw_hash", "cleaned_text", "cleaning_rules_version",
+        "turns", "segmentation_status", "boundary_turn", "status", "call_type",
+    ],
+    "evaluation_report": ["report_id", "model_version", "prediction_point", "metric", "value",
+                          "low", "high", "label_route", "created_at"],
+    "test_read_log": ["read_id", "read_at", "job", "model_version", "feature_set_version",
+                      "row_count"],
+    "prediction": ["prediction_id", "event_id", "prediction_point", "model_version",
+                   "feature_set_version", "predicted_class", "probabilities", "confidence",
+                   "top_features", "input_as_of", "created_at"],
+    "model_version": ["model_version", "feature_set_version", "trained_on_from", "trained_on_to",
+                      "training_event_count", "metrics", "calibration", "artefact_path",
+                      "checksum", "seed", "owner", "purpose", "retrained_at"],
+    "signoff": ["signoff_id", "subject_kind", "subject", "reviewer", "signed_on", "record",
+                "created_at"],
+    "threshold_freeze": ["freeze_id", "low", "high", "clip_low", "clip_high", "window_from",
+                         "window_to", "events", "code_version", "record", "frozen_at"],
+    "transcript_section": ["section_id", "transcript_id", "kind", "text"],
+    "transcript_sentence": ["sentence_id", "transcript_id", "section_id", "position", "text",
+                            "speaker", "role", "analytic", "truncated", "finbert_positive",
+                            "finbert_negative", "finbert_neutral", "model_revision",
+                            "hedge_count", "negation_count", "word_count", "forward_guidance",
+                            "linguistic_version"],
+    "feature_vector": ["event_id", "prediction_point", "feature_set_version", "features",
+                       "computed_at"],
+}  # fmt: skip
 
 
-@pytest.mark.req("PL-02-AC1")
-def test_pl_02_ac1_injected_failure_produces_three_retries_and_one():
-    """PL-02-AC1: Injected failure produces three retries and one dead-letter entry."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
+def _schema_snapshot(database):
+    """{table: [columns in order]} plus the index names, read as the superuser."""
+    import os
 
+    import psycopg
 
-@pytest.mark.req("PL-03-AC1")
-def test_pl_03_ac1_health_response_lists_the_date_for_a():
-    """PL-03-AC1: Health response lists the date for a test ticker."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("PL-04-AC1")
-def test_pl_04_ac1_fixture_with_insufficient_eps_history_is_rejected():
-    """PL-04-AC1: Fixture with insufficient EPS history is rejected with the logged reason."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
+    with psycopg.connect(
+        host=os.environ["POSTGRES_HOST"], user=os.environ["POSTGRES_USER"],
+        password=os.environ["POSTGRES_PASSWORD"], dbname=database,
+    ) as conn:  # fmt: skip
+        rows = conn.execute(
+            "SELECT table_name, column_name FROM information_schema.columns "
+            "WHERE table_schema = 'public' ORDER BY table_name, ordinal_position"
+        ).fetchall()
+    out = {}
+    for table, column in rows:
+        out.setdefault(table, []).append(column)
+    return out
 
 
 @pytest.mark.req("PL-05-AC1")
+@pytest.mark.code("src/earnings/migrate.py", "src/earnings/migrations/versions")
 def test_pl_05_ac1_migration_history_matches_the_deployed_schema_on():
     """PL-05-AC1: Migration history matches the deployed schema on a clean database."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
+    from sqlalchemy import create_engine, inspect
+    from sqlalchemy.pool import NullPool
 
+    from db_support import assert_test_database, project_database
+    from earnings import migrate
 
-@pytest.mark.req("PL-06-AC1")
-def test_pl_06_ac1_hash_of_raw_text_is_identical_before():
-    """PL-06-AC1: Hash of raw text is identical before and after cleaning."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
+    name = assert_test_database(project_database() + "_pl05_test")
+    migrate.drop_database(name)
+    try:
+        migrate.bootstrap(name)
+        migrate.upgrade(name)
+        engine = create_engine(migrate.migrator_url(name), poolclass=NullPool)
+        with engine.connect() as conn:
+            head = conn.exec_driver_sql("SELECT version_num FROM alembic_version").scalar()
+            tables = set(inspect(conn).get_table_names())
+            columns = [c["name"] for c in inspect(conn).get_columns("company")]
+        engine.dispose()
+        assert head == migrate.head_revision()
+        # The expected schema at head. A new migration adds its table here in the same change.
+        assert tables == {
+            "transcript_sentence",
+            "feature_vector",
+            "evaluation_report",
+            "test_read_log",
+            "signoff",
+            "model_version",
+            "prediction",
+            "alembic_version",
+            "company",
+            "estimate_snapshot",
+            "ingestion_run",
+            "dead_letter",
+            "raw_payload",
+            "ticker_history",
+            "index_membership",
+            "eps_history",
+            "fundamentals_filing",
+            "transcript",
+            "transcript_section",
+            "earnings_event",
+            "quarantine",
+            "price_daily",
+            "adjustment_factor",
+            "threshold_freeze",
+        }
+        assert columns == ["company_id", "name"]
+        # Every column of every table, in order, and the same schema as the deployed database.
+        built = _schema_snapshot(name)
+        assert built == EXPECTED_SCHEMA
+        assert _schema_snapshot(project_database()) == built
+        migrate.downgrade(name, "base")  # the history is reversible
+        engine = create_engine(migrate.migrator_url(name), poolclass=NullPool)
+        with engine.connect() as conn:
+            assert set(inspect(conn).get_table_names()) <= {"alembic_version"}
+        engine.dispose()
+    finally:
+        migrate.drop_database(name)
 
 
 @pytest.mark.req("SCR-01-AC1")

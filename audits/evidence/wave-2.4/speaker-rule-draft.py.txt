@@ -1,0 +1,104 @@
+# DRAFT rule for the Q&A boundary and speaker roles (decision C-71 d). Measured only: nothing is
+# stored. Calls up to 2021, so the later years inform nothing.
+import re, random, collections
+from datetime import date
+from sqlalchemy import text
+from earnings.db import get_engine
+from earnings import transcripts as tr
+e = get_engine("worker")
+with e.connect() as c:
+    ts = c.execute(text("select transcript_id, company_id, ticker, call_date, boundary_turn, turns from transcript where status='kept' and call_date <= '2021-12-31' order by transcript_id")).all()
+HANDOVER = re.compile(r"\bline of\b|\bquestion[^.]{0,60}\b(?:comes?|is|will be) from\b|\b(?:next|first)[^.]{0,40}\bcomes? from\b", re.I)
+norm = lambda s: re.sub(r"\s+", " ", re.split(r"\s+[-–—]\s+", s)[0]).strip().lower()
+def new_boundary(turns):
+    others = 0
+    for i, u in enumerate(turns):
+        if tr.is_participant_list(u["speaker"]): continue
+        if tr.is_operator(u["speaker"]):
+            b = u["text"]
+            old = others >= 2 and (re.search("question", b, re.I) or "[operator instructions]" in b.lower())
+            # a hand-over to a named caller needs only one earlier speaker (calls that are all questions)
+            if old or (others >= 1 and HANDOVER.search(b)): return i
+        else: others += 1
+    return None
+def surname(n):
+    parts = [p for p in re.split(r"[^a-z']+", n) if len(p) > 2 and p not in ("jr","iii","phd","analyst","executive","unidentified","company","representative")]
+    return parts[-1] if parts else None
+def new_roles(turns, b, seen_before=frozenset()):
+    before = {norm(u["speaker"]) for u in turns[: b or 0] if not tr.is_operator(u["speaker"])}
+    named_by_operator = " ".join(u["text"].lower() for u in turns[b or 0:] if tr.is_operator(u["speaker"])) if b is not None else ""
+    def named(n):
+        s = surname(n); return bool(s) and re.search(r"\b" + re.escape(s) + r"\b", named_by_operator) is not None
+    after = [norm(u["speaker"]) for u in turns[b or 0:] if not tr.is_operator(u["speaker"])] if b is not None else []
+    operator_names_callers = any(named(n) for n in after)
+    out = []
+    for i, u in enumerate(turns):
+        n = norm(u["speaker"])
+        if tr.is_operator(u["speaker"]): out.append("operator"); continue
+        low = u["speaker"].lower()
+        if "analyst" in low: out.append("analyst"); continue
+        if "executive" in low: out.append("management"); continue
+        if b is None: out.append("unknown")
+        elif i >= b and named(n): out.append("analyst") if n not in before else out.append("management")
+        elif i < b or n in before: out.append("management")
+        elif operator_names_callers and n in seen_before: out.append("management")  # not introduced, and management on an earlier call
+        else: out.append("analyst")                             # no positive sign: the old rule
+    return out
+res = {}
+earlier_mgmt = collections.defaultdict(set)  # company -> people who spoke before the Q&A on an earlier call
+for t in sorted(ts, key=lambda t: (t.call_date, t.transcript_id)):
+    turns = t.turns
+    ob = t.boundary_turn; nb = new_boundary(turns)
+    res[t.transcript_id] = (t, ob, [u["role"] for u in turns], nb, new_roles(turns, nb, frozenset(earlier_mgmt[t.company_id])))
+    if nb is not None:
+        earlier_mgmt[t.company_id] |= {norm(u["speaker"]) for u in turns[:nb] if not tr.is_operator(u["speaker"]) and not tr.is_participant_list(u["speaker"]) and "?" not in u["text"] and len(u["text"].split()) >= 100}
+moved = [(k, v) for k, v in res.items() if v[1] != v[3]]
+print(f"calls {len(ts)}; no boundary old {sum(v[1] is None for v in res.values())} new {sum(v[3] is None for v in res.values())}")
+print(f"boundary moved in {len(moved)} calls: earlier {sum(v[1] is not None and v[3] is not None and v[3] < v[1] for _, v in moved)}, later {sum(v[1] is not None and v[3] is not None and v[3] > v[1] for _, v in moved)}, found where none {sum(v[1] is None for _, v in moved)}")
+changed = collections.Counter(); calls = set()
+for k, (t, ob, orole, nb, nrole) in res.items():
+    for u, a, b in zip(t.turns, orole, nrole):
+        if a != b: changed[(a, b)] += 1; calls.add(k)
+print("turn roles changed:", dict(changed), "in", len(calls), "calls")
+def consistency(pick):
+    who = collections.defaultdict(lambda: {"management": set(), "analyst": set()})
+    for k, v in res.items():
+        t = v[0]; roles = pick(v)
+        for u, r in zip(t.turns, roles):
+            n = norm(u["speaker"])
+            if r in ("management", "analyst") and not tr.is_participant_list(u["speaker"]) and len(n.split()) >= 2 and "unidentified" not in n:
+                who[(t.company_id, n)][r].add(k)
+    mixed_a = mixed_m = unclear = 0
+    for r in who.values():
+        m = r["management"] - r["analyst"]; a = r["analyst"] - r["management"]
+        if not m or not a: continue
+        if len(m) >= 3 and len(m) >= 2 * len(a): mixed_a += len(a)
+        elif len(a) >= 3 and len(a) >= 2 * len(m): mixed_m += len(m)
+        else: unclear += 1
+    both = sum(1 for k, v in res.items() if any(len({r for u2, r in zip(v[0].turns, pick(v)) if norm(u2["speaker"]) == n and r in ("management","analyst")}) > 1 for n in {norm(u["speaker"]) for u in v[0].turns}))
+    return f"usual managers stored as analyst {mixed_a}; usual analysts stored as manager {mixed_m}; people with no clear usual role {unclear}"
+print("OLD:", consistency(lambda v: v[2])); print("NEW:", consistency(lambda v: v[4]))
+hand = re.compile(r"(?:line of|goes? to|comes? from|take .* from|go to)\s+[A-Z]", re.I)
+def f2(idx_b):
+    n = 0
+    for v in res.values():
+        t, b = v[0], v[idx_b]
+        if b is None: continue
+        pre = t.turns[:b]
+        n += any(i >= 1 and tr.is_operator(u["speaker"]) and hand.search(u["text"]) and "?" in pre[i+1]["text"] for i, u in enumerate(pre[:-1]))
+    return n
+print("calls with a caller introduced and then a question left in prepared remarks: old", f2(1), "new", f2(3))
+share = lambda i: sum((v[i] if v[i] is not None else len(v[0].turns)) / max(len(v[0].turns), 1) for v in res.values()) / len(res)
+print(f"average share of turns before the boundary: old {share(1):.3f} new {share(3):.3f}")
+rng = random.Random(71)
+earlier = [k for k, v in moved if v[3] is not None]
+roleonly = [k for k in calls if res[k][1] == res[k][3]]
+out = ["# Draft speaker and Q&A rule: 12 sample changes (private: transcript text)", ""]
+for k in rng.sample(earlier, min(6, len(earlier))) + rng.sample(roleonly, min(6, len(roleonly))):
+    t, ob, orole, nb, nrole = res[k]
+    out.append(f"## {t.ticker} {t.call_date} (transcript {k}): boundary old {ob}, new {nb}")
+    idx = sorted({i for i in range(len(t.turns)) if orole[i] != nrole[i]})[:4] + ([nb] if nb is not None else [])
+    for i in sorted(set(idx)):
+        out.append(f"- turn {i} {t.turns[i]['speaker']}: {orole[i]} -> {nrole[i]} | {t.turns[i]['text'][:200]!r}")
+    out += ["", "Right or wrong? -> ", ""]
+open("/out/speaker_rule_examples.md", "w").write("\n".join(out))
