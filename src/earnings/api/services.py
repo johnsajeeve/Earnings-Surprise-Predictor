@@ -30,10 +30,18 @@ def valid_ticker(raw: str) -> str:
     return raw.upper()
 
 
+MAX_SPAN_YEARS = 10  # decision C-79 (D-43)
+
+
 def valid_range(start: date | None, end: date | None) -> None:
-    # The maximum span is a D-43 value that is not approved, so none is enforced yet.
-    if start is not None and end is not None and start > end:
-        raise ApiError(422, "invalid_range", "The start date is after the end date.")
+    """The start not after the end, and at most ten years between them when both are given."""
+    if start is not None and end is not None:
+        if start > end:
+            raise ApiError(422, "invalid_range", "The start date is after the end date.")
+        if (end - start).days > MAX_SPAN_YEARS * 366:
+            raise ApiError(
+                422, "invalid_range", f"The range is longer than {MAX_SPAN_YEARS} years."
+            )
 
 
 def valid_page(page: int, page_size: int) -> tuple[int, int]:

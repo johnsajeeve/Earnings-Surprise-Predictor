@@ -93,6 +93,7 @@ This is a record of what was done and when, with the commit messages. It is not 
 | 2b34cd8 | 3 Dec 2026 | Scoring task on synthetic data (MD-22); low-revenue cases read (DR-58 still open) |
 | 4d4855b | 3 Dec 2026 | Wave 4.2, the parts with no open value (CI failed: a stack test) |
 | 862d7c0 | 3 Dec 2026 | Stack test: /health now has the artefact check (CI: success) |
+| e4966da | 3 Dec 2026 | Test read approved (C-79); report job made resumable, rank AUC, test-year records |
 
 ## Entries
 
@@ -718,6 +719,13 @@ This is a record of what was done and when, with the commit messages. It is not 
 - John: "approve all and start the next wave", in answer to a list whose first item was the one test read, asked for by name. Recorded as C-79 with the headline metric (multiclass Brier), seed 2026, the D-43 values (60 a minute, fail open, 10-year span) and the energy-revenue choice (stated total).
 - Before the read: the AUC is now worked out from ranks (it was pairwise, too slow at real size; equal results tested on 200 random cases); the report job saves the rows of the read the moment they are read and can resume from them after a failure without a second read; `earnings.test_records` makes the 2023 and 2024 feature records under the frozen version and refuses under any other. Full suite: 502 passed, 0 failed. The worker image computes the frozen version `7bf08536c7c497a3`.
 
+### 3 Dec 2026: the one test read; the result is negative for the full model
+
+- Test-year records made under the frozen version (617 events). The one test read ran at 20:32 UTC (`test_read_log` row 1); 155 report rows written. Details, unrounded: `audits/evidence/wave-3.4-test-read-2026-12-03.md`.
+- **Headline (named before the read): Brier, full minus tabular at T0 = +0.0150 (95% interval 0.0024 to 0.0276). The full model is worse than the tabular-only model.** Tabular accuracy 0.519, full 0.483, majority 0.413, previous class 0.498.
+- The four models registered with model cards. None promoted: no independent sign-off (D-09). Fixed on the way: the promotion check could never match the real log row, which names all four models; and the scoring task now refuses a model that has not passed the gate, because stored predictions are served.
+- Also built: the rate limit (60 a minute, Redis, fail open with a warning) and the 10-year span cap (C-79), with tests; the test suite switches the limit off except in its own tests.
+
 ## Where the project stands (1 December 2026)
 
 **Waves** (39 in the plan): 15 partly done, 2 in progress, 22 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
@@ -748,11 +756,8 @@ As of 2 December 2026. John asked on 29 November to be reminded of what needs ap
 
 | # | What | Recommendation | Needed by | Where |
 |---|---|---|---|---|
-| 1 | **The one test read.** Irreversible. Needs your written approval of that read, by name, with the frozen models and the report job as they are | Approve only when the headline metric (row 2) is chosen | Before Wave 3.4 | MD-08, ML-02 |
-| 2 | The headline metric for the full-against-tabular comparison at T0, and the seed for the intervals | Multiclass Brier score; any fixed seed | Before the test read | C-74 (f), `audits/evidence/wave-3.4-report-job-brief.md` |
+| 1 | **A reviewer who did not build the models (D-09)** to sign off the four registered models. Without it no model is promoted, and no real prediction is stored or served | Name the person (supervisor or a peer) | Before any prediction is served | ML-06, D-09 |
 | 3 | D-22: FinBERT's pretraining cutoff date (your research), for the cutoff check | Find it from the model's documentation | Before the report | MD-20, FR-25 |
-| 5 | D-43: the rate limit per client and window, what happens when Redis is down (recommended: let requests through and log), and the maximum date span for history | My suggestion: 60 requests a minute per client, fail open, a 10-year span | Wave 4.2, before the API is exposed | SV-05, SV-10 |
-| 4 | Energy revenue: keep each company's stated total (it includes hedging results; Devon swings from 0.52 to 4.33 times its contract revenue), or use contract revenue | Keep the stated total and say so in the report. EQT, Targa and the 236 rows are still to be read | Before the model is called final | DR-58 |
 
 ### Readings of mine to confirm or change
 

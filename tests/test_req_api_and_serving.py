@@ -56,12 +56,6 @@ def test_sv_04_ac1_contract_test_checks_the_envelope_and_the():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("SV-05-AC1")
-def test_sv_05_ac1_fixture_with_each_invalid_input_returns_the():
-    """SV-05-AC1: Fixture with each invalid input returns the expected status and message."""
-    not_tested("BLOCKED", "waits for open decision D-43")
-
-
 @pytest.mark.req("SV-06-AC1")
 def test_sv_06_ac1_two_identical_requests_give_one_job():
     """SV-06-AC1: Two identical requests give one job."""
@@ -108,12 +102,6 @@ def test_sv_08_ac2_the_error_log_line_exists():
 def test_sv_09_ac1_load_test_report_states_the_95th_percentile():
     """SV-09-AC1: Load test report states the 95th percentile against 500 ms."""
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
-
-
-@pytest.mark.req("SV-10-AC1")
-def test_sv_10_ac1_load_fixture_over_the_limit_gets_429():
-    """SV-10-AC1: Load fixture over the limit gets 429 with the header."""
-    not_tested("BLOCKED", "waits for open decision D-43")
 
 
 @pytest.mark.req("SV-10-AC2")

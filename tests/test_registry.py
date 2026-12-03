@@ -149,10 +149,21 @@ def test_a_test_read_logged_for_another_version_does_not_count(worker, tmp_path)
     folder = run_folder(tmp_path)
     report(worker, "abc123")
     registry.register(worker, folder, CAL, "John", "p")
-    read_log(worker, "some-other-version")
+    read_log(worker, "some-other-version,abc1234")  # names others, and one that only starts alike
     sign(worker, "abc123", "Reviewer Two")
     with pytest.raises(registry.NotPromotable, match="no logged read"):
         registry.check_promotable(worker, "abc123")
+
+
+@pytest.mark.req("ML-06", "ML-02")
+@pytest.mark.code("src/earnings/registry.py")
+def test_the_one_read_names_every_model_frozen_together_and_each_one_counts(worker, tmp_path):
+    folder = run_folder(tmp_path)
+    report(worker, "abc123")
+    registry.register(worker, folder, CAL, "John", "p")
+    read_log(worker, "zzz999,abc123,def456")  # the real log row lists the four runs like this
+    sign(worker, "abc123", "Reviewer Two")
+    registry.check_promotable(worker, "abc123")
 
 
 @pytest.mark.req("MR-01-AC1", "MR-02-AC1")

@@ -346,19 +346,37 @@
     },
     "src/earnings/api/middleware.py": {
       "requirements": [
+        "API-07-AC1",
+        "ER-05",
         "NFR-11-AC1",
         "NFR-12-AC1",
         "SP-05-AC1",
         "SV-01-AC1",
+        "SV-10-AC1",
         "SV-11-AC1",
         "SV-13-AC1"
       ],
       "tests": [
         "tests/test_api_operability.py::test_an_oversized_body_is_refused_and_no_origin_is_allowed_across_sites",
         "tests/test_api_operability.py::test_metrics_count_by_route_template_and_never_name_a_ticker",
+        "tests/test_api_ratelimit.py::test_over_the_limit_a_request_gets_429_with_retry_after",
         "tests/test_req_api_and_serving.py::test_sv_01_ac1_the_api_code_imports_no_model_package",
         "tests/test_req_product.py::test_nfr_11_ac1_every_request_is_logged_with_id_latency_and_status",
         "tests/test_req_project_wide.py::test_sp_05_ac1_the_request_log_holds_only_the_allowed_fields"
+      ]
+    },
+    "src/earnings/api/ratelimit.py": {
+      "requirements": [
+        "API-07-AC1",
+        "ER-05",
+        "SP-05",
+        "SV-10",
+        "SV-10-AC1"
+      ],
+      "tests": [
+        "tests/test_api_ratelimit.py::test_over_the_limit_a_request_gets_429_with_retry_after",
+        "tests/test_api_ratelimit.py::test_redis_down_lets_the_request_through_and_logs_a_warning",
+        "tests/test_api_ratelimit.py::test_the_values_are_the_approved_ones_and_the_address_is_hashed"
       ]
     },
     "src/earnings/api/repositories.py": {
@@ -411,6 +429,7 @@
         "MD-23-AC1",
         "SV-04",
         "SV-05",
+        "SV-05-AC1",
         "SV-07",
         "SV-08-AC1",
         "SV-14"
@@ -423,7 +442,8 @@
         "tests/test_api_predictions.py::test_no_transcript_unknown_ticker_and_bad_format_have_their_messages_and_statuses",
         "tests/test_api_predictions.py::test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item",
         "tests/test_api_predictions.py::test_the_outcome_class_rule_is_the_analysis_rule",
-        "tests/test_api_predictions.py::test_three_features_largest_first_and_the_evidence_base_of_the_model"
+        "tests/test_api_predictions.py::test_three_features_largest_first_and_the_evidence_base_of_the_model",
+        "tests/test_api_ratelimit.py::test_a_range_over_ten_years_is_refused_and_ten_years_is_allowed"
       ]
     },
     "src/earnings/backfill.py": {
@@ -1335,6 +1355,7 @@
         "MD-09",
         "MD-11",
         "MD-21",
+        "ML-02",
         "ML-03",
         "ML-05",
         "ML-05-AC1",
@@ -1350,6 +1371,7 @@
         "tests/test_registry.py::test_promotion_needs_the_report_the_test_read_and_a_signoff_by_another_person",
         "tests/test_registry.py::test_registration_fails_without_the_stored_report_and_then_succeeds",
         "tests/test_registry.py::test_registration_is_repeatable_and_refuses_a_different_artefact_or_no_calibration",
+        "tests/test_registry.py::test_the_one_read_names_every_model_frozen_together_and_each_one_counts",
         "tests/test_report.py::test_the_rows_are_stored_and_a_registered_version_reads_them_back"
       ]
     },
@@ -1477,10 +1499,12 @@
         "MD-22",
         "MD-22-AC1",
         "MD-22-AC2",
-        "ML-03"
+        "ML-03",
+        "ML-06-AC1"
       ],
       "tests": [
         "tests/test_scoring.py::test_a_prediction_stored_meanwhile_by_another_run_is_not_stored_twice",
+        "tests/test_scoring.py::test_a_registered_model_without_the_sign_off_does_not_score",
         "tests/test_scoring.py::test_a_t0_input_dated_on_or_after_the_cutoff_is_refused_and_a_t1_call_is_allowed",
         "tests/test_scoring.py::test_another_registered_model_scores_the_same_events_for_itself",
         "tests/test_scoring.py::test_each_event_gets_one_stored_prediction_and_a_second_run_adds_none",
@@ -2746,7 +2770,7 @@
           "fingerprint": "32ba5e0fe3c3",
           "ref": "API-07-AC1",
           "tests": [
-            "tests/test_req_product.py::test_api_07_ac1_load_test_exceeding_the_limit_returns_429"
+            "tests/test_api_ratelimit.py::test_over_the_limit_a_request_gets_429_with_retry_after"
           ],
           "text": "Load test exceeding the limit returns 429 with the header present."
         }
@@ -4253,7 +4277,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_ratelimit.py::test_over_the_limit_a_request_gets_429_with_retry_after"
+      ]
     },
     "ER-06": {
       "checks": [
@@ -7403,6 +7429,7 @@
       ],
       "document": "modelling-and-evaluation-requirements.md",
       "id_level_tests": [
+        "tests/test_scoring.py::test_a_registered_model_without_the_sign_off_does_not_score",
         "tests/test_scoring.py::test_another_registered_model_scores_the_same_events_for_itself",
         "tests/test_scoring.py::test_nothing_is_stored_when_one_record_breaks_the_as_of_rule",
         "tests/test_scoring.py::test_only_a_registered_model_with_a_temperature_scores",
@@ -7512,6 +7539,7 @@
       ],
       "document": "product-requirements.md",
       "id_level_tests": [
+        "tests/test_registry.py::test_the_one_read_names_every_model_frozen_together_and_each_one_counts",
         "tests/test_report.py::test_a_failure_after_the_read_resumes_from_the_saved_rows_without_a_second_read",
         "tests/test_report.py::test_a_saved_file_without_a_logged_read_is_refused",
         "tests/test_report.py::test_the_final_job_reads_the_test_years_once_and_a_second_run_is_refused",
@@ -7576,14 +7604,16 @@
           "fingerprint": "ca3f6e8cbb8a",
           "ref": "ML-06-AC1",
           "tests": [
-            "tests/test_registry.py::test_promotion_needs_the_report_the_test_read_and_a_signoff_by_another_person"
+            "tests/test_registry.py::test_promotion_needs_the_report_the_test_read_and_a_signoff_by_another_person",
+            "tests/test_scoring.py::test_a_registered_model_without_the_sign_off_does_not_score"
           ],
           "text": "Promotion step checks that the comparison report and the sign-off record both exist for the new version."
         }
       ],
       "document": "product-requirements.md",
       "id_level_tests": [
-        "tests/test_registry.py::test_a_test_read_logged_for_another_version_does_not_count"
+        "tests/test_registry.py::test_a_test_read_logged_for_another_version_does_not_count",
+        "tests/test_registry.py::test_the_one_read_names_every_model_frozen_together_and_each_one_counts"
       ]
     },
     "MR-01": {
@@ -8616,7 +8646,9 @@
         }
       ],
       "document": "project-wide-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_ratelimit.py::test_the_values_are_the_approved_ones_and_the_address_is_hashed"
+      ]
     },
     "SP-06": {
       "checks": [
@@ -9236,7 +9268,7 @@
           "fingerprint": "2b5bc2e50999",
           "ref": "SV-05-AC1",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_05_ac1_fixture_with_each_invalid_input_returns_the"
+            "tests/test_api_ratelimit.py::test_a_range_over_ten_years_is_refused_and_ten_years_is_allowed"
           ],
           "text": "Fixture with each invalid input returns the expected status and message."
         }
@@ -9354,7 +9386,8 @@
           "fingerprint": "572c062265f6",
           "ref": "SV-10-AC1",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_10_ac1_load_fixture_over_the_limit_gets_429"
+            "tests/test_api_ratelimit.py::test_over_the_limit_a_request_gets_429_with_retry_after",
+            "tests/test_api_ratelimit.py::test_redis_down_lets_the_request_through_and_logs_a_warning"
           ],
           "text": "Load fixture over the limit gets 429 with the header."
         },
@@ -9368,7 +9401,9 @@
         }
       ],
       "document": "api-and-serving-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_ratelimit.py::test_the_values_are_the_approved_ones_and_the_address_is_hashed"
+      ]
     },
     "SV-11": {
       "checks": [
@@ -10667,6 +10702,46 @@
       "kind": "real check",
       "requirements": [
         "SV-03"
+      ]
+    },
+    "tests/test_api_ratelimit.py::test_a_range_over_ten_years_is_refused_and_ten_years_is_allowed": {
+      "code": [
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SV-05-AC1"
+      ]
+    },
+    "tests/test_api_ratelimit.py::test_over_the_limit_a_request_gets_429_with_retry_after": {
+      "code": [
+        "src/earnings/api/middleware.py",
+        "src/earnings/api/ratelimit.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "API-07-AC1",
+        "ER-05",
+        "SV-10-AC1"
+      ]
+    },
+    "tests/test_api_ratelimit.py::test_redis_down_lets_the_request_through_and_logs_a_warning": {
+      "code": [
+        "src/earnings/api/ratelimit.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SV-10-AC1"
+      ]
+    },
+    "tests/test_api_ratelimit.py::test_the_values_are_the_approved_ones_and_the_address_is_hashed": {
+      "code": [
+        "src/earnings/api/ratelimit.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SP-05",
+        "SV-10"
       ]
     },
     "tests/test_as_of_periods.py::test_a_later_filing_cannot_change_how_earlier_ones_are_grouped": {
@@ -13228,6 +13303,16 @@
         "ML-05"
       ]
     },
+    "tests/test_registry.py::test_the_one_read_names_every_model_frozen_together_and_each_one_counts": {
+      "code": [
+        "src/earnings/registry.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ML-02",
+        "ML-06"
+      ]
+    },
     "tests/test_report.py::test_a_failure_after_the_read_resumes_from_the_saved_rows_without_a_second_read": {
       "code": [
         "src/earnings/report.py"
@@ -13383,13 +13468,6 @@
         "SV-04-AC1"
       ]
     },
-    "tests/test_req_api_and_serving.py::test_sv_05_ac1_fixture_with_each_invalid_input_returns_the": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "SV-05-AC1"
-      ]
-    },
     "tests/test_req_api_and_serving.py::test_sv_06_ac1_two_identical_requests_give_one_job": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -13444,13 +13522,6 @@
       "kind": "not tested (NEEDS MEASUREMENT)",
       "requirements": [
         "SV-09-AC1"
-      ]
-    },
-    "tests/test_req_api_and_serving.py::test_sv_10_ac1_load_fixture_over_the_limit_gets_429": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "SV-10-AC1"
       ]
     },
     "tests/test_req_api_and_serving.py::test_sv_10_ac2_redis_stopped_requests_pass_and_a_warning": {
@@ -14712,13 +14783,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "API-06-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_api_07_ac1_load_test_exceeding_the_limit_returns_429": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "API-07-AC1"
       ]
     },
     "tests/test_req_product.py::test_ep_01_ac1_get_v1_predictions_ticker_latest_prediction_top": {
@@ -16474,6 +16538,16 @@
       "kind": "real check",
       "requirements": [
         "MD-22-AC2"
+      ]
+    },
+    "tests/test_scoring.py::test_a_registered_model_without_the_sign_off_does_not_score": {
+      "code": [
+        "src/earnings/scoring.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-22",
+        "ML-06-AC1"
       ]
     },
     "tests/test_scoring.py::test_a_t0_input_dated_on_or_after_the_cutoff_is_refused_and_a_t1_call_is_allowed": {

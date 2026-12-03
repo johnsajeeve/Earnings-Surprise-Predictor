@@ -18,7 +18,7 @@ from typing import Any
 from sqlalchemy import Engine, text
 
 from earnings import metrics as m
-from earnings import split, train, tune
+from earnings import registry, split, train, tune
 
 TOP = 3  # the three largest SHAP values are stored (FR-01, FR-04)
 
@@ -82,6 +82,11 @@ def score_new(engine: Engine, folder: Path, scorer: Scorer = outputs) -> dict[st
     prediction from this model yet. The model must be registered, with its temperature."""
     record = json.loads((folder / train.RECORD_FILE).read_text("utf-8"))
     version, point = folder.name, record["config"]["prediction_point"]
+    # stored predictions are served, so only a promoted model scores (Product ML-06)
+    try:
+        registry.check_promotable(engine, version)
+    except registry.NotPromotable as err:
+        raise ScoringError(f"only a model that passed the promotion gate scores: {err}") from err
     with engine.connect() as conn:
         cal = conn.execute(
             text("SELECT calibration FROM model_version WHERE model_version = :m"), {"m": version}

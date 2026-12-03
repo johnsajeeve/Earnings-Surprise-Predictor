@@ -107,7 +107,9 @@ def check_promotable(engine: Engine, model_version: str) -> None:
         ).first():
             gaps.append("no stored comparison report")
         if not conn.execute(
-            text("SELECT 1 FROM test_read_log WHERE model_version = :m"), {"m": model_version}
+            # the one read names every model frozen together, separated by commas
+            text("SELECT 1 FROM test_read_log WHERE :m = ANY(string_to_array(model_version, ','))"),
+            {"m": model_version},
         ).first():
             gaps.append("no logged read of the test years for this version")
         reviewers = [

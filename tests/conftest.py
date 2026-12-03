@@ -133,3 +133,16 @@ def test_db(test_db_name, monkeypatch):
     yield test_db_name
     close_pools()
     get_settings.cache_clear()
+
+
+@pytest.fixture(autouse=True)
+def _no_rate_limit(request, monkeypatch):
+    """The API's rate limit (60 a minute, decision C-79) would stop the many test requests of one
+    session. It is switched off for every test except the ones that test it."""
+    if request.module.__name__ == "test_api_ratelimit":
+        return
+    try:
+        from earnings.api import ratelimit
+    except ImportError:
+        return
+    monkeypatch.setattr(ratelimit, "wait_for", lambda address: 0.0)

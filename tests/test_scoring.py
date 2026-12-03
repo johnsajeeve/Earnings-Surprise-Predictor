@@ -71,7 +71,28 @@ def set_temperature(value=1.2):
     mig.dispose()
 
 
-def world(worker, tmp_path):
+def gate(engine, versions=("run-1", "run-2"), signed=True):
+    """SYNTHETIC promotion gate: a stored report row, the one logged read naming the models, and
+    a sign-off by someone who is not the owner, for each version."""
+    with engine.begin() as conn:
+        conn.execute(text("INSERT INTO test_read_log (job, model_version, feature_set_version, "
+                          "row_count) VALUES ('SYNTHETIC', :m, 'fv1', 2)"),
+                     {"m": ",".join(versions)})  # fmt: skip
+        for v in versions:
+            conn.execute(text("INSERT INTO evaluation_report (model_version, prediction_point, "
+                              "metric, value, label_route) VALUES (:m, 'T0', 'brier', 0.5, "
+                              "'SYNTHETIC')"), {"m": v})  # fmt: skip
+            if signed:
+                conn.execute(
+                    text("INSERT INTO signoff (subject_kind, subject, reviewer, signed_on, "
+                         "record) VALUES ('model version', :m, 'Reviewer Two', '2026-12-03', "
+                         "'SYNTHETIC')"),
+                    {"m": v},
+                )  # fmt: skip
+
+
+def world(worker, tmp_path, signed=True):
+    gate(worker, signed=signed)
     seed_company(worker, CO, "Synthetic Five", [("FIV", date(2010, 1, 1), None)])
     ids = [seed_event(worker, CO, i, date(2023, 5, 1), 0.1) for i in (1, 2)]
     for i in ids:
@@ -213,3 +234,14 @@ def test_results_returned_for_other_events_are_refused(worker, tmp_path):
         scoring.score_new(worker, d, lambda f, t, rows: scorer(f, t, list(reversed(rows))))
     with worker.connect() as conn:
         assert conn.execute(text("SELECT count(*) FROM prediction")).scalar() == 0
+
+
+@pytest.mark.req("ML-06-AC1", "MD-22")
+@pytest.mark.code("src/earnings/scoring.py")
+def test_a_registered_model_without_the_sign_off_does_not_score(worker, tmp_path):
+    ids, d = world(worker, tmp_path, signed=False)
+    set_temperature(1.2)
+    scorer, calls = fake()
+    with pytest.raises(scoring.ScoringError, match="promotion gate.*no sign-off"):
+        scoring.score_new(worker, d, scorer)
+    assert calls == []

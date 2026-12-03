@@ -7,6 +7,7 @@ off in the run command.
 """
 
 import logging
+import math
 import sys
 import time
 import uuid
@@ -15,7 +16,7 @@ from collections.abc import Awaitable, Callable
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 
-from earnings.api import metrics
+from earnings.api import metrics, ratelimit
 
 logger = logging.getLogger("earnings.request")
 # No endpoint takes a request body (all are GET), so any body above this is refused (SV-13)
@@ -46,6 +47,16 @@ def install(app: FastAPI) -> None:
                     {"code": "too_large", "message": "Request body too large.",
                      "request_id": request_id},
                     status_code=413, headers={"X-Request-ID": request_id},
+                )  # fmt: skip
+            address = request.client.host if request.client else "unknown"
+            wait = ratelimit.decide(request.url.path, address)
+            if wait > 0:
+                status = 429
+                return JSONResponse(
+                    {"code": "rate_limited", "message": ratelimit.MESSAGE,
+                     "request_id": request_id},
+                    status_code=429,
+                    headers={"X-Request-ID": request_id, "Retry-After": str(math.ceil(wait))},
                 )  # fmt: skip
             response = await call_next(request)
             status = response.status_code

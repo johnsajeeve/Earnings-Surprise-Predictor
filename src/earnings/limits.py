@@ -82,3 +82,14 @@ class RedisSlidingWindowLimiter:
             if wait <= 0:
                 return
             self._sleep(max(wait, 0.001))
+
+    def try_acquire(self) -> float:
+        """Take a slot if one is free and return 0, else return the seconds to wait. Never
+        waits: the API answers 429 instead (API and Serving SV-10)."""
+        wait = float(
+            self._script(
+                keys=[self._key],
+                args=[self._clock(), self.period, self.max_calls, uuid.uuid4().hex],
+            )
+        )
+        return max(wait, 0.0)

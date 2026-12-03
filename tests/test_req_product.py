@@ -46,12 +46,6 @@ def test_api_06_ac1_request_without_a_token_returns_401():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("API-07-AC1")
-def test_api_07_ac1_load_test_exceeding_the_limit_returns_429():
-    """API-07-AC1: Load test exceeding the limit returns 429 with the header present."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("EP-01-AC1")
 def test_ep_01_ac1_get_v1_predictions_ticker_latest_prediction_top():
     """EP-01-AC1: GET /v1/predictions/{ticker}: Latest prediction, top three features,
