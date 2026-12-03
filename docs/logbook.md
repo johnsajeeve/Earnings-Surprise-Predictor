@@ -709,6 +709,7 @@ This is a record of what was done and when, with the commit messages. It is not 
 - Artefact check at start-up, in /health and before serving (SV-08): an altered or missing model file makes the prediction endpoints answer 503 with the Section 12 message, fails /health and is logged at error level with the artefact named. /health now also lists the latest transcript date per ticker, the last run of each job and the dead letters of the last day, without changing its status (SV-12, PL-03; DR-59). `/metrics` by route template (SV-11). Body limit and no cross-origin access (SV-13). Brief: `audits/evidence/wave-4.2-task-brief.md`.
 - 7 planted faults, 1 survived (the log level), test tightened, all caught.
 - Not built: the rate limit and the date-span cap (D-43 not approved), the latency load test (needs real stored predictions).
+- CI failed on 4d4855b: the stack test `test_health_reports_all_services_ok`, which skips on my machine, still expected three checks. Fixed in the next commit.
 
 ## Where the project stands (1 December 2026)
 

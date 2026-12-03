@@ -30,7 +30,7 @@ def test_health_reports_all_services_ok():
     status, text = _get("/health")
     body = json.loads(text)
     assert status == 200, text
-    assert body["checks"] == {"postgres": "ok", "redis": "ok", "worker": "ok"}
+    assert body["checks"] == {"postgres": "ok", "redis": "ok", "worker": "ok", "artefact": "ok"}
 
 
 @pytest.mark.req("SC-01")
