@@ -465,15 +465,6 @@
         "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1"
       ]
     },
-    "src/earnings/api/schemas.py": {
-      "requirements": [
-        "API-01-AC1",
-        "API-02"
-      ],
-      "tests": [
-        "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1"
-      ]
-    },
     "src/earnings/api/services.py": {
       "requirements": [
         "API-04",
@@ -10993,8 +10984,7 @@
     "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1": {
       "code": [
         "src/earnings/api/main.py",
-        "src/earnings/api/routes.py",
-        "src/earnings/api/schemas.py"
+        "src/earnings/api/routes.py"
       ],
       "kind": "real check",
       "requirements": [
