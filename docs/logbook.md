@@ -97,6 +97,8 @@ This is a record of what was done and when, with the commit messages. It is not 
 | bd8a12d | 3 Dec 2026 | The one test read: report written, four models registered, none promoted (CI: success) |
 | 21cad05 | 3 Dec 2026 | Wave 4.3 part 1: evaluation endpoint from the stored report (CI: success) |
 | 70ed32d | 3 Dec 2026 | Wave 4.3 part 2: demo token on every endpoint but /health (CI: secret scan failed, DR-70) |
+| 0b8bd16 | 3 Dec 2026 | Test keys made at run time; secret-scan finding recorded (DR-70) (CI: secret scan failed, DR-70) |
+| 0b8bd16 | 3 Dec 2026 | Test keys made at run time; secret-scan finding recorded (DR-70) (CI: secret scan failed, DR-70; the other six passed) |
 
 ## Entries
 
@@ -744,6 +746,21 @@ This is a record of what was done and when, with the commit messages. It is not 
 - CI on 70ed32d: six checks passed; the secret scan failed on a made-up test value I committed (`OTHER_KEY`, DR-70). Not a real secret. The test keys are now made at run time; clearing the finding in history needs John (an ignore line as in C-68). The scan stays red until then.
 - P5 (the explanation agent) cannot start: its entry gate needs D-27 (LLM provider, budget, licence check), which only John can choose.
 
+### 4 Dec 2026: findings of a pasted audit checked and three fixed
+
+- John pasted an audit of 0b8bd16 and asked for anything that needs fixing to be fixed. Each finding was checked again before any change.
+- `scripts/check_plan_coverage.py` failed: the W4.3 ledger row had notes in its Status column. The status is now the plain word IN PROGRESS. The notes were already covered by the brief and by `audits/evidence/owasp-api-first-pass-2026-12-03.md`. CI does not run this checker, so CI did not catch the error.
+- `src/earnings/api/schemas.py` was the only module that no test named. The test that reads the generated specification checks the response models defined there, so it now names the file (DO-03). Test matrix rebuilt.
+- The /health Redis check opened a client and never closed it. It now closes it (SV-12, NFR-04; no change in behaviour).
+- Not changed: the secret scan (DR-70) still needs John's choice between an ignore line and a history rewrite.
+- Checks: the five governance checkers OK; ruff, format and mypy clean; full suite 529 passed, 0 failed, 366 skipped, 5 xfailed.
+
+### 5 Dec 2026: LLM provider (C-81); Wave 5.1, selection and retrieval
+
+- John has Claude Pro and Gemini (Google AI Pro). Claude Pro gives no API access. Google AI Pro gives $10 a month of Cloud credit usable on a paid Gemini API key from our own code, and paid-tier requests are not used to improve Google's products. Recorded as C-81: the provider is the Gemini API, paid tier. Still open: the model id (Wave 5.2), the cap, the $5 prepayment, the SP-04 licence judgement, D-37.
+- Wave 5.1 built without calling any model (DR-71: the P5 entry gate is not met): `src/earnings/evidence.py` selects the top three SHAP features (ties by name) and fetches each one's evidence by fixed SQL templates: sentences of the call the feature came from, ranked by a rule per feature, or the tabular figure recomputed with the same as-of dates. A T0 prediction never gets a sentence from a call on or after its cutoff. Scoring now breaks ties at the top-three cut by name too.
+- 28 tests; 11 planted faults, 1 survived the first round (the middle sentence of an odd count), test added, all caught. Full suite 557 passed, 0 failed; worker-image tests 38 passed. Brief with four readings: `audits/evidence/wave-5.1-task-brief.md`.
+
 ## Where the project stands (1 December 2026)
 
 **Waves** (39 in the plan): 15 partly done, 2 in progress, 22 not started, none passed. A wave passes only when every one of its checks does. Ledger: `audits/implementation_audit.md` Section 7.
@@ -776,7 +793,7 @@ As of 2 December 2026. John asked on 29 November to be reminded of what needs ap
 |---|---|---|---|---|
 | 1 | **A reviewer who did not build the models (D-09)** to sign off the four registered models. Without it no model is promoted, and no real prediction is stored or served | Name the person (supervisor or a peer) | Before any prediction is served | ML-06, D-09 |
 | 1b | **DR-70: the secret-scan finding** on a made-up test value in commit 70ed32d | Approve one `.gitleaksignore` line for that finding, as in C-68 | Now: the Secret scan check is red | `audits/implementation_audit.md` DR-70 |
-| 2 | **D-27: the LLM provider, monthly budget and licence check** for the explanation agent; and D-37 (evidence sentences per feature, temperature, call timeout, sample size) | Needed before P5 starts | Now: P5 is next | SP-04, AI-01, AG-06, AG-13, AG-22, AG-24 |
+| 2 | **Rest of D-27 and D-37** (provider chosen, C-81): the $5 Google prepayment (only you can), the cap (proposed $10 with alert at $8), the SP-04 judgement on sending excerpts; D-37: 3 sentences per feature, 30 s timeout, sample of 100; AG-13's temperature wording; DR-71 gate departure | As proposed | Before Wave 5.2 (the first call) | C-81, SP-04, OR-02, AG-06, AG-13, AG-22, AG-24 |
 | 3 | D-22: FinBERT's pretraining cutoff date (your research), for the cutoff check | Find it from the model's documentation | Before the report | MD-20, FR-25 |
 
 ### Readings of mine to confirm or change
@@ -785,6 +802,7 @@ As of 2 December 2026. John asked on 29 November to be reminded of what needs ap
 - Class weight = training rows / (3 x training rows of the class), and which settings a training configuration must state (`audits/evidence/wave-3.1.md`).
 - A feature run with any item that never worked is recorded as failed; the waits of the retry rule come between passes over the batch.
 - 2022 rows are not weighted in the early-stopping loss.
+- Wave 5.1 readings (the evidence rule of each feature, tabular figures recomputed, the no-evidence wording): `audits/evidence/wave-5.1-task-brief.md`.
 - Wave 4.3 readings (how full and tabular are found, an unpromoted report is served with a warning, 404 when no report): `audits/evidence/wave-4.3-task-brief.md`.
 - Wave 3.5 readings (version name, what counts as the report, the reviewer check by name): `audits/evidence/wave-3.5-task-brief.md`.
 - Wave 3.3 to 3.4 readings: one test-read row for both points; the per-class SHAP table; zero SHAP label (`audits/evidence/wave-3.3-3.4-part2-brief.md`).

@@ -25,62 +25,6 @@ def test_ag_02_ac1_the_agent_s_role_fails_an_update():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("AG-03-AC1")
-def test_ag_03_ac1_fixture_with_tied_shap_values_gives_the():
-    """AG-03-AC1: Fixture with tied SHAP values gives the same three every run."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-03-AC2")
-def test_ag_03_ac2_a_null_feature_is_reported_as_missing():
-    """AG-03-AC2: A NULL feature is reported as missing."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-04-AC1")
-def test_ag_04_ac1_every_registry_feature_has_an_entry():
-    """AG-04-AC1: Every registry feature has an entry."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-04-AC2")
-def test_ag_04_ac2_a_feature_without_one_is_rejected_at():
-    """AG-04-AC2: A feature without one is rejected at start-up."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-05-AC1")
-def test_ag_05_ac1_a_static_check_finds_no_string_built():
-    """AG-05-AC1: A static check finds no string-built query."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-05-AC2")
-def test_ag_05_ac2_a_feature_name_containing_sql_characters_returns():
-    """AG-05-AC2: A feature name containing SQL characters returns no rows and raises no error."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-06-AC1")
-def test_ag_06_ac1_fixture_transcript_returns_the_expected_sentence_ids():
-    """AG-06-AC1: Fixture transcript returns the expected sentence ids in order for each
-    text feature.
-    """
-    not_tested("BLOCKED", "waits for open decision D-37")
-
-
-@pytest.mark.req("AG-07-AC1")
-def test_ag_07_ac1_a_planted_sentence_from_a_transcript_dated():
-    """AG-07-AC1: A planted sentence from a transcript dated after the cutoff is never returned."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-07-AC2")
-def test_ag_07_ac2_the_call_date_is_present_beside_each():
-    """AG-07-AC2: The call date is present beside each quote."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("AG-08-AC1")
 def test_ag_08_ac1_fixture_with_no_matching_sentences_returns_the():
     """AG-08-AC1: Fixture with no matching sentences returns the message and makes no

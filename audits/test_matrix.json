@@ -465,6 +465,15 @@
         "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1"
       ]
     },
+    "src/earnings/api/schemas.py": {
+      "requirements": [
+        "API-01-AC1",
+        "API-02"
+      ],
+      "tests": [
+        "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1"
+      ]
+    },
     "src/earnings/api/services.py": {
       "requirements": [
         "API-04",
@@ -813,6 +822,45 @@
         "tests/test_validation.py::test_building_events_twice_from_the_same_rows_gives_the_same_table_hash"
       ]
     },
+    "src/earnings/evidence.py": {
+      "requirements": [
+        "AG-02",
+        "AG-03-AC1",
+        "AG-03-AC2",
+        "AG-04",
+        "AG-04-AC1",
+        "AG-04-AC2",
+        "AG-05-AC1",
+        "AG-05-AC2",
+        "AG-06",
+        "AG-06-AC1",
+        "AG-07",
+        "AG-07-AC1",
+        "AG-07-AC2",
+        "AG-08",
+        "EX-01",
+        "EX-04-AC1",
+        "FR-04"
+      ],
+      "tests": [
+        "tests/test_evidence.py::test_a_call_dated_on_or_after_the_t0_cutoff_never_gives_a_sentence",
+        "tests/test_evidence.py::test_a_call_of_another_company_or_a_t1_call_that_is_not_its_own_is_refused",
+        "tests/test_evidence.py::test_a_feature_name_with_sql_characters_returns_nothing_and_raises_nothing",
+        "tests/test_evidence.py::test_a_feature_without_an_entry_is_refused_before_any_retrieval",
+        "tests/test_evidence.py::test_a_feature_without_evidence_is_left_out_with_a_note_and_the_rest_stand",
+        "tests/test_evidence.py::test_a_null_feature_is_reported_as_missing_and_gets_no_evidence",
+        "tests/test_evidence.py::test_a_tabular_feature_gets_its_figure_and_dates_and_a_changed_value_gets_none",
+        "tests/test_evidence.py::test_each_quote_has_its_call_date_and_only_a_t1_own_call_is_marked_post_call",
+        "tests/test_evidence.py::test_each_text_rule_returns_the_expected_sentences_in_order",
+        "tests/test_evidence.py::test_every_query_is_a_fixed_template_and_the_check_catches_a_built_one",
+        "tests/test_evidence.py::test_every_registered_feature_has_an_evidence_entry",
+        "tests/test_evidence.py::test_retrieval_writes_nothing",
+        "tests/test_evidence.py::test_the_limit_caps_the_sentences_and_has_no_default",
+        "tests/test_evidence.py::test_the_trajectory_rule_puts_the_middle_of_an_odd_count_in_the_first_half",
+        "tests/test_evidence.py::test_tied_shap_values_give_the_same_three_every_time_broken_by_name",
+        "tests/test_evidence.py::test_with_no_matching_sentence_the_no_evidence_message_is_returned"
+      ]
+    },
     "src/earnings/explain.py": {
       "requirements": [
         "MD-12",
@@ -832,10 +880,13 @@
     },
     "src/earnings/feature_registry.csv": {
       "requirements": [
+        "AG-04",
+        "AG-04-AC1",
         "FE-27-AC1",
         "SR-02-AC1"
       ],
       "tests": [
+        "tests/test_evidence.py::test_every_registered_feature_has_an_evidence_entry",
         "tests/test_features.py::test_every_column_of_a_record_has_a_registry_entry_with_a_source"
       ]
     },
@@ -1671,7 +1722,9 @@
     },
     "src/earnings/tabular.py": {
       "requirements": [
+        "AG-04",
         "DB-09",
+        "EX-01",
         "FD-02",
         "FD-03",
         "FE-19",
@@ -1694,6 +1747,7 @@
         "PX-02"
       ],
       "tests": [
+        "tests/test_evidence.py::test_a_tabular_feature_gets_its_figure_and_dates_and_a_changed_value_gets_none",
         "tests/test_features.py::test_no_record_dated_on_or_after_the_cutoff_changes_any_column",
         "tests/test_tabular.py::test_a_company_with_nothing_has_every_feature_unavailable_and_none_is_zero",
         "tests/test_tabular.py::test_a_company_without_gross_profit_has_no_gross_margin_not_a_zero",
@@ -2272,7 +2326,9 @@
         }
       ],
       "document": "explanation-agent-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_evidence.py::test_retrieval_writes_nothing"
+      ]
     },
     "AG-03": {
       "checks": [
@@ -2280,7 +2336,7 @@
           "fingerprint": "945479f371d9",
           "ref": "AG-03-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_03_ac1_fixture_with_tied_shap_values_gives_the"
+            "tests/test_evidence.py::test_tied_shap_values_give_the_same_three_every_time_broken_by_name"
           ],
           "text": "Fixture with tied SHAP values gives the same three every run."
         },
@@ -2288,7 +2344,7 @@
           "fingerprint": "498bdd17c719",
           "ref": "AG-03-AC2",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_03_ac2_a_null_feature_is_reported_as_missing"
+            "tests/test_evidence.py::test_a_null_feature_is_reported_as_missing_and_gets_no_evidence"
           ],
           "text": "A NULL feature is reported as missing."
         }
@@ -2302,7 +2358,7 @@
           "fingerprint": "51833ece44a3",
           "ref": "AG-04-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_04_ac1_every_registry_feature_has_an_entry"
+            "tests/test_evidence.py::test_every_registered_feature_has_an_evidence_entry"
           ],
           "text": "Every registry feature has an entry."
         },
@@ -2310,13 +2366,16 @@
           "fingerprint": "95f0d536a60a",
           "ref": "AG-04-AC2",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_04_ac2_a_feature_without_one_is_rejected_at"
+            "tests/test_evidence.py::test_a_feature_without_an_entry_is_refused_before_any_retrieval"
           ],
           "text": "A feature without one is rejected at start-up."
         }
       ],
       "document": "explanation-agent-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_evidence.py::test_a_tabular_feature_gets_its_figure_and_dates_and_a_changed_value_gets_none",
+        "tests/test_evidence.py::test_every_registered_feature_has_an_evidence_entry"
+      ]
     },
     "AG-05": {
       "checks": [
@@ -2324,7 +2383,7 @@
           "fingerprint": "a747401464a4",
           "ref": "AG-05-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_05_ac1_a_static_check_finds_no_string_built"
+            "tests/test_evidence.py::test_every_query_is_a_fixed_template_and_the_check_catches_a_built_one"
           ],
           "text": "A static check finds no string-built query."
         },
@@ -2332,7 +2391,7 @@
           "fingerprint": "dbfaf0ddcb94",
           "ref": "AG-05-AC2",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_05_ac2_a_feature_name_containing_sql_characters_returns"
+            "tests/test_evidence.py::test_a_feature_name_with_sql_characters_returns_nothing_and_raises_nothing"
           ],
           "text": "A feature name containing SQL characters returns no rows and raises no error."
         }
@@ -2346,13 +2405,18 @@
           "fingerprint": "c3b6d306351d",
           "ref": "AG-06-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_06_ac1_fixture_transcript_returns_the_expected_sentence_ids"
+            "tests/test_evidence.py::test_each_text_rule_returns_the_expected_sentences_in_order",
+            "tests/test_evidence.py::test_the_trajectory_rule_puts_the_middle_of_an_odd_count_in_the_first_half"
           ],
           "text": "Fixture transcript returns the expected sentence ids in order for each text feature."
         }
       ],
       "document": "explanation-agent-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_evidence.py::test_each_text_rule_returns_the_expected_sentences_in_order",
+        "tests/test_evidence.py::test_the_limit_caps_the_sentences_and_has_no_default",
+        "tests/test_evidence.py::test_the_trajectory_rule_puts_the_middle_of_an_odd_count_in_the_first_half"
+      ]
     },
     "AG-07": {
       "checks": [
@@ -2360,7 +2424,7 @@
           "fingerprint": "42336e931503",
           "ref": "AG-07-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_07_ac1_a_planted_sentence_from_a_transcript_dated"
+            "tests/test_evidence.py::test_a_call_dated_on_or_after_the_t0_cutoff_never_gives_a_sentence"
           ],
           "text": "A planted sentence from a transcript dated after the cutoff is never returned."
         },
@@ -2368,13 +2432,17 @@
           "fingerprint": "0317e4e1816c",
           "ref": "AG-07-AC2",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_07_ac2_the_call_date_is_present_beside_each"
+            "tests/test_evidence.py::test_each_quote_has_its_call_date_and_only_a_t1_own_call_is_marked_post_call"
           ],
           "text": "The call date is present beside each quote."
         }
       ],
       "document": "explanation-agent-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_evidence.py::test_a_call_dated_on_or_after_the_t0_cutoff_never_gives_a_sentence",
+        "tests/test_evidence.py::test_a_call_of_another_company_or_a_t1_call_that_is_not_its_own_is_refused",
+        "tests/test_evidence.py::test_each_quote_has_its_call_date_and_only_a_t1_own_call_is_marked_post_call"
+      ]
     },
     "AG-08": {
       "checks": [
@@ -2388,7 +2456,10 @@
         }
       ],
       "document": "explanation-agent-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_evidence.py::test_a_feature_without_evidence_is_left_out_with_a_note_and_the_rest_stand",
+        "tests/test_evidence.py::test_with_no_matching_sentence_the_no_evidence_message_is_returned"
+      ]
     },
     "AG-09": {
       "checks": [
@@ -4660,7 +4731,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_evidence.py::test_a_tabular_feature_gets_its_figure_and_dates_and_a_changed_value_gets_none"
+      ]
     },
     "EX-02": {
       "checks": [
@@ -4696,7 +4769,7 @@
           "fingerprint": "cd6ccdda4a3e",
           "ref": "EX-04-AC1",
           "tests": [
-            "tests/test_req_product.py::test_ex_04_ac1_fixture_with_no_matching_sentence_returns_the"
+            "tests/test_evidence.py::test_with_no_matching_sentence_the_no_evidence_message_is_returned"
           ],
           "text": "Fixture with no matching sentence returns the no-evidence message."
         }
@@ -5536,7 +5609,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_evidence.py::test_tied_shap_values_give_the_same_three_every_time_broken_by_name"
+      ]
     },
     "FR-05": {
       "checks": [
@@ -10918,7 +10993,8 @@
     "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1": {
       "code": [
         "src/earnings/api/main.py",
-        "src/earnings/api/routes.py"
+        "src/earnings/api/routes.py",
+        "src/earnings/api/schemas.py"
       ],
       "kind": "real check",
       "requirements": [
@@ -11870,6 +11946,160 @@
       "kind": "real check",
       "requirements": [
         "DB-15-AC1"
+      ]
+    },
+    "tests/test_evidence.py::test_a_call_dated_on_or_after_the_t0_cutoff_never_gives_a_sentence": {
+      "code": [
+        "src/earnings/evidence.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-07",
+        "AG-07-AC1"
+      ]
+    },
+    "tests/test_evidence.py::test_a_call_of_another_company_or_a_t1_call_that_is_not_its_own_is_refused": {
+      "code": [
+        "src/earnings/evidence.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-07"
+      ]
+    },
+    "tests/test_evidence.py::test_a_feature_name_with_sql_characters_returns_nothing_and_raises_nothing": {
+      "code": [
+        "src/earnings/evidence.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-05-AC2"
+      ]
+    },
+    "tests/test_evidence.py::test_a_feature_without_an_entry_is_refused_before_any_retrieval": {
+      "code": [
+        "src/earnings/evidence.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-04-AC2"
+      ]
+    },
+    "tests/test_evidence.py::test_a_feature_without_evidence_is_left_out_with_a_note_and_the_rest_stand": {
+      "code": [
+        "src/earnings/evidence.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-08"
+      ]
+    },
+    "tests/test_evidence.py::test_a_null_feature_is_reported_as_missing_and_gets_no_evidence": {
+      "code": [
+        "src/earnings/evidence.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-03-AC2"
+      ]
+    },
+    "tests/test_evidence.py::test_a_tabular_feature_gets_its_figure_and_dates_and_a_changed_value_gets_none": {
+      "code": [
+        "src/earnings/evidence.py",
+        "src/earnings/tabular.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-04",
+        "EX-01"
+      ]
+    },
+    "tests/test_evidence.py::test_each_quote_has_its_call_date_and_only_a_t1_own_call_is_marked_post_call": {
+      "code": [
+        "src/earnings/evidence.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-07",
+        "AG-07-AC2"
+      ]
+    },
+    "tests/test_evidence.py::test_each_text_rule_returns_the_expected_sentences_in_order": {
+      "code": [
+        "src/earnings/evidence.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-06",
+        "AG-06-AC1"
+      ]
+    },
+    "tests/test_evidence.py::test_every_query_is_a_fixed_template_and_the_check_catches_a_built_one": {
+      "code": [
+        "src/earnings/evidence.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-05-AC1"
+      ]
+    },
+    "tests/test_evidence.py::test_every_registered_feature_has_an_evidence_entry": {
+      "code": [
+        "src/earnings/evidence.py",
+        "src/earnings/feature_registry.csv"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-04",
+        "AG-04-AC1"
+      ]
+    },
+    "tests/test_evidence.py::test_retrieval_writes_nothing": {
+      "code": [
+        "src/earnings/evidence.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-02"
+      ]
+    },
+    "tests/test_evidence.py::test_the_limit_caps_the_sentences_and_has_no_default": {
+      "code": [
+        "src/earnings/evidence.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-06"
+      ]
+    },
+    "tests/test_evidence.py::test_the_trajectory_rule_puts_the_middle_of_an_odd_count_in_the_first_half": {
+      "code": [
+        "src/earnings/evidence.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-06",
+        "AG-06-AC1"
+      ]
+    },
+    "tests/test_evidence.py::test_tied_shap_values_give_the_same_three_every_time_broken_by_name": {
+      "code": [
+        "src/earnings/evidence.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-03-AC1",
+        "FR-04"
+      ]
+    },
+    "tests/test_evidence.py::test_with_no_matching_sentence_the_no_evidence_message_is_returned": {
+      "code": [
+        "src/earnings/evidence.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-08",
+        "EX-04-AC1"
       ]
     },
     "tests/test_explain.py::test_a_sum_that_does_not_match_the_raw_score_is_refused": {
@@ -14543,69 +14773,6 @@
         "AG-02-AC1"
       ]
     },
-    "tests/test_req_explanation_agent.py::test_ag_03_ac1_fixture_with_tied_shap_values_gives_the": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-03-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_03_ac2_a_null_feature_is_reported_as_missing": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-03-AC2"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_04_ac1_every_registry_feature_has_an_entry": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-04-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_04_ac2_a_feature_without_one_is_rejected_at": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-04-AC2"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_05_ac1_a_static_check_finds_no_string_built": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-05-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_05_ac2_a_feature_name_containing_sql_characters_returns": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-05-AC2"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_06_ac1_fixture_transcript_returns_the_expected_sentence_ids": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "AG-06-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_07_ac1_a_planted_sentence_from_a_transcript_dated": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-07-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_07_ac2_the_call_date_is_present_beside_each": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-07-AC2"
-      ]
-    },
     "tests/test_req_explanation_agent.py::test_ag_08_ac1_fixture_with_no_matching_sentences_returns_the": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -15271,13 +15438,6 @@
       "kind": "not tested (NEEDS MEASUREMENT)",
       "requirements": [
         "EX-03-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_ex_04_ac1_fixture_with_no_matching_sentence_returns_the": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "EX-04-AC1"
       ]
     },
     "tests/test_req_product.py::test_ex_05_ac1_agreement_statistic_exists_for_the_sample": {

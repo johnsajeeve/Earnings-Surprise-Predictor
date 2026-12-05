@@ -45,7 +45,8 @@ def outputs(folder: Path, temperature: float, rows: Sequence[split.Row]) -> list
     for row, probs, e in zip(rows, cal, explain.explain(booster, record, rows), strict=True):
         if m.CLASSES[m.predicted(probs)] != e.predicted:
             raise ScoringError(f"event {row.event_id}: SHAP explains another class")
-        top = sorted(e.contributions, key=lambda c: -abs(c.shap))[:TOP]
+        # ties at the cut broken by feature name, as the agent selects (AG-03)
+        top = sorted(e.contributions, key=lambda c: (-abs(c.shap), c.feature))[:TOP]
         out.append(Output(row.event_id, probs, [
             {"feature": c.feature, "value": c.value, "shap": c.shap, "direction": c.direction}
             for c in top

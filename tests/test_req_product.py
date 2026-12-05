@@ -292,12 +292,6 @@ def test_ex_03_ac1_rank_agreement_test_on_the_evaluation_sample():
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
 
 
-@pytest.mark.req("EX-04-AC1")
-def test_ex_04_ac1_fixture_with_no_matching_sentence_returns_the():
-    """EX-04-AC1: Fixture with no matching sentence returns the no-evidence message."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("EX-05-AC1")
 def test_ex_05_ac1_agreement_statistic_exists_for_the_sample():
     """EX-05-AC1: Agreement statistic exists for the sample."""
