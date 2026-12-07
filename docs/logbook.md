@@ -755,6 +755,13 @@ This is a record of what was done and when, with the commit messages. It is not 
 - Not changed: the secret scan (DR-70) still needs John's choice between an ignore line and a history rewrite.
 - Checks: the five governance checkers OK; ruff, format and mypy clean; full suite 529 passed, 0 failed, 366 skipped, 5 xfailed.
 
+### 7 Dec 2026: Gemini key stored; Wave 5.2 brief written, build waiting for values
+
+- John gave the Gemini API key. It is in his local `.env` as `GEMINI_API_KEY` (git ignores that file) and is in no committed file. `.env.example` only says where it lives. It is not passed to any container yet.
+- A model-list call with the key (no project data sent) showed the key works and lists `gemini-3.5-flash-lite`, the candidate named in C-81.
+- Leftover fixes of 4 December committed (7eeb819).
+- Wave 5.2 brief: `audits/evidence/wave-5.2-task-brief.md`. Not built: model identifier, temperature, timeout, token limit, spend cap, the licence and terms check (SP-04) and the $5 prepayment are open. I proposed values; none is used until John approves them.
+
 ### 5 Dec 2026: LLM provider (C-81); Wave 5.1, selection and retrieval
 
 - John has Claude Pro and Gemini (Google AI Pro). Claude Pro gives no API access. Google AI Pro gives $10 a month of Cloud credit usable on a paid Gemini API key from our own code, and paid-tier requests are not used to improve Google's products. Recorded as C-81: the provider is the Gemini API, paid tier. Still open: the model id (Wave 5.2), the cap, the $5 prepayment, the SP-04 licence judgement, D-37.
