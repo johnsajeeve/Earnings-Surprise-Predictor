@@ -346,7 +346,9 @@ def test_the_api_has_no_model_or_data_source_code_and_no_query_outside_the_repos
 
 
 @pytest.mark.req("API-01-AC1", "API-02")
-@pytest.mark.code("src/earnings/api/routes.py", "src/earnings/api/main.py")
+@pytest.mark.code(
+    "src/earnings/api/routes.py", "src/earnings/api/main.py", "src/earnings/api/schemas.py"
+)
 def test_the_specification_is_generated_and_lists_every_endpoint_under_v1(client):
     spec = client.get("/openapi.json").json()
     assert set(spec["paths"]) == {

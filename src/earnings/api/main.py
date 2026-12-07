@@ -30,10 +30,10 @@ def _check_postgres() -> str:
 
 def _check_redis() -> str:
     try:
-        client = redis.Redis.from_url(
+        with redis.Redis.from_url(
             get_settings().celery_broker_url, socket_connect_timeout=2, socket_timeout=2
-        )
-        client.ping()
+        ) as client:  # closes the connection pool, so each health check leaves nothing open
+            client.ping()
         return "ok"
     except Exception as exc:  # noqa: BLE001  report the failure, never crash the health check
         return f"error: {type(exc).__name__}"
