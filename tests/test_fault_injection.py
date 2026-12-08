@@ -36,12 +36,6 @@ def stack():
 
 @pytest.mark.req("EQ-06-AC1")
 @pytest.mark.code("scripts/fault_injection.py", "tests/fault_tasks.py", "src/earnings/tasking.py")
-@pytest.mark.xfail(
-    strict=True,
-    reason="NOT MET: after a worker kill 8 of 20 tasks, and after a Redis outage 6 of 20, stay "
-    "unacked until the 4 hour visibility timeout (IG-04); the database restart passes. "
-    "audits/evidence/wave-7.1.md",
-)
 def test_a_killed_worker_a_restarted_database_and_an_unavailable_redis_each_recover_cleanly(stack):
     clean = stack.scenario("clean")  # the control: the stack and the probe work with no fault
     assert clean["pass"], clean

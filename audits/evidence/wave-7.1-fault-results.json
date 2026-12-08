@@ -1,11 +1,11 @@
 {
- "started": "2026-12-08T20:42:17+00:00",
+ "started": "2026-12-08T21:37:09+00:00",
  "units": 20,
  "results": [
   {
    "scenario": "clean",
-   "run": "clean-fece108f",
-   "recovered_in_seconds": 18.3,
+   "run": "clean-8fdafa47",
+   "recovered_in_seconds": 17.7,
    "limit_seconds": 60,
    "rows": 20,
    "missing_units": [],
@@ -17,30 +17,21 @@
   },
   {
    "scenario": "worker",
-   "run": "worker-f9d33a8a",
-   "recovered_in_seconds": -1.0,
+   "run": "worker-df9e0e25",
+   "recovered_in_seconds": 15.1,
    "limit_seconds": 60,
-   "rows": 12,
-   "missing_units": [
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9
-   ],
+   "rows": 20,
+   "missing_units": [],
    "unexpected_units": [],
    "units_run_more_than_once": [],
-   "table_hash": "219380517d48639d",
+   "table_hash": "0309058c71626f62",
    "clean_hash": "0309058c71626f62",
-   "pass": false
+   "pass": true
   },
   {
    "scenario": "database",
-   "run": "database-c8bbd464",
-   "recovered_in_seconds": 22.9,
+   "run": "database-f08299bc",
+   "recovered_in_seconds": 12.8,
    "limit_seconds": 60,
    "rows": 20,
    "missing_units": [],
@@ -52,23 +43,19 @@
   },
   {
    "scenario": "redis",
-   "run": "redis-3478ae49",
-   "recovered_in_seconds": -1.0,
+   "run": "redis-429af187",
+   "recovered_in_seconds": 17.7,
    "limit_seconds": 60,
-   "rows": 14,
-   "missing_units": [
-    4,
-    5,
-    6,
-    7,
-    8,
-    9
-   ],
+   "rows": 20,
+   "missing_units": [],
    "unexpected_units": [],
-   "units_run_more_than_once": [],
-   "table_hash": "0987e0d46637c61a",
+   "units_run_more_than_once": [
+    2,
+    3
+   ],
+   "table_hash": "0309058c71626f62",
    "clean_hash": "0309058c71626f62",
-   "pass": false
+   "pass": true
   }
  ]
 }

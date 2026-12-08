@@ -3,6 +3,7 @@
 from celery import Celery
 
 from earnings.config import get_settings
+from earnings.redelivery import RestoreUnacked
 from earnings.schedule import beat_schedule
 from earnings.tasking import VISIBILITY_TIMEOUT_SECONDS
 
@@ -25,7 +26,12 @@ celery_app.conf.update(
     broker_connection_retry_on_startup=True,
     # A task that runs longer than this would be delivered a second time (Ingestion IG-04).
     broker_transport_options={"visibility_timeout": VISIBILITY_TIMEOUT_SECONDS},
+    # One task at a time per process, so a killed worker holds few unacknowledged tasks (C-85).
+    worker_prefetch_multiplier=1,
     # Scheduled jobs: only those listed in earnings/schedule.py run (Ingestion IG-05).
     # Beat is embedded in the worker (docker-compose.yml).
     beat_schedule=beat_schedule(_settings.yahoo_collection),
 )
+
+# Tasks left unacknowledged by a dead worker or a lost connection are put back (C-85).
+celery_app.steps["consumer"].add(RestoreUnacked)

@@ -51,10 +51,10 @@ ASSESSED = {
         "A fresh clone of 1878329 built and every service became healthy with one documented command (27 Nov, separate project and ports). check_pins passes on all six requirement files; a planted unpinned line fails it (test). The spaCy model is installed from a release file checked by SHA-256.",
     ),
     "EQ-06": (
-        "FAIL",
-        "scripts/fault_injection.py; tests/fault_tasks.py; tests/fault/compose.fault.yml; src/earnings/tasking.py",
-        "tests/test_fault_injection.py",
-        "Scripted run of 8 December 2026 on a throwaway stack (audits/evidence/wave-7.1.md): clean run and database restart pass (20 of 20 rows, same hash). A worker killed with SIGKILL leaves 8 of 20 tasks unacked in Redis, and an unavailable Redis leaves 6 of 20; neither is redelivered within 60 seconds (the redelivery wait is the 4 hour visibility timeout). By Claude, not independently audited.",
+        "PARTIAL",
+        "scripts/fault_injection.py; tests/fault_tasks.py; tests/fault/compose.fault.yml; src/earnings/redelivery.py; src/earnings/celery_app.py",
+        "tests/test_fault_injection.py; tests/test_redelivery.py",
+        "After the fix of C-85 the scripted run of 8 December 2026 passes all four cases on a throwaway stack (audits/evidence/wave-7.1.md): clean, worker killed, database restarted and Redis stopped each end with 20 of 20 rows and the clean hash; in the Redis case two tasks ran twice (idempotent, no extra rows). Before the fix the worker and Redis cases failed. PARTIAL because the fault test is skipped unless run with FAULT_INJECTION=1 on a host with Docker, so a standard test run does not repeat it; the redelivery step has its own unit tests. By Claude, not independently audited.",
     ),
     "EQ-07": (
         "UNVERIFIED",

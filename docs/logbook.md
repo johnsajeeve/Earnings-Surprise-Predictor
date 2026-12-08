@@ -881,3 +881,8 @@ A run killed by a restart stays "running" in the run records (DR-41). The stored
 - Result: database restart passes. A worker killed with SIGKILL leaves 8 of 20 tasks unacked in Redis and a 10 second Redis outage leaves 6; they come back only after the 4 hour visibility timeout (IG-04), so EQ-06 fails. I read the unacked set in Redis to confirm. Evidence: audits/evidence/wave-7.1.md.
 - Waiting on John: choose an option for the redelivery (recommended: prefetch 1 plus restoring unacked messages at worker start). Nothing was changed in the worker.
 - DB-17: Section 11 matches the schema except two surrogate keys the document omits and ActualEps, which has no table. Strict expected failure until John decides. The document is not edited.
+
+### 8 Dec 2026: Wave 7.1 fix approved and built (C-85)
+- John approved the recommended fix. Built the one-task-at-a-time setting and the restore step (`src/earnings/redelivery.py`). The scripted run now passes all four cases (worker kill 15.1 s, Redis outage 17.7 s with two tasks run twice, no missing or extra row). EQ-06 is PARTIAL because the fault test runs only on a host with Docker.
+- A first version of the step touched the live queue in a test (the broker address in the environment overrides an app's): found before any harm (nothing was unacknowledged) and changed to take a connection.
+- Still waiting on John: Section 11 (two surrogate keys, ActualEps).

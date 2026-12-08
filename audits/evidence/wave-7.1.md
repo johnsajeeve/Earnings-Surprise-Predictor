@@ -1,6 +1,6 @@
 # Wave 7.1 evidence: resilience (8 December 2026)
 
-Status: PARTIAL. Written by Claude, not independently audited. Brief: [wave-7.1-task-brief.md](wave-7.1-task-brief.md).
+Status: PARTIAL. Updated later on 8 December 2026: the fix (C-85) is built and the run now passes (section 'After the fix'). Written by Claude, not independently audited. Brief: [wave-7.1-task-brief.md](wave-7.1-task-brief.md).
 
 ## What was built
 - `scripts/fault_injection.py`: starts a throwaway Compose project `earnings-fault` (own network and volumes, no host ports, no scheduler, the images of the running stack), queues 20 units of a test-only task (`tests/fault_tasks.py`, built on the real `IdempotentTask`), injects one fault 3 seconds in, waits up to 60 seconds after the service is back, and compares rows and a hash with the clean run. The running stack was not touched.
@@ -42,3 +42,15 @@ The test is a strict expected failure until John decides whether the document ch
 - No fix of the redelivery (needs approval).
 - The 4 hour redelivery was not waited for.
 - EQ-07 (every task run twice) and IG-06 were not re-run beyond the full test suite.
+
+## After the fix (C-85, John approved option 1)
+Built: `worker_prefetch_multiplier = 1` and `src/earnings/redelivery.py`, a consumer step that puts every unacknowledged task back in its queue when the consumer starts and after each reconnection (on a cloned connection: the consumer's own is inside the worker's event loop and a command on it returns nothing). Unit tests: `tests/test_redelivery.py` (3 tests, Redis database 15, never the live queue). A first version took the Celery app and reached the live database 0, because the broker address in the environment overrides an app's own; it was changed to take a connection before any run.
+Second run, `python3 scripts/fault_injection.py all` after rebuilding the images:
+| Scenario | Rows of 20 | Missing | Recovered in | Result |
+|---|---|---|---|---|
+| Clean run | 20 | none | 17.7 s | PASS |
+| Worker killed | 20 | none | 15.1 s | PASS |
+| Database restarted | 20 | none | 12.8 s | PASS |
+| Redis stopped for 10 s | 20 | none | 17.7 s | PASS (units 2 and 3 ran twice; no extra row) |
+Raw: `wave-7.1-fault-results.json`. Limits: the fix assumes one worker service; a task still running at a reconnection runs a second time (safe because tasks are idempotent). A first run of the same fix failed to start the worker (the consumer's connection returned no answer); that was caught by the run and corrected.
+EQ-06 is PARTIAL, not PASS: the fault test is skipped in a standard run. DB-17 is unchanged (waiting on John).

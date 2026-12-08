@@ -777,6 +777,8 @@
     },
     "src/earnings/celery_app.py": {
       "requirements": [
+        "EQ-06",
+        "IG-01",
         "IG-04",
         "IG-05-AC2",
         "SC-01",
@@ -787,6 +789,7 @@
         "tests/test_consensus_capture.py::test_sr_10_daily_schedule_runs_at_22_30_utc",
         "tests/test_ingestion_framework.py::test_a_job_missing_from_the_schedule_file_does_not_run",
         "tests/test_ingestion_framework.py::test_the_redis_redelivery_timeout_is_four_hours",
+        "tests/test_redelivery.py::test_the_worker_takes_one_task_at_a_time_and_restores_unacknowledged_ones_when_it_starts",
         "tests/test_req_project_wide.py::test_sc_01_ac1_adr_records_celery_with_redis_as_accepted",
         "tests/test_stack_integration.py::test_celery_task_round_trip_through_redis_and_worker"
       ]
@@ -1765,6 +1768,17 @@
         "tests/test_edgar_client.py::test_fetching_the_same_payload_twice_leaves_an_identical_table_hash",
         "tests/test_financials.py::test_rebuilding_the_tables_from_the_stored_payload_gives_identical_hashes",
         "tests/test_storage_rules.py::test_the_hash_of_each_stored_raw_payload_matches_the_hash_recorded"
+      ]
+    },
+    "src/earnings/redelivery.py": {
+      "requirements": [
+        "EQ-06",
+        "IG-01"
+      ],
+      "tests": [
+        "tests/test_redelivery.py::test_a_message_delivered_and_never_acknowledged_goes_back_to_its_queue",
+        "tests/test_redelivery.py::test_the_worker_takes_one_task_at_a_time_and_restores_unacknowledged_ones_when_it_starts",
+        "tests/test_redelivery.py::test_with_nothing_unacknowledged_nothing_is_changed"
       ]
     },
     "src/earnings/registry.py": {
@@ -4629,7 +4643,11 @@
         }
       ],
       "document": "project-wide-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_redelivery.py::test_a_message_delivered_and_never_acknowledged_goes_back_to_its_queue",
+        "tests/test_redelivery.py::test_the_worker_takes_one_task_at_a_time_and_restores_unacknowledged_ones_when_it_starts",
+        "tests/test_redelivery.py::test_with_nothing_unacknowledged_nothing_is_changed"
+      ]
     },
     "EQ-07": {
       "checks": [
@@ -6628,7 +6646,10 @@
       ],
       "document": "ingestion-and-preparation-requirements.md",
       "id_level_tests": [
-        "tests/test_edgar_client.py::test_fetching_the_same_payload_twice_leaves_an_identical_table_hash"
+        "tests/test_edgar_client.py::test_fetching_the_same_payload_twice_leaves_an_identical_table_hash",
+        "tests/test_redelivery.py::test_a_message_delivered_and_never_acknowledged_goes_back_to_its_queue",
+        "tests/test_redelivery.py::test_the_worker_takes_one_task_at_a_time_and_restores_unacknowledged_ones_when_it_starts",
+        "tests/test_redelivery.py::test_with_nothing_unacknowledged_nothing_is_changed"
       ]
     },
     "IG-02": {
@@ -13350,7 +13371,7 @@
         "src/earnings/tasking.py",
         "tests/fault_tasks.py"
       ],
-      "kind": "expected failure (requirement not met yet)",
+      "kind": "real check",
       "requirements": [
         "EQ-06-AC1"
       ]
@@ -14922,6 +14943,37 @@
       "kind": "real check",
       "requirements": [
         "IG-10"
+      ]
+    },
+    "tests/test_redelivery.py::test_a_message_delivered_and_never_acknowledged_goes_back_to_its_queue": {
+      "code": [
+        "src/earnings/redelivery.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "EQ-06",
+        "IG-01"
+      ]
+    },
+    "tests/test_redelivery.py::test_the_worker_takes_one_task_at_a_time_and_restores_unacknowledged_ones_when_it_starts": {
+      "code": [
+        "src/earnings/celery_app.py",
+        "src/earnings/redelivery.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "EQ-06",
+        "IG-01"
+      ]
+    },
+    "tests/test_redelivery.py::test_with_nothing_unacknowledged_nothing_is_changed": {
+      "code": [
+        "src/earnings/redelivery.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "EQ-06",
+        "IG-01"
       ]
     },
     "tests/test_registry.py::test_a_test_read_logged_for_another_version_does_not_count": {
