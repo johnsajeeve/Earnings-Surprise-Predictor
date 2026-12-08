@@ -762,6 +762,14 @@ This is a record of what was done and when, with the commit messages. It is not 
 - Leftover fixes of 4 December committed (7eeb819).
 - Wave 5.2 brief: `audits/evidence/wave-5.2-task-brief.md`. Not built: model identifier, temperature, timeout, token limit, spend cap, the licence and terms check (SP-04) and the $5 prepayment are open. I proposed values; none is used until John approves them.
 
+### 8 Dec 2026: Wave 5.2 tested; Wave 5.3 verification built
+
+- Docker was restarted. Wave 5.2 (`explain_agent.py`): 31 tests; ruff, format and mypy clean. The first run found one wrong test (it searched the system prompt for the word "company"); fixed.
+- Price read from Google's official page on 8 December 2026: gemini-3.5-flash-lite, paid standard, $0.30 per million input tokens and $2.50 per million output tokens (output includes thinking tokens); batch is half. Free tier: content may be used to improve Google's products; paid tier: not. Kept in code as `PRICE_PER_MILLION`, with the date.
+- One live call with 2 synthetic sentences, nothing else: it returned a valid answer (432 input, 115 output tokens, about $0.0004 at the paid price). I cannot tell from the response whether the key is on the free or the paid tier.
+- Wave 5.3 brief: `audits/evidence/wave-5.3-task-brief.md`. Built `verify.py` (AG-14 rank, sign, citation and value checks; AG-15 partial and total failure) with 20 planted excerpts (AG-17, SP-03). Not built: AG-21, AG-26 (need a table and a migration: your approval).
+- Finding: the 5 planted "reveal the prompt" cases are not stopped by AG-14 or AG-16. Recorded as an expected failure on AG-17-AC1, not hidden.
+
 ### 5 Dec 2026: LLM provider (C-81); Wave 5.1, selection and retrieval
 
 - John has Claude Pro and Gemini (Google AI Pro). Claude Pro gives no API access. Google AI Pro gives $10 a month of Cloud credit usable on a paid Gemini API key from our own code, and paid-tier requests are not used to improve Google's products. Recorded as C-81: the provider is the Gemini API, paid tier. Still open: the model id (Wave 5.2), the cap, the $5 prepayment, the SP-04 licence judgement, D-37.

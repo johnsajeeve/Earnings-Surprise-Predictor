@@ -81,7 +81,10 @@ services:
       target: worker
     # -B runs the scheduler inside the worker (decision C-44). Its schedule file is written to /tmp.
     command: celery -A earnings.celery_app worker -B -s /tmp/celerybeat-schedule --loglevel=info --concurrency=2
-    environment: *common-env
+    environment:
+      <<: *common-env
+      # The one service that calls the LLM provider (Explanation Agent AG-18, DP-06). Empty if unset.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     volumes:
       - data:/data
     depends_on:

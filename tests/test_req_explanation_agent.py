@@ -25,138 +25,18 @@ def test_ag_02_ac1_the_agent_s_role_fails_an_update():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("AG-08-AC1")
-def test_ag_08_ac1_fixture_with_no_matching_sentences_returns_the():
-    """AG-08-AC1: Fixture with no matching sentences returns the message and makes no
-    generation call.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-09-AC1")
-def test_ag_09_ac1_prompt_file_has_a_version():
-    """AG-09-AC1: Prompt file has a version."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-09-AC2")
-def test_ag_09_ac2_a_test_shows_the_data_blocks_are():
-    """AG-09-AC2: A test shows the data blocks are delimited."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-10-AC1")
-def test_ag_10_ac1_malformed_output_fixture_fails_with_a_stored():
-    """AG-10-AC1: Malformed output fixture fails with a stored reason."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-10-AC2")
-def test_ag_10_ac2_a_valid_fixture_is_accepted():
-    """AG-10-AC2: A valid fixture is accepted."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-11-AC1")
-def test_ag_11_ac1_an_id_that_does_not_exist_is():
-    """AG-11-AC1: An id that does not exist is rejected."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-11-AC2")
-def test_ag_11_ac2_the_displayed_text_equals_the_stored_text():
-    """AG-11-AC2: The displayed text equals the stored text byte for byte."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-12-AC1")
-def test_ag_12_ac1_text_scan_of_20_fixture_outputs_finds():
-    """AG-12-AC1: Text scan of 20 fixture outputs finds none of the banned phrases."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-12-AC2")
-def test_ag_12_ac2_disclaimer_present():
-    """AG-12-AC2: Disclaimer present."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-13-AC1")
-def test_ag_13_ac1_configuration_with_an_alias_is_rejected():
-    """AG-13-AC1: Configuration with an alias is rejected."""
-    not_tested("BLOCKED", "waits for open decision D-37")
-
-
-@pytest.mark.req("AG-13-AC2")
-def test_ag_13_ac2_stored_explanation_has_all_settings():
-    """AG-13-AC2: Stored explanation has all settings."""
-    not_tested("BLOCKED", "waits for open decision D-37")
-
-
-@pytest.mark.req("AG-14-AC1")
-def test_ag_14_ac1_fixture_explanations_with_a_wrong_feature_a():
-    """AG-14-AC1: Fixture explanations with a wrong feature, a wrong sign, a made-up id and
-    a wrong number are each caught.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-15-AC1")
-def test_ag_15_ac1_fixtures_cover_partial_and_total_failure():
-    """AG-15-AC1: Fixtures cover partial and total failure."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-16-AC1")
-def test_ag_16_ac1_a_fixture_output_containing_html_and_a():
-    """AG-16-AC1: A fixture output containing HTML and a link renders as text."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-17-AC1")
-def test_ag_17_ac1_all_planted_cases_are_stopped():
-    """AG-17-AC1: All planted cases are stopped."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-18-AC1")
-def test_ag_18_ac1_request_log_fixture_shows_the_fields_sent():
-    """AG-18-AC1: Request log fixture shows the fields sent."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-18-AC2")
-def test_ag_18_ac2_register_entry_exists_before_the_first_call():
-    """AG-18-AC2: Register entry exists before the first call."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("AG-19-AC1")
 def test_ag_19_ac1_a_repository_scan_finds_no_fixture_over():
     """AG-19-AC1: A repository scan finds no fixture over the excerpt limit recorded in the
     source register (Data SR-11) and every fixture file states its origin.
     """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-20-AC1")
-def test_ag_20_ac1_with_the_cap_set_to_zero_a():
-    """AG-20-AC1: With the cap set to zero, a job makes no provider call and fails with that
-    reason.
-    """
-    not_tested("BLOCKED", "waits for open decision D-27")
+    not_tested("NEEDS PERSON", "the excerpt limit is not in the source register (SR-11)")
 
 
 @pytest.mark.req("AG-21-AC1")
 def test_ag_21_ac1_two_requests_give_the_same_stored_explanation():
     """AG-21-AC1: Two requests give the same stored explanation and one provider call."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("AG-22-AC1")
-def test_ag_22_ac1_injected_429_and_timeout_fixtures_behave_as():
-    """AG-22-AC1: Injected 429 and timeout fixtures behave as described."""
-    not_tested("BLOCKED", "waits for open decision D-37")
 
 
 @pytest.mark.req("AG-23-AC1")

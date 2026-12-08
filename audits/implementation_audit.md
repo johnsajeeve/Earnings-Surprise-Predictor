@@ -203,8 +203,8 @@ One row per wave in the plan. The checker fails if a wave is missing, if a statu
 | W4.2 | Operability | IN PROGRESS | audits/evidence/wave-4.2-task-brief.md |
 | W4.3 | Evaluation endpoint and authentication | IN PROGRESS | audits/evidence/wave-4.3-task-brief.md |
 | W5.1 | Selection and retrieval | IN PROGRESS | audits/evidence/wave-5.1-task-brief.md |
-| W5.2 | Generation | NOT STARTED | - |
-| W5.3 | Verification and safety | NOT STARTED | - |
+| W5.2 | Generation | IN PROGRESS | audits/evidence/wave-5.2-task-brief.md |
+| W5.3 | Verification and safety | IN PROGRESS | audits/evidence/wave-5.3-task-brief.md |
 | W5.4 | Job endpoints and faithfulness harness | NOT STARTED | - |
 | W6.1 | Client and prediction card | NOT STARTED | - |
 | W6.2 | Explanation and evaluation views | NOT STARTED | - |

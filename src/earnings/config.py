@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL
 
@@ -49,6 +50,10 @@ class Settings(BaseSettings):
     # Signs the API's demo token (SV-15, decision C-80). At least 32 bytes; set only in your own
     # .env. Unset or short: every endpoint but /health refuses requests (fail closed).
     api_token_secret: str = ""
+
+    # The LLM key (decision C-81). Set in your own .env; only the worker is given it (DP-06).
+    # Never logged or stored. Empty: no explanation can be generated.
+    gemini_api_key: SecretStr = SecretStr("")
 
     # How long a /health result is reused, in seconds (audit finding F-07).
     health_cache_seconds: float = 5.0

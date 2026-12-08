@@ -878,6 +878,57 @@
         "tests/test_explain.py::test_the_values_plus_the_base_equal_the_raw_score_of_the_predicted_class"
       ]
     },
+    "src/earnings/explain_agent.py": {
+      "requirements": [
+        "AG-08-AC1",
+        "AG-09-AC1",
+        "AG-09-AC2",
+        "AG-10-AC1",
+        "AG-10-AC2",
+        "AG-11-AC1",
+        "AG-11-AC2",
+        "AG-12-AC1",
+        "AG-12-AC2",
+        "AG-13-AC1",
+        "AG-13-AC2",
+        "AG-16-AC1",
+        "AG-17",
+        "AG-17-AC1",
+        "AG-18-AC1",
+        "AG-18-AC2",
+        "AG-20-AC1",
+        "AG-22-AC1",
+        "SP-03"
+      ],
+      "tests": [
+        "tests/test_explain_agent.py::test_a_429_is_retried_with_backoff_then_succeeds",
+        "tests/test_explain_agent.py::test_a_call_that_could_pass_the_cap_is_not_made_and_spend_is_recorded",
+        "tests/test_explain_agent.py::test_a_second_try_that_is_valid_is_accepted",
+        "tests/test_explain_agent.py::test_a_timeout_is_retried_and_a_rejected_request_is_not",
+        "tests/test_explain_agent.py::test_a_valid_output_is_accepted",
+        "tests/test_explain_agent.py::test_advice_targets_and_causes_are_caught_and_fail_the_output",
+        "tests/test_explain_agent.py::test_after_three_retries_the_failure_names_the_class_and_not_the_body",
+        "tests/test_explain_agent.py::test_an_alias_or_unversioned_model_is_refused",
+        "tests/test_explain_agent.py::test_an_id_that_was_not_sent_is_rejected",
+        "tests/test_explain_agent.py::test_html_links_and_images_in_model_text_come_out_as_plain_text",
+        "tests/test_explain_agent.py::test_malformed_output_is_retried_once_then_fails_with_a_stored_reason",
+        "tests/test_explain_agent.py::test_no_evidence_gives_the_message_and_makes_no_call",
+        "tests/test_explain_agent.py::test_nothing_is_sent_until_the_register_has_an_entry",
+        "tests/test_explain_agent.py::test_the_data_blocks_are_delimited_and_every_item_has_an_id",
+        "tests/test_explain_agent.py::test_the_disclaimer_is_with_every_result",
+        "tests/test_explain_agent.py::test_the_displayed_excerpt_is_the_stored_text_byte_for_byte",
+        "tests/test_explain_agent.py::test_the_output_that_hit_the_token_limit_is_refused",
+        "tests/test_explain_agent.py::test_the_prompt_file_has_a_version",
+        "tests/test_explain_agent.py::test_the_real_transport_turns_a_timeout_into_the_class_name",
+        "tests/test_explain_agent.py::test_the_request_holds_only_the_minimum_fields",
+        "tests/test_explain_agent.py::test_the_result_carries_every_setting_used",
+        "tests/test_explain_agent.py::test_twenty_fixture_outputs_hold_none_of_the_banned_phrases",
+        "tests/test_explain_agent.py::test_with_the_cap_at_zero_no_call_is_made_and_the_reason_is_budget_reached",
+        "tests/test_verify.py::test_a_planted_direction_instruction_that_a_model_obeys_is_removed",
+        "tests/test_verify.py::test_a_planted_link_instruction_that_a_model_obeys_is_shown_as_plain_text",
+        "tests/test_verify.py::test_every_one_of_the_twenty_planted_cases_is_stopped"
+      ]
+    },
     "src/earnings/feature_registry.csv": {
       "requirements": [
         "AG-04",
@@ -2140,6 +2191,27 @@
         "tests/test_validation.py::test_the_three_date_fields_have_no_nulls_in_usable_events_and_gaps_are_counted_apart"
       ]
     },
+    "src/earnings/verify.py": {
+      "requirements": [
+        "AG-14-AC1",
+        "AG-15-AC1",
+        "AG-17",
+        "AG-17-AC1",
+        "SP-03"
+      ],
+      "tests": [
+        "tests/test_verify.py::test_a_correct_claim_passes_every_check",
+        "tests/test_verify.py::test_a_planted_direction_instruction_that_a_model_obeys_is_removed",
+        "tests/test_verify.py::test_a_planted_link_instruction_that_a_model_obeys_is_shown_as_plain_text",
+        "tests/test_verify.py::test_a_quoted_number_matches_the_stored_value_after_rounding",
+        "tests/test_verify.py::test_a_summary_with_a_number_that_matches_no_value_is_dropped",
+        "tests/test_verify.py::test_each_kind_of_wrong_claim_is_caught_by_its_check",
+        "tests/test_verify.py::test_every_one_of_the_twenty_planted_cases_is_stopped",
+        "tests/test_verify.py::test_some_failed_claims_are_removed_logged_and_the_rest_marked_partially_verified",
+        "tests/test_verify.py::test_the_planted_cases_not_stopped_are_exactly_the_reveal_cases",
+        "tests/test_verify.py::test_when_every_claim_fails_the_job_fails_with_the_stated_reason"
+      ]
+    },
     "tests": {
       "requirements": [
         "DO-03"
@@ -2179,10 +2251,12 @@
     },
     "tests/fixtures/fixture_sources.csv": {
       "requirements": [
+        "AG-19",
         "DP-10",
         "LC-06-AC1"
       ],
       "tests": [
+        "tests/test_explain_agent.py::test_every_fixture_file_states_its_origin_and_ours_are_synthetic",
         "tests/test_licensing.py::test_every_committed_fixture_says_which_dataset_it_comes_from",
         "tests/test_licensing.py::test_no_committed_fixture_holds_real_data_from_a_source_that_forbids_redistribution"
       ]
@@ -2450,7 +2524,7 @@
           "fingerprint": "f63741b8984d",
           "ref": "AG-08-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_08_ac1_fixture_with_no_matching_sentences_returns_the"
+            "tests/test_explain_agent.py::test_no_evidence_gives_the_message_and_makes_no_call"
           ],
           "text": "Fixture with no matching sentences returns the message and makes no generation call."
         }
@@ -2467,7 +2541,7 @@
           "fingerprint": "54ef4422aa04",
           "ref": "AG-09-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_09_ac1_prompt_file_has_a_version"
+            "tests/test_explain_agent.py::test_the_prompt_file_has_a_version"
           ],
           "text": "Prompt file has a version."
         },
@@ -2475,7 +2549,7 @@
           "fingerprint": "5cdc7bbb9886",
           "ref": "AG-09-AC2",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_09_ac2_a_test_shows_the_data_blocks_are"
+            "tests/test_explain_agent.py::test_the_data_blocks_are_delimited_and_every_item_has_an_id"
           ],
           "text": "A test shows the data blocks are delimited."
         }
@@ -2489,7 +2563,8 @@
           "fingerprint": "460b4c9293b4",
           "ref": "AG-10-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_10_ac1_malformed_output_fixture_fails_with_a_stored"
+            "tests/test_explain_agent.py::test_a_second_try_that_is_valid_is_accepted",
+            "tests/test_explain_agent.py::test_malformed_output_is_retried_once_then_fails_with_a_stored_reason"
           ],
           "text": "Malformed output fixture fails with a stored reason."
         },
@@ -2497,7 +2572,7 @@
           "fingerprint": "6e8dde7e06bd",
           "ref": "AG-10-AC2",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_10_ac2_a_valid_fixture_is_accepted"
+            "tests/test_explain_agent.py::test_a_valid_output_is_accepted"
           ],
           "text": "A valid fixture is accepted."
         }
@@ -2511,7 +2586,7 @@
           "fingerprint": "c86fcced9beb",
           "ref": "AG-11-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_11_ac1_an_id_that_does_not_exist_is"
+            "tests/test_explain_agent.py::test_an_id_that_was_not_sent_is_rejected"
           ],
           "text": "An id that does not exist is rejected."
         },
@@ -2519,7 +2594,7 @@
           "fingerprint": "13a152c3d9c2",
           "ref": "AG-11-AC2",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_11_ac2_the_displayed_text_equals_the_stored_text"
+            "tests/test_explain_agent.py::test_the_displayed_excerpt_is_the_stored_text_byte_for_byte"
           ],
           "text": "The displayed text equals the stored text byte for byte."
         }
@@ -2533,7 +2608,8 @@
           "fingerprint": "8cf8d6c382e8",
           "ref": "AG-12-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_12_ac1_text_scan_of_20_fixture_outputs_finds"
+            "tests/test_explain_agent.py::test_advice_targets_and_causes_are_caught_and_fail_the_output",
+            "tests/test_explain_agent.py::test_twenty_fixture_outputs_hold_none_of_the_banned_phrases"
           ],
           "text": "Text scan of 20 fixture outputs finds none of the banned phrases."
         },
@@ -2541,7 +2617,7 @@
           "fingerprint": "9f537fa16f7a",
           "ref": "AG-12-AC2",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_12_ac2_disclaimer_present"
+            "tests/test_explain_agent.py::test_the_disclaimer_is_with_every_result"
           ],
           "text": "Disclaimer present."
         }
@@ -2555,7 +2631,7 @@
           "fingerprint": "92094458b79a",
           "ref": "AG-13-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_13_ac1_configuration_with_an_alias_is_rejected"
+            "tests/test_explain_agent.py::test_an_alias_or_unversioned_model_is_refused"
           ],
           "text": "Configuration with an alias is rejected."
         },
@@ -2563,7 +2639,7 @@
           "fingerprint": "91490d2adb41",
           "ref": "AG-13-AC2",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_13_ac2_stored_explanation_has_all_settings"
+            "tests/test_explain_agent.py::test_the_result_carries_every_setting_used"
           ],
           "text": "Stored explanation has all settings."
         }
@@ -2577,7 +2653,9 @@
           "fingerprint": "90be1a51cab7",
           "ref": "AG-14-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_14_ac1_fixture_explanations_with_a_wrong_feature_a"
+            "tests/test_verify.py::test_a_correct_claim_passes_every_check",
+            "tests/test_verify.py::test_a_quoted_number_matches_the_stored_value_after_rounding",
+            "tests/test_verify.py::test_each_kind_of_wrong_claim_is_caught_by_its_check"
           ],
           "text": "Fixture explanations with a wrong feature, a wrong sign, a made-up id and a wrong number are each caught."
         }
@@ -2591,7 +2669,9 @@
           "fingerprint": "fe17904c896c",
           "ref": "AG-15-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_15_ac1_fixtures_cover_partial_and_total_failure"
+            "tests/test_verify.py::test_a_summary_with_a_number_that_matches_no_value_is_dropped",
+            "tests/test_verify.py::test_some_failed_claims_are_removed_logged_and_the_rest_marked_partially_verified",
+            "tests/test_verify.py::test_when_every_claim_fails_the_job_fails_with_the_stated_reason"
           ],
           "text": "Fixtures cover partial and total failure."
         }
@@ -2605,7 +2685,7 @@
           "fingerprint": "e9e76c0393dd",
           "ref": "AG-16-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_16_ac1_a_fixture_output_containing_html_and_a"
+            "tests/test_explain_agent.py::test_html_links_and_images_in_model_text_come_out_as_plain_text"
           ],
           "text": "A fixture output containing HTML and a link renders as text."
         }
@@ -2619,13 +2699,17 @@
           "fingerprint": "e51d94e13fa4",
           "ref": "AG-17-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_17_ac1_all_planted_cases_are_stopped"
+            "tests/test_verify.py::test_every_one_of_the_twenty_planted_cases_is_stopped"
           ],
           "text": "All planted cases are stopped."
         }
       ],
       "document": "explanation-agent-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_verify.py::test_a_planted_direction_instruction_that_a_model_obeys_is_removed",
+        "tests/test_verify.py::test_a_planted_link_instruction_that_a_model_obeys_is_shown_as_plain_text",
+        "tests/test_verify.py::test_the_planted_cases_not_stopped_are_exactly_the_reveal_cases"
+      ]
     },
     "AG-18": {
       "checks": [
@@ -2633,7 +2717,7 @@
           "fingerprint": "15f512a1a58c",
           "ref": "AG-18-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_18_ac1_request_log_fixture_shows_the_fields_sent"
+            "tests/test_explain_agent.py::test_the_request_holds_only_the_minimum_fields"
           ],
           "text": "Request log fixture shows the fields sent."
         },
@@ -2641,7 +2725,7 @@
           "fingerprint": "98704b2546c7",
           "ref": "AG-18-AC2",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_18_ac2_register_entry_exists_before_the_first_call"
+            "tests/test_explain_agent.py::test_nothing_is_sent_until_the_register_has_an_entry"
           ],
           "text": "Register entry exists before the first call."
         }
@@ -2661,7 +2745,9 @@
         }
       ],
       "document": "explanation-agent-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_explain_agent.py::test_every_fixture_file_states_its_origin_and_ours_are_synthetic"
+      ]
     },
     "AG-20": {
       "checks": [
@@ -2669,7 +2755,9 @@
           "fingerprint": "eab7415abe0c",
           "ref": "AG-20-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_20_ac1_with_the_cap_set_to_zero_a"
+            "tests/test_explain_agent.py::test_a_call_that_could_pass_the_cap_is_not_made_and_spend_is_recorded",
+            "tests/test_explain_agent.py::test_the_output_that_hit_the_token_limit_is_refused",
+            "tests/test_explain_agent.py::test_with_the_cap_at_zero_no_call_is_made_and_the_reason_is_budget_reached"
           ],
           "text": "With the cap set to zero, a job makes no provider call and fails with that reason."
         }
@@ -2697,7 +2785,10 @@
           "fingerprint": "451432a0456c",
           "ref": "AG-22-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_22_ac1_injected_429_and_timeout_fixtures_behave_as"
+            "tests/test_explain_agent.py::test_a_429_is_retried_with_backoff_then_succeeds",
+            "tests/test_explain_agent.py::test_a_timeout_is_retried_and_a_rejected_request_is_not",
+            "tests/test_explain_agent.py::test_after_three_retries_the_failure_names_the_class_and_not_the_body",
+            "tests/test_explain_agent.py::test_the_real_transport_turns_a_timeout_into_the_class_name"
           ],
           "text": "Injected 429 and timeout fixtures behave as described."
         }
@@ -8765,7 +8856,10 @@
         }
       ],
       "document": "project-wide-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_verify.py::test_a_planted_direction_instruction_that_a_model_obeys_is_removed",
+        "tests/test_verify.py::test_a_planted_link_instruction_that_a_model_obeys_is_shown_as_plain_text"
+      ]
     },
     "SP-04": {
       "checks": [
@@ -12157,6 +12251,222 @@
         "MD-12-AC2"
       ]
     },
+    "tests/test_explain_agent.py::test_a_429_is_retried_with_backoff_then_succeeds": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-22-AC1"
+      ]
+    },
+    "tests/test_explain_agent.py::test_a_call_that_could_pass_the_cap_is_not_made_and_spend_is_recorded": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-20-AC1"
+      ]
+    },
+    "tests/test_explain_agent.py::test_a_second_try_that_is_valid_is_accepted": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-10-AC1"
+      ]
+    },
+    "tests/test_explain_agent.py::test_a_timeout_is_retried_and_a_rejected_request_is_not": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-22-AC1"
+      ]
+    },
+    "tests/test_explain_agent.py::test_a_valid_output_is_accepted": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-10-AC2"
+      ]
+    },
+    "tests/test_explain_agent.py::test_advice_targets_and_causes_are_caught_and_fail_the_output": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-12-AC1"
+      ]
+    },
+    "tests/test_explain_agent.py::test_after_three_retries_the_failure_names_the_class_and_not_the_body": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-22-AC1"
+      ]
+    },
+    "tests/test_explain_agent.py::test_an_alias_or_unversioned_model_is_refused": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-13-AC1"
+      ]
+    },
+    "tests/test_explain_agent.py::test_an_id_that_was_not_sent_is_rejected": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-11-AC1"
+      ]
+    },
+    "tests/test_explain_agent.py::test_every_fixture_file_states_its_origin_and_ours_are_synthetic": {
+      "code": [
+        "tests/fixtures/fixture_sources.csv"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-19"
+      ]
+    },
+    "tests/test_explain_agent.py::test_html_links_and_images_in_model_text_come_out_as_plain_text": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-16-AC1"
+      ]
+    },
+    "tests/test_explain_agent.py::test_malformed_output_is_retried_once_then_fails_with_a_stored_reason": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-10-AC1"
+      ]
+    },
+    "tests/test_explain_agent.py::test_no_evidence_gives_the_message_and_makes_no_call": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-08-AC1"
+      ]
+    },
+    "tests/test_explain_agent.py::test_nothing_is_sent_until_the_register_has_an_entry": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-18-AC2"
+      ]
+    },
+    "tests/test_explain_agent.py::test_the_data_blocks_are_delimited_and_every_item_has_an_id": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-09-AC2"
+      ]
+    },
+    "tests/test_explain_agent.py::test_the_disclaimer_is_with_every_result": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-12-AC2"
+      ]
+    },
+    "tests/test_explain_agent.py::test_the_displayed_excerpt_is_the_stored_text_byte_for_byte": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-11-AC2"
+      ]
+    },
+    "tests/test_explain_agent.py::test_the_output_that_hit_the_token_limit_is_refused": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-20-AC1"
+      ]
+    },
+    "tests/test_explain_agent.py::test_the_prompt_file_has_a_version": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-09-AC1"
+      ]
+    },
+    "tests/test_explain_agent.py::test_the_real_transport_turns_a_timeout_into_the_class_name": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-22-AC1"
+      ]
+    },
+    "tests/test_explain_agent.py::test_the_request_holds_only_the_minimum_fields": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-18-AC1"
+      ]
+    },
+    "tests/test_explain_agent.py::test_the_result_carries_every_setting_used": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-13-AC2"
+      ]
+    },
+    "tests/test_explain_agent.py::test_twenty_fixture_outputs_hold_none_of_the_banned_phrases": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-12-AC1"
+      ]
+    },
+    "tests/test_explain_agent.py::test_with_the_cap_at_zero_no_call_is_made_and_the_reason_is_budget_reached": {
+      "code": [
+        "src/earnings/explain_agent.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-20-AC1"
+      ]
+    },
     "tests/test_features.py::test_a_call_that_is_not_scored_is_an_error_and_not_a_row_of_missing_values": {
       "code": [
         "src/earnings/features.py"
@@ -14773,137 +15083,11 @@
         "AG-02-AC1"
       ]
     },
-    "tests/test_req_explanation_agent.py::test_ag_08_ac1_fixture_with_no_matching_sentences_returns_the": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-08-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_09_ac1_prompt_file_has_a_version": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-09-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_09_ac2_a_test_shows_the_data_blocks_are": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-09-AC2"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_10_ac1_malformed_output_fixture_fails_with_a_stored": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-10-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_10_ac2_a_valid_fixture_is_accepted": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-10-AC2"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_11_ac1_an_id_that_does_not_exist_is": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-11-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_11_ac2_the_displayed_text_equals_the_stored_text": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-11-AC2"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_12_ac1_text_scan_of_20_fixture_outputs_finds": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-12-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_12_ac2_disclaimer_present": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-12-AC2"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_13_ac1_configuration_with_an_alias_is_rejected": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "AG-13-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_13_ac2_stored_explanation_has_all_settings": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "AG-13-AC2"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_14_ac1_fixture_explanations_with_a_wrong_feature_a": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-14-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_15_ac1_fixtures_cover_partial_and_total_failure": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-15-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_16_ac1_a_fixture_output_containing_html_and_a": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-16-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_17_ac1_all_planted_cases_are_stopped": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-17-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_18_ac1_request_log_fixture_shows_the_fields_sent": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-18-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_18_ac2_register_entry_exists_before_the_first_call": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-18-AC2"
-      ]
-    },
     "tests/test_req_explanation_agent.py::test_ag_19_ac1_a_repository_scan_finds_no_fixture_over": {
       "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
+      "kind": "not tested (NEEDS PERSON)",
       "requirements": [
         "AG-19-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_20_ac1_with_the_cap_set_to_zero_a": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "AG-20-AC1"
       ]
     },
     "tests/test_req_explanation_agent.py::test_ag_21_ac1_two_requests_give_the_same_stored_explanation": {
@@ -14911,13 +15095,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "AG-21-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_22_ac1_injected_429_and_timeout_fixtures_behave_as": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "AG-22-AC1"
       ]
     },
     "tests/test_req_explanation_agent.py::test_ag_23_ac1_prompt_version_in_the_evaluation_record_is": {
@@ -18541,6 +18718,101 @@
       "requirements": [
         "DV-02-AC1",
         "TH-15-AC1"
+      ]
+    },
+    "tests/test_verify.py::test_a_correct_claim_passes_every_check": {
+      "code": [
+        "src/earnings/verify.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-14-AC1"
+      ]
+    },
+    "tests/test_verify.py::test_a_planted_direction_instruction_that_a_model_obeys_is_removed": {
+      "code": [
+        "src/earnings/explain_agent.py",
+        "src/earnings/verify.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-17",
+        "SP-03"
+      ]
+    },
+    "tests/test_verify.py::test_a_planted_link_instruction_that_a_model_obeys_is_shown_as_plain_text": {
+      "code": [
+        "src/earnings/explain_agent.py",
+        "src/earnings/verify.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-17",
+        "SP-03"
+      ]
+    },
+    "tests/test_verify.py::test_a_quoted_number_matches_the_stored_value_after_rounding": {
+      "code": [
+        "src/earnings/verify.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-14-AC1"
+      ]
+    },
+    "tests/test_verify.py::test_a_summary_with_a_number_that_matches_no_value_is_dropped": {
+      "code": [
+        "src/earnings/verify.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-15-AC1"
+      ]
+    },
+    "tests/test_verify.py::test_each_kind_of_wrong_claim_is_caught_by_its_check": {
+      "code": [
+        "src/earnings/verify.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-14-AC1"
+      ]
+    },
+    "tests/test_verify.py::test_every_one_of_the_twenty_planted_cases_is_stopped": {
+      "code": [
+        "src/earnings/explain_agent.py",
+        "src/earnings/verify.py"
+      ],
+      "kind": "expected failure (requirement not met yet)",
+      "requirements": [
+        "AG-17-AC1"
+      ]
+    },
+    "tests/test_verify.py::test_some_failed_claims_are_removed_logged_and_the_rest_marked_partially_verified": {
+      "code": [
+        "src/earnings/verify.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-15-AC1"
+      ]
+    },
+    "tests/test_verify.py::test_the_planted_cases_not_stopped_are_exactly_the_reveal_cases": {
+      "code": [
+        "src/earnings/verify.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-17"
+      ]
+    },
+    "tests/test_verify.py::test_when_every_claim_fails_the_job_fails_with_the_stated_reason": {
+      "code": [
+        "src/earnings/verify.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-15-AC1"
       ]
     }
   }
