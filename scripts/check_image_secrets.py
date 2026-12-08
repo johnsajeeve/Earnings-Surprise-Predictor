@@ -3,9 +3,9 @@
 
 Reads the secret values of the .env file (names with PASSWORD, SECRET, TOKEN or KEY, value of 8 or
 more characters) and looks for each one in the layer history and the baked-in environment of every
-image named on the command line, or of every image of docker-compose.yml by default. Never prints a value:
-it reports the image, the setting name and where it was found. Exit code 0 only if nothing is
-found.
+image named on the command line, or of every image of docker-compose.yml by default. Never prints
+a value: it reports the image, the setting name and where it was found. Exit code 0 only if nothing
+is found.
 
   python3 scripts/check_image_secrets.py [image ...]
 
