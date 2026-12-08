@@ -19,3 +19,14 @@ Each line states what was checked and how. "Gap" means not done; it is not hidde
 
 ## Before release
 A reviewer reads this file, checks the gaps, and signs it (SP-02-AC1). TLS and the gaps above are decided then.
+
+## Refresh, 8 December 2026 (Wave 7.2). Still not the sign-off
+Written by Claude, who built the API. Changes since 3 December and what they mean for the five items:
+- **New endpoints** (Wave 5.4): `POST /v1/predictions/{ticker}/explanation/jobs`, `GET /v1/predictions/{ticker}/explanation`, `GET /v1/jobs/{job_id}`. All need the token (API-06, tested for every path but /health). Job ids are numeric and any token holder can read any job: acceptable for one owner (API1, Product NG4).
+- **API4, resource consumption.** The one costly action is starting an explanation job. It is limited three ways: the 60 requests a minute limit; one job per prediction, prompt version and model version (asking again returns the same job, `tests/test_api_explanation.py`); and the worker's monthly spend cap of $10 with an alert at $8 (`src/earnings/explain_agent.py`, `tests/test_explain_agent.py`). The API makes no call to the provider.
+- **API10, unsafe consumption.** Still no outbound call from the API. The worker's one provider call goes over HTTPS with a 30 second timeout, three retries, and treats the reply as data: every claim is checked against retrieved sentences and shown as plain text (`src/earnings/verify.py`; 20 planted cases stopped, `tests/test_verify.py`).
+- **API8, misconfiguration.** The dashboard (Wave 6) is a client of the API, bound to 127.0.0.1, holds no database credentials; usage statistics are off and the page loads only its own scripts (`tests/test_dashboard_stack.py`). No image holds a value of `.env` (`scripts/check_image_secrets.py`, run 8 December: 6 images, none). The secret scanner is shown to fail on a planted key (`scripts/check_secret_scanner.py`).
+- **Request logs** (SP-05): a file with only the five allowed fields, rolled at midnight UTC and kept 30 days (decision C-86, `tests/test_security_packaging.py`).
+- **Resilience** (Wave 7.1) is not an OWASP item but shows that a killed worker or a Redis outage loses no row (`audits/evidence/wave-7.1.md`).
+
+Gaps that remain, for the reviewer: no TLS (ports stay on 127.0.0.1 until the optional cloud wave); the dashboard token has no lifetime decided (needs John); the secret scan is red on DR-70 (needs John); SP-04, the provider register entry, is not recorded, so real explanation jobs fail "provider not approved". No human has signed this checklist (SP-02-AC1 stays NEEDS PERSON).

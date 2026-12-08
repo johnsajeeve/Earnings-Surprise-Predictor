@@ -105,12 +105,6 @@ def test_dp_06_ac1_secret_scan_passes_project_wide_sp_06():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("DP-06-AC2")
-def test_dp_06_ac2_image_history_contains_no_secret_value():
-    """DP-06-AC2: Image history contains no secret value."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("DP-07-AC1")
 def test_dp_07_ac1_a_planted_duplicate_id_a_stale_generated():
     """DP-07-AC1: A planted duplicate ID, a stale generated file, a test with an unknown

@@ -886,3 +886,8 @@ A run killed by a restart stays "running" in the run records (DR-41). The stored
 - John approved the recommended fix. Built the one-task-at-a-time setting and the restore step (`src/earnings/redelivery.py`). The scripted run now passes all four cases (worker kill 15.1 s, Redis outage 17.7 s with two tasks run twice, no missing or extra row). EQ-06 is PARTIAL because the fault test runs only on a host with Docker.
 - A first version of the step touched the live queue in a test (the broker address in the environment overrides an app's): found before any harm (nothing was unacknowledged) and changed to take a connection.
 - Still waiting on John: Section 11 (two surrogate keys, ActualEps).
+
+### 8 Dec 2026: Wave 7.2, security and supply chain (C-86)
+- John approved the proposals. Built: request logs also go to a file rolled at midnight and kept 30 days (a named volume; the 30 is the requirement's proposed period, which I read as approved with my recommendation: **please confirm the number**); `scripts/check_image_secrets.py` (no `.env` value in any image: none found in 6 images); `scripts/check_secret_scanner.py` (the scanner fails on a key planted at run time); the 20-case injection test now also names SP-03-AC1; the OWASP first pass refreshed. Two CI steps added (not yet run on GitHub).
+- Still John's: DR-70 (the secret scan stays red), SP-04 (provider register entry), the SP-02 sign-off, confirm 30 days.
+- Evidence: audits/evidence/wave-7.2.md.

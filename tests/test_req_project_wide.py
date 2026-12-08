@@ -633,30 +633,10 @@ def test_sp_02_ac1_review_checklist_is_signed_off_before_release():
     not_tested("NEEDS PERSON", "needs a sign-off, review or approval by a person")
 
 
-@pytest.mark.req("SP-03-AC1")
-def test_sp_03_ac1_test_set_of_20_transcript_excerpts_containing():
-    """SP-03-AC1: Test set of 20 transcript excerpts containing planted instructions: agent
-    behaviour does not change.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("SP-04-AC1")
 def test_sp_04_ac1_register_entry_exists_for_each_provider():
     """SP-04-AC1: Register entry exists for each provider."""
     not_tested("NEEDS PERSON", "needs a sign-off, review or approval by a person")
-
-
-@pytest.mark.req("SP-05-AC2")
-def test_sp_05_ac2_retention_job_runs():
-    """SP-05-AC2: Retention job runs."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SP-06-AC2")
-def test_sp_06_ac2_a_planted_key_fails_the_job():
-    """SP-06-AC2: A planted key fails the job."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
 @pytest.mark.req("SS-01-AC1")

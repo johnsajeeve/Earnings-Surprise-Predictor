@@ -8,7 +8,9 @@ off in the run command.
 """
 
 import logging
+import logging.handlers
 import math
+import os
 import sys
 import time
 import uuid
@@ -29,6 +31,26 @@ if not logger.handlers:
     logger.addHandler(_handler)
     logger.setLevel(logging.INFO)
     logger.propagate = False
+
+# Request logs are kept for 30 days and then deleted (Project-Wide SP-05; decision C-86).
+REQUEST_LOG_DAYS = 30
+REQUEST_LOG_FILE = "requests.log"
+
+
+def add_file_handler(directory: str, days: int = REQUEST_LOG_DAYS) -> logging.Handler:
+    """Also write the request log to a file that rolls over at midnight UTC. Each rollover deletes
+    the daily files beyond `days`, which is the retention job of SP-05-AC2."""
+    handler = logging.handlers.TimedRotatingFileHandler(
+        os.path.join(directory, REQUEST_LOG_FILE),
+        when="midnight", backupCount=days, utc=True, encoding="utf-8",
+    )  # fmt: skip
+    handler.setFormatter(logging.Formatter("%(asctime)s %(message)s"))
+    logger.addHandler(handler)
+    return handler
+
+
+if os.environ.get("REQUEST_LOG_DIR"):  # set for the api service in docker-compose.yml
+    add_file_handler(os.environ["REQUEST_LOG_DIR"])
 
 
 def install(app: FastAPI) -> None:

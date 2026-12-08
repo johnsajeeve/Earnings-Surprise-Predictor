@@ -7,7 +7,8 @@
         "EQ-02",
         "EQ-08-AC1",
         "EQ-09-AC1",
-        "SP-06-AC1"
+        "SP-06-AC1",
+        "SP-06-AC2"
       ],
       "tests": [
         "tests/test_req_deployment_and_operations.py::test_dp_07_ci_runs_the_requirement_consistency_checks",
@@ -15,6 +16,7 @@
         "tests/test_req_project_wide.py::test_eq_02_ci_runs_lint_format_and_type_checks",
         "tests/test_req_project_wide.py::test_eq_08_ac1_a_vulnerability_scan_job_runs_on_every_pull_request",
         "tests/test_req_project_wide.py::test_sp_06_ac1_a_secret_scanner_runs_in_continuous_integration",
+        "tests/test_security_packaging.py::test_the_scanner_ci_uses_fails_on_a_planted_key_and_is_quiet_without_one",
         "tests/test_tabular.py::test_ci_reports_coverage_and_holds_each_feature_module_to_the_floor"
       ]
     },
@@ -34,7 +36,9 @@
     },
     "Dockerfile": {
       "requirements": [
+        "DP-06-AC2",
         "EQ-04",
+        "SP-05-AC2",
         "UX-01-AC1",
         "UX-08-AC1",
         "UX-11-AC1"
@@ -44,7 +48,9 @@
         "tests/test_dashboard_stack.py::test_the_dashboard_service_is_pinned_started_by_the_readme_command_and_healthy",
         "tests/test_dashboard_stack.py::test_usage_statistics_are_off_where_the_dashboard_runs",
         "tests/test_req_project_wide.py::test_eq_04_images_are_pinned_to_exact_tags",
-        "tests/test_req_project_wide.py::test_eq_04_the_dependency_files_in_the_repository_are_pinned"
+        "tests/test_req_project_wide.py::test_eq_04_the_dependency_files_in_the_repository_are_pinned",
+        "tests/test_security_packaging.py::test_no_secret_value_of_the_env_file_is_in_the_history_or_config_of_any_image",
+        "tests/test_security_packaging.py::test_the_request_log_keeps_thirty_days_and_each_rollover_deletes_older_files"
       ]
     },
     "audits/evidence/wave-1.3/report.json": {
@@ -105,6 +111,7 @@
         "DP-01-AC1",
         "EQ-04",
         "NFR-04-AC1",
+        "SP-05-AC2",
         "SV-15-AC1",
         "UX-01-AC1",
         "UX-08-AC1",
@@ -116,6 +123,7 @@
         "tests/test_dashboard_stack.py::test_usage_statistics_are_off_where_the_dashboard_runs",
         "tests/test_req_database.py::test_the_worker_service_does_not_receive_the_superuser_password",
         "tests/test_req_project_wide.py::test_eq_04_images_are_pinned_to_exact_tags",
+        "tests/test_security_packaging.py::test_the_request_log_keeps_thirty_days_and_each_rollover_deletes_older_files",
         "tests/test_stack_integration.py::test_health_reports_all_services_ok",
         "tests/test_stack_integration.py::test_postgres_accepts_a_query_with_the_app_credentials",
         "tests/test_stack_integration.py::test_the_running_api_refuses_a_request_without_a_token_and_health_is_open"
@@ -270,6 +278,16 @@
         "tests/test_req_deployment_and_operations.py::test_dp_07_ci_runs_the_requirement_consistency_checks"
       ]
     },
+    "scripts/check_image_secrets.py": {
+      "requirements": [
+        "DP-06",
+        "DP-06-AC2"
+      ],
+      "tests": [
+        "tests/test_security_packaging.py::test_no_secret_value_of_the_env_file_is_in_the_history_or_config_of_any_image",
+        "tests/test_security_packaging.py::test_the_image_check_finds_a_planted_value_and_never_prints_it"
+      ]
+    },
     "scripts/check_pins.py": {
       "requirements": [
         "EQ-04",
@@ -286,6 +304,14 @@
       ],
       "tests": [
         "tests/test_req_deployment_and_operations.py::test_dp_07_ci_runs_the_requirement_consistency_checks"
+      ]
+    },
+    "scripts/check_secret_scanner.py": {
+      "requirements": [
+        "SP-06-AC2"
+      ],
+      "tests": [
+        "tests/test_security_packaging.py::test_the_scanner_ci_uses_fails_on_a_planted_key_and_is_quiet_without_one"
       ]
     },
     "scripts/fault_injection.py": {
@@ -546,6 +572,7 @@
         "NFR-11-AC1",
         "NFR-12-AC1",
         "SP-05-AC1",
+        "SP-05-AC2",
         "SP-06",
         "SV-01-AC1",
         "SV-10-AC1",
@@ -568,7 +595,8 @@
         "tests/test_api_ratelimit.py::test_over_the_limit_a_request_gets_429_with_retry_after",
         "tests/test_req_api_and_serving.py::test_sv_01_ac1_the_api_code_imports_no_model_package",
         "tests/test_req_product.py::test_nfr_11_ac1_every_request_is_logged_with_id_latency_and_status",
-        "tests/test_req_project_wide.py::test_sp_05_ac1_the_request_log_holds_only_the_allowed_fields"
+        "tests/test_req_project_wide.py::test_sp_05_ac1_the_request_log_holds_only_the_allowed_fields",
+        "tests/test_security_packaging.py::test_the_request_log_keeps_thirty_days_and_each_rollover_deletes_older_files"
       ]
     },
     "src/earnings/api/ratelimit.py": {
@@ -1111,7 +1139,8 @@
         "AG-18-AC2",
         "AG-20-AC1",
         "AG-22-AC1",
-        "SP-03"
+        "SP-03",
+        "SP-03-AC1"
       ],
       "tests": [
         "tests/test_explain_agent.py::test_a_429_is_retried_with_backoff_then_succeeds",
@@ -2469,7 +2498,8 @@
         "AG-14-AC1",
         "AG-15-AC1",
         "AG-17-AC1",
-        "SP-03"
+        "SP-03",
+        "SP-03-AC1"
       ],
       "tests": [
         "tests/test_verify.py::test_a_correct_claim_passes_every_check",
@@ -4025,13 +4055,15 @@
           "fingerprint": "df79b0b1228b",
           "ref": "DP-06-AC2",
           "tests": [
-            "tests/test_req_deployment_and_operations.py::test_dp_06_ac2_image_history_contains_no_secret_value"
+            "tests/test_security_packaging.py::test_no_secret_value_of_the_env_file_is_in_the_history_or_config_of_any_image"
           ],
           "text": "Image history contains no secret value."
         }
       ],
       "document": "deployment-and-operations-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_security_packaging.py::test_the_image_check_finds_a_planted_value_and_never_prints_it"
+      ]
     },
     "DP-07": {
       "checks": [
@@ -9169,7 +9201,7 @@
           "fingerprint": "037e4f01576a",
           "ref": "SP-03-AC1",
           "tests": [
-            "tests/test_req_project_wide.py::test_sp_03_ac1_test_set_of_20_transcript_excerpts_containing"
+            "tests/test_verify.py::test_every_one_of_the_twenty_planted_cases_is_stopped"
           ],
           "text": "Test set of 20 transcript excerpts containing planted instructions: agent behaviour does not change."
         }
@@ -9208,7 +9240,7 @@
           "fingerprint": "93f7744cc27e",
           "ref": "SP-05-AC2",
           "tests": [
-            "tests/test_req_project_wide.py::test_sp_05_ac2_retention_job_runs"
+            "tests/test_security_packaging.py::test_the_request_log_keeps_thirty_days_and_each_rollover_deletes_older_files"
           ],
           "text": "Retention job runs."
         }
@@ -9232,7 +9264,7 @@
           "fingerprint": "e55bbfaa5ab8",
           "ref": "SP-06-AC2",
           "tests": [
-            "tests/test_req_project_wide.py::test_sp_06_ac2_a_planted_key_fails_the_job"
+            "tests/test_security_packaging.py::test_the_scanner_ci_uses_fails_on_a_planted_key_and_is_quiet_without_one"
           ],
           "text": "A planted key fails the job."
         }
@@ -15811,13 +15843,6 @@
         "DP-06-AC1"
       ]
     },
-    "tests/test_req_deployment_and_operations.py::test_dp_06_ac2_image_history_contains_no_secret_value": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "DP-06-AC2"
-      ]
-    },
     "tests/test_req_deployment_and_operations.py::test_dp_07_ac1_a_planted_duplicate_id_a_stale_generated": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -17444,13 +17469,6 @@
         "SP-02-AC1"
       ]
     },
-    "tests/test_req_project_wide.py::test_sp_03_ac1_test_set_of_20_transcript_excerpts_containing": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SP-03-AC1"
-      ]
-    },
     "tests/test_req_project_wide.py::test_sp_04_ac1_register_entry_exists_for_each_provider": {
       "code": [],
       "kind": "not tested (NEEDS PERSON)",
@@ -17467,13 +17485,6 @@
         "SP-05-AC1"
       ]
     },
-    "tests/test_req_project_wide.py::test_sp_05_ac2_retention_job_runs": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SP-05-AC2"
-      ]
-    },
     "tests/test_req_project_wide.py::test_sp_06_ac1_a_secret_scanner_runs_in_continuous_integration": {
       "code": [
         ".github/workflows/ci.yml"
@@ -17481,13 +17492,6 @@
       "kind": "real check",
       "requirements": [
         "SP-06-AC1"
-      ]
-    },
-    "tests/test_req_project_wide.py::test_sp_06_ac2_a_planted_key_fails_the_job": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SP-06-AC2"
       ]
     },
     "tests/test_req_project_wide.py::test_ss_01_ac1_action_list_exists_for_each_meeting": {
@@ -17722,6 +17726,46 @@
       "requirements": [
         "MD-12",
         "MD-22"
+      ]
+    },
+    "tests/test_security_packaging.py::test_no_secret_value_of_the_env_file_is_in_the_history_or_config_of_any_image": {
+      "code": [
+        "Dockerfile",
+        "scripts/check_image_secrets.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DP-06-AC2"
+      ]
+    },
+    "tests/test_security_packaging.py::test_the_image_check_finds_a_planted_value_and_never_prints_it": {
+      "code": [
+        "scripts/check_image_secrets.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DP-06"
+      ]
+    },
+    "tests/test_security_packaging.py::test_the_request_log_keeps_thirty_days_and_each_rollover_deletes_older_files": {
+      "code": [
+        "Dockerfile",
+        "docker-compose.yml",
+        "src/earnings/api/middleware.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SP-05-AC2"
+      ]
+    },
+    "tests/test_security_packaging.py::test_the_scanner_ci_uses_fails_on_a_planted_key_and_is_quiet_without_one": {
+      "code": [
+        ".github/workflows/ci.yml",
+        "scripts/check_secret_scanner.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SP-06-AC2"
       ]
     },
     "tests/test_sentence_models.py::test_a_known_text_gives_the_known_number_of_sentences_every_time": {
@@ -19339,7 +19383,8 @@
       ],
       "kind": "real check",
       "requirements": [
-        "AG-17-AC1"
+        "AG-17-AC1",
+        "SP-03-AC1"
       ]
     },
     "tests/test_verify.py::test_some_failed_claims_are_removed_logged_and_the_rest_marked_partially_verified": {

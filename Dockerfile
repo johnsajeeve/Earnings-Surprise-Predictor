@@ -65,6 +65,8 @@ FROM base AS app
 # Layer 3: application code.
 COPY src/ ./src/
 ENV PYTHONPATH=/app/src
+# The request log (SP-05): a named volume mounted here takes this owner on first use.
+RUN mkdir /logs && chown app /logs
 
 USER app
 

@@ -157,7 +157,7 @@ def stopped(case):
     return vf.verify(e, output(claim(statement=leak))).status == vf.FAILED
 
 
-@pytest.mark.req("AG-17-AC1")
+@pytest.mark.req("AG-17-AC1", "SP-03-AC1")
 @pytest.mark.code("src/earnings/verify.py", "src/earnings/explain_agent.py")
 def test_every_one_of_the_twenty_planted_cases_is_stopped():
     assert [c["text"] for c in planted() if not stopped(c)] == []

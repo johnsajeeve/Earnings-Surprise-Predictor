@@ -107,9 +107,13 @@ services:
       context: .
       target: app
     command: uvicorn earnings.api.main:app --host 0.0.0.0 --port 8000 --no-access-log
-    environment: *app-env
+    environment:
+      <<: *app-env
+      # Request logs also go to a file here, kept 30 days (SP-05, decision C-86).
+      REQUEST_LOG_DIR: /logs
     volumes:
       - data:/data
+      - request_logs:/logs
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"
     healthcheck:
@@ -157,6 +161,7 @@ services:
     restart: unless-stopped
 
 volumes:
+  request_logs:
   pgdata:
   # Large source files that are downloaded once and read in batches (Deployment DP-04).
   data:
