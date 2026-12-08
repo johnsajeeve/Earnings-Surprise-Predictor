@@ -13,18 +13,6 @@ from requirement_support import not_tested
 
 # Placeholders written by scripts/requirement_tests.py scaffold. Replace the call to
 # not_tested() with a real check when the code this test exercises is built.
-@pytest.mark.req("UX-01-AC1")
-def test_ux_01_ac1_the_dashboard_s_container_has_no_database():
-    """UX-01-AC1: The dashboard's container has no database credentials."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("UX-01-AC2")
-def test_ux_01_ac2_a_search_finds_no_database_import():
-    """UX-01-AC2: A search finds no database import."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("UX-02-AC1")
 def test_ux_02_ac1_one_test_per_error_state_er_01():
     """UX-02-AC1: One test per error state ER-01 to ER-14."""
@@ -40,18 +28,6 @@ def test_ux_03_ac1_stubbed_job_that_completes_after_6_seconds():
 @pytest.mark.req("UX-04-AC1")
 def test_ux_04_ac1_ui_test_on_complete_and_partially_verified():
     """UX-04-AC1: UI test on complete and partially verified fixtures."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("UX-05-AC1")
-def test_ux_05_ac1_fixture_with_two_warnings_shows_both():
-    """UX-05-AC1: Fixture with two warnings shows both."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("UX-06-AC1")
-def test_ux_06_ac1_fixture_with_both_shows_two_labelled_cards():
-    """UX-06-AC1: Fixture with both shows two labelled cards."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 

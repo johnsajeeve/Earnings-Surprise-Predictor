@@ -130,6 +130,32 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  # The dashboard: a client of the API only (Frontend UX-01). It gets no database password and no
+  # provider key, only the API address and its own token (decision C-84).
+  dashboard:
+    build:
+      context: .
+      target: dashboard
+    environment:
+      API_BASE_URL: http://api:8000
+      # Issued by the owner (python -m earnings.api.issue_token --hours N). Empty if unset.
+      API_TOKEN: ${API_TOKEN:-}
+      # Where "report a wrong or disputed output" goes (UX-13). Empty: no link is shown.
+      REPORT_LINK: ${REPORT_LINK:-}
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8501}:8501"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      start_period: 15s
+      retries: 5
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   pgdata:
   # Large source files that are downloaded once and read in batches (Deployment DP-04).

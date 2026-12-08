@@ -22,7 +22,7 @@ select = ["E", "W", "F", "I", "B", "UP", "BLE"]
 [tool.mypy]
 python_version = "3.12"
 mypy_path = "src"
-packages = ["earnings"]
+packages = ["earnings", "dashboard"]
 warn_unused_ignores = true
 warn_redundant_casts = true
 disallow_untyped_defs = true
@@ -32,7 +32,7 @@ no_implicit_optional = true
 # These libraries ship no type information.
 # spaCy, PyTorch, Transformers and XGBoost are installed in the worker image only.
 module = ["celery.*", "kombu.*", "yfinance.*", "pyarrow.*", "spacy.*", "torch.*", "transformers.*",
-          "huggingface_hub.*", "xgboost.*"]
+          "huggingface_hub.*", "xgboost.*", "pandas.*"]
 ignore_missing_imports = true
 
 [tool.coverage.run]

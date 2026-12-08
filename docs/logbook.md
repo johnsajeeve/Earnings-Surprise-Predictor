@@ -848,3 +848,11 @@ A run killed by a restart stays "running" in the run records (DR-41). The stored
 - Migration 0021: tables `explanation` and `claim_label`, a trigger so a job never moves back, and `fail_queued_explanation` so the API role stays insert-only (DB-02) and can still mark a job failed when the queue is down (SV-06). Product Section 11 updated in the same change (DB-17).
 - Worker job `explanations.run_job`, task `earnings.generate_explanation`; endpoints EP-03, EP-04, EP-05. A job runs once; asking again returns the same job (AG-21).
 - Not built: the faithfulness run (AG-23 to AG-25: needs real promoted predictions and the sample size), the agent's own role (AG-02, not approved). With no register entry for the provider every real job fails with "provider not approved" and nothing is sent.
+
+### 8 Dec 2026: Wave 6.1, the dashboard client and prediction card (C-84)
+
+- Pushed `build/wave-0-1` to GitHub (main is 88 commits behind it, which is why the front page looked empty).
+- John approved the Wave 6 proposals and option 1 (C-84). Not decided and not guessed: the report link and the token lifetime.
+- Built `src/dashboard/` (client, app), its own Docker image with Streamlit 1.67.0 and a Compose service on 127.0.0.1. Checked on the running container: healthy, no database credentials or packages, usage statistics off, the page loads only its own script.
+- 21 tests with a stubbed API and Streamlit's AppTest: the error states ER-01, 02, 03, 05, 13, 14, every API warning, T0 and T1 as two labelled cards, the chart and its table, API text shown as plain characters, no database imports.
+- Not built: ER-04 (no API warning carries it yet), the "left the index" note (UX-12: the API has no such field), the link to the explanation (Wave 6.2), explanation and evaluation views (6.2), UX-08 and the health-check test (6.3). The user study waits for ethics approval.

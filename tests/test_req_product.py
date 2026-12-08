@@ -106,33 +106,15 @@ def test_ep_10_ac1_get_v1_universe_tickers_in_the_universe():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("ER-01-AC1")
-def test_er_01_ac1_user_sees_no_transcript_available_for_this():
-    """ER-01-AC1: User sees "No transcript available for this ticker." """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("ER-01-AC2")
 def test_er_01_ac2_system_logs_the_request_no_prediction_stored():
     """ER-01-AC2: System: Logs the request; no prediction stored."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("ER-02-AC1")
-def test_er_02_ac1_user_sees_ticker_not_in_universe_404():
-    """ER-02-AC1: User sees "Ticker not in universe." (404)"""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("ER-02-AC2")
 def test_er_02_ac2_system_logs_the_request():
     """ER-02-AC2: System: Logs the request."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ER-03-AC1")
-def test_er_03_ac1_user_sees_invalid_ticker_format_422():
-    """ER-03-AC1: User sees "Invalid ticker format." (422)"""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -158,33 +140,15 @@ def test_er_04_ac2_system_retries_up_to_three_times_then():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("ER-05-AC1")
-def test_er_05_ac1_user_sees_too_many_requests_try_again():
-    """ER-05-AC1: User sees "Too many requests. Try again shortly." (429)"""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("ER-05-AC2")
 def test_er_05_ac2_system_returns_retry_after_header():
     """ER-05-AC2: System: Returns Retry-After header."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("ER-06-AC1")
-def test_er_06_ac1_user_sees_prediction_with_limited_history_label():
-    """ER-06-AC1: User sees Prediction with "Limited history" label."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("ER-06-AC2")
 def test_er_06_ac2_system_marks_trailing_features_as_unavailable():
     """ER-06-AC2: System: Marks trailing features as unavailable."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ER-07-AC1")
-def test_er_07_ac1_user_sees_q_a_analysis_unavailable_for():
-    """ER-07-AC1: User sees "Q&A analysis unavailable for this call." """
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -197,12 +161,6 @@ def test_er_08_ac1_user_sees_insufficient_peers_in_the_sector():
 @pytest.mark.req("ER-08-AC2")
 def test_er_08_ac2_system_stores_sector_features_as_unavailable_srs():
     """ER-08-AC2: System: Stores sector features as unavailable (SRS-06)."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ER-09-AC1")
-def test_er_09_ac1_user_sees_sector_comparison_unavailable():
-    """ER-09-AC1: User sees "Sector comparison unavailable." """
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -248,23 +206,11 @@ def test_er_12_ac2_system_stores_the_failure_reason_and_returns():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("ER-13-AC1")
-def test_er_13_ac1_user_sees_service_temporarily_unavailable_503():
-    """ER-13-AC1: User sees "Service temporarily unavailable." (503)"""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("ER-13-AC2")
 def test_er_13_ac2_system_refuses_to_serve_logs_an_error():
     """ER-13-AC2: System: Refuses to serve; logs an error line with the request identifier
     and the artefact identifier, and sets the artefact check in /health to failed (SV-08).
     """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ER-14-AC1")
-def test_er_14_ac1_user_sees_service_temporarily_unavailable_503():
-    """ER-14-AC1: User sees "Service temporarily unavailable." (503)"""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -867,28 +813,6 @@ def test_pl_05_ac1_migration_history_matches_the_deployed_schema_on():
         engine.dispose()
     finally:
         migrate.drop_database(name)
-
-
-@pytest.mark.req("SCR-01-AC1")
-def test_scr_01_ac1_input_field_submit_autocomplete_if_ui_01():
-    """SCR-01-AC1: Input field, submit. Autocomplete if UI-01 is built (EP-10)."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SCR-02-AC1")
-def test_scr_02_ac1_class_probabilities_confidence_evidence_base_input_as():
-    """SCR-02-AC1: Class, probabilities, confidence, evidence base, input as-of times,
-    sector context (SRS-11), not-investment-advice notice, link to explanation.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SCR-03-AC1")
-def test_scr_03_ac1_horizontal_bars_for_top_three_shap_features():
-    """SCR-03-AC1: Horizontal bars for top three SHAP features, coloured by direction, with
-    a data table alternative.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
 @pytest.mark.req("SCR-04-AC1")

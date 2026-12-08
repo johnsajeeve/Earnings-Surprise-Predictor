@@ -27,23 +27,23 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | EP-08-AC1 | 956dbf3e0cce | test_req_product.py::test_ep_08_ac1_get_health_service_data_freshness_and_ingestion | not tested (NOT IMPLEMENTED) |
 | EP-09-AC1 | cc90caf74ed8 | test_req_product.py::test_ep_09_ac1_get_metrics_service_metrics_for_scraping | not tested (NOT IMPLEMENTED) |
 | EP-10-AC1 | 6f3961e37f69 | test_req_product.py::test_ep_10_ac1_get_v1_universe_tickers_in_the_universe | not tested (NOT IMPLEMENTED) |
-| ER-01-AC1 | f10af036033a | test_req_product.py::test_er_01_ac1_user_sees_no_transcript_available_for_this | not tested (NOT IMPLEMENTED) |
+| ER-01-AC1 | f10af036033a | test_dashboard.py::test_er_01_no_transcript | real check |
 | ER-01-AC2 | 9ff6a0d1163c | test_req_product.py::test_er_01_ac2_system_logs_the_request_no_prediction_stored | not tested (NOT IMPLEMENTED) |
-| ER-02-AC1 | fe1aca6bda65 | test_req_product.py::test_er_02_ac1_user_sees_ticker_not_in_universe_404 | not tested (NOT IMPLEMENTED) |
+| ER-02-AC1 | fe1aca6bda65 | test_dashboard.py::test_er_02_ticker_not_in_universe | real check |
 | ER-02-AC2 | 1e8af13e40aa | test_req_product.py::test_er_02_ac2_system_logs_the_request | not tested (NOT IMPLEMENTED) |
-| ER-03-AC1 | 456ee814e3a6 | test_req_product.py::test_er_03_ac1_user_sees_invalid_ticker_format_422 | not tested (NOT IMPLEMENTED) |
+| ER-03-AC1 | 456ee814e3a6 | test_dashboard.py::test_er_03_a_bad_ticker_is_refused_before_any_call | real check |
 | ER-03-AC2 | b315263a8d34 | test_req_product.py::test_er_03_ac2_system_rejects_before_lookup | not tested (NOT IMPLEMENTED) |
 | ER-04-AC1 | e9eebe03f4e9 | test_req_product.py::test_er_04_ac1_user_sees_data_refresh_failed_on_date | not tested (NOT IMPLEMENTED) |
 | ER-04-AC2 | 465b4234c64b | test_req_product.py::test_er_04_ac2_system_retries_up_to_three_times_then | not tested (NOT IMPLEMENTED) |
-| ER-05-AC1 | 73fef66167a0 | test_req_product.py::test_er_05_ac1_user_sees_too_many_requests_try_again | not tested (NOT IMPLEMENTED) |
+| ER-05-AC1 | 73fef66167a0 | test_dashboard.py::test_er_05_rate_limit_message_and_retry_after | real check |
 | ER-05-AC2 | ca719ab2a248 | test_req_product.py::test_er_05_ac2_system_returns_retry_after_header | not tested (NOT IMPLEMENTED) |
-| ER-06-AC1 | 0e3b2eff7256 | test_req_product.py::test_er_06_ac1_user_sees_prediction_with_limited_history_label | not tested (NOT IMPLEMENTED) |
+| ER-06-AC1 | 0e3b2eff7256 | test_dashboard.py::test_every_warning_in_the_envelope_is_shown_none_collapsed | real check |
 | ER-06-AC2 | 565ce6241b4c | test_req_product.py::test_er_06_ac2_system_marks_trailing_features_as_unavailable | not tested (NOT IMPLEMENTED) |
-| ER-07-AC1 | 77dbebe4951c | test_req_product.py::test_er_07_ac1_user_sees_q_a_analysis_unavailable_for | not tested (NOT IMPLEMENTED) |
+| ER-07-AC1 | 77dbebe4951c | test_dashboard.py::test_every_warning_in_the_envelope_is_shown_none_collapsed | real check |
 | ER-07-AC2 | 123cbb020266 | test_transcripts.py::test_sections_are_stored_apart_and_a_call_without_a_boundary_has_no_question_section | real check |
 | ER-08-AC1 | 0c9fd9f7ba3e | test_req_product.py::test_er_08_ac1_user_sees_insufficient_peers_in_the_sector | not tested (NOT IMPLEMENTED) |
 | ER-08-AC2 | 1a4cf429906a | test_req_product.py::test_er_08_ac2_system_stores_sector_features_as_unavailable_srs | not tested (NOT IMPLEMENTED) |
-| ER-09-AC1 | 6ef83ea221a1 | test_req_product.py::test_er_09_ac1_user_sees_sector_comparison_unavailable | not tested (NOT IMPLEMENTED) |
+| ER-09-AC1 | 6ef83ea221a1 | test_dashboard.py::test_every_warning_in_the_envelope_is_shown_none_collapsed | real check |
 | ER-09-AC2 | 814e8fbba723 | test_req_product.py::test_er_09_ac2_system_sector_features_switched_off_srs_14 | not tested (NOT IMPLEMENTED) |
 | ER-10-AC1 | 05239700c2c9 | test_req_product.py::test_er_10_ac1_user_sees_pending | not tested (NOT IMPLEMENTED) |
 | ER-10-AC2 | ad7107b4cc99 | test_req_product.py::test_er_10_ac2_system_no_value_computed_srs_09 | not tested (NOT IMPLEMENTED) |
@@ -51,9 +51,9 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | ER-11-AC2 | ba54640010a8 | test_req_product.py::test_er_11_ac2_system_logs_the_failure_with_prediction_identifier | not tested (NOT IMPLEMENTED) |
 | ER-12-AC1 | ebd633341cc5 | test_req_product.py::test_er_12_ac1_user_sees_explanation_could_not_be_generated | not tested (NOT IMPLEMENTED) |
 | ER-12-AC2 | b6569d1a2c4d | test_req_product.py::test_er_12_ac2_system_stores_the_failure_reason_and_returns | not tested (NOT IMPLEMENTED) |
-| ER-13-AC1 | 9d0c3e194cf9 | test_req_product.py::test_er_13_ac1_user_sees_service_temporarily_unavailable_503 | not tested (NOT IMPLEMENTED) |
+| ER-13-AC1 | 9d0c3e194cf9 | test_dashboard.py::test_er_13_artefact_fault_is_the_one_503_message_with_no_detail | real check |
 | ER-13-AC2 | fff06648fd85 | test_req_product.py::test_er_13_ac2_system_refuses_to_serve_logs_an_error | not tested (NOT IMPLEMENTED) |
-| ER-14-AC1 | 9d0c3e194cf9 | test_req_product.py::test_er_14_ac1_user_sees_service_temporarily_unavailable_503 | not tested (NOT IMPLEMENTED) |
+| ER-14-AC1 | 9d0c3e194cf9 | test_dashboard.py::test_er_14_every_other_failure_is_the_same_message_and_shows_no_exception | real check |
 | ER-14-AC2 | 93fb85d331e8 | test_req_product.py::test_er_14_ac2_system_logs_the_request_identifier_returns_no | not tested (NOT IMPLEMENTED) |
 | EX-01-AC1 | 5b23993b322e | test_req_product.py::test_ex_01_ac1_a_claim_with_no_link_is_rejected | not tested (NOT IMPLEMENTED) |
 | EX-02-AC1 | 7ec000d61137 | test_req_product.py::test_ex_02_ac1_every_stored_claim_has_a_label_and | not tested (NOT IMPLEMENTED) |
@@ -146,9 +146,9 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | PL-04-AC1 | 614fda020da7 | test_events.py::test_short_history_is_rejected_with_its_reason_and_a_failed_build_leaves_whole_events_only | real check |
 | PL-05-AC1 | 7ed3e4ffc2fd | test_req_product.py::test_pl_05_ac1_migration_history_matches_the_deployed_schema_on | real check |
 | PL-06-AC1 | be9f2109f8a8 | test_transcripts.py::test_the_raw_text_hash_is_identical_before_and_after_cleaning | real check |
-| SCR-01-AC1 | 5d49425c3e3a | test_req_product.py::test_scr_01_ac1_input_field_submit_autocomplete_if_ui_01 | not tested (NOT IMPLEMENTED) |
-| SCR-02-AC1 | d171d15bb44b | test_req_product.py::test_scr_02_ac1_class_probabilities_confidence_evidence_base_input_as | not tested (NOT IMPLEMENTED) |
-| SCR-03-AC1 | 129bc0a9aec2 | test_req_product.py::test_scr_03_ac1_horizontal_bars_for_top_three_shap_features | not tested (NOT IMPLEMENTED) |
+| SCR-01-AC1 | 5d49425c3e3a | test_dashboard.py::test_er_03_a_bad_ticker_is_refused_before_any_call | real check |
+| SCR-02-AC1 | d171d15bb44b | test_dashboard.py::test_scr_02_the_card_shows_class_probabilities_confidence_evidence_as_of_and_the_notice | real check |
+| SCR-03-AC1 | 129bc0a9aec2 | test_dashboard.py::test_scr_03_horizontal_bars_by_direction_and_the_same_numbers_as_a_table | real check |
 | SCR-04-AC1 | 24f140d5c8b4 | test_req_product.py::test_scr_04_ac1_each_claim_its_faithfulness_label_the_cited | not tested (NOT IMPLEMENTED) |
 | SCR-05-AC1 | 1de9d11e757f | test_req_product.py::test_scr_05_ac1_date_class_confidence_realised_outcome_realised_sector | not tested (NOT IMPLEMENTED) |
 | SCR-06-AC1 | e5a9199f8b9b | test_req_product.py::test_scr_06_ac1_baseline_comparison_table_with_confidence_intervals_calibrat | not tested (NOT IMPLEMENTED) |
@@ -482,13 +482,13 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | DB-15-AC1 | 1333b5197f76 | test_events.py::test_the_size_report_keeps_measured_and_estimated_figures_apart | real check |
 | DB-16-AC1 | 931636ac485f | test_req_database.py::test_db_16_ac1_the_test_configuration_refuses_to_start_against | real check |
 | DB-17-AC1 | 76b4852da8d3 | test_req_database.py::test_db_17_ac1_section_11_matches_the_migrated_schema | not tested (BLOCKED) |
-| UX-01-AC1 | 56226558b098 | test_req_frontend.py::test_ux_01_ac1_the_dashboard_s_container_has_no_database | not tested (NOT IMPLEMENTED) |
-| UX-01-AC2 | aad81e4365ca | test_req_frontend.py::test_ux_01_ac2_a_search_finds_no_database_import | not tested (NOT IMPLEMENTED) |
+| UX-01-AC1 | 56226558b098 | test_dashboard.py::test_the_dashboard_container_has_no_database_credentials_and_no_provider_key | real check |
+| UX-01-AC2 | aad81e4365ca | test_dashboard.py::test_the_dashboard_imports_no_database_model_feature_or_agent_code | real check |
 | UX-02-AC1 | f0a847e44f9b | test_req_frontend.py::test_ux_02_ac1_one_test_per_error_state_er_01 | not tested (BLOCKED) |
 | UX-03-AC1 | 1a2511008cdc | test_req_frontend.py::test_ux_03_ac1_stubbed_job_that_completes_after_6_seconds | not tested (BLOCKED) |
 | UX-04-AC1 | cec5adcda565 | test_req_frontend.py::test_ux_04_ac1_ui_test_on_complete_and_partially_verified | not tested (NOT IMPLEMENTED) |
-| UX-05-AC1 | b62cf062500c | test_req_frontend.py::test_ux_05_ac1_fixture_with_two_warnings_shows_both | not tested (NOT IMPLEMENTED) |
-| UX-06-AC1 | f9042eb6e4f3 | test_req_frontend.py::test_ux_06_ac1_fixture_with_both_shows_two_labelled_cards | not tested (NOT IMPLEMENTED) |
+| UX-05-AC1 | b62cf062500c | test_dashboard.py::test_every_warning_in_the_envelope_is_shown_none_collapsed | real check |
+| UX-06-AC1 | f9042eb6e4f3 | test_dashboard.py::test_t0_and_t1_are_two_labelled_cards_and_the_t1_one_says_it_is_not_a_forecast | real check |
 | UX-07-AC1 | e265ff4f55af | test_req_frontend.py::test_ux_07_ac1_fixture_where_the_full_model_loses_to | not tested (NOT IMPLEMENTED) |
 | UX-08-AC1 | d41bc263f70c | test_req_frontend.py::test_ux_08_ac1_configuration_test | not tested (NOT IMPLEMENTED) |
 | UX-08-AC2 | 351e86adcfd9 | test_req_frontend.py::test_ux_08_ac2_page_source_lists_no_external_script | not tested (NOT IMPLEMENTED) |
@@ -740,6 +740,22 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | test_cutoff_check.py::test_the_series_has_one_row_per_quarter_with_the_cutoff_marked | MD-20-AC1 | src/earnings/cutoff_check.py | real check |
 | test_cutoff_check.py::test_with_no_labelled_quarter_before_the_cutoff_the_report_says_it_cannot_show_a_jump | MD-20-AC2 | src/earnings/cutoff_check.py | real check |
 | test_cutoff_check.py::test_the_cutoff_has_no_default_and_a_quarter_starting_on_it_is_after_it | MD-20 | src/earnings/cutoff_check.py | real check |
+| test_dashboard.py::test_the_dashboard_imports_no_database_model_feature_or_agent_code | UX-01-AC2 | src/dashboard/app.py, src/dashboard/client.py | real check |
+| test_dashboard.py::test_the_dashboard_container_has_no_database_credentials_and_no_provider_key | UX-01-AC1 | Dockerfile, docker-compose.yml | real check |
+| test_dashboard.py::test_er_01_no_transcript | ER-01-AC1 | src/dashboard/app.py, src/dashboard/client.py | real check |
+| test_dashboard.py::test_er_02_ticker_not_in_universe | ER-02-AC1 | src/dashboard/app.py, src/dashboard/client.py | real check |
+| test_dashboard.py::test_er_03_a_bad_ticker_is_refused_before_any_call | ER-03-AC1, SCR-01-AC1 | src/dashboard/app.py, src/dashboard/client.py | real check |
+| test_dashboard.py::test_er_05_rate_limit_message_and_retry_after | ER-05-AC1 | src/dashboard/app.py, src/dashboard/client.py | real check |
+| test_dashboard.py::test_er_13_artefact_fault_is_the_one_503_message_with_no_detail | ER-13-AC1 | src/dashboard/app.py, src/dashboard/client.py | real check |
+| test_dashboard.py::test_er_14_every_other_failure_is_the_same_message_and_shows_no_exception | ER-14-AC1, UX-02 | src/dashboard/app.py, src/dashboard/client.py | real check |
+| test_dashboard.py::test_every_call_has_a_timeout_and_sends_the_token_in_the_header_only | UX-02 | src/dashboard/client.py | real check |
+| test_dashboard.py::test_scr_02_the_card_shows_class_probabilities_confidence_evidence_as_of_and_the_notice | SCR-02-AC1 | src/dashboard/app.py | real check |
+| test_dashboard.py::test_scr_03_horizontal_bars_by_direction_and_the_same_numbers_as_a_table | SCR-03-AC1 | src/dashboard/app.py | real check |
+| test_dashboard.py::test_every_warning_in_the_envelope_is_shown_none_collapsed | ER-06-AC1, ER-07-AC1, ER-09-AC1, UX-05-AC1 | src/dashboard/app.py | real check |
+| test_dashboard.py::test_t0_and_t1_are_two_labelled_cards_and_the_t1_one_says_it_is_not_a_forecast | UX-06-AC1 | src/dashboard/app.py | real check |
+| test_dashboard.py::test_the_card_says_how_many_events_the_model_rests_on | UX-12 | src/dashboard/app.py | real check |
+| test_dashboard.py::test_the_report_link_shows_only_when_the_owner_has_set_a_web_address | UX-13 | src/dashboard/app.py | real check |
+| test_dashboard.py::test_text_from_the_api_is_shown_as_the_characters_it_holds | UX-05 | src/dashboard/app.py | real check |
 | test_eda.py::test_the_smallest_class_share_per_year_is_ten_percent | TH-07-AC1 | src/earnings/eda.py | real check |
 | test_eda.py::test_class_shares_are_listed_by_year_with_every_year_under_ten_percent | LB-06, TH-07-AC1, VL-06 | src/earnings/eda.py | real check |
 | test_eda.py::test_a_planted_later_row_changes_no_threshold_figure | FE-32, LB-06, VL-06 | src/earnings/eda.py | real check |
@@ -1127,13 +1143,9 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | test_req_explanation_agent.py::test_ag_24_ac1_protocol_file_exists_and_is_dated_before | AG-24-AC1 | none yet | not tested (BLOCKED) |
 | test_req_explanation_agent.py::test_ag_25_ac1_results_table_has_all_three_values_per | AG-25-AC1 | none yet | not tested (NEEDS MEASUREMENT) |
 | test_req_feature_engineering.py::test_fe_30_ac1_the_feature_set_version_in_the_test | FE-30-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_frontend.py::test_ux_01_ac1_the_dashboard_s_container_has_no_database | UX-01-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_frontend.py::test_ux_01_ac2_a_search_finds_no_database_import | UX-01-AC2 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_frontend.py::test_ux_02_ac1_one_test_per_error_state_er_01 | UX-02-AC1 | none yet | not tested (BLOCKED) |
 | test_req_frontend.py::test_ux_03_ac1_stubbed_job_that_completes_after_6_seconds | UX-03-AC1 | none yet | not tested (BLOCKED) |
 | test_req_frontend.py::test_ux_04_ac1_ui_test_on_complete_and_partially_verified | UX-04-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_frontend.py::test_ux_05_ac1_fixture_with_two_warnings_shows_both | UX-05-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_frontend.py::test_ux_06_ac1_fixture_with_both_shows_two_labelled_cards | UX-06-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_frontend.py::test_ux_07_ac1_fixture_where_the_full_model_loses_to | UX-07-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_frontend.py::test_ux_08_ac1_configuration_test | UX-08-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_frontend.py::test_ux_08_ac2_page_source_lists_no_external_script | UX-08-AC2 | none yet | not tested (NOT IMPLEMENTED) |
@@ -1166,22 +1178,15 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | test_req_product.py::test_ep_08_ac1_get_health_service_data_freshness_and_ingestion | EP-08-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_ep_09_ac1_get_metrics_service_metrics_for_scraping | EP-09-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_ep_10_ac1_get_v1_universe_tickers_in_the_universe | EP-10-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_product.py::test_er_01_ac1_user_sees_no_transcript_available_for_this | ER-01-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_er_01_ac2_system_logs_the_request_no_prediction_stored | ER-01-AC2 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_product.py::test_er_02_ac1_user_sees_ticker_not_in_universe_404 | ER-02-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_er_02_ac2_system_logs_the_request | ER-02-AC2 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_product.py::test_er_03_ac1_user_sees_invalid_ticker_format_422 | ER-03-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_er_03_ac2_system_rejects_before_lookup | ER-03-AC2 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_er_04_ac1_user_sees_data_refresh_failed_on_date | ER-04-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_er_04_ac2_system_retries_up_to_three_times_then | ER-04-AC2 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_product.py::test_er_05_ac1_user_sees_too_many_requests_try_again | ER-05-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_er_05_ac2_system_returns_retry_after_header | ER-05-AC2 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_product.py::test_er_06_ac1_user_sees_prediction_with_limited_history_label | ER-06-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_er_06_ac2_system_marks_trailing_features_as_unavailable | ER-06-AC2 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_product.py::test_er_07_ac1_user_sees_q_a_analysis_unavailable_for | ER-07-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_er_08_ac1_user_sees_insufficient_peers_in_the_sector | ER-08-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_er_08_ac2_system_stores_sector_features_as_unavailable_srs | ER-08-AC2 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_product.py::test_er_09_ac1_user_sees_sector_comparison_unavailable | ER-09-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_er_09_ac2_system_sector_features_switched_off_srs_14 | ER-09-AC2 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_er_10_ac1_user_sees_pending | ER-10-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_er_10_ac2_system_no_value_computed_srs_09 | ER-10-AC2 | none yet | not tested (NOT IMPLEMENTED) |
@@ -1189,9 +1194,7 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | test_req_product.py::test_er_11_ac2_system_logs_the_failure_with_prediction_identifier | ER-11-AC2 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_er_12_ac1_user_sees_explanation_could_not_be_generated | ER-12-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_er_12_ac2_system_stores_the_failure_reason_and_returns | ER-12-AC2 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_product.py::test_er_13_ac1_user_sees_service_temporarily_unavailable_503 | ER-13-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_er_13_ac2_system_refuses_to_serve_logs_an_error | ER-13-AC2 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_product.py::test_er_14_ac1_user_sees_service_temporarily_unavailable_503 | ER-14-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_er_14_ac2_system_logs_the_request_identifier_returns_no | ER-14-AC2 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_ex_01_ac1_a_claim_with_no_link_is_rejected | EX-01-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_ex_02_ac1_every_stored_claim_has_a_label_and | EX-02-AC1 | none yet | not tested (NOT IMPLEMENTED) |
@@ -1248,9 +1251,6 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | test_req_product.py::test_nfr_09_ac1_completes_within_24_hours | NFR-09-AC1 | none yet | not tested (NEEDS MEASUREMENT) |
 | test_req_product.py::test_nfr_13_ac1_five_minutes | NFR-13-AC1 | none yet | not tested (NEEDS MEASUREMENT) |
 | test_req_product.py::test_pl_05_ac1_migration_history_matches_the_deployed_schema_on | PL-05-AC1 | src/earnings/migrate.py, src/earnings/migrations/versions | real check |
-| test_req_product.py::test_scr_01_ac1_input_field_submit_autocomplete_if_ui_01 | SCR-01-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_product.py::test_scr_02_ac1_class_probabilities_confidence_evidence_base_input_as | SCR-02-AC1 | none yet | not tested (NOT IMPLEMENTED) |
-| test_req_product.py::test_scr_03_ac1_horizontal_bars_for_top_three_shap_features | SCR-03-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_scr_04_ac1_each_claim_its_faithfulness_label_the_cited | SCR-04-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_scr_05_ac1_date_class_confidence_realised_outcome_realised_sector | SCR-05-AC1 | none yet | not tested (NOT IMPLEMENTED) |
 | test_req_product.py::test_scr_06_ac1_baseline_comparison_table_with_confidence_intervals_calibrat | SCR-06-AC1 | none yet | not tested (NOT IMPLEMENTED) |
@@ -1573,14 +1573,14 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 |---|---|---|
 | .github/workflows/ci.yml | test_dp_07_ci_runs_the_requirement_consistency_checks<br>test_eq_01_ci_runs_the_tests_on_every_pull_request<br>test_eq_02_ci_runs_lint_format_and_type_checks<br>test_eq_08_ac1_a_vulnerability_scan_job_runs_on_every_pull_request<br>test_sp_06_ac1_a_secret_scanner_runs_in_continuous_integration<br>test_ci_reports_coverage_and_holds_each_feature_module_to_the_floor | DP-07, EQ-01, EQ-02, EQ-08-AC1, EQ-09-AC1, SP-06-AC1 |
 | .gitignore | test_the_word_list_is_registered_pinned_and_never_committed<br>test_dp_10_ac1_no_private_file_is_tracked_by_git<br>test_md_09_ac2_the_repository_contains_no_artefact | DP-10-AC1, ET-03, FE-10, FE-11-AC1, MD-09-AC2 |
-| Dockerfile | test_eq_04_images_are_pinned_to_exact_tags<br>test_eq_04_the_dependency_files_in_the_repository_are_pinned | EQ-04 |
+| Dockerfile | test_the_dashboard_container_has_no_database_credentials_and_no_provider_key<br>test_eq_04_images_are_pinned_to_exact_tags<br>test_eq_04_the_dependency_files_in_the_repository_are_pinned | EQ-04, UX-01-AC1 |
 | audits/evidence/wave-1.3/report.json | test_the_real_year_end_company_counts_are_within_five_of_500 | IM-01-AC1, TH-05-AC1 |
 | audits/evidence/wave-2.1.md | test_the_speed_record_is_there_with_the_hardware_and_both_projections | FE-09-AC1 |
 | audits/evidence/wave-2.5 | test_the_class_shares_table_and_the_report_with_its_baseline_exist | FE-31-AC1, LB-06-AC2 |
 | audits/evidence/wave-2.5/freeze_record.json | test_the_frozen_record_of_the_real_data_exists_and_no_year_has_a_class_under_10_percent | LB-06-AC1, VL-06-AC1 |
 | audits/test_matrix.json | test_do_03_the_committed_matrix_is_what_the_markers_produce_now | DO-03 |
 | audits/test_matrix.md | test_do_03_the_committed_matrix_is_what_the_markers_produce_now | DO-03 |
-| docker-compose.yml | test_the_worker_service_does_not_receive_the_superuser_password<br>test_eq_04_images_are_pinned_to_exact_tags<br>test_health_reports_all_services_ok<br>test_postgres_accepts_a_query_with_the_app_credentials<br>test_the_running_api_refuses_a_request_without_a_token_and_health_is_open | API-06-AC1, DB-02, DP-01-AC1, EQ-04, NFR-04-AC1, SV-15-AC1 |
+| docker-compose.yml | test_the_dashboard_container_has_no_database_credentials_and_no_provider_key<br>test_the_worker_service_does_not_receive_the_superuser_password<br>test_eq_04_images_are_pinned_to_exact_tags<br>test_health_reports_all_services_ok<br>test_postgres_accepts_a_query_with_the_app_credentials<br>test_the_running_api_refuses_a_request_without_a_token_and_health_is_open | API-06-AC1, DB-02, DP-01-AC1, EQ-04, NFR-04-AC1, SV-15-AC1, UX-01-AC1 |
 | docs/adr | test_sc_06_ac1_an_adr_records_plain_sql_retrieval_with_the_licence_check<br>test_sc_07_ac1_an_adr_records_the_label_route | SC-06-AC1, SC-07-AC1 |
 | docs/adr/0001-celery-redis-task-queue.md | test_sc_01_ac1_adr_records_celery_with_redis_as_accepted | SC-01-AC1 |
 | docs/adr/0002-streamlit-frontend.md | test_sc_02_ac1_adr_records_streamlit_as_accepted | SC-02-AC1 |
@@ -1598,6 +1598,8 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | scripts/check_pins.py | test_eq_04_ac2_an_unpinned_dependency_fails_the_pin_check<br>test_eq_04_the_dependency_files_in_the_repository_are_pinned | EQ-04, EQ-04-AC2 |
 | scripts/check_requirement_refs.py | test_dp_07_ci_runs_the_requirement_consistency_checks | DP-07 |
 | scripts/test_matrix.py | test_do_03_a_check_fingerprint_ignores_spacing_but_not_wording<br>test_do_03_coverage_contexts_map_each_test_to_the_files_it_executed<br>test_do_03_every_check_matches_the_text_its_tests_were_reviewed_against<br>test_do_03_junit_outcomes_map_to_pass_fail_blocked_and_not_tested<br>test_do_03_the_committed_matrix_is_what_the_markers_produce_now<br>test_do_03_the_lock_flags_a_changed_new_and_removed_check<br>test_do_03_the_matrix_can_be_walked_in_both_directions | DO-03 |
+| src/dashboard/app.py | test_er_01_no_transcript<br>test_er_02_ticker_not_in_universe<br>test_er_03_a_bad_ticker_is_refused_before_any_call<br>test_er_05_rate_limit_message_and_retry_after<br>test_er_13_artefact_fault_is_the_one_503_message_with_no_detail<br>test_er_14_every_other_failure_is_the_same_message_and_shows_no_exception<br>test_every_warning_in_the_envelope_is_shown_none_collapsed<br>test_scr_02_the_card_shows_class_probabilities_confidence_evidence_as_of_and_the_notice<br>test_scr_03_horizontal_bars_by_direction_and_the_same_numbers_as_a_table<br>test_t0_and_t1_are_two_labelled_cards_and_the_t1_one_says_it_is_not_a_forecast<br>test_text_from_the_api_is_shown_as_the_characters_it_holds<br>test_the_card_says_how_many_events_the_model_rests_on<br>test_the_dashboard_imports_no_database_model_feature_or_agent_code<br>test_the_report_link_shows_only_when_the_owner_has_set_a_web_address | ER-01-AC1, ER-02-AC1, ER-03-AC1, ER-05-AC1, ER-06-AC1, ER-07-AC1, ER-09-AC1, ER-13-AC1, ER-14-AC1, SCR-01-AC1, SCR-02-AC1, SCR-03-AC1, UX-01-AC2, UX-02, UX-05, UX-05-AC1, UX-06-AC1, UX-12, UX-13 |
+| src/dashboard/client.py | test_er_01_no_transcript<br>test_er_02_ticker_not_in_universe<br>test_er_03_a_bad_ticker_is_refused_before_any_call<br>test_er_05_rate_limit_message_and_retry_after<br>test_er_13_artefact_fault_is_the_one_503_message_with_no_detail<br>test_er_14_every_other_failure_is_the_same_message_and_shows_no_exception<br>test_every_call_has_a_timeout_and_sends_the_token_in_the_header_only<br>test_the_dashboard_imports_no_database_model_feature_or_agent_code | ER-01-AC1, ER-02-AC1, ER-03-AC1, ER-05-AC1, ER-13-AC1, ER-14-AC1, SCR-01-AC1, UX-01-AC2, UX-02 |
 | src/earnings | test_no_feature_code_reads_a_versioned_table_directly | DB-09-AC2 |
 | src/earnings/api | test_the_api_has_no_model_or_data_source_code_and_no_query_outside_the_repository | SV-01-AC1, SV-02-AC1 |
 | src/earnings/api/artefacts.py | test_a_missing_artefact_fails_and_no_stored_prediction_is_not_a_failure<br>test_an_altered_artefact_stops_the_prediction_endpoint_and_fails_health | ER-13, MD-23-AC1, SV-08, SV-08-AC1 |

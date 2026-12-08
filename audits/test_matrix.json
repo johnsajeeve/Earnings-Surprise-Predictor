@@ -34,9 +34,11 @@
     },
     "Dockerfile": {
       "requirements": [
-        "EQ-04"
+        "EQ-04",
+        "UX-01-AC1"
       ],
       "tests": [
+        "tests/test_dashboard.py::test_the_dashboard_container_has_no_database_credentials_and_no_provider_key",
         "tests/test_req_project_wide.py::test_eq_04_images_are_pinned_to_exact_tags",
         "tests/test_req_project_wide.py::test_eq_04_the_dependency_files_in_the_repository_are_pinned"
       ]
@@ -99,9 +101,11 @@
         "DP-01-AC1",
         "EQ-04",
         "NFR-04-AC1",
-        "SV-15-AC1"
+        "SV-15-AC1",
+        "UX-01-AC1"
       ],
       "tests": [
+        "tests/test_dashboard.py::test_the_dashboard_container_has_no_database_credentials_and_no_provider_key",
         "tests/test_req_database.py::test_the_worker_service_does_not_receive_the_superuser_password",
         "tests/test_req_project_wide.py::test_eq_04_images_are_pinned_to_exact_tags",
         "tests/test_stack_integration.py::test_health_reports_all_services_ok",
@@ -264,6 +268,68 @@
         "tests/test_req_project_wide.py::test_do_03_the_committed_matrix_is_what_the_markers_produce_now",
         "tests/test_req_project_wide.py::test_do_03_the_lock_flags_a_changed_new_and_removed_check",
         "tests/test_req_project_wide.py::test_do_03_the_matrix_can_be_walked_in_both_directions"
+      ]
+    },
+    "src/dashboard/app.py": {
+      "requirements": [
+        "ER-01-AC1",
+        "ER-02-AC1",
+        "ER-03-AC1",
+        "ER-05-AC1",
+        "ER-06-AC1",
+        "ER-07-AC1",
+        "ER-09-AC1",
+        "ER-13-AC1",
+        "ER-14-AC1",
+        "SCR-01-AC1",
+        "SCR-02-AC1",
+        "SCR-03-AC1",
+        "UX-01-AC2",
+        "UX-02",
+        "UX-05",
+        "UX-05-AC1",
+        "UX-06-AC1",
+        "UX-12",
+        "UX-13"
+      ],
+      "tests": [
+        "tests/test_dashboard.py::test_er_01_no_transcript",
+        "tests/test_dashboard.py::test_er_02_ticker_not_in_universe",
+        "tests/test_dashboard.py::test_er_03_a_bad_ticker_is_refused_before_any_call",
+        "tests/test_dashboard.py::test_er_05_rate_limit_message_and_retry_after",
+        "tests/test_dashboard.py::test_er_13_artefact_fault_is_the_one_503_message_with_no_detail",
+        "tests/test_dashboard.py::test_er_14_every_other_failure_is_the_same_message_and_shows_no_exception",
+        "tests/test_dashboard.py::test_every_warning_in_the_envelope_is_shown_none_collapsed",
+        "tests/test_dashboard.py::test_scr_02_the_card_shows_class_probabilities_confidence_evidence_as_of_and_the_notice",
+        "tests/test_dashboard.py::test_scr_03_horizontal_bars_by_direction_and_the_same_numbers_as_a_table",
+        "tests/test_dashboard.py::test_t0_and_t1_are_two_labelled_cards_and_the_t1_one_says_it_is_not_a_forecast",
+        "tests/test_dashboard.py::test_text_from_the_api_is_shown_as_the_characters_it_holds",
+        "tests/test_dashboard.py::test_the_card_says_how_many_events_the_model_rests_on",
+        "tests/test_dashboard.py::test_the_dashboard_imports_no_database_model_feature_or_agent_code",
+        "tests/test_dashboard.py::test_the_report_link_shows_only_when_the_owner_has_set_a_web_address"
+      ]
+    },
+    "src/dashboard/client.py": {
+      "requirements": [
+        "ER-01-AC1",
+        "ER-02-AC1",
+        "ER-03-AC1",
+        "ER-05-AC1",
+        "ER-13-AC1",
+        "ER-14-AC1",
+        "SCR-01-AC1",
+        "UX-01-AC2",
+        "UX-02"
+      ],
+      "tests": [
+        "tests/test_dashboard.py::test_er_01_no_transcript",
+        "tests/test_dashboard.py::test_er_02_ticker_not_in_universe",
+        "tests/test_dashboard.py::test_er_03_a_bad_ticker_is_refused_before_any_call",
+        "tests/test_dashboard.py::test_er_05_rate_limit_message_and_retry_after",
+        "tests/test_dashboard.py::test_er_13_artefact_fault_is_the_one_503_message_with_no_detail",
+        "tests/test_dashboard.py::test_er_14_every_other_failure_is_the_same_message_and_shows_no_exception",
+        "tests/test_dashboard.py::test_every_call_has_a_timeout_and_sends_the_token_in_the_header_only",
+        "tests/test_dashboard.py::test_the_dashboard_imports_no_database_model_feature_or_agent_code"
       ]
     },
     "src/earnings": {
@@ -4479,7 +4545,7 @@
           "fingerprint": "f10af036033a",
           "ref": "ER-01-AC1",
           "tests": [
-            "tests/test_req_product.py::test_er_01_ac1_user_sees_no_transcript_available_for_this"
+            "tests/test_dashboard.py::test_er_01_no_transcript"
           ],
           "text": "User sees \"No transcript available for this ticker.\""
         },
@@ -4503,7 +4569,7 @@
           "fingerprint": "fe1aca6bda65",
           "ref": "ER-02-AC1",
           "tests": [
-            "tests/test_req_product.py::test_er_02_ac1_user_sees_ticker_not_in_universe_404"
+            "tests/test_dashboard.py::test_er_02_ticker_not_in_universe"
           ],
           "text": "User sees \"Ticker not in universe.\" (404)"
         },
@@ -4527,7 +4593,7 @@
           "fingerprint": "456ee814e3a6",
           "ref": "ER-03-AC1",
           "tests": [
-            "tests/test_req_product.py::test_er_03_ac1_user_sees_invalid_ticker_format_422"
+            "tests/test_dashboard.py::test_er_03_a_bad_ticker_is_refused_before_any_call"
           ],
           "text": "User sees \"Invalid ticker format.\" (422)"
         },
@@ -4573,7 +4639,7 @@
           "fingerprint": "73fef66167a0",
           "ref": "ER-05-AC1",
           "tests": [
-            "tests/test_req_product.py::test_er_05_ac1_user_sees_too_many_requests_try_again"
+            "tests/test_dashboard.py::test_er_05_rate_limit_message_and_retry_after"
           ],
           "text": "User sees \"Too many requests. Try again shortly.\" (429)"
         },
@@ -4597,7 +4663,7 @@
           "fingerprint": "0e3b2eff7256",
           "ref": "ER-06-AC1",
           "tests": [
-            "tests/test_req_product.py::test_er_06_ac1_user_sees_prediction_with_limited_history_label"
+            "tests/test_dashboard.py::test_every_warning_in_the_envelope_is_shown_none_collapsed"
           ],
           "text": "User sees Prediction with \"Limited history\" label."
         },
@@ -4619,7 +4685,7 @@
           "fingerprint": "77dbebe4951c",
           "ref": "ER-07-AC1",
           "tests": [
-            "tests/test_req_product.py::test_er_07_ac1_user_sees_q_a_analysis_unavailable_for"
+            "tests/test_dashboard.py::test_every_warning_in_the_envelope_is_shown_none_collapsed"
           ],
           "text": "User sees \"Q&A analysis unavailable for this call.\""
         },
@@ -4665,7 +4731,7 @@
           "fingerprint": "6ef83ea221a1",
           "ref": "ER-09-AC1",
           "tests": [
-            "tests/test_req_product.py::test_er_09_ac1_user_sees_sector_comparison_unavailable"
+            "tests/test_dashboard.py::test_every_warning_in_the_envelope_is_shown_none_collapsed"
           ],
           "text": "User sees \"Sector comparison unavailable.\""
         },
@@ -4755,7 +4821,7 @@
           "fingerprint": "9d0c3e194cf9",
           "ref": "ER-13-AC1",
           "tests": [
-            "tests/test_req_product.py::test_er_13_ac1_user_sees_service_temporarily_unavailable_503"
+            "tests/test_dashboard.py::test_er_13_artefact_fault_is_the_one_503_message_with_no_detail"
           ],
           "text": "User sees \"Service temporarily unavailable.\" (503)"
         },
@@ -4780,7 +4846,7 @@
           "fingerprint": "9d0c3e194cf9",
           "ref": "ER-14-AC1",
           "tests": [
-            "tests/test_req_product.py::test_er_14_ac1_user_sees_service_temporarily_unavailable_503"
+            "tests/test_dashboard.py::test_er_14_every_other_failure_is_the_same_message_and_shows_no_exception"
           ],
           "text": "User sees \"Service temporarily unavailable.\" (503)"
         },
@@ -8580,7 +8646,7 @@
           "fingerprint": "5d49425c3e3a",
           "ref": "SCR-01-AC1",
           "tests": [
-            "tests/test_req_product.py::test_scr_01_ac1_input_field_submit_autocomplete_if_ui_01"
+            "tests/test_dashboard.py::test_er_03_a_bad_ticker_is_refused_before_any_call"
           ],
           "text": "Input field, submit. Autocomplete if UI-01 is built (EP-10)."
         }
@@ -8594,7 +8660,7 @@
           "fingerprint": "d171d15bb44b",
           "ref": "SCR-02-AC1",
           "tests": [
-            "tests/test_req_product.py::test_scr_02_ac1_class_probabilities_confidence_evidence_base_input_as"
+            "tests/test_dashboard.py::test_scr_02_the_card_shows_class_probabilities_confidence_evidence_as_of_and_the_notice"
           ],
           "text": "Class, probabilities, confidence, evidence base, input as-of times, sector context (SRS-11), not-investment-advice notice, link to explanation."
         }
@@ -8608,7 +8674,7 @@
           "fingerprint": "129bc0a9aec2",
           "ref": "SCR-03-AC1",
           "tests": [
-            "tests/test_req_product.py::test_scr_03_ac1_horizontal_bars_for_top_three_shap_features"
+            "tests/test_dashboard.py::test_scr_03_horizontal_bars_by_direction_and_the_same_numbers_as_a_table"
           ],
           "text": "Horizontal bars for top three SHAP features, coloured by direction, with a data table alternative."
         }
@@ -10389,7 +10455,7 @@
           "fingerprint": "56226558b098",
           "ref": "UX-01-AC1",
           "tests": [
-            "tests/test_req_frontend.py::test_ux_01_ac1_the_dashboard_s_container_has_no_database"
+            "tests/test_dashboard.py::test_the_dashboard_container_has_no_database_credentials_and_no_provider_key"
           ],
           "text": "The dashboard's container has no database credentials."
         },
@@ -10397,7 +10463,7 @@
           "fingerprint": "aad81e4365ca",
           "ref": "UX-01-AC2",
           "tests": [
-            "tests/test_req_frontend.py::test_ux_01_ac2_a_search_finds_no_database_import"
+            "tests/test_dashboard.py::test_the_dashboard_imports_no_database_model_feature_or_agent_code"
           ],
           "text": "A search finds no database import."
         }
@@ -10417,7 +10483,10 @@
         }
       ],
       "document": "frontend-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_dashboard.py::test_er_14_every_other_failure_is_the_same_message_and_shows_no_exception",
+        "tests/test_dashboard.py::test_every_call_has_a_timeout_and_sends_the_token_in_the_header_only"
+      ]
     },
     "UX-03": {
       "checks": [
@@ -10453,13 +10522,15 @@
           "fingerprint": "b62cf062500c",
           "ref": "UX-05-AC1",
           "tests": [
-            "tests/test_req_frontend.py::test_ux_05_ac1_fixture_with_two_warnings_shows_both"
+            "tests/test_dashboard.py::test_every_warning_in_the_envelope_is_shown_none_collapsed"
           ],
           "text": "Fixture with two warnings shows both."
         }
       ],
       "document": "frontend-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_dashboard.py::test_text_from_the_api_is_shown_as_the_characters_it_holds"
+      ]
     },
     "UX-06": {
       "checks": [
@@ -10467,7 +10538,7 @@
           "fingerprint": "f9042eb6e4f3",
           "ref": "UX-06-AC1",
           "tests": [
-            "tests/test_req_frontend.py::test_ux_06_ac1_fixture_with_both_shows_two_labelled_cards"
+            "tests/test_dashboard.py::test_t0_and_t1_are_two_labelled_cards_and_the_t1_one_says_it_is_not_a_forecast"
           ],
           "text": "Fixture with both shows two labelled cards."
         }
@@ -10565,7 +10636,9 @@
         }
       ],
       "document": "frontend-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_dashboard.py::test_the_card_says_how_many_events_the_model_rests_on"
+      ]
     },
     "UX-13": {
       "checks": [
@@ -10579,7 +10652,9 @@
         }
       ],
       "document": "frontend-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_dashboard.py::test_the_report_link_shows_only_when_the_owner_has_set_a_web_address"
+      ]
     },
     "VL-01": {
       "checks": [
@@ -11912,6 +11987,163 @@
       "kind": "real check",
       "requirements": [
         "MD-20-AC2"
+      ]
+    },
+    "tests/test_dashboard.py::test_er_01_no_transcript": {
+      "code": [
+        "src/dashboard/app.py",
+        "src/dashboard/client.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-01-AC1"
+      ]
+    },
+    "tests/test_dashboard.py::test_er_02_ticker_not_in_universe": {
+      "code": [
+        "src/dashboard/app.py",
+        "src/dashboard/client.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-02-AC1"
+      ]
+    },
+    "tests/test_dashboard.py::test_er_03_a_bad_ticker_is_refused_before_any_call": {
+      "code": [
+        "src/dashboard/app.py",
+        "src/dashboard/client.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-03-AC1",
+        "SCR-01-AC1"
+      ]
+    },
+    "tests/test_dashboard.py::test_er_05_rate_limit_message_and_retry_after": {
+      "code": [
+        "src/dashboard/app.py",
+        "src/dashboard/client.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-05-AC1"
+      ]
+    },
+    "tests/test_dashboard.py::test_er_13_artefact_fault_is_the_one_503_message_with_no_detail": {
+      "code": [
+        "src/dashboard/app.py",
+        "src/dashboard/client.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-13-AC1"
+      ]
+    },
+    "tests/test_dashboard.py::test_er_14_every_other_failure_is_the_same_message_and_shows_no_exception": {
+      "code": [
+        "src/dashboard/app.py",
+        "src/dashboard/client.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-14-AC1",
+        "UX-02"
+      ]
+    },
+    "tests/test_dashboard.py::test_every_call_has_a_timeout_and_sends_the_token_in_the_header_only": {
+      "code": [
+        "src/dashboard/client.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-02"
+      ]
+    },
+    "tests/test_dashboard.py::test_every_warning_in_the_envelope_is_shown_none_collapsed": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-06-AC1",
+        "ER-07-AC1",
+        "ER-09-AC1",
+        "UX-05-AC1"
+      ]
+    },
+    "tests/test_dashboard.py::test_scr_02_the_card_shows_class_probabilities_confidence_evidence_as_of_and_the_notice": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SCR-02-AC1"
+      ]
+    },
+    "tests/test_dashboard.py::test_scr_03_horizontal_bars_by_direction_and_the_same_numbers_as_a_table": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SCR-03-AC1"
+      ]
+    },
+    "tests/test_dashboard.py::test_t0_and_t1_are_two_labelled_cards_and_the_t1_one_says_it_is_not_a_forecast": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-06-AC1"
+      ]
+    },
+    "tests/test_dashboard.py::test_text_from_the_api_is_shown_as_the_characters_it_holds": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-05"
+      ]
+    },
+    "tests/test_dashboard.py::test_the_card_says_how_many_events_the_model_rests_on": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-12"
+      ]
+    },
+    "tests/test_dashboard.py::test_the_dashboard_container_has_no_database_credentials_and_no_provider_key": {
+      "code": [
+        "Dockerfile",
+        "docker-compose.yml"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-01-AC1"
+      ]
+    },
+    "tests/test_dashboard.py::test_the_dashboard_imports_no_database_model_feature_or_agent_code": {
+      "code": [
+        "src/dashboard/app.py",
+        "src/dashboard/client.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-01-AC2"
+      ]
+    },
+    "tests/test_dashboard.py::test_the_report_link_shows_only_when_the_owner_has_set_a_web_address": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-13"
       ]
     },
     "tests/test_eda.py::test_a_planted_later_row_changes_no_threshold_figure": {
@@ -15378,20 +15610,6 @@
         "FE-30-AC1"
       ]
     },
-    "tests/test_req_frontend.py::test_ux_01_ac1_the_dashboard_s_container_has_no_database": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "UX-01-AC1"
-      ]
-    },
-    "tests/test_req_frontend.py::test_ux_01_ac2_a_search_finds_no_database_import": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "UX-01-AC2"
-      ]
-    },
     "tests/test_req_frontend.py::test_ux_02_ac1_one_test_per_error_state_er_01": {
       "code": [],
       "kind": "not tested (BLOCKED)",
@@ -15411,20 +15629,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "UX-04-AC1"
-      ]
-    },
-    "tests/test_req_frontend.py::test_ux_05_ac1_fixture_with_two_warnings_shows_both": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "UX-05-AC1"
-      ]
-    },
-    "tests/test_req_frontend.py::test_ux_06_ac1_fixture_with_both_shows_two_labelled_cards": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "UX-06-AC1"
       ]
     },
     "tests/test_req_frontend.py::test_ux_07_ac1_fixture_where_the_full_model_loses_to": {
@@ -15646,13 +15850,6 @@
         "EP-10-AC1"
       ]
     },
-    "tests/test_req_product.py::test_er_01_ac1_user_sees_no_transcript_available_for_this": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-01-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_er_01_ac2_system_logs_the_request_no_prediction_stored": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -15660,25 +15857,11 @@
         "ER-01-AC2"
       ]
     },
-    "tests/test_req_product.py::test_er_02_ac1_user_sees_ticker_not_in_universe_404": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-02-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_er_02_ac2_system_logs_the_request": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "ER-02-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_er_03_ac1_user_sees_invalid_ticker_format_422": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-03-AC1"
       ]
     },
     "tests/test_req_product.py::test_er_03_ac2_system_rejects_before_lookup": {
@@ -15702,13 +15885,6 @@
         "ER-04-AC2"
       ]
     },
-    "tests/test_req_product.py::test_er_05_ac1_user_sees_too_many_requests_try_again": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-05-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_er_05_ac2_system_returns_retry_after_header": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -15716,25 +15892,11 @@
         "ER-05-AC2"
       ]
     },
-    "tests/test_req_product.py::test_er_06_ac1_user_sees_prediction_with_limited_history_label": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-06-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_er_06_ac2_system_marks_trailing_features_as_unavailable": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "ER-06-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_er_07_ac1_user_sees_q_a_analysis_unavailable_for": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-07-AC1"
       ]
     },
     "tests/test_req_product.py::test_er_08_ac1_user_sees_insufficient_peers_in_the_sector": {
@@ -15749,13 +15911,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "ER-08-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_er_09_ac1_user_sees_sector_comparison_unavailable": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-09-AC1"
       ]
     },
     "tests/test_req_product.py::test_er_09_ac2_system_sector_features_switched_off_srs_14": {
@@ -15807,25 +15962,11 @@
         "ER-12-AC2"
       ]
     },
-    "tests/test_req_product.py::test_er_13_ac1_user_sees_service_temporarily_unavailable_503": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-13-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_er_13_ac2_system_refuses_to_serve_logs_an_error": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "ER-13-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_er_14_ac1_user_sees_service_temporarily_unavailable_503": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-14-AC1"
       ]
     },
     "tests/test_req_product.py::test_er_14_ac2_system_logs_the_request_identifier_returns_no": {
@@ -16230,27 +16371,6 @@
       "kind": "real check",
       "requirements": [
         "PL-05-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_scr_01_ac1_input_field_submit_autocomplete_if_ui_01": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SCR-01-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_scr_02_ac1_class_probabilities_confidence_evidence_base_input_as": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SCR-02-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_scr_03_ac1_horizontal_bars_for_top_three_shap_features": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SCR-03-AC1"
       ]
     },
     "tests/test_req_product.py::test_scr_04_ac1_each_claim_its_faithfulness_label_the_cited": {

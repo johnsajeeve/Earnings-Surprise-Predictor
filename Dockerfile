@@ -44,6 +44,22 @@ ENV PYTHONPATH=/app/src
 USER app
 CMD ["celery", "-A", "earnings.celery_app", "worker", "--loglevel=info"]
 
+# ---- the dashboard: its own image. No database, model or agent package (Frontend UX-01, UX-11) ---
+FROM python:3.12.16-slim AS dashboard
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+WORKDIR /app
+RUN pip install "pip==26.3" && useradd --create-home --uid 1000 app
+COPY scripts/check_pins.py ./scripts/check_pins.py
+COPY requirements-dashboard.txt requirements-dashboard.lock ./
+RUN python scripts/check_pins.py requirements-dashboard.txt requirements-dashboard.lock
+RUN pip install -r requirements-dashboard.txt -c requirements-dashboard.lock
+COPY src/dashboard/ ./dashboard/
+ENV PYTHONPATH=/app
+USER app
+EXPOSE 8501
+CMD ["streamlit", "run", "dashboard/app.py", "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true"]
+
 # ---- the API and the migration step. Last, so a plain `docker build .` gives this one. --------
 FROM base AS app
 # Layer 3: application code.
