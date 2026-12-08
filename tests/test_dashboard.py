@@ -33,16 +33,31 @@ class Response:
 
 
 class Session:
-    """Plays one reply or raises one error, and records every call."""
+    """Plays one reply (or raises one error) for the prediction, with a reply per URL part for the
+    other calls, and records every call."""
 
-    def __init__(self, play):
-        self.play, self.calls = play, []
+    def __init__(self, play, routes=None):
+        self.play, self.routes, self.calls = play, routes or {}, []
+
+    def _answer(self, method, url, headers, timeout):
+        self.calls.append({"method": method, "url": url, "headers": headers, "timeout": timeout})
+        answer = self.play
+        for key, value in self.routes.items():
+            if key in url:
+                answer = value(self) if callable(value) else value
+                break
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
 
     def get(self, url, headers=None, timeout=None):
-        self.calls.append({"url": url, "headers": headers, "timeout": timeout})
-        if isinstance(self.play, Exception):
-            raise self.play
-        return self.play
+        return self._answer("get", url, headers, timeout)
+
+    def post(self, url, headers=None, timeout=None):
+        return self._answer("post", url, headers, timeout)
+
+
+NO_EXPLANATION = Response(404, {"code": "no_explanation", "message": "x", "request_id": "r"})
 
 
 def point(kind, cls="beat"):
@@ -76,8 +91,10 @@ def body(points=("T0",), warnings=("Sector comparison unavailable.",)):
     }  # fmt: skip
 
 
-def page(monkeypatch, play, ticker="syn", env=None):
-    session = Session(play)
+def page(monkeypatch, play, ticker="syn", env=None, routes=None):
+    merged = dict(routes or {})  # the caller's routes come first: the first match wins
+    merged.setdefault("/explanation", NO_EXPLANATION)
+    session = Session(play, merged)
     monkeypatch.setattr(
         api, "from_environment", lambda: api.ApiClient("http://api", TOKEN, session)
     )
@@ -223,7 +240,7 @@ def test_er_14_every_other_failure_is_the_same_message_and_shows_no_exception(mo
 @pytest.mark.code("src/dashboard/client.py")
 def test_every_call_has_a_timeout_and_sends_the_token_in_the_header_only(monkeypatch):
     at, session = page(monkeypatch, Response(200, body()))
-    (call,) = session.calls
+    call = session.calls[0]  # the prediction; the explanation lookup follows it
     assert call["timeout"] == 10.0 == api.READ_TIMEOUT_SECONDS  # decision C-84 (D-39)
     assert api.JOB_TIMEOUT_SECONDS == 5.0
     assert call["headers"] == {"Authorization": f"Bearer {TOKEN}"}
@@ -282,13 +299,15 @@ def test_every_warning_in_the_envelope_is_shown_none_collapsed(monkeypatch):
 @pytest.mark.code("src/dashboard/app.py")
 def test_t0_and_t1_are_two_labelled_cards_and_the_t1_one_says_it_is_not_a_forecast(monkeypatch):
     at, _ = page(monkeypatch, Response(200, body(points=("T1", "T0"))))
-    assert [s.value for s in at.subheader] == ["Pre-call forecast", "Post-call nowcast"]
+    cards = [s.value for s in at.subheader if s.value != "Explanation"]
+    assert cards == ["Pre-call forecast", "Post-call nowcast"]
     assert [c.value for c in at.caption] == [
         "This uses the event's own transcript. It is not a forecast."
     ]
     assert len(at.metric) == 4  # a class and a confidence for each: never one number
     at, _ = page(monkeypatch, Response(200, body(points=("T0",))))
-    assert [s.value for s in at.subheader] == ["Pre-call forecast"] and not at.caption
+    cards = [s.value for s in at.subheader if s.value != "Explanation"]
+    assert cards == ["Pre-call forecast"] and not at.caption
 
 
 @pytest.mark.req("UX-12")

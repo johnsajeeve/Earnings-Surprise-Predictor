@@ -856,3 +856,10 @@ A run killed by a restart stays "running" in the run records (DR-41). The stored
 - Built `src/dashboard/` (client, app), its own Docker image with Streamlit 1.67.0 and a Compose service on 127.0.0.1. Checked on the running container: healthy, no database credentials or packages, usage statistics off, the page loads only its own script.
 - 21 tests with a stubbed API and Streamlit's AppTest: the error states ER-01, 02, 03, 05, 13, 14, every API warning, T0 and T1 as two labelled cards, the chart and its table, API text shown as plain characters, no database imports.
 - Not built: ER-04 (no API warning carries it yet), the "left the index" note (UX-12: the API has no such field), the link to the explanation (Wave 6.2), explanation and evaluation views (6.2), UX-08 and the health-check test (6.3). The user study waits for ethics approval.
+
+### 8 Dec 2026: Wave 6.2, explanation, history and evaluation views
+
+- Readings added to the Wave 6 brief before the build. No new open value: C-84 had approved the timeout, the polling (3 seconds, 120 seconds) and the display limit.
+- Dashboard: the explanation panel (start a job, check each 3 seconds, stop at 120 seconds with a "Check now" button, partially verified said at the top, each claim with its label, reason, cited sentence clipped to 300 characters, call date and verification status, a failed job shows the stored reason and keeps the prediction), the history page with page controls and "Pending.", and the evaluation page (baselines first, the full model in the same format, a plain-words statement of the headline whichever way it goes).
+- Found on the way: the app ran its page at import, so a test that imported it broke the next test. It now runs only when Streamlit runs it.
+- Not built: calibration plot, global SHAP and the label definition text (the stored report has none of them; the page says so), the "realised sector score" column (sector features are not built), UX-08 and the health-check test (Wave 6.3).

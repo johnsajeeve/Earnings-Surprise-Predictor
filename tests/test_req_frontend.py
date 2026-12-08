@@ -19,24 +19,6 @@ def test_ux_02_ac1_one_test_per_error_state_er_01():
     not_tested("BLOCKED", "waits for open decision D-39")
 
 
-@pytest.mark.req("UX-03-AC1")
-def test_ux_03_ac1_stubbed_job_that_completes_after_6_seconds():
-    """UX-03-AC1: Stubbed job that completes after 6 seconds shows the three states."""
-    not_tested("BLOCKED", "waits for open decision D-39")
-
-
-@pytest.mark.req("UX-04-AC1")
-def test_ux_04_ac1_ui_test_on_complete_and_partially_verified():
-    """UX-04-AC1: UI test on complete and partially verified fixtures."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("UX-07-AC1")
-def test_ux_07_ac1_fixture_where_the_full_model_loses_to():
-    """UX-07-AC1: Fixture where the full model loses to the baseline shows the statement."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("UX-08-AC1")
 def test_ux_08_ac1_configuration_test():
     """UX-08-AC1: Configuration test."""
@@ -47,14 +29,6 @@ def test_ux_08_ac1_configuration_test():
 def test_ux_08_ac2_page_source_lists_no_external_script():
     """UX-08-AC2: Page source lists no external script."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("UX-09-AC1")
-def test_ux_09_ac1_a_page_test_finds_no_transcript_text():
-    """UX-09-AC1: A page test finds no transcript text beyond the cited sentences and none
-    over the limit.
-    """
-    not_tested("BLOCKED", "waits for open decision D-18")
 
 
 @pytest.mark.req("UX-10-AC1")

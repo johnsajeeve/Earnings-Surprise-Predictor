@@ -170,33 +170,15 @@ def test_er_09_ac2_system_sector_features_switched_off_srs_14():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("ER-10-AC1")
-def test_er_10_ac1_user_sees_pending():
-    """ER-10-AC1: User sees "Pending." """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("ER-10-AC2")
 def test_er_10_ac2_system_no_value_computed_srs_09():
     """ER-10-AC2: System: No value computed (SRS-09)."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("ER-11-AC1")
-def test_er_11_ac1_user_sees_explanation_marked_partially_verified():
-    """ER-11-AC1: User sees Explanation marked "partially verified"."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("ER-11-AC2")
 def test_er_11_ac2_system_logs_the_failure_with_prediction_identifier():
     """ER-11-AC2: System: Logs the failure with prediction identifier."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ER-12-AC1")
-def test_er_12_ac1_user_sees_explanation_could_not_be_generated():
-    """ER-12-AC1: User sees "Explanation could not be generated." """
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -813,22 +795,6 @@ def test_pl_05_ac1_migration_history_matches_the_deployed_schema_on():
         engine.dispose()
     finally:
         migrate.drop_database(name)
-
-
-@pytest.mark.req("SCR-04-AC1")
-def test_scr_04_ac1_each_claim_its_faithfulness_label_the_cited():
-    """SCR-04-AC1: Each claim, its faithfulness label, the cited sentence and its
-    verification status.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SCR-05-AC1")
-def test_scr_05_ac1_date_class_confidence_realised_outcome_realised_sector():
-    """SCR-05-AC1: Date, class, confidence, realised outcome, realised sector score, pending
-    state, pagination.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
 @pytest.mark.req("SCR-06-AC1")

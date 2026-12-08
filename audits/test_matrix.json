@@ -279,16 +279,27 @@
         "ER-06-AC1",
         "ER-07-AC1",
         "ER-09-AC1",
+        "ER-10-AC1",
+        "ER-11-AC1",
+        "ER-12-AC1",
         "ER-13-AC1",
         "ER-14-AC1",
         "SCR-01-AC1",
         "SCR-02-AC1",
         "SCR-03-AC1",
+        "SCR-04-AC1",
+        "SCR-05-AC1",
         "UX-01-AC2",
         "UX-02",
+        "UX-03",
+        "UX-03-AC1",
+        "UX-04-AC1",
         "UX-05",
         "UX-05-AC1",
         "UX-06-AC1",
+        "UX-07-AC1",
+        "UX-09",
+        "UX-09-AC1",
         "UX-12",
         "UX-13"
       ],
@@ -306,7 +317,24 @@
         "tests/test_dashboard.py::test_text_from_the_api_is_shown_as_the_characters_it_holds",
         "tests/test_dashboard.py::test_the_card_says_how_many_events_the_model_rests_on",
         "tests/test_dashboard.py::test_the_dashboard_imports_no_database_model_feature_or_agent_code",
-        "tests/test_dashboard.py::test_the_report_link_shows_only_when_the_owner_has_set_a_web_address"
+        "tests/test_dashboard.py::test_the_report_link_shows_only_when_the_owner_has_set_a_web_address",
+        "tests/test_dashboard_views.py::test_a_cited_sentence_over_the_display_limit_is_clipped_and_nothing_else_is_shown",
+        "tests/test_dashboard_views.py::test_a_failed_job_shows_the_stated_message_and_reason_and_keeps_the_prediction",
+        "tests/test_dashboard_views.py::test_a_full_model_that_loses_to_the_baseline_is_stated_in_plain_words",
+        "tests/test_dashboard_views.py::test_a_history_failure_is_the_one_message_and_an_empty_history_says_so",
+        "tests/test_dashboard_views.py::test_a_job_that_cannot_be_started_is_the_one_503_message",
+        "tests/test_dashboard_views.py::test_a_job_that_completes_after_six_seconds_shows_the_three_states",
+        "tests/test_dashboard_views.py::test_a_partially_verified_explanation_says_so_at_the_top",
+        "tests/test_dashboard_views.py::test_a_stored_explanation_is_found_on_lookup_with_no_button",
+        "tests/test_dashboard_views.py::test_a_win_and_a_tie_are_stated_with_the_same_prominence",
+        "tests/test_dashboard_views.py::test_after_120_seconds_the_page_stops_checking_and_says_so",
+        "tests/test_dashboard_views.py::test_each_claim_shows_its_label_reason_cited_sentence_date_and_status",
+        "tests/test_dashboard_views.py::test_starting_a_job_posts_with_the_short_timeout_and_the_job_stays_in_the_session",
+        "tests/test_dashboard_views.py::test_the_display_limit_is_the_one_in_the_source_register",
+        "tests/test_dashboard_views.py::test_the_history_page_controls_move_between_pages",
+        "tests/test_dashboard_views.py::test_the_history_table_shows_date_class_confidence_outcome_and_pending",
+        "tests/test_dashboard_views.py::test_the_page_shows_the_unpromoted_warning_the_consensus_reason_and_what_it_cannot_show",
+        "tests/test_dashboard_views.py::test_when_no_report_is_stored_the_page_says_so"
       ]
     },
     "src/dashboard/client.py": {
@@ -315,11 +343,16 @@
         "ER-02-AC1",
         "ER-03-AC1",
         "ER-05-AC1",
+        "ER-10-AC1",
+        "ER-12-AC1",
         "ER-13-AC1",
         "ER-14-AC1",
         "SCR-01-AC1",
+        "SCR-05-AC1",
         "UX-01-AC2",
-        "UX-02"
+        "UX-02",
+        "UX-03",
+        "UX-07-AC1"
       ],
       "tests": [
         "tests/test_dashboard.py::test_er_01_no_transcript",
@@ -329,7 +362,20 @@
         "tests/test_dashboard.py::test_er_13_artefact_fault_is_the_one_503_message_with_no_detail",
         "tests/test_dashboard.py::test_er_14_every_other_failure_is_the_same_message_and_shows_no_exception",
         "tests/test_dashboard.py::test_every_call_has_a_timeout_and_sends_the_token_in_the_header_only",
-        "tests/test_dashboard.py::test_the_dashboard_imports_no_database_model_feature_or_agent_code"
+        "tests/test_dashboard.py::test_the_dashboard_imports_no_database_model_feature_or_agent_code",
+        "tests/test_dashboard_views.py::test_a_full_model_that_loses_to_the_baseline_is_stated_in_plain_words",
+        "tests/test_dashboard_views.py::test_a_job_that_cannot_be_started_is_the_one_503_message",
+        "tests/test_dashboard_views.py::test_starting_a_job_posts_with_the_short_timeout_and_the_job_stays_in_the_session",
+        "tests/test_dashboard_views.py::test_the_history_table_shows_date_class_confidence_outcome_and_pending",
+        "tests/test_dashboard_views.py::test_when_no_report_is_stored_the_page_says_so"
+      ]
+    },
+    "src/dashboard/timing.py": {
+      "requirements": [
+        "UX-03-AC1"
+      ],
+      "tests": [
+        "tests/test_dashboard_views.py::test_a_job_that_completes_after_six_seconds_shows_the_three_states"
       ]
     },
     "src/earnings": {
@@ -1847,9 +1893,11 @@
         "SR-01-AC1",
         "SR-06-AC1",
         "SR-09-AC1",
-        "TH-14-AC1"
+        "TH-14-AC1",
+        "UX-09"
       ],
       "tests": [
+        "tests/test_dashboard_views.py::test_the_display_limit_is_the_one_in_the_source_register",
         "tests/test_explain_agent.py::test_no_fixture_exceeds_the_recorded_excerpt_limit_and_every_file_states_its_origin",
         "tests/test_licensing.py::test_every_dataset_the_project_imports_may_be_deployed",
         "tests/test_licensing.py::test_the_gap_in_dataset_licences_is_exactly_the_one_recorded",
@@ -4753,7 +4801,7 @@
           "fingerprint": "05239700c2c9",
           "ref": "ER-10-AC1",
           "tests": [
-            "tests/test_req_product.py::test_er_10_ac1_user_sees_pending"
+            "tests/test_dashboard_views.py::test_the_history_table_shows_date_class_confidence_outcome_and_pending"
           ],
           "text": "User sees \"Pending.\""
         },
@@ -4775,7 +4823,7 @@
           "fingerprint": "309582caee6b",
           "ref": "ER-11-AC1",
           "tests": [
-            "tests/test_req_product.py::test_er_11_ac1_user_sees_explanation_marked_partially_verified"
+            "tests/test_dashboard_views.py::test_a_partially_verified_explanation_says_so_at_the_top"
           ],
           "text": "User sees Explanation marked \"partially verified\"."
         },
@@ -4797,7 +4845,8 @@
           "fingerprint": "ebd633341cc5",
           "ref": "ER-12-AC1",
           "tests": [
-            "tests/test_req_product.py::test_er_12_ac1_user_sees_explanation_could_not_be_generated"
+            "tests/test_dashboard_views.py::test_a_failed_job_shows_the_stated_message_and_reason_and_keeps_the_prediction",
+            "tests/test_dashboard_views.py::test_a_job_that_cannot_be_started_is_the_one_503_message"
           ],
           "text": "User sees \"Explanation could not be generated.\""
         },
@@ -8688,7 +8737,7 @@
           "fingerprint": "24f140d5c8b4",
           "ref": "SCR-04-AC1",
           "tests": [
-            "tests/test_req_product.py::test_scr_04_ac1_each_claim_its_faithfulness_label_the_cited"
+            "tests/test_dashboard_views.py::test_each_claim_shows_its_label_reason_cited_sentence_date_and_status"
           ],
           "text": "Each claim, its faithfulness label, the cited sentence and its verification status."
         }
@@ -8702,7 +8751,9 @@
           "fingerprint": "1de9d11e757f",
           "ref": "SCR-05-AC1",
           "tests": [
-            "tests/test_req_product.py::test_scr_05_ac1_date_class_confidence_realised_outcome_realised_sector"
+            "tests/test_dashboard_views.py::test_a_history_failure_is_the_one_message_and_an_empty_history_says_so",
+            "tests/test_dashboard_views.py::test_the_history_page_controls_move_between_pages",
+            "tests/test_dashboard_views.py::test_the_history_table_shows_date_class_confidence_outcome_and_pending"
           ],
           "text": "Date, class, confidence, realised outcome, realised sector score, pending state, pagination."
         }
@@ -10494,13 +10545,18 @@
           "fingerprint": "1a2511008cdc",
           "ref": "UX-03-AC1",
           "tests": [
-            "tests/test_req_frontend.py::test_ux_03_ac1_stubbed_job_that_completes_after_6_seconds"
+            "tests/test_dashboard_views.py::test_a_job_that_completes_after_six_seconds_shows_the_three_states"
           ],
           "text": "Stubbed job that completes after 6 seconds shows the three states."
         }
       ],
       "document": "frontend-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_dashboard_views.py::test_a_failed_job_shows_the_stated_message_and_reason_and_keeps_the_prediction",
+        "tests/test_dashboard_views.py::test_a_stored_explanation_is_found_on_lookup_with_no_button",
+        "tests/test_dashboard_views.py::test_after_120_seconds_the_page_stops_checking_and_says_so",
+        "tests/test_dashboard_views.py::test_starting_a_job_posts_with_the_short_timeout_and_the_job_stays_in_the_session"
+      ]
     },
     "UX-04": {
       "checks": [
@@ -10508,7 +10564,8 @@
           "fingerprint": "cec5adcda565",
           "ref": "UX-04-AC1",
           "tests": [
-            "tests/test_req_frontend.py::test_ux_04_ac1_ui_test_on_complete_and_partially_verified"
+            "tests/test_dashboard_views.py::test_a_partially_verified_explanation_says_so_at_the_top",
+            "tests/test_dashboard_views.py::test_each_claim_shows_its_label_reason_cited_sentence_date_and_status"
           ],
           "text": "UI test on complete and partially verified fixtures."
         }
@@ -10552,7 +10609,10 @@
           "fingerprint": "e265ff4f55af",
           "ref": "UX-07-AC1",
           "tests": [
-            "tests/test_req_frontend.py::test_ux_07_ac1_fixture_where_the_full_model_loses_to"
+            "tests/test_dashboard_views.py::test_a_full_model_that_loses_to_the_baseline_is_stated_in_plain_words",
+            "tests/test_dashboard_views.py::test_a_win_and_a_tie_are_stated_with_the_same_prominence",
+            "tests/test_dashboard_views.py::test_the_page_shows_the_unpromoted_warning_the_consensus_reason_and_what_it_cannot_show",
+            "tests/test_dashboard_views.py::test_when_no_report_is_stored_the_page_says_so"
           ],
           "text": "Fixture where the full model loses to the baseline shows the statement."
         }
@@ -10588,13 +10648,15 @@
           "fingerprint": "029af24dd811",
           "ref": "UX-09-AC1",
           "tests": [
-            "tests/test_req_frontend.py::test_ux_09_ac1_a_page_test_finds_no_transcript_text"
+            "tests/test_dashboard_views.py::test_a_cited_sentence_over_the_display_limit_is_clipped_and_nothing_else_is_shown"
           ],
           "text": "A page test finds no transcript text beyond the cited sentences and none over the limit."
         }
       ],
       "document": "frontend-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_dashboard_views.py::test_the_display_limit_is_the_one_in_the_source_register"
+      ]
     },
     "UX-10": {
       "checks": [
@@ -12144,6 +12206,170 @@
       "kind": "real check",
       "requirements": [
         "UX-13"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_a_cited_sentence_over_the_display_limit_is_clipped_and_nothing_else_is_shown": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-09-AC1"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_a_failed_job_shows_the_stated_message_and_reason_and_keeps_the_prediction": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-12-AC1",
+        "UX-03"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_a_full_model_that_loses_to_the_baseline_is_stated_in_plain_words": {
+      "code": [
+        "src/dashboard/app.py",
+        "src/dashboard/client.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-07-AC1"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_a_history_failure_is_the_one_message_and_an_empty_history_says_so": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SCR-05-AC1"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_a_job_that_cannot_be_started_is_the_one_503_message": {
+      "code": [
+        "src/dashboard/app.py",
+        "src/dashboard/client.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-12-AC1"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_a_job_that_completes_after_six_seconds_shows_the_three_states": {
+      "code": [
+        "src/dashboard/app.py",
+        "src/dashboard/timing.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-03-AC1"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_a_partially_verified_explanation_says_so_at_the_top": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-11-AC1",
+        "UX-04-AC1"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_a_stored_explanation_is_found_on_lookup_with_no_button": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-03"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_a_win_and_a_tie_are_stated_with_the_same_prominence": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-07-AC1"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_after_120_seconds_the_page_stops_checking_and_says_so": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-03"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_each_claim_shows_its_label_reason_cited_sentence_date_and_status": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SCR-04-AC1",
+        "UX-04-AC1"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_starting_a_job_posts_with_the_short_timeout_and_the_job_stays_in_the_session": {
+      "code": [
+        "src/dashboard/app.py",
+        "src/dashboard/client.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-03"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_the_display_limit_is_the_one_in_the_source_register": {
+      "code": [
+        "src/dashboard/app.py",
+        "src/earnings/source_register.csv"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-09"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_the_history_page_controls_move_between_pages": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SCR-05-AC1"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_the_history_table_shows_date_class_confidence_outcome_and_pending": {
+      "code": [
+        "src/dashboard/app.py",
+        "src/dashboard/client.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-10-AC1",
+        "SCR-05-AC1"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_the_page_shows_the_unpromoted_warning_the_consensus_reason_and_what_it_cannot_show": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-07-AC1"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_when_no_report_is_stored_the_page_says_so": {
+      "code": [
+        "src/dashboard/app.py",
+        "src/dashboard/client.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-07-AC1"
       ]
     },
     "tests/test_eda.py::test_a_planted_later_row_changes_no_threshold_figure": {
@@ -15617,27 +15843,6 @@
         "UX-02-AC1"
       ]
     },
-    "tests/test_req_frontend.py::test_ux_03_ac1_stubbed_job_that_completes_after_6_seconds": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "UX-03-AC1"
-      ]
-    },
-    "tests/test_req_frontend.py::test_ux_04_ac1_ui_test_on_complete_and_partially_verified": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "UX-04-AC1"
-      ]
-    },
-    "tests/test_req_frontend.py::test_ux_07_ac1_fixture_where_the_full_model_loses_to": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "UX-07-AC1"
-      ]
-    },
     "tests/test_req_frontend.py::test_ux_08_ac1_configuration_test": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -15650,13 +15855,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "UX-08-AC2"
-      ]
-    },
-    "tests/test_req_frontend.py::test_ux_09_ac1_a_page_test_finds_no_transcript_text": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "UX-09-AC1"
       ]
     },
     "tests/test_req_frontend.py::test_ux_10_ac1_task_script_is_on_file_and_dated": {
@@ -15920,13 +16118,6 @@
         "ER-09-AC2"
       ]
     },
-    "tests/test_req_product.py::test_er_10_ac1_user_sees_pending": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-10-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_er_10_ac2_system_no_value_computed_srs_09": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -15934,25 +16125,11 @@
         "ER-10-AC2"
       ]
     },
-    "tests/test_req_product.py::test_er_11_ac1_user_sees_explanation_marked_partially_verified": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-11-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_er_11_ac2_system_logs_the_failure_with_prediction_identifier": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "ER-11-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_er_12_ac1_user_sees_explanation_could_not_be_generated": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-12-AC1"
       ]
     },
     "tests/test_req_product.py::test_er_12_ac2_system_stores_the_failure_reason_and_returns": {
@@ -16371,20 +16548,6 @@
       "kind": "real check",
       "requirements": [
         "PL-05-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_scr_04_ac1_each_claim_its_faithfulness_label_the_cited": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SCR-04-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_scr_05_ac1_date_class_confidence_realised_outcome_realised_sector": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SCR-05-AC1"
       ]
     },
     "tests/test_req_product.py::test_scr_06_ac1_baseline_comparison_table_with_confidence_intervals_calibrat": {

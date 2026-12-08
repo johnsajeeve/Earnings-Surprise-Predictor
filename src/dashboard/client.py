@@ -17,6 +17,7 @@ log = logging.getLogger("dashboard.client")
 
 READ_TIMEOUT_SECONDS = 10.0  # decision C-84 (D-39)
 JOB_TIMEOUT_SECONDS = 5.0  # starting a job; the API answers within 0.5 s (FR-19)
+MODELS = ("full", "tabular", "majority", "previous", "consensus")  # the API's names (EP-07)
 TICKER = re.compile(r"^[A-Za-z0-9.\-]{1,10}$")  # the API's rule (Product FR-20), kept in step
 
 # Product Section 12. The text is fixed; nothing from the API's own message is shown.
@@ -25,6 +26,8 @@ UNKNOWN_TICKER = "Ticker not in universe."  # ER-02
 BAD_TICKER = "Invalid ticker format."  # ER-03
 RATE_LIMITED = "Too many requests. Try again shortly."  # ER-05
 UNAVAILABLE = "Service temporarily unavailable."  # ER-13, ER-14
+NO_EXPLANATION = "No explanation has been requested yet."
+NO_REPORT = "No evaluation report is stored for this model."
 
 
 @dataclass(frozen=True)
@@ -52,9 +55,9 @@ class ApiClient:
         self.token = token
         self.session = session or requests.Session()
 
-    def _get(self, path: str, timeout: float = READ_TIMEOUT_SECONDS) -> Reply:
+    def _get(self, path: str, timeout: float = READ_TIMEOUT_SECONDS, method: str = "get") -> Reply:
         try:
-            r = self.session.get(
+            r = getattr(self.session, method)(
                 self.base_url + path,
                 headers={"Authorization": f"Bearer {self.token}"},
                 timeout=timeout,
@@ -67,7 +70,7 @@ class ApiClient:
     @staticmethod
     def _map(r: Any) -> Reply:
         status = r.status_code
-        if status == 200:
+        if status in (200, 202):
             try:
                 data = r.json()
             except ValueError:
@@ -84,6 +87,10 @@ class ApiClient:
             return Reply(message=NO_TRANSCRIPT, kind="no_transcript")
         if status == 404 and code == "unknown_ticker":
             return Reply(message=UNKNOWN_TICKER, kind="unknown_ticker")
+        if status == 404 and code == "no_explanation":
+            return Reply(message=NO_EXPLANATION, kind="no_explanation")
+        if status == 404 and code == "no_report":
+            return Reply(message=NO_REPORT, kind="no_report")
         if status == 422:
             return Reply(message=BAD_TICKER, kind="bad_ticker")
         if status == 429:
@@ -101,6 +108,32 @@ class ApiClient:
         if not valid_ticker(ticker):
             return Reply(message=BAD_TICKER, kind="bad_ticker")
         return self._get(f"/v1/predictions/{ticker.strip().upper()}")
+
+    def explanation(self, ticker: str) -> Reply:
+        """EP-03: the explanation of the latest prediction, in whatever state its job is in."""
+        if not valid_ticker(ticker):
+            return Reply(message=BAD_TICKER, kind="bad_ticker")
+        return self._get(f"/v1/predictions/{ticker.strip().upper()}/explanation")
+
+    def start_job(self, ticker: str) -> Reply:
+        """EP-04: start (or find) the explanation job."""
+        if not valid_ticker(ticker):
+            return Reply(message=BAD_TICKER, kind="bad_ticker")
+        path = f"/v1/predictions/{ticker.strip().upper()}/explanation/jobs"
+        return self._get(path, JOB_TIMEOUT_SECONDS, method="post")
+
+    def history(self, ticker: str, page: int = 1, page_size: int = 20) -> Reply:
+        """EP-06: past predictions with the realised outcome."""
+        if not valid_ticker(ticker):
+            return Reply(message=BAD_TICKER, kind="bad_ticker")
+        base = f"/v1/predictions/{ticker.strip().upper()}/history"
+        return self._get(f"{base}?page={int(page)}&page_size={int(page_size)}")
+
+    def evaluation(self, model: str) -> Reply:
+        """EP-07: the stored report rows of one model."""
+        if model not in MODELS:
+            return Reply(message=UNAVAILABLE, kind="unavailable")
+        return self._get(f"/v1/evaluation/metrics?model={model}")
 
 
 def from_environment() -> ApiClient:

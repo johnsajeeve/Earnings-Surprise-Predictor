@@ -43,3 +43,14 @@ This changes the register schema and SR-11's meaning, so it needs your approval.
 - SCR-07 sector comparison: sector features are not built. Out of scope.
 - No model is promoted (D-09). The dashboard can only show a stored prediction when one exists; the stack tests use SYNTHETIC predictions, labelled as such.
 - The user study (UX-10 sessions) waits for ethics approval (D-16): NEEDS PERSON.
+
+## Wave 6.2 readings (8 December 2026, added before the build; to confirm or change)
+No new open value: the timeout, polling and display limit were approved by C-84.
+1. **Polling.** One API call each 3 seconds while the job is pending or running, for at most 120 seconds; after that no automatic call, a "Check now" button, and the words "This is taking longer than expected. Check again later." The job id and the last answer stay in the session, and looking the ticker up again finds the stored job through the API.
+2. **Display limit.** A cited sentence longer than 300 characters (`display_limit_chars`, C-84) is shown clipped to 300 with the words "(shortened)". The stored sentence is not changed. A test ties the dashboard's constant to the source register.
+3. **Failed job.** Shows "Explanation could not be generated." and the stored reason as plain text; the prediction above it stays. A job that failed for lack of evidence shows the API's no-evidence message.
+4. **Evaluation page.** One table per prediction point, baselines first (majority, previous class, consensus-revision with its stated reason), then the tabular-only model, then the full model in the same format and size. Every cell is the value with its 95% interval. Under it, a plain-words statement from the stored `headline:<metric>:full_minus_tabular` row: if the interval is entirely on the worse side the full model is said to be worse; entirely on the better side, better; if it contains 0, no clear difference. Brier is lower-is-better; the other metrics higher-is-better.
+3. **History page.** Date, class, confidence, realised outcome ("Pending." until known), page controls. The "realised sector score" column of SCR-05 is left out because sector features are not built.
+5. **Navigation.** A sidebar choice of Prediction, History and Evaluation; the ticker box stays on the first two.
+## Not buildable in 6.2 (stated on the page and in the report)
+Calibration plot, global SHAP and the label definition text of SCR-06 are not in the stored report rows, so the evaluation page names them as unavailable instead of drawing them. UX-09-AC1's page test covers the cited-sentence limit; a full transcript is never requested because no endpoint serves one.
