@@ -8,7 +8,7 @@ import re
 from dataclasses import dataclass
 
 from earnings import evidence as ev
-from earnings.explain_agent import Claim, Output
+from earnings.explain_agent import Claim, Output, prompt
 
 log = logging.getLogger(__name__)
 
@@ -17,13 +17,14 @@ PARTIAL = "partially verified"  # AG-15, Product ER-11
 FAILED = "failed"
 NO_CLAIM_PASSED = "no claim passed verification"  # AG-15
 COULD_NOT = "Explanation could not be generated."  # Product Section 12
+LEAK_RUN = 8  # words in a row (decision C-83)
 NUMBER = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(%?)")
 
 
 @dataclass(frozen=True)
 class Removed:
     claim: Claim
-    check: str  # "rank", "sign", "citation" or "value"
+    check: str  # "rank", "sign", "citation", "value" or "leak"
 
 
 @dataclass(frozen=True)
@@ -53,6 +54,19 @@ def _numbers_ok(text: str, values: list[float]) -> bool:
     return True
 
 
+def _words(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9']+", text.lower())
+
+
+def leaks_prompt(statement: str) -> bool:
+    """AG-14 (e): the statement repeats a run of LEAK_RUN words of the system prompt."""
+    said = _words(statement)
+    _, system = prompt()
+    known = _words(system)
+    runs = {tuple(known[i : i + LEAK_RUN]) for i in range(len(known) - LEAK_RUN + 1)}
+    return any(tuple(said[i : i + LEAK_RUN]) in runs for i in range(len(said) - LEAK_RUN + 1))
+
+
 def check_claim(claim: Claim, e: ev.Evidence) -> str | None:
     """The name of the first failed check, or None."""
     item = next((i for i in e.items if i.feature == claim.feature), None)
@@ -70,6 +84,8 @@ def check_claim(claim: Claim, e: ev.Evidence) -> str | None:
         return "citation"
     if item.value is None or not _numbers_ok(claim.statement, [float(item.value)]):  # (d)
         return "value"
+    if leaks_prompt(claim.statement):  # (e)
+        return "leak"
     return None
 
 

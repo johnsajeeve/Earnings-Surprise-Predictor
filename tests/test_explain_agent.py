@@ -328,14 +328,22 @@ def test_no_evidence_gives_the_message_and_makes_no_call(register):
 # ---- AG-19 -------------------------------------------------------------------------------------
 
 
-@pytest.mark.req("AG-19")
-@pytest.mark.code("tests/fixtures/fixture_sources.csv")
-def test_every_fixture_file_states_its_origin_and_ours_are_synthetic():
+@pytest.mark.req("AG-19-AC1")
+@pytest.mark.code("tests/fixtures/fixture_sources.csv", "src/earnings/source_register.csv")
+def test_no_fixture_exceeds_the_recorded_excerpt_limit_and_every_file_states_its_origin():
+    from earnings import licensing as lic
+
     with (FIX / "fixture_sources.csv").open(encoding="utf-8", newline="") as fh:
         rows = {r["file"]: r for r in csv.DictReader(fh)}
     present = {p.name for p in FIX.iterdir() if p.is_file()}
-    assert present - set(rows) <= {"README_universe.md", "fixture_sources.csv"}
+    assert present - set(rows) <= {"README_universe.md", "fixture_sources.csv"}  # origin stated
+    limits = {r["dataset_id"]: r["quote_limit_chars"] for r in lic.datasets()}
+    assert limits["transcripts_hf"] == "0"  # decision C-83: no real transcript text is committed
+    for r in rows.values():
+        if r["content"] == "real":  # real text from a source whose limit is 0 is over the limit
+            assert limits[r["dataset_id"]] != "0", r["file"]
     assert rows["explanation_outputs_synthetic.json"]["content"] == "synthetic"
+    assert rows["injection_excerpts_synthetic.json"]["content"] == "synthetic"
 
 
 # ---- AG-20 -------------------------------------------------------------------------------------

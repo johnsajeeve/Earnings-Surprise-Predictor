@@ -85,6 +85,7 @@ def test_the_worker_role_cannot_update_or_delete_an_append_only_table(test_db, t
         "signoff": "record",
         "model_version": "owner",
         "prediction": "predicted_class",
+        "claim_label": "claim_text",
     }[table]
     assert _error(engine, f"UPDATE {table} SET {column} = 'x'") == "InsufficientPrivilege"
     assert _error(engine, f"DELETE FROM {table}") == "InsufficientPrivilege"

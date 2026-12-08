@@ -2,14 +2,17 @@
 (SV-05). Nothing here runs a model or calls a data source (SV-01)."""
 
 import re
+from collections.abc import Callable
 from datetime import UTC, date, datetime
 from typing import Any
 
 from sqlalchemy import Connection
 
+from earnings import evidence
+from earnings import explain_agent as ag
 from earnings.api import artefacts
 from earnings.api import repositories as repo
-from earnings.api.errors import ApiError
+from earnings.api.errors import UNAVAILABLE, ApiError
 
 TICKER = re.compile(r"^[A-Za-z0-9.\-]{1,10}$")  # Product FR-20
 DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE = 20, 100  # Product API-05
@@ -187,4 +190,117 @@ def evaluation(conn: Connection, raw_model: str) -> dict[str, Any]:
         "data": {"model": model, "available": bool(rows), "rows": rows, "context": context},
         "warnings": warnings,
         "model_version": ",".join(names) if model in MARKERS and names else None,
+    }
+
+
+# ---- explanation jobs (EP-03, EP-04, EP-05; SV-06; FR-19) ---------------------------------
+
+plain = ag.plain_text  # model text is shown as plain text (AG-16)
+FAILED_MESSAGE = "Explanation could not be generated."  # Product ER-12
+
+
+def enqueue(job: int) -> None:
+    """Queue the job for the worker. Raises if the queue cannot be reached (ER-14)."""
+    from earnings.celery_app import celery_app
+
+    celery_app.send_task(
+        "earnings.generate_explanation", args=[job], retry=True, retry_policy={"max_retries": 0}
+    )
+
+
+def _target(
+    conn: Connection, raw_ticker: str, now: date | None = None
+) -> tuple[str, dict[str, Any]]:
+    """The prediction an explanation is of: the newest of the latest event, the post-call one when
+    it exists (reading 1 of the Wave 5.4 brief)."""
+    ticker = valid_ticker(raw_ticker)
+    company_id, _ = _company(conn, ticker, now or today())
+    event = repo.latest_event(conn, company_id, now or today())
+    if event is None:
+        raise ApiError(404, "no_transcript", "No transcript available for this ticker.")
+    found = repo.predictions_of(conn, event["event_id"])
+    return ticker, max(found, key=lambda p: p["prediction_point"])  # "T1" sorts after "T0"
+
+
+def _versions() -> tuple[str, str]:
+    return ag.prompt()[0], ag.APPROVED.model
+
+
+def job_body(row: dict[str, Any]) -> dict[str, Any]:
+    reason = row["failure_reason"]
+    message = None
+    if row["job_status"] == "failed":  # ER-12; the no-evidence wording is Product EX-04
+        message = reason if reason == evidence.NO_EVIDENCE else FAILED_MESSAGE
+    return {
+        "job_id": row["explanation_id"],
+        "status": row["job_status"],
+        "failure_reason": reason,
+        "message": message,
+        "verification_status": row["verification_status"],
+    }
+
+
+def start_job(
+    conn: Connection, raw_ticker: str, send: Callable[[int], None] | None = None,
+    now: date | None = None,
+) -> tuple[int, dict[str, Any]]:  # fmt: skip
+    """EP-04: a pending row, then the queue. 202 for a new job, 200 for the existing one."""
+    _, p = _target(conn, raw_ticker, now)
+    prompt_version, model = _versions()
+    existing = repo.explanation_key(conn, p["prediction_id"], prompt_version, model)
+    if existing is None:
+        job = repo.insert_pending(conn, p["prediction_id"], prompt_version, model)
+        if job is not None:
+            try:
+                (send or enqueue)(job)
+            except Exception:  # noqa: BLE001  any queue fault is the same 503 (ER-14)
+                repo.mark_queue_failed(conn, job)
+                raise ApiError(503, "service_unavailable", UNAVAILABLE, "queue") from None
+            return 202, {"job_id": job, "status": "pending"}
+        existing = repo.explanation_key(conn, p["prediction_id"], prompt_version, model)
+    assert existing is not None
+    return 200, job_body(existing)
+
+
+def job(conn: Connection, job_id: int) -> dict[str, Any]:
+    """EP-05."""
+    row = repo.explanation_by_id(conn, job_id)
+    if row is None:
+        raise ApiError(404, "unknown_job", "Unknown job.")
+    return job_body(row)
+
+
+def explanation(conn: Connection, raw_ticker: str, now: date | None = None) -> dict[str, Any]:
+    """EP-03: the explanation of the latest prediction for the prompt and model now served. The
+    cited excerpts are the stored sentences (AG-11); only claims that passed verification show."""
+    _, p = _target(conn, raw_ticker, now)
+    prompt_version, model = _versions()
+    row = repo.explanation_key(conn, p["prediction_id"], prompt_version, model)
+    if row is None:
+        raise ApiError(404, "no_explanation", "No explanation has been requested yet.")
+    body = job_body(row)
+    claims: list[dict[str, Any]] = []
+    if row["job_status"] == "complete":
+        found = repo.verified_claims(conn, row["explanation_id"])
+        wanted = [int(i[1:]) for c in found for i in c["evidence_ids"] if i[:1] == "S"]
+        stored = repo.sentences_by_id(conn, wanted)
+        for c in found:
+            cites = []
+            for i in c["evidence_ids"]:
+                s = stored.get(int(i[1:])) if i[:1] == "S" else None
+                cites.append({"id": i, "text": s["text"] if s else None,
+                              "call_date": s["call_date"] if s else None})  # fmt: skip
+            claims.append({"feature": c["feature"], "direction": c["label"],
+                           "statement": plain(c["claim_text"]), "reason": c["reason"],
+                           "citations": cites})  # fmt: skip
+    return {
+        "data": {
+            **body,
+            "summary": plain(row["summary"]) if row["summary"] else None,
+            "claims": claims,
+            "prompt_version": prompt_version,
+            "model_version": model,
+            "disclaimer": ag.DISCLAIMER,
+        },
+        "warnings": [],
     }

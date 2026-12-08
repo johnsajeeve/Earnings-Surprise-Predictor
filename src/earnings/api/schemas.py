@@ -120,3 +120,45 @@ class EvaluationResponse(BaseModel):
     data: EvaluationData
     warnings: list[str]
     model_version: str | None
+
+
+class JobResponse(BaseModel):
+    """EP-04 and EP-05: the state of one explanation job. The job id is the explanation id."""
+
+    job_id: int
+    status: str  # pending, running, complete or failed
+    failure_reason: str | None = None
+    message: str | None = None  # "Explanation could not be generated." when failed (ER-12)
+    verification_status: str | None = None
+
+
+class Citation(BaseModel):
+    id: str
+    text: str | None  # copied from the stored sentence, never from the model (AG-11)
+    call_date: date | None
+
+
+class ClaimItem(BaseModel):
+    feature: str
+    direction: str
+    statement: str
+    reason: str
+    citations: list[Citation]
+
+
+class ExplanationData(BaseModel):
+    job_id: int
+    status: str
+    verification_status: str | None = None
+    summary: str | None = None
+    claims: list[ClaimItem] = []
+    failure_reason: str | None = None
+    message: str | None = None
+    prompt_version: str
+    model_version: str
+    disclaimer: str
+
+
+class ExplanationResponse(BaseModel):
+    data: ExplanationData
+    warnings: list[str]

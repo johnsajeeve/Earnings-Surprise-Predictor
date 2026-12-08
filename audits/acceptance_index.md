@@ -467,7 +467,7 @@ Every check of every requirement has a reference `ID-ACn`, numbered in the order
 | AG-12-AC2 | Disclaimer present. |
 | AG-13-AC1 | Configuration with an alias is rejected. |
 | AG-13-AC2 | Stored explanation has all settings. |
-| AG-14-AC1 | Fixture explanations with a wrong feature, a wrong sign, a made-up id and a wrong number are each caught. |
+| AG-14-AC1 | Fixture explanations with a wrong feature, a wrong sign, a made-up id, a wrong number and a copied prompt are each caught. |
 | AG-15-AC1 | Fixtures cover partial and total failure. |
 | AG-16-AC1 | A fixture output containing HTML and a link renders as text. |
 | AG-17-AC1 | All planted cases are stopped. |

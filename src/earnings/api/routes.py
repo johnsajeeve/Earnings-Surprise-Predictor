@@ -4,7 +4,7 @@ from collections.abc import Iterator
 from datetime import date
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Response
 from sqlalchemy import Connection
 
 from earnings.api import schemas, services
@@ -53,3 +53,29 @@ def universe(conn: Conn) -> dict[str, Any]:
 @router.get("/evaluation/metrics", response_model=schemas.EvaluationResponse, responses=ERRORS)
 def evaluation(model: str, conn: Conn) -> dict[str, Any]:
     return services.evaluation(conn, model)
+
+
+@router.get(
+    "/predictions/{ticker}/explanation",
+    response_model=schemas.ExplanationResponse,
+    responses=ERRORS,
+)
+def explanation(ticker: str, conn: Conn) -> dict[str, Any]:
+    return services.explanation(conn, ticker)
+
+
+@router.post(
+    "/predictions/{ticker}/explanation/jobs",
+    response_model=schemas.JobResponse,
+    status_code=202,
+    responses=ERRORS,
+)
+def start_explanation(ticker: str, conn: Conn, response: Response) -> dict[str, Any]:
+    status, body = services.start_job(conn, ticker)
+    response.status_code = status  # 202 for a new job, 200 for the existing one
+    return body
+
+
+@router.get("/jobs/{job_id}", response_model=schemas.JobResponse, responses=ERRORS)
+def explanation_job(job_id: int, conn: Conn) -> dict[str, Any]:
+    return services.job(conn, job_id)

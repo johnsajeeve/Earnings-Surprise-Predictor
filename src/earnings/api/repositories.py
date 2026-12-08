@@ -143,3 +143,64 @@ def signed_off(conn: Connection, versions: list[str]) -> set[str]:
         {"v": versions},
     ).all()  # fmt: skip
     return {r[0] for r in rows}
+
+
+# ---- explanation jobs (SV-06). The API role may insert a pending row and nothing else (DB-02) ----
+
+
+def explanation_key(
+    conn: Connection, prediction_id: int, prompt: str, model: str
+) -> dict[str, Any] | None:
+    row = conn.execute(
+        text("SELECT * FROM explanation WHERE prediction_id = :p AND prompt_version = :v "
+             "AND llm_model_version = :m"),
+        {"p": prediction_id, "v": prompt, "m": model},
+    ).mappings().first()  # fmt: skip
+    return None if row is None else dict(row)
+
+
+def insert_pending(conn: Connection, prediction_id: int, prompt: str, model: str) -> int | None:
+    """The new job's id, or None when the key already exists (a second request, or a race)."""
+    new = conn.execute(
+        text("INSERT INTO explanation (prediction_id, prompt_version, llm_model_version) "
+             "VALUES (:p, :v, :m) ON CONFLICT ON CONSTRAINT explanation_key DO NOTHING "
+             "RETURNING explanation_id"),
+        {"p": prediction_id, "v": prompt, "m": model},
+    ).scalar()  # fmt: skip
+    conn.commit()
+    return None if new is None else int(new)
+
+
+def mark_queue_failed(conn: Connection, job: int) -> None:
+    """The one change the API role may make to a row: pending to failed, "queue unavailable"."""
+    conn.execute(text("SELECT fail_queued_explanation(:id)"), {"id": job})
+    conn.commit()
+
+
+def explanation_by_id(conn: Connection, job: int) -> dict[str, Any] | None:
+    row = conn.execute(
+        text("SELECT * FROM explanation WHERE explanation_id = :id"), {"id": job}
+    ).mappings().first()  # fmt: skip
+    return None if row is None else dict(row)
+
+
+def verified_claims(conn: Connection, job: int) -> list[dict[str, Any]]:
+    rows = conn.execute(
+        text("SELECT feature, claim_text, label, reason, evidence_ids FROM claim_label "
+             "WHERE explanation_id = :id AND verification_status = 'verified' ORDER BY claim_id"),
+        {"id": job},
+    ).mappings().all()  # fmt: skip
+    return [dict(r) for r in rows]
+
+
+def sentences_by_id(conn: Connection, ids: list[int]) -> dict[int, dict[str, Any]]:
+    """AG-11: the stored text of the cited sentences, with the date of their call."""
+    if not ids:
+        return {}
+    rows = conn.execute(
+        text("SELECT s.sentence_id, s.text, t.call_date FROM transcript_sentence s "
+             "JOIN transcript t ON t.transcript_id = s.transcript_id "
+             "WHERE s.sentence_id = ANY(:ids)"),
+        {"ids": ids},
+    ).mappings().all()  # fmt: skip
+    return {int(r["sentence_id"]): dict(r) for r in rows}

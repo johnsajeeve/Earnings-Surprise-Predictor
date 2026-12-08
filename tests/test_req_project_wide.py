@@ -447,6 +447,9 @@ RUN_TWICE_TESTS = {
     "earnings.score_predictions": (
         "test_each_event_gets_one_stored_prediction_and_a_second_run_adds_none"
     ),
+    "earnings.generate_explanation": (
+        "test_a_job_that_is_not_pending_makes_no_second_provider_call"
+    ),
 }
 
 
@@ -471,6 +474,7 @@ def test_eq_07_ac1_every_registered_task_has_a_run_twice_test():
             "test_gaps",
             "test_sentence_scores",
             "test_scoring",
+            "test_explanations",
         )
     }
     for task, test in RUN_TWICE_TESTS.items():

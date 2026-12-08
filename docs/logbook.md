@@ -841,3 +841,10 @@ As of 2 December 2026. John asked on 29 November to be reminded of what needs ap
 ### Open without a decision from you yet
 
 A run killed by a restart stays "running" in the run records (DR-41). The stored data card is older than the data (DR-50). Some calls still start their questions late (DR-43).
+
+### 8 Dec 2026: three approvals (C-83) and Wave 5.4, the job and its endpoints
+
+- John approved all three (C-83): the excerpt limit for committed fixtures is 0 (source register `quote_limit_chars` for the transcripts, was "unknown"), a fifth verification check, and the migration. AG-14 now has check (e): a statement that repeats 8 or more consecutive words of the system prompt is removed (the run length of 8 is mine). The 5 "reveal the prompt" cases are now stopped: AG-17-AC1 is a real passing check, not an expected failure. AG-19-AC1 is a real check.
+- Migration 0021: tables `explanation` and `claim_label`, a trigger so a job never moves back, and `fail_queued_explanation` so the API role stays insert-only (DB-02) and can still mark a job failed when the queue is down (SV-06). Product Section 11 updated in the same change (DB-17).
+- Worker job `explanations.run_job`, task `earnings.generate_explanation`; endpoints EP-03, EP-04, EP-05. A job runs once; asking again returns the same job (AG-21).
+- Not built: the faithfulness run (AG-23 to AG-25: needs real promoted predictions and the sample size), the agent's own role (AG-02, not approved). With no register entry for the provider every real job fails with "provider not approved" and nothing is sent.

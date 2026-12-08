@@ -427,9 +427,12 @@
     },
     "src/earnings/api/repositories.py": {
       "requirements": [
+        "AG-11-AC2",
         "API-05-AC1",
+        "EP-03",
         "EP-07-AC1",
         "EP-10",
+        "ER-14",
         "FR-06",
         "FR-09-AC1",
         "FR-09-AC2",
@@ -438,12 +441,15 @@
         "SV-01",
         "SV-03",
         "SV-05",
+        "SV-06",
         "SV-07"
       ],
       "tests": [
         "tests/test_api_evaluation.py::test_a_model_without_a_sign_off_is_reported_as_not_promoted",
         "tests/test_api_evaluation.py::test_the_endpoint_writes_nothing_and_computes_no_metric",
         "tests/test_api_evaluation.py::test_the_full_model_gives_its_stored_rows_with_their_ids_and_the_scored_events",
+        "tests/test_api_explanation.py::test_a_complete_explanation_shows_verified_claims_with_the_stored_text",
+        "tests/test_api_explanation.py::test_when_the_queue_is_down_the_row_is_marked_failed_and_the_answer_is_503",
         "tests/test_api_predictions.py::test_a_renamed_ticker_resolves_to_one_company_and_the_old_one_still_does",
         "tests/test_api_predictions.py::test_history_has_the_realised_outcome_or_pending_and_is_paginated",
         "tests/test_api_predictions.py::test_the_cutoff_is_the_earlier_of_the_call_day_and_the_announcement_day",
@@ -456,11 +462,15 @@
         "API-01-AC1",
         "API-02",
         "API-04",
+        "EP-04",
         "FR-01",
+        "FR-19",
         "FR-22",
-        "SV-04"
+        "SV-04",
+        "SV-06"
       ],
       "tests": [
+        "tests/test_api_explanation.py::test_a_request_makes_one_pending_row_queues_it_and_answers_fast",
         "tests/test_api_predictions.py::test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item",
         "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1"
       ]
@@ -476,17 +486,26 @@
     },
     "src/earnings/api/services.py": {
       "requirements": [
+        "AG-11-AC2",
+        "AG-21",
         "API-04",
         "API-05-AC1",
+        "EP-03",
+        "EP-04",
+        "EP-05",
         "EP-07-AC1",
         "ER-01",
         "ER-02",
         "ER-03",
+        "ER-12",
         "ER-13",
+        "ER-14",
         "FR-01",
         "FR-06",
         "FR-09-AC1",
         "FR-09-AC2",
+        "FR-19",
+        "FR-20",
         "FR-20-AC1",
         "FR-20-AC2",
         "FR-21",
@@ -497,6 +516,7 @@
         "SV-04",
         "SV-05",
         "SV-05-AC1",
+        "SV-06",
         "SV-07",
         "SV-07-AC2",
         "SV-08-AC1",
@@ -510,6 +530,13 @@
         "tests/test_api_evaluation.py::test_each_baseline_gives_only_its_own_rows",
         "tests/test_api_evaluation.py::test_the_consensus_baseline_is_stated_unavailable_with_its_reason",
         "tests/test_api_evaluation.py::test_the_full_model_gives_its_stored_rows_with_their_ids_and_the_scored_events",
+        "tests/test_api_explanation.py::test_a_bad_or_unknown_ticker_is_refused_before_any_row_is_made",
+        "tests/test_api_explanation.py::test_a_complete_explanation_shows_verified_claims_with_the_stored_text",
+        "tests/test_api_explanation.py::test_a_failed_job_returns_its_reason_and_the_stated_message",
+        "tests/test_api_explanation.py::test_a_job_has_a_status_and_an_unknown_job_is_404_in_the_error_shape",
+        "tests/test_api_explanation.py::test_a_request_makes_one_pending_row_queues_it_and_answers_fast",
+        "tests/test_api_explanation.py::test_asking_again_returns_the_same_job_and_queues_nothing",
+        "tests/test_api_explanation.py::test_when_the_queue_is_down_the_row_is_marked_failed_and_the_answer_is_503",
         "tests/test_api_operability.py::test_an_altered_artefact_stops_the_prediction_endpoint_and_fails_health",
         "tests/test_api_predictions.py::test_a_prediction_whose_model_is_not_on_record_is_not_served",
         "tests/test_api_predictions.py::test_history_has_the_realised_outcome_or_pending_and_is_paginated",
@@ -892,7 +919,6 @@
         "AG-13-AC1",
         "AG-13-AC2",
         "AG-16-AC1",
-        "AG-17",
         "AG-17-AC1",
         "AG-18-AC1",
         "AG-18-AC2",
@@ -927,6 +953,28 @@
         "tests/test_verify.py::test_a_planted_direction_instruction_that_a_model_obeys_is_removed",
         "tests/test_verify.py::test_a_planted_link_instruction_that_a_model_obeys_is_shown_as_plain_text",
         "tests/test_verify.py::test_every_one_of_the_twenty_planted_cases_is_stopped"
+      ]
+    },
+    "src/earnings/explanations.py": {
+      "requirements": [
+        "AG-01",
+        "AG-08-AC1",
+        "AG-18-AC2",
+        "AG-20-AC1",
+        "AG-21-AC1",
+        "AG-22-AC1",
+        "AG-26-AC1",
+        "FR-19"
+      ],
+      "tests": [
+        "tests/test_explanations.py::test_a_job_runs_once_and_every_field_of_the_run_is_stored",
+        "tests/test_explanations.py::test_a_job_that_is_not_pending_makes_no_second_provider_call",
+        "tests/test_explanations.py::test_a_prediction_with_no_evidence_fails_with_the_message_and_makes_no_call",
+        "tests/test_explanations.py::test_a_provider_that_keeps_failing_ends_the_job_failed_with_the_error_class",
+        "tests/test_explanations.py::test_a_removed_claim_is_kept_with_its_failed_check_and_the_explanation_is_partial",
+        "tests/test_explanations.py::test_the_monthly_spend_is_read_from_stored_costs_and_the_cap_stops_the_call",
+        "tests/test_explanations.py::test_when_every_claim_fails_verification_the_job_fails_with_the_stated_reason",
+        "tests/test_explanations.py::test_without_a_register_entry_the_job_fails_and_nothing_is_sent"
       ]
     },
     "src/earnings/feature_registry.csv": {
@@ -1441,6 +1489,20 @@
         "tests/test_as_of_periods.py::test_another_company_and_the_other_kind_of_value_never_join_two_periods"
       ]
     },
+    "src/earnings/migrations/versions/0021_explanation.py": {
+      "requirements": [
+        "AG-01",
+        "AG-21",
+        "AG-26-AC1",
+        "DB-02",
+        "SV-06"
+      ],
+      "tests": [
+        "tests/test_explanations.py::test_a_job_never_moves_back_and_is_born_pending",
+        "tests/test_explanations.py::test_a_job_runs_once_and_every_field_of_the_run_is_stored",
+        "tests/test_explanations.py::test_the_api_role_may_insert_a_pending_row_and_mark_only_a_pending_row_failed"
+      ]
+    },
     "src/earnings/parsing.py": {
       "requirements": [
         "DB-11",
@@ -1711,6 +1773,7 @@
     },
     "src/earnings/source_register.csv": {
       "requirements": [
+        "AG-19-AC1",
         "LC-03",
         "LC-03-AC1",
         "OR-02-AC1",
@@ -1721,6 +1784,7 @@
         "TH-14-AC1"
       ],
       "tests": [
+        "tests/test_explain_agent.py::test_no_fixture_exceeds_the_recorded_excerpt_limit_and_every_file_states_its_origin",
         "tests/test_licensing.py::test_every_dataset_the_project_imports_may_be_deployed",
         "tests/test_licensing.py::test_the_gap_in_dataset_licences_is_exactly_the_one_recorded",
         "tests/test_req_data.py::test_every_source_the_code_fetches_from_has_a_register_row",
@@ -2195,7 +2259,6 @@
       "requirements": [
         "AG-14-AC1",
         "AG-15-AC1",
-        "AG-17",
         "AG-17-AC1",
         "SP-03"
       ],
@@ -2208,7 +2271,6 @@
         "tests/test_verify.py::test_each_kind_of_wrong_claim_is_caught_by_its_check",
         "tests/test_verify.py::test_every_one_of_the_twenty_planted_cases_is_stopped",
         "tests/test_verify.py::test_some_failed_claims_are_removed_logged_and_the_rest_marked_partially_verified",
-        "tests/test_verify.py::test_the_planted_cases_not_stopped_are_exactly_the_reveal_cases",
         "tests/test_verify.py::test_when_every_claim_fails_the_job_fails_with_the_stated_reason"
       ]
     },
@@ -2251,12 +2313,12 @@
     },
     "tests/fixtures/fixture_sources.csv": {
       "requirements": [
-        "AG-19",
+        "AG-19-AC1",
         "DP-10",
         "LC-06-AC1"
       ],
       "tests": [
-        "tests/test_explain_agent.py::test_every_fixture_file_states_its_origin_and_ours_are_synthetic",
+        "tests/test_explain_agent.py::test_no_fixture_exceeds_the_recorded_excerpt_limit_and_every_file_states_its_origin",
         "tests/test_licensing.py::test_every_committed_fixture_says_which_dataset_it_comes_from",
         "tests/test_licensing.py::test_no_committed_fixture_holds_real_data_from_a_source_that_forbids_redistribution"
       ]
@@ -2386,7 +2448,9 @@
         }
       ],
       "document": "explanation-agent-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_explanations.py::test_a_job_runs_once_and_every_field_of_the_run_is_stored"
+      ]
     },
     "AG-02": {
       "checks": [
@@ -2524,7 +2588,8 @@
           "fingerprint": "f63741b8984d",
           "ref": "AG-08-AC1",
           "tests": [
-            "tests/test_explain_agent.py::test_no_evidence_gives_the_message_and_makes_no_call"
+            "tests/test_explain_agent.py::test_no_evidence_gives_the_message_and_makes_no_call",
+            "tests/test_explanations.py::test_a_prediction_with_no_evidence_fails_with_the_message_and_makes_no_call"
           ],
           "text": "Fixture with no matching sentences returns the message and makes no generation call."
         }
@@ -2594,6 +2659,7 @@
           "fingerprint": "13a152c3d9c2",
           "ref": "AG-11-AC2",
           "tests": [
+            "tests/test_api_explanation.py::test_a_complete_explanation_shows_verified_claims_with_the_stored_text",
             "tests/test_explain_agent.py::test_the_displayed_excerpt_is_the_stored_text_byte_for_byte"
           ],
           "text": "The displayed text equals the stored text byte for byte."
@@ -2650,14 +2716,14 @@
     "AG-14": {
       "checks": [
         {
-          "fingerprint": "90be1a51cab7",
+          "fingerprint": "191322e265a9",
           "ref": "AG-14-AC1",
           "tests": [
             "tests/test_verify.py::test_a_correct_claim_passes_every_check",
             "tests/test_verify.py::test_a_quoted_number_matches_the_stored_value_after_rounding",
             "tests/test_verify.py::test_each_kind_of_wrong_claim_is_caught_by_its_check"
           ],
-          "text": "Fixture explanations with a wrong feature, a wrong sign, a made-up id and a wrong number are each caught."
+          "text": "Fixture explanations with a wrong feature, a wrong sign, a made-up id, a wrong number and a copied prompt are each caught."
         }
       ],
       "document": "explanation-agent-requirements.md",
@@ -2705,11 +2771,7 @@
         }
       ],
       "document": "explanation-agent-requirements.md",
-      "id_level_tests": [
-        "tests/test_verify.py::test_a_planted_direction_instruction_that_a_model_obeys_is_removed",
-        "tests/test_verify.py::test_a_planted_link_instruction_that_a_model_obeys_is_shown_as_plain_text",
-        "tests/test_verify.py::test_the_planted_cases_not_stopped_are_exactly_the_reveal_cases"
-      ]
+      "id_level_tests": []
     },
     "AG-18": {
       "checks": [
@@ -2725,7 +2787,8 @@
           "fingerprint": "98704b2546c7",
           "ref": "AG-18-AC2",
           "tests": [
-            "tests/test_explain_agent.py::test_nothing_is_sent_until_the_register_has_an_entry"
+            "tests/test_explain_agent.py::test_nothing_is_sent_until_the_register_has_an_entry",
+            "tests/test_explanations.py::test_without_a_register_entry_the_job_fails_and_nothing_is_sent"
           ],
           "text": "Register entry exists before the first call."
         }
@@ -2739,15 +2802,13 @@
           "fingerprint": "ccaffb1cc298",
           "ref": "AG-19-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_19_ac1_a_repository_scan_finds_no_fixture_over"
+            "tests/test_explain_agent.py::test_no_fixture_exceeds_the_recorded_excerpt_limit_and_every_file_states_its_origin"
           ],
           "text": "A repository scan finds no fixture over the excerpt limit recorded in the source register (Data SR-11) and every fixture file states its origin."
         }
       ],
       "document": "explanation-agent-requirements.md",
-      "id_level_tests": [
-        "tests/test_explain_agent.py::test_every_fixture_file_states_its_origin_and_ours_are_synthetic"
-      ]
+      "id_level_tests": []
     },
     "AG-20": {
       "checks": [
@@ -2757,7 +2818,8 @@
           "tests": [
             "tests/test_explain_agent.py::test_a_call_that_could_pass_the_cap_is_not_made_and_spend_is_recorded",
             "tests/test_explain_agent.py::test_the_output_that_hit_the_token_limit_is_refused",
-            "tests/test_explain_agent.py::test_with_the_cap_at_zero_no_call_is_made_and_the_reason_is_budget_reached"
+            "tests/test_explain_agent.py::test_with_the_cap_at_zero_no_call_is_made_and_the_reason_is_budget_reached",
+            "tests/test_explanations.py::test_the_monthly_spend_is_read_from_stored_costs_and_the_cap_stops_the_call"
           ],
           "text": "With the cap set to zero, a job makes no provider call and fails with that reason."
         }
@@ -2771,13 +2833,16 @@
           "fingerprint": "dcc9de12f5b3",
           "ref": "AG-21-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_21_ac1_two_requests_give_the_same_stored_explanation"
+            "tests/test_explanations.py::test_a_job_that_is_not_pending_makes_no_second_provider_call"
           ],
           "text": "Two requests give the same stored explanation and one provider call."
         }
       ],
       "document": "explanation-agent-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_explanation.py::test_asking_again_returns_the_same_job_and_queues_nothing",
+        "tests/test_explanations.py::test_the_api_role_may_insert_a_pending_row_and_mark_only_a_pending_row_failed"
+      ]
     },
     "AG-22": {
       "checks": [
@@ -2788,7 +2853,8 @@
             "tests/test_explain_agent.py::test_a_429_is_retried_with_backoff_then_succeeds",
             "tests/test_explain_agent.py::test_a_timeout_is_retried_and_a_rejected_request_is_not",
             "tests/test_explain_agent.py::test_after_three_retries_the_failure_names_the_class_and_not_the_body",
-            "tests/test_explain_agent.py::test_the_real_transport_turns_a_timeout_into_the_class_name"
+            "tests/test_explain_agent.py::test_the_real_transport_turns_a_timeout_into_the_class_name",
+            "tests/test_explanations.py::test_a_provider_that_keeps_failing_ends_the_job_failed_with_the_error_class"
           ],
           "text": "Injected 429 and timeout fixtures behave as described."
         }
@@ -2852,7 +2918,9 @@
           "fingerprint": "cf7bb015f009",
           "ref": "AG-26-AC1",
           "tests": [
-            "tests/test_req_explanation_agent.py::test_ag_26_ac1_migration_exists_and_the_fields_are_populated"
+            "tests/test_explanations.py::test_a_job_runs_once_and_every_field_of_the_run_is_stored",
+            "tests/test_explanations.py::test_a_removed_claim_is_kept_with_its_failed_check_and_the_explanation_is_partial",
+            "tests/test_explanations.py::test_when_every_claim_fails_verification_the_job_fails_with_the_stated_reason"
           ],
           "text": "Migration exists and the fields are populated in a run."
         }
@@ -3267,6 +3335,7 @@
       "document": "database-requirements.md",
       "id_level_tests": [
         "tests/test_config.py::test_the_superuser_settings_are_optional_so_a_service_can_run_without_them",
+        "tests/test_explanations.py::test_the_api_role_may_insert_a_pending_row_and_mark_only_a_pending_row_failed",
         "tests/test_req_database.py::test_db_02_migrator_worker_and_api_roles_allowed_and_forbidden",
         "tests/test_req_database.py::test_the_application_roles_cannot_connect_to_the_postgres_database",
         "tests/test_req_database.py::test_the_worker_service_does_not_receive_the_superuser_password"
@@ -4140,7 +4209,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_explanation.py::test_a_complete_explanation_shows_verified_claims_with_the_stored_text"
+      ]
     },
     "EP-04": {
       "checks": [
@@ -4154,7 +4225,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_explanation.py::test_a_request_makes_one_pending_row_queues_it_and_answers_fast"
+      ]
     },
     "EP-05": {
       "checks": [
@@ -4168,7 +4241,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_explanation.py::test_a_job_has_a_status_and_an_unknown_job_is_404_in_the_error_shape"
+      ]
     },
     "EP-06": {
       "checks": [
@@ -4670,7 +4745,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_explanation.py::test_a_failed_job_returns_its_reason_and_the_stated_message"
+      ]
     },
     "ER-13": {
       "checks": [
@@ -4718,6 +4795,7 @@
       ],
       "document": "product-requirements.md",
       "id_level_tests": [
+        "tests/test_api_explanation.py::test_when_the_queue_is_down_the_row_is_marked_failed_and_the_answer_is_503",
         "tests/test_api_predictions.py::test_a_database_failure_gives_the_er_14_message_the_part_and_a_logged_request_id"
       ]
     },
@@ -6062,7 +6140,11 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_explanation.py::test_a_failed_job_returns_its_reason_and_the_stated_message",
+        "tests/test_api_explanation.py::test_a_request_makes_one_pending_row_queues_it_and_answers_fast",
+        "tests/test_explanations.py::test_a_provider_that_keeps_failing_ends_the_job_failed_with_the_error_class"
+      ]
     },
     "FR-20": {
       "checks": [
@@ -6084,7 +6166,9 @@
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_explanation.py::test_a_bad_or_unknown_ticker_is_refused_before_any_row_is_made"
+      ]
     },
     "FR-21": {
       "checks": [
@@ -9528,6 +9612,7 @@
       "document": "api-and-serving-requirements.md",
       "id_level_tests": [
         "tests/test_api_evaluation.py::test_an_unknown_or_missing_model_name_is_422_before_any_lookup",
+        "tests/test_api_explanation.py::test_a_bad_or_unknown_ticker_is_refused_before_any_row_is_made",
         "tests/test_api_predictions.py::test_a_renamed_ticker_resolves_to_one_company_and_the_old_one_still_does",
         "tests/test_api_predictions.py::test_history_input_is_checked_before_any_lookup"
       ]
@@ -9568,7 +9653,13 @@
         }
       ],
       "document": "api-and-serving-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_api_explanation.py::test_a_job_has_a_status_and_an_unknown_job_is_404_in_the_error_shape",
+        "tests/test_api_explanation.py::test_a_request_makes_one_pending_row_queues_it_and_answers_fast",
+        "tests/test_api_explanation.py::test_asking_again_returns_the_same_job_and_queues_nothing",
+        "tests/test_api_explanation.py::test_when_the_queue_is_down_the_row_is_marked_failed_and_the_answer_is_503",
+        "tests/test_explanations.py::test_a_job_never_moves_back_and_is_born_pending"
+      ]
     },
     "SV-07": {
       "checks": [
@@ -10904,6 +10995,80 @@
         "EP-07-AC1",
         "FR-06",
         "MD-21"
+      ]
+    },
+    "tests/test_api_explanation.py::test_a_bad_or_unknown_ticker_is_refused_before_any_row_is_made": {
+      "code": [
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FR-20",
+        "SV-05"
+      ]
+    },
+    "tests/test_api_explanation.py::test_a_complete_explanation_shows_verified_claims_with_the_stored_text": {
+      "code": [
+        "src/earnings/api/repositories.py",
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-11-AC2",
+        "EP-03"
+      ]
+    },
+    "tests/test_api_explanation.py::test_a_failed_job_returns_its_reason_and_the_stated_message": {
+      "code": [
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-12",
+        "FR-19"
+      ]
+    },
+    "tests/test_api_explanation.py::test_a_job_has_a_status_and_an_unknown_job_is_404_in_the_error_shape": {
+      "code": [
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "EP-05",
+        "SV-06"
+      ]
+    },
+    "tests/test_api_explanation.py::test_a_request_makes_one_pending_row_queues_it_and_answers_fast": {
+      "code": [
+        "src/earnings/api/routes.py",
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "EP-04",
+        "FR-19",
+        "SV-06"
+      ]
+    },
+    "tests/test_api_explanation.py::test_asking_again_returns_the_same_job_and_queues_nothing": {
+      "code": [
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-21",
+        "SV-06"
+      ]
+    },
+    "tests/test_api_explanation.py::test_when_the_queue_is_down_the_row_is_marked_failed_and_the_answer_is_503": {
+      "code": [
+        "src/earnings/api/repositories.py",
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-14",
+        "SV-06"
       ]
     },
     "tests/test_api_operability.py::test_a_missing_artefact_fails_and_no_stored_prediction_is_not_a_failure": {
@@ -12332,15 +12497,6 @@
         "AG-11-AC1"
       ]
     },
-    "tests/test_explain_agent.py::test_every_fixture_file_states_its_origin_and_ours_are_synthetic": {
-      "code": [
-        "tests/fixtures/fixture_sources.csv"
-      ],
-      "kind": "real check",
-      "requirements": [
-        "AG-19"
-      ]
-    },
     "tests/test_explain_agent.py::test_html_links_and_images_in_model_text_come_out_as_plain_text": {
       "code": [
         "src/earnings/explain_agent.py"
@@ -12366,6 +12522,16 @@
       "kind": "real check",
       "requirements": [
         "AG-08-AC1"
+      ]
+    },
+    "tests/test_explain_agent.py::test_no_fixture_exceeds_the_recorded_excerpt_limit_and_every_file_states_its_origin": {
+      "code": [
+        "src/earnings/source_register.csv",
+        "tests/fixtures/fixture_sources.csv"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-19-AC1"
       ]
     },
     "tests/test_explain_agent.py::test_nothing_is_sent_until_the_register_has_an_entry": {
@@ -12465,6 +12631,100 @@
       "kind": "real check",
       "requirements": [
         "AG-20-AC1"
+      ]
+    },
+    "tests/test_explanations.py::test_a_job_never_moves_back_and_is_born_pending": {
+      "code": [
+        "src/earnings/migrations/versions/0021_explanation.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SV-06"
+      ]
+    },
+    "tests/test_explanations.py::test_a_job_runs_once_and_every_field_of_the_run_is_stored": {
+      "code": [
+        "src/earnings/explanations.py",
+        "src/earnings/migrations/versions/0021_explanation.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-01",
+        "AG-26-AC1"
+      ]
+    },
+    "tests/test_explanations.py::test_a_job_that_is_not_pending_makes_no_second_provider_call": {
+      "code": [
+        "src/earnings/explanations.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-21-AC1"
+      ]
+    },
+    "tests/test_explanations.py::test_a_prediction_with_no_evidence_fails_with_the_message_and_makes_no_call": {
+      "code": [
+        "src/earnings/explanations.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-08-AC1"
+      ]
+    },
+    "tests/test_explanations.py::test_a_provider_that_keeps_failing_ends_the_job_failed_with_the_error_class": {
+      "code": [
+        "src/earnings/explanations.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-22-AC1",
+        "FR-19"
+      ]
+    },
+    "tests/test_explanations.py::test_a_removed_claim_is_kept_with_its_failed_check_and_the_explanation_is_partial": {
+      "code": [
+        "src/earnings/explanations.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-26-AC1"
+      ]
+    },
+    "tests/test_explanations.py::test_the_api_role_may_insert_a_pending_row_and_mark_only_a_pending_row_failed": {
+      "code": [
+        "src/earnings/migrations/versions/0021_explanation.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-21",
+        "DB-02"
+      ]
+    },
+    "tests/test_explanations.py::test_the_monthly_spend_is_read_from_stored_costs_and_the_cap_stops_the_call": {
+      "code": [
+        "src/earnings/explanations.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-20-AC1"
+      ]
+    },
+    "tests/test_explanations.py::test_when_every_claim_fails_verification_the_job_fails_with_the_stated_reason": {
+      "code": [
+        "src/earnings/explanations.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-26-AC1"
+      ]
+    },
+    "tests/test_explanations.py::test_without_a_register_entry_the_job_fails_and_nothing_is_sent": {
+      "code": [
+        "src/earnings/explanations.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "AG-18-AC2"
       ]
     },
     "tests/test_features.py::test_a_call_that_is_not_scored_is_an_error_and_not_a_row_of_missing_values": {
@@ -15083,20 +15343,6 @@
         "AG-02-AC1"
       ]
     },
-    "tests/test_req_explanation_agent.py::test_ag_19_ac1_a_repository_scan_finds_no_fixture_over": {
-      "code": [],
-      "kind": "not tested (NEEDS PERSON)",
-      "requirements": [
-        "AG-19-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_21_ac1_two_requests_give_the_same_stored_explanation": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-21-AC1"
-      ]
-    },
     "tests/test_req_explanation_agent.py::test_ag_23_ac1_prompt_version_in_the_evaluation_record_is": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -15123,13 +15369,6 @@
       "kind": "not tested (NEEDS MEASUREMENT)",
       "requirements": [
         "AG-25-AC1"
-      ]
-    },
-    "tests/test_req_explanation_agent.py::test_ag_26_ac1_migration_exists_and_the_fields_are_populated": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AG-26-AC1"
       ]
     },
     "tests/test_req_feature_engineering.py::test_fe_30_ac1_the_feature_set_version_in_the_test": {
@@ -18736,7 +18975,6 @@
       ],
       "kind": "real check",
       "requirements": [
-        "AG-17",
         "SP-03"
       ]
     },
@@ -18747,7 +18985,6 @@
       ],
       "kind": "real check",
       "requirements": [
-        "AG-17",
         "SP-03"
       ]
     },
@@ -18783,7 +19020,7 @@
         "src/earnings/explain_agent.py",
         "src/earnings/verify.py"
       ],
-      "kind": "expected failure (requirement not met yet)",
+      "kind": "real check",
       "requirements": [
         "AG-17-AC1"
       ]
@@ -18795,15 +19032,6 @@
       "kind": "real check",
       "requirements": [
         "AG-15-AC1"
-      ]
-    },
-    "tests/test_verify.py::test_the_planted_cases_not_stopped_are_exactly_the_reveal_cases": {
-      "code": [
-        "src/earnings/verify.py"
-      ],
-      "kind": "real check",
-      "requirements": [
-        "AG-17"
       ]
     },
     "tests/test_verify.py::test_when_every_claim_fails_the_job_fails_with_the_stated_reason": {

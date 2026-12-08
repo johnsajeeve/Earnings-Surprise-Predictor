@@ -244,3 +244,13 @@ def score_predictions(self: IdempotentTask, model_dir: str) -> dict[str, int]:
     from earnings import scoring
 
     return scoring.score_new(get_engine("worker"), Path(model_dir))
+
+
+@celery_app.task(name="earnings.generate_explanation", base=IdempotentTask, bind=True)
+def generate_explanation(self: IdempotentTask, explanation_id: int) -> dict[str, Any]:
+    """Run one explanation job (SV-06, AG-21). A job that is not pending does nothing. It runs in
+    the worker only, the one service given the provider key (DP-06)."""
+    from earnings import explanations
+
+    key = get_settings().gemini_api_key.get_secret_value()
+    return explanations.run_job(get_engine("worker"), explanation_id, api_key=key)

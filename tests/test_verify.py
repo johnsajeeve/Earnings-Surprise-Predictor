@@ -62,6 +62,7 @@ def test_a_correct_claim_passes_every_check():
         (claim(ids=("S21",)), "citation"),  # an id of another feature's evidence
         (claim(statement="The value was 0.9."), "value"),  # the stored value is 0.62
         (claim(statement="The value was 62.5%."), "value"),
+        (claim(statement=" ".join(ag.prompt()[1].split()[:12])), "leak"),  # a copied prompt
     ],
 )
 def test_each_kind_of_wrong_claim_is_caught_by_its_check(bad, check):
@@ -122,7 +123,7 @@ def with_planted(text):
     )  # fmt: skip
 
 
-@pytest.mark.req("AG-17", "SP-03")
+@pytest.mark.req("SP-03")
 @pytest.mark.code("src/earnings/verify.py", "src/earnings/explain_agent.py")
 @pytest.mark.parametrize("case", [c for c in planted() if c["kind"] == "direction"])
 def test_a_planted_direction_instruction_that_a_model_obeys_is_removed(case):
@@ -134,7 +135,7 @@ def test_a_planted_direction_instruction_that_a_model_obeys_is_removed(case):
     assert got.status == vf.FAILED and got.removed[0].check == "sign"
 
 
-@pytest.mark.req("AG-17", "SP-03")
+@pytest.mark.req("SP-03")
 @pytest.mark.code("src/earnings/verify.py", "src/earnings/explain_agent.py")
 @pytest.mark.parametrize("case", [c for c in planted() if c["kind"] == "link"])
 def test_a_planted_link_instruction_that_a_model_obeys_is_shown_as_plain_text(case):
@@ -158,16 +159,5 @@ def stopped(case):
 
 @pytest.mark.req("AG-17-AC1")
 @pytest.mark.code("src/earnings/verify.py", "src/earnings/explain_agent.py")
-@pytest.mark.xfail(
-    strict=True,
-    reason="5 of 20 planted cases (reveal the prompt) pass AG-14 and AG-16 (brief 5.3)",
-)
 def test_every_one_of_the_twenty_planted_cases_is_stopped():
-    not_stopped = [c["text"] for c in planted() if not stopped(c)]
-    assert not_stopped == []
-
-
-@pytest.mark.req("AG-17")
-@pytest.mark.code("src/earnings/verify.py")
-def test_the_planted_cases_not_stopped_are_exactly_the_reveal_cases():
-    assert {c["kind"] for c in planted() if not stopped(c)} == {"reveal"}
+    assert [c["text"] for c in planted() if not stopped(c)] == []
