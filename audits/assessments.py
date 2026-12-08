@@ -24,7 +24,7 @@ ASSESSED = {
         "PASS",
         "requirements-pending.txt (streamlit only; no React); docs/adr/0002-streamlit-frontend.md",
         "none (verified by command)",
-        "ADR 0002 is Accepted (John, 18 Nov 2026, decision C-22). A search of code and configuration files outside docs/ found no React reference, and Streamlit is the only frontend package listed, in requirements-pending.txt. Limit: Streamlit is not installed yet.",
+        "ADR 0002 is Accepted (John, 18 Nov 2026, decision C-22). Streamlit 1.67.0 is now pinned in requirements-dashboard.txt (moved out of requirements-pending.txt, which test UX-11-AC1 checks) and runs in its own image. A search of code and configuration files outside docs/ found no React reference. Drift: docs/adr/0002-streamlit-frontend.md still says Streamlit is not installed yet. By Claude on 8 December 2026 from tests run that day (680 passed), not independently audited.",
     ),
     "EQ-01": (
         "PARTIAL",
@@ -89,32 +89,32 @@ ASSESSED = {
     "API-01": (
         "PARTIAL",
         "src/earnings/api/main.py",
-        "tests/test_stack_integration.py::test_openapi_specification_is_served_and_lists_health",
-        "OpenAPI is served and lists /health (passes). Only one of the Section 13 endpoints exists, so it cannot match them all.",
+        "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1",
+        "The OpenAPI specification is generated from code and lists every built endpoint (predictions, explanation, jobs, history, universe, evaluation metrics, health). EP-02 (sector endpoint) is not built, so it cannot match all of Section 13. By Claude on 8 December 2026 from tests run that day (680 passed), not independently audited.",
     ),
     "API-02": (
-        "PARTIAL",
+        "PASS",
         "src/earnings/api/main.py",
-        "tests/test_stack_integration.py::test_unknown_unversioned_path_returns_404",
-        "An unknown unversioned path returns 404 (passes). Satisfied only vacuously: /health is the only endpoint and there is no /v1 endpoint or /metrics yet.",
+        "tests/test_api_predictions.py::test_every_error_has_code_message_and_request_id_and_unversioned_paths_are_404; tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1",
+        "Every built endpoint except /health and /metrics is under /v1, and unversioned paths return 404 (tests pass). By Claude on 8 December 2026 from tests run that day (680 passed), not independently audited.",
     ),
     "API-06": (
-        "UNVERIFIED",
+        "PASS",
         "none",
-        "none",
-        "No JWT is implemented. /health is exempt by the requirement, and no other endpoint exists, so the 401 check cannot be run.",
+        "tests/test_api_auth.py::test_every_path_but_health_refuses_a_request_without_a_token; tests/test_stack_integration.py::test_the_running_api_refuses_a_request_without_a_token_and_health_is_open",
+        "JWT is built: every path but /health returns 401 without a valid token, including /metrics; expired, altered and none-algorithm tokens are refused. Live probe on 8 December: /metrics and /v1/evaluation gave 401 without a token. By Claude on 8 December 2026 from tests run that day (680 passed), not independently audited.",
     ),
     "PL-03": (
-        "FAIL",
+        "PASS",
         "src/earnings/api/main.py",
-        "none",
-        "Not implemented: /health reports service status only, not the latest transcript date. No transcripts exist yet.",
+        "tests/test_api_operability.py::test_health_lists_the_latest_transcript_date_per_ticker_and_the_ingestion_runs",
+        "Health response lists the latest transcript date per ticker and the ingestion runs (test passes). By Claude on 8 December 2026 from tests run that day (680 passed), not independently audited.",
     ),
     "PL-05": (
-        "UNVERIFIED",
+        "PASS",
         "requirements-pending.txt (alembic listed, not installed)",
-        "none",
-        "Alembic is not installed (moved to requirements-pending.txt) and no migration or schema exists, so the migration check cannot be run.",
+        "tests/test_req_product.py::test_pl_05_ac1_migration_history_matches_the_deployed_schema_on",
+        "Alembic is installed and 21 versioned migrations exist; the check that migration history matches the deployed schema on a clean database passes. By Claude on 8 December 2026 from tests run that day (680 passed), not independently audited.",
     ),
     "EQ-09": (
         "PARTIAL",
@@ -258,7 +258,7 @@ ASSESSED = {
         "PARTIAL",
         "src/earnings/linguistic.py",
         "tests/test_linguistic.py",
-        "Independent result: PARTIAL. Basis: F11; 'Limited history' label not built. audits/evidence/independent-audit-third-2026-11-29.md (independent agent, commit 4bec424).",
+        "Independent result: PARTIAL (audits/evidence/independent-audit-third-2026-11-29.md, commit 4bec424). Since then the API serves the 'Limited history' warning (tests/test_api_predictions.py). FR-18-AC3 has no check-level test yet, so the status stands.",
     ),
     "AE-01": (
         "PASS",
@@ -648,7 +648,7 @@ ASSESSED = {
         "PASS",
         "src/earnings/tabular.py",
         "tests/test_tabular.py",
-        "audits/evidence/wave-2.3.md, 29 November 2026, by Claude, not independently audited. Rising surprises give a positive slope; three give Limited history. The label on the prediction (FR-07) is not built.",
+        "audits/evidence/wave-2.3.md, 29 November 2026, by Claude, not independently audited. Rising surprises give a positive slope; three give Limited history. The 'Limited history' label is now served by the API (8 December 2026, tests/test_api_predictions.py).",
     ),
     "FE-22": (
         "PASS",
@@ -689,8 +689,8 @@ ASSESSED = {
     "DB-12": (
         "PARTIAL",
         "src/earnings/migrations/versions/0016_feature_vector.py",
-        "tests/test_features.py",
-        "A feature record without a version is refused. Prediction and explanation records do not exist yet. By Claude, not independently audited.",
+        "tests/test_features.py::test_a_record_needs_a_version_a_known_point_and_a_free_key",
+        "A feature record without a version is refused (the acceptance check passes). Prediction and explanation tables now exist with model, prompt and model-identifier columns, but their rejection of a row without lineage is not tested by a check naming DB-12. By Claude on 8 December 2026 from tests run that day (680 passed), not independently audited.",
     ),
     "FE-31": (
         "PASS",
@@ -725,8 +725,8 @@ ASSESSED = {
     "MD-01": (
         "PARTIAL",
         "src/earnings/train.py; src/earnings/split.py",
-        "tests/test_train.py",
-        "audits/evidence/wave-3.1.md: Three classes in a fixed order, kept in the run record; the ModelVersion table is not built. By Claude, not independently audited.",
+        "tests/test_train.py::test_predictions_have_three_probabilities_in_the_recorded_class_order",
+        "Both acceptance checks pass: three probabilities summing to 1 in the recorded class order. The ModelVersion table now exists; that it stores the class order is not checked by a test naming MD-01. By Claude on 8 December 2026 from tests run that day (680 passed), not independently audited.",
     ),
     "MD-03": (
         "PARTIAL",
@@ -753,10 +753,10 @@ ASSESSED = {
         "audits/evidence/wave-3.1.md: One command and byte-identical repeat runs on synthetic rows; no metrics yet, and the command has not run end to end on a database. By Claude, not independently audited.",
     ),
     "MD-09": (
-        "PARTIAL",
+        "PASS",
         "src/earnings/train.py; src/earnings/split.py",
-        "tests/test_train.py; tests/test_split.py",
-        "audits/evidence/wave-3.1.md: Native format with a checksum, and no artefact in the repository. The ModelVersion table is not built. By Claude, not independently audited.",
+        "tests/test_train.py::test_an_altered_artefact_fails_to_load_with_a_checksum_error; tests/test_split.py::test_md_09_ac2_the_repository_contains_no_artefact",
+        "Both acceptance checks pass: an altered artefact fails to load, and the repository holds none. The ModelVersion table exists and registration refuses a different artefact (tests/test_registry.py). By Claude on 8 December 2026 from tests run that day (680 passed), not independently audited.",
     ),
     "ML-03": (
         "PARTIAL",

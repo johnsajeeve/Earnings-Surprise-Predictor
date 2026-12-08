@@ -149,7 +149,7 @@ def test_a_job_that_cannot_be_started_is_the_one_503_message(monkeypatch, clock)
     assert "Service temporarily unavailable." in [e.value for e in at.error]
 
 
-@pytest.mark.req("UX-09-AC1")
+@pytest.mark.req("UX-09-AC1", "SR-11-AC1")
 @pytest.mark.code("src/dashboard/app.py")
 def test_a_cited_sentence_over_the_display_limit_is_clipped_and_nothing_else_is_shown(
     monkeypatch, clock
@@ -170,7 +170,7 @@ def test_a_cited_sentence_over_the_display_limit_is_clipped_and_nothing_else_is_
     )
 
 
-@pytest.mark.req("UX-09")
+@pytest.mark.req("UX-09", "SR-11-AC1")
 @pytest.mark.code("src/dashboard/app.py", "src/earnings/source_register.csv")
 def test_the_display_limit_is_the_one_in_the_source_register():
     from earnings import licensing as lic

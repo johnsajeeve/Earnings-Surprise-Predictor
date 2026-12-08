@@ -37,7 +37,7 @@ def job_row(worker, job_id):
                                  {"i": job_id}).mappings().one())  # fmt: skip
 
 
-@pytest.mark.req("SV-06", "FR-19", "EP-04")
+@pytest.mark.req("SV-06", "FR-19", "EP-04", "EP-04-AC1", "FR-19-AC1")
 @pytest.mark.code("src/earnings/api/services.py", "src/earnings/api/routes.py")
 def test_a_request_makes_one_pending_row_queues_it_and_answers_fast(client, world, worker, sent):
     start = time.perf_counter()
@@ -52,7 +52,7 @@ def test_a_request_makes_one_pending_row_queues_it_and_answers_fast(client, worl
     assert row["prediction_id"] == predictions(client)["T1"]  # the post-call one exists: it is used
 
 
-@pytest.mark.req("SV-06", "AG-21")
+@pytest.mark.req("SV-06", "AG-21", "SV-06-AC1")
 @pytest.mark.code("src/earnings/api/services.py")
 def test_asking_again_returns_the_same_job_and_queues_nothing(client, world, worker, sent):
     first = client.post("/v1/predictions/SYN/explanation/jobs").json()
@@ -63,7 +63,7 @@ def test_asking_again_returns_the_same_job_and_queues_nothing(client, world, wor
         assert conn.execute(text("SELECT count(*) FROM explanation")).scalar_one() == 1
 
 
-@pytest.mark.req("SV-06", "ER-14")
+@pytest.mark.req("SV-06", "ER-14", "SV-06-AC3")
 @pytest.mark.code("src/earnings/api/services.py", "src/earnings/api/repositories.py")
 def test_when_the_queue_is_down_the_row_is_marked_failed_and_the_answer_is_503(
     client, world, worker, monkeypatch
@@ -81,7 +81,7 @@ def test_when_the_queue_is_down_the_row_is_marked_failed_and_the_answer_is_503(
     assert tuple(row) == ("failed", "queue unavailable")
 
 
-@pytest.mark.req("SV-06", "EP-05")
+@pytest.mark.req("SV-06", "EP-05", "EP-05-AC1", "SV-06-AC4")
 @pytest.mark.code("src/earnings/api/services.py")
 def test_a_job_has_a_status_and_an_unknown_job_is_404_in_the_error_shape(client, world, sent):
     job = client.post("/v1/predictions/SYN/explanation/jobs").json()["job_id"]
@@ -92,7 +92,7 @@ def test_a_job_has_a_status_and_an_unknown_job_is_404_in_the_error_shape(client,
     assert client.get("/v1/jobs/abc").status_code == 422
 
 
-@pytest.mark.req("FR-19", "ER-12")
+@pytest.mark.req("FR-19", "ER-12", "ER-12-AC2", "FR-19-AC3")
 @pytest.mark.code("src/earnings/api/services.py")
 def test_a_failed_job_returns_its_reason_and_the_stated_message(client, world, worker, sent):
     job = client.post("/v1/predictions/SYN/explanation/jobs").json()["job_id"]
@@ -149,7 +149,7 @@ def add_sentence(worker, body):
             {"t": tid, "s": sec, "x": body}).scalar_one()  # fmt: skip
 
 
-@pytest.mark.req("EP-03", "AG-11-AC2")
+@pytest.mark.req("EP-03", "AG-11-AC2", "EP-03-AC1")
 @pytest.mark.code("src/earnings/api/services.py", "src/earnings/api/repositories.py")
 def test_a_complete_explanation_shows_verified_claims_with_the_stored_text(
     client, world, worker, sent

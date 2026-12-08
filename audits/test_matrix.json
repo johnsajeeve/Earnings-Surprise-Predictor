@@ -313,6 +313,7 @@
         "SCR-03-AC1",
         "SCR-04-AC1",
         "SCR-05-AC1",
+        "SR-11-AC1",
         "UX-01-AC2",
         "UX-02",
         "UX-03",
@@ -426,6 +427,7 @@
     "src/earnings/api/artefacts.py": {
       "requirements": [
         "ER-13",
+        "ER-13-AC2",
         "MD-23-AC1",
         "SV-08",
         "SV-08-AC1"
@@ -462,6 +464,7 @@
         "API-02-AC1",
         "API-03-AC1",
         "ER-14",
+        "ER-14-AC2",
         "SV-14-AC1"
       ],
       "tests": [
@@ -523,6 +526,7 @@
         "API-06-AC1",
         "API-07-AC1",
         "ER-05",
+        "ER-05-AC2",
         "NFR-11-AC1",
         "NFR-12-AC1",
         "SP-05-AC1",
@@ -555,6 +559,7 @@
       "requirements": [
         "API-07-AC1",
         "ER-05",
+        "ER-05-AC2",
         "SP-05",
         "SV-10",
         "SV-10-AC1"
@@ -570,8 +575,10 @@
         "AG-11-AC2",
         "API-05-AC1",
         "EP-03",
+        "EP-03-AC1",
         "EP-07-AC1",
         "EP-10",
+        "EP-10-AC1",
         "ER-14",
         "FR-06",
         "FR-09-AC1",
@@ -580,9 +587,12 @@
         "ML-06",
         "SV-01",
         "SV-03",
+        "SV-03-AC1",
         "SV-05",
         "SV-06",
-        "SV-07"
+        "SV-06-AC3",
+        "SV-07",
+        "SV-07-AC1"
       ],
       "tests": [
         "tests/test_api_evaluation.py::test_a_model_without_a_sign_off_is_reported_as_not_promoted",
@@ -603,9 +613,13 @@
         "API-02",
         "API-04",
         "EP-04",
+        "EP-04-AC1",
         "FR-01",
+        "FR-01-AC2",
         "FR-19",
+        "FR-19-AC1",
         "FR-22",
+        "SV-03-AC2",
         "SV-04",
         "SV-06"
       ],
@@ -631,20 +645,29 @@
         "API-04",
         "API-05-AC1",
         "EP-03",
+        "EP-03-AC1",
         "EP-04",
+        "EP-04-AC1",
         "EP-05",
+        "EP-05-AC1",
         "EP-07-AC1",
         "ER-01",
         "ER-02",
         "ER-03",
+        "ER-03-AC2",
         "ER-12",
+        "ER-12-AC2",
         "ER-13",
+        "ER-13-AC2",
         "ER-14",
         "FR-01",
+        "FR-01-AC2",
         "FR-06",
         "FR-09-AC1",
         "FR-09-AC2",
         "FR-19",
+        "FR-19-AC1",
+        "FR-19-AC3",
         "FR-20",
         "FR-20-AC1",
         "FR-20-AC2",
@@ -653,11 +676,16 @@
         "MD-21",
         "MD-23-AC1",
         "ML-06",
+        "SV-03-AC2",
         "SV-04",
         "SV-05",
         "SV-05-AC1",
         "SV-06",
+        "SV-06-AC1",
+        "SV-06-AC3",
+        "SV-06-AC4",
         "SV-07",
+        "SV-07-AC1",
         "SV-07-AC2",
         "SV-08-AC1",
         "SV-14"
@@ -1635,7 +1663,8 @@
         "AG-21",
         "AG-26-AC1",
         "DB-02",
-        "SV-06"
+        "SV-06",
+        "SV-06-AC2"
       ],
       "tests": [
         "tests/test_explanations.py::test_a_job_never_moves_back_and_is_born_pending",
@@ -1659,7 +1688,8 @@
         "AE-02",
         "IG-10-AC1",
         "LB-03-AC2",
-        "TH-12"
+        "TH-12",
+        "TH-12-AC1"
       ],
       "tests": [
         "tests/test_gaps.py::test_the_derived_quarter_comparison_lists_every_difference_above_one_percent",
@@ -1773,6 +1803,7 @@
         "MD-21",
         "ML-02",
         "SC-04",
+        "SC-04-AC2",
         "TR-01"
       ],
       "tests": [
@@ -1921,6 +1952,7 @@
         "SR-01-AC1",
         "SR-06-AC1",
         "SR-09-AC1",
+        "SR-11-AC1",
         "TH-14-AC1",
         "UX-09"
       ],
@@ -2283,7 +2315,8 @@
       "requirements": [
         "IG-21-AC1",
         "IM-02",
-        "IM-02-AC1"
+        "IM-02-AC1",
+        "IM-02-AC2"
       ],
       "tests": [
         "tests/test_universe.py::test_removed_companies_cover_every_year_and_carry_a_date_and_a_reason",
@@ -2463,6 +2496,14 @@
         "tests/test_explain_agent.py::test_no_fixture_exceeds_the_recorded_excerpt_limit_and_every_file_states_its_origin",
         "tests/test_licensing.py::test_every_committed_fixture_says_which_dataset_it_comes_from",
         "tests/test_licensing.py::test_no_committed_fixture_holds_real_data_from_a_source_that_forbids_redistribution"
+      ]
+    },
+    "tests/fixtures/hf_transcript_excerpts.json": {
+      "requirements": [
+        "IG-12-AC2"
+      ],
+      "tests": [
+        "tests/test_transcripts.py::test_the_transcript_fixture_states_its_origin_and_that_it_is_made_up"
       ]
     },
     "tests/fixtures/ticker_cik_map.csv": {
@@ -4345,7 +4386,7 @@
           "fingerprint": "8ba9fbb28b59",
           "ref": "EP-03-AC1",
           "tests": [
-            "tests/test_req_product.py::test_ep_03_ac1_get_v1_predictions_ticker_explanation_explanation_with"
+            "tests/test_api_explanation.py::test_a_complete_explanation_shows_verified_claims_with_the_stored_text"
           ],
           "text": "GET /v1/predictions/{ticker}/explanation: Explanation with citations and verification status."
         }
@@ -4361,7 +4402,7 @@
           "fingerprint": "451f997accd4",
           "ref": "EP-04-AC1",
           "tests": [
-            "tests/test_req_product.py::test_ep_04_ac1_post_v1_predictions_ticker_explanation_jobs_starts"
+            "tests/test_api_explanation.py::test_a_request_makes_one_pending_row_queues_it_and_answers_fast"
           ],
           "text": "POST /v1/predictions/{ticker}/explanation/jobs: Starts an explanation job and returns the job identifier."
         }
@@ -4377,7 +4418,7 @@
           "fingerprint": "fcfabab367d3",
           "ref": "EP-05-AC1",
           "tests": [
-            "tests/test_req_product.py::test_ep_05_ac1_get_v1_jobs_job_id_status_of"
+            "tests/test_api_explanation.py::test_a_job_has_a_status_and_an_unknown_job_is_404_in_the_error_shape"
           ],
           "text": "GET /v1/jobs/{job_id}: Status of an explanation job."
         }
@@ -4452,7 +4493,7 @@
           "fingerprint": "6f3961e37f69",
           "ref": "EP-10-AC1",
           "tests": [
-            "tests/test_req_product.py::test_ep_10_ac1_get_v1_universe_tickers_in_the_universe"
+            "tests/test_api_predictions.py::test_the_universe_lists_the_tickers_held_today_with_names"
           ],
           "text": "GET /v1/universe: Tickers in the universe with company names, for ticker autocomplete. Could."
         }
@@ -4677,7 +4718,7 @@
           "fingerprint": "b315263a8d34",
           "ref": "ER-03-AC2",
           "tests": [
-            "tests/test_req_product.py::test_er_03_ac2_system_rejects_before_lookup"
+            "tests/test_api_predictions.py::test_no_transcript_unknown_ticker_and_bad_format_have_their_messages_and_statuses"
           ],
           "text": "System: Rejects before lookup."
         }
@@ -4723,7 +4764,7 @@
           "fingerprint": "ca719ab2a248",
           "ref": "ER-05-AC2",
           "tests": [
-            "tests/test_req_product.py::test_er_05_ac2_system_returns_retry_after_header"
+            "tests/test_api_ratelimit.py::test_over_the_limit_a_request_gets_429_with_retry_after"
           ],
           "text": "System: Returns Retry-After header."
         }
@@ -4882,7 +4923,7 @@
           "fingerprint": "b6569d1a2c4d",
           "ref": "ER-12-AC2",
           "tests": [
-            "tests/test_req_product.py::test_er_12_ac2_system_stores_the_failure_reason_and_returns"
+            "tests/test_api_explanation.py::test_a_failed_job_returns_its_reason_and_the_stated_message"
           ],
           "text": "System: Stores the failure reason and returns it with the status."
         }
@@ -4906,7 +4947,7 @@
           "fingerprint": "fff06648fd85",
           "ref": "ER-13-AC2",
           "tests": [
-            "tests/test_req_product.py::test_er_13_ac2_system_refuses_to_serve_logs_an_error"
+            "tests/test_api_operability.py::test_an_altered_artefact_stops_the_prediction_endpoint_and_fails_health"
           ],
           "text": "System: Refuses to serve; logs an error line with the request identifier and the artefact identifier, and sets the artefact check in /health to failed (SV-08)."
         }
@@ -4931,7 +4972,7 @@
           "fingerprint": "93fb85d331e8",
           "ref": "ER-14-AC2",
           "tests": [
-            "tests/test_req_product.py::test_er_14_ac2_system_logs_the_request_identifier_returns_no"
+            "tests/test_api_predictions.py::test_a_database_failure_gives_the_er_14_message_the_part_and_a_logged_request_id"
           ],
           "text": "System: Logs the request identifier; returns no partial result."
         }
@@ -5831,7 +5872,7 @@
           "fingerprint": "ac091c3c1355",
           "ref": "FR-01-AC2",
           "tests": [
-            "tests/test_req_product.py::test_fr_01_ac2_given_the_same_ticker_submitted_twice_without"
+            "tests/test_api_predictions.py::test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item"
           ],
           "text": "Given the same ticker submitted twice without new data, then the same prediction is returned both times."
         },
@@ -6261,7 +6302,7 @@
           "fingerprint": "52759b62a60a",
           "ref": "FR-19-AC1",
           "tests": [
-            "tests/test_req_product.py::test_fr_19_ac1_given_an_explanation_request_then_the_api"
+            "tests/test_api_explanation.py::test_a_request_makes_one_pending_row_queues_it_and_answers_fast"
           ],
           "text": "Given an explanation request, then the API returns a job identifier within 500 ms and the job status is pending."
         },
@@ -6277,7 +6318,7 @@
           "fingerprint": "1ef2898fd2f5",
           "ref": "FR-19-AC3",
           "tests": [
-            "tests/test_req_product.py::test_fr_19_ac3_given_the_job_fails_then_the_failure"
+            "tests/test_api_explanation.py::test_a_failed_job_returns_its_reason_and_the_stated_message"
           ],
           "text": "Given the job fails, then the failure reason is stored and returned with the status."
         }
@@ -7037,7 +7078,7 @@
           "fingerprint": "1477383f9bd6",
           "ref": "IM-02-AC2",
           "tests": [
-            "tests/test_req_data.py::test_im_02_ac2_each_removed_company_record_has_its_date_and_reason"
+            "tests/test_universe.py::test_removed_companies_cover_every_year_and_carry_a_date_and_a_reason"
           ],
           "text": "Each record has a removal date and reason."
         }
@@ -8657,7 +8698,7 @@
           "fingerprint": "de4c24e67bb4",
           "ref": "SC-04-AC2",
           "tests": [
-            "tests/test_req_project_wide.py::test_sc_04_ac2_the_evaluation_job_refuses_synthetic_input"
+            "tests/test_report.py::test_the_evaluation_job_refuses_synthetic_input_before_it_touches_anything"
           ],
           "text": "The evaluation job refuses synthetic input."
         }
@@ -9362,7 +9403,8 @@
           "fingerprint": "50571a6da203",
           "ref": "SR-11-AC1",
           "tests": [
-            "tests/test_req_data.py::test_sr_11_ac1_a_test_fails_any_displayed_excerpt_longer"
+            "tests/test_dashboard_views.py::test_a_cited_sentence_over_the_display_limit_is_clipped_and_nothing_else_is_shown",
+            "tests/test_dashboard_views.py::test_the_display_limit_is_the_one_in_the_source_register"
           ],
           "text": "A test fails any displayed excerpt longer than the recorded limit."
         }
@@ -9707,7 +9749,7 @@
           "fingerprint": "427ea7fb9998",
           "ref": "SV-03-AC1",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_03_ac1_fixture_company_with_a_renamed_ticker_resolves"
+            "tests/test_api_predictions.py::test_a_renamed_ticker_resolves_to_one_company_and_the_old_one_still_does"
           ],
           "text": "Fixture company with a renamed ticker resolves to one company."
         },
@@ -9715,7 +9757,7 @@
           "fingerprint": "dd997a4a8fcd",
           "ref": "SV-03-AC2",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_03_ac2_t0_and_t1_are_returned_as_two"
+            "tests/test_api_predictions.py::test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item"
           ],
           "text": "T0 and T1 are returned as two labelled items."
         }
@@ -9768,7 +9810,7 @@
           "fingerprint": "a3d0e5c3bb58",
           "ref": "SV-06-AC1",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_06_ac1_two_identical_requests_give_one_job"
+            "tests/test_api_explanation.py::test_asking_again_returns_the_same_job_and_queues_nothing"
           ],
           "text": "Two identical requests give one job."
         },
@@ -9776,7 +9818,7 @@
           "fingerprint": "3c7efd9ac040",
           "ref": "SV-06-AC2",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_06_ac2_status_never_moves_backwards"
+            "tests/test_explanations.py::test_a_job_never_moves_back_and_is_born_pending"
           ],
           "text": "Status never moves backwards."
         },
@@ -9784,7 +9826,7 @@
           "fingerprint": "c49fea608fe0",
           "ref": "SV-06-AC3",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_06_ac3_a_queue_failure_leaves_a_failed_row"
+            "tests/test_api_explanation.py::test_when_the_queue_is_down_the_row_is_marked_failed_and_the_answer_is_503"
           ],
           "text": "A queue failure leaves a failed row."
         },
@@ -9792,7 +9834,7 @@
           "fingerprint": "54873082a78c",
           "ref": "SV-06-AC4",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_06_ac4_an_unknown_identifier_returns_404"
+            "tests/test_api_explanation.py::test_a_job_has_a_status_and_an_unknown_job_is_404_in_the_error_shape"
           ],
           "text": "An unknown identifier returns 404."
         }
@@ -9812,7 +9854,7 @@
           "fingerprint": "79dda1057e85",
           "ref": "SV-07-AC1",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_07_ac1_fixture_with_an_unreleased_event_shows_pending"
+            "tests/test_api_predictions.py::test_history_has_the_realised_outcome_or_pending_and_is_paginated"
           ],
           "text": "Fixture with an unreleased event shows Pending."
         },
@@ -10189,7 +10231,7 @@
           "fingerprint": "36e74346ea34",
           "ref": "TH-12-AC1",
           "tests": [
-            "tests/test_req_data.py::test_th_12_ac1_differences_above_1_listed"
+            "tests/test_gaps.py::test_the_derived_quarter_comparison_lists_every_difference_above_one_percent"
           ],
           "text": "Differences above 1% listed"
         }
@@ -11180,7 +11222,8 @@
       "kind": "real check",
       "requirements": [
         "AG-11-AC2",
-        "EP-03"
+        "EP-03",
+        "EP-03-AC1"
       ]
     },
     "tests/test_api_explanation.py::test_a_failed_job_returns_its_reason_and_the_stated_message": {
@@ -11190,7 +11233,9 @@
       "kind": "real check",
       "requirements": [
         "ER-12",
-        "FR-19"
+        "ER-12-AC2",
+        "FR-19",
+        "FR-19-AC3"
       ]
     },
     "tests/test_api_explanation.py::test_a_job_has_a_status_and_an_unknown_job_is_404_in_the_error_shape": {
@@ -11200,7 +11245,9 @@
       "kind": "real check",
       "requirements": [
         "EP-05",
-        "SV-06"
+        "EP-05-AC1",
+        "SV-06",
+        "SV-06-AC4"
       ]
     },
     "tests/test_api_explanation.py::test_a_request_makes_one_pending_row_queues_it_and_answers_fast": {
@@ -11211,7 +11258,9 @@
       "kind": "real check",
       "requirements": [
         "EP-04",
+        "EP-04-AC1",
         "FR-19",
+        "FR-19-AC1",
         "SV-06"
       ]
     },
@@ -11222,7 +11271,8 @@
       "kind": "real check",
       "requirements": [
         "AG-21",
-        "SV-06"
+        "SV-06",
+        "SV-06-AC1"
       ]
     },
     "tests/test_api_explanation.py::test_when_the_queue_is_down_the_row_is_marked_failed_and_the_answer_is_503": {
@@ -11233,7 +11283,8 @@
       "kind": "real check",
       "requirements": [
         "ER-14",
-        "SV-06"
+        "SV-06",
+        "SV-06-AC3"
       ]
     },
     "tests/test_api_operability.py::test_a_missing_artefact_fails_and_no_stored_prediction_is_not_a_failure": {
@@ -11253,6 +11304,7 @@
       "kind": "real check",
       "requirements": [
         "ER-13",
+        "ER-13-AC2",
         "MD-23-AC1",
         "SV-08-AC1"
       ]
@@ -11304,6 +11356,7 @@
       "kind": "real check",
       "requirements": [
         "ER-14",
+        "ER-14-AC2",
         "SV-14-AC1"
       ]
     },
@@ -11324,6 +11377,7 @@
       "kind": "real check",
       "requirements": [
         "SV-03",
+        "SV-03-AC1",
         "SV-05"
       ]
     },
@@ -11348,7 +11402,8 @@
         "API-05-AC1",
         "FR-09-AC1",
         "FR-09-AC2",
-        "SV-07"
+        "SV-07",
+        "SV-07-AC1"
       ]
     },
     "tests/test_api_predictions.py::test_history_input_is_checked_before_any_lookup": {
@@ -11369,6 +11424,7 @@
         "ER-01",
         "ER-02",
         "ER-03",
+        "ER-03-AC2",
         "FR-20-AC1",
         "FR-20-AC2"
       ]
@@ -11401,7 +11457,9 @@
       "requirements": [
         "API-04",
         "FR-01",
+        "FR-01-AC2",
         "FR-22",
+        "SV-03-AC2",
         "SV-04"
       ]
     },
@@ -11432,7 +11490,8 @@
       ],
       "kind": "real check",
       "requirements": [
-        "EP-10"
+        "EP-10",
+        "EP-10-AC1"
       ]
     },
     "tests/test_api_predictions.py::test_three_features_largest_first_and_the_evidence_base_of_the_model": {
@@ -11472,6 +11531,7 @@
       "requirements": [
         "API-07-AC1",
         "ER-05",
+        "ER-05-AC2",
         "SV-10-AC1"
       ]
     },
@@ -12282,6 +12342,7 @@
       ],
       "kind": "real check",
       "requirements": [
+        "SR-11-AC1",
         "UX-09-AC1"
       ]
     },
@@ -12398,6 +12459,7 @@
       ],
       "kind": "real check",
       "requirements": [
+        "SR-11-AC1",
         "UX-09"
       ]
     },
@@ -13165,7 +13227,8 @@
       ],
       "kind": "real check",
       "requirements": [
-        "SV-06"
+        "SV-06",
+        "SV-06-AC2"
       ]
     },
     "tests/test_explanations.py::test_a_job_runs_once_and_every_field_of_the_run_is_stored": {
@@ -13751,7 +13814,8 @@
       "kind": "real check",
       "requirements": [
         "LB-03-AC2",
-        "TH-12"
+        "TH-12",
+        "TH-12-AC1"
       ]
     },
     "tests/test_gaps.py::test_the_filing_check_run_twice_stores_one_copy_and_finds_nothing_new": {
@@ -14933,7 +14997,8 @@
       ],
       "kind": "real check",
       "requirements": [
-        "SC-04"
+        "SC-04",
+        "SC-04-AC2"
       ]
     },
     "tests/test_report.py::test_the_final_job_reads_the_test_years_once_and_a_second_run_is_refused": {
@@ -15023,60 +15088,11 @@
         "SV-01-AC2"
       ]
     },
-    "tests/test_req_api_and_serving.py::test_sv_03_ac1_fixture_company_with_a_renamed_ticker_resolves": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-03-AC1"
-      ]
-    },
-    "tests/test_req_api_and_serving.py::test_sv_03_ac2_t0_and_t1_are_returned_as_two": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-03-AC2"
-      ]
-    },
     "tests/test_req_api_and_serving.py::test_sv_04_ac1_contract_test_checks_the_envelope_and_the": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "SV-04-AC1"
-      ]
-    },
-    "tests/test_req_api_and_serving.py::test_sv_06_ac1_two_identical_requests_give_one_job": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-06-AC1"
-      ]
-    },
-    "tests/test_req_api_and_serving.py::test_sv_06_ac2_status_never_moves_backwards": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-06-AC2"
-      ]
-    },
-    "tests/test_req_api_and_serving.py::test_sv_06_ac3_a_queue_failure_leaves_a_failed_row": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-06-AC3"
-      ]
-    },
-    "tests/test_req_api_and_serving.py::test_sv_06_ac4_an_unknown_identifier_returns_404": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-06-AC4"
-      ]
-    },
-    "tests/test_req_api_and_serving.py::test_sv_07_ac1_fixture_with_an_unreleased_event_shows_pending": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-07-AC1"
       ]
     },
     "tests/test_req_api_and_serving.py::test_sv_08_ac2_the_error_log_line_exists": {
@@ -15208,13 +15224,6 @@
         "GS-01-AC1"
       ]
     },
-    "tests/test_req_data.py::test_im_02_ac2_each_removed_company_record_has_its_date_and_reason": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "IM-02-AC2"
-      ]
-    },
     "tests/test_req_data.py::test_lb_07_ac1_prospective_table_has_both_labels_per_event": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -15319,13 +15328,6 @@
         "SR-10-AC1"
       ]
     },
-    "tests/test_req_data.py::test_sr_11_ac1_a_test_fails_any_displayed_excerpt_longer": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SR-11-AC1"
-      ]
-    },
     "tests/test_req_data.py::test_th_02_ac1_at_least_95": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -15366,13 +15368,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "TH-10-AC1"
-      ]
-    },
-    "tests/test_req_data.py::test_th_12_ac1_differences_above_1_listed": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "TH-12-AC1"
       ]
     },
     "tests/test_req_data.py::test_th_13_ac1_reported_no_pass_mark": {
@@ -15906,7 +15901,7 @@
     },
     "tests/test_req_frontend.py::test_ux_02_ac1_one_test_per_error_state_er_01": {
       "code": [],
-      "kind": "not tested (BLOCKED)",
+      "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "UX-02-AC1"
       ]
@@ -16039,27 +16034,6 @@
         "EP-02-AC1"
       ]
     },
-    "tests/test_req_product.py::test_ep_03_ac1_get_v1_predictions_ticker_explanation_explanation_with": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "EP-03-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_ep_04_ac1_post_v1_predictions_ticker_explanation_jobs_starts": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "EP-04-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_ep_05_ac1_get_v1_jobs_job_id_status_of": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "EP-05-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_ep_06_ac1_get_v1_predictions_ticker_history_from_to": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -16081,13 +16055,6 @@
         "EP-09-AC1"
       ]
     },
-    "tests/test_req_product.py::test_ep_10_ac1_get_v1_universe_tickers_in_the_universe": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "EP-10-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_er_01_ac2_system_logs_the_request_no_prediction_stored": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -16102,13 +16069,6 @@
         "ER-02-AC2"
       ]
     },
-    "tests/test_req_product.py::test_er_03_ac2_system_rejects_before_lookup": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-03-AC2"
-      ]
-    },
     "tests/test_req_product.py::test_er_04_ac1_user_sees_data_refresh_failed_on_date": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -16121,13 +16081,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "ER-04-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_er_05_ac2_system_returns_retry_after_header": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-05-AC2"
       ]
     },
     "tests/test_req_product.py::test_er_06_ac2_system_marks_trailing_features_as_unavailable": {
@@ -16172,27 +16125,6 @@
         "ER-11-AC2"
       ]
     },
-    "tests/test_req_product.py::test_er_12_ac2_system_stores_the_failure_reason_and_returns": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-12-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_er_13_ac2_system_refuses_to_serve_logs_an_error": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-13-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_er_14_ac2_system_logs_the_request_identifier_returns_no": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-14-AC2"
-      ]
-    },
     "tests/test_req_product.py::test_ex_01_ac1_a_claim_with_no_link_is_rejected": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -16226,13 +16158,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FR-01-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_01_ac2_given_the_same_ticker_submitted_twice_without": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-01-AC2"
       ]
     },
     "tests/test_req_product.py::test_fr_01_ac3_given_a_ticker_with_no_earlier_transcript": {
@@ -16354,25 +16279,11 @@
         "FR-18-AC3"
       ]
     },
-    "tests/test_req_product.py::test_fr_19_ac1_given_an_explanation_request_then_the_api": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-19-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_fr_19_ac2_given_the_job_completes_then_the_status": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FR-19-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_19_ac3_given_the_job_fails_then_the_failure": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-19-AC3"
       ]
     },
     "tests/test_req_product.py::test_fr_21_ac1_given_any_prediction_card_then_all_four": {
@@ -17412,13 +17323,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "SC-04-AC1"
-      ]
-    },
-    "tests/test_req_project_wide.py::test_sc_04_ac2_the_evaluation_job_refuses_synthetic_input": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SC-04-AC2"
       ]
     },
     "tests/test_req_project_wide.py::test_sc_05_ac1_no_rouge_or_bertscore_threshold_exists_in": {
@@ -18804,7 +18708,9 @@
       ]
     },
     "tests/test_transcripts.py::test_the_transcript_fixture_states_its_origin_and_that_it_is_made_up": {
-      "code": [],
+      "code": [
+        "tests/fixtures/hf_transcript_excerpts.json"
+      ],
       "kind": "real check",
       "requirements": [
         "IG-12-AC2"
@@ -19044,7 +18950,8 @@
       "kind": "real check",
       "requirements": [
         "IM-02",
-        "IM-02-AC1"
+        "IM-02-AC1",
+        "IM-02-AC2"
       ]
     },
     "tests/test_universe.py::test_selection_is_reproducible_covers_every_year_and_applies_the_cik_rule": {

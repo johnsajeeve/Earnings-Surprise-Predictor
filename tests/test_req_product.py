@@ -56,28 +56,6 @@ def test_ep_02_ac1_get_v1_predictions_ticker_sector_peer_list():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("EP-03-AC1")
-def test_ep_03_ac1_get_v1_predictions_ticker_explanation_explanation_with():
-    """EP-03-AC1: GET /v1/predictions/{ticker}/explanation: Explanation with citations and
-    verification status.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("EP-04-AC1")
-def test_ep_04_ac1_post_v1_predictions_ticker_explanation_jobs_starts():
-    """EP-04-AC1: POST /v1/predictions/{ticker}/explanation/jobs: Starts an explanation job
-    and returns the job identifier.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("EP-05-AC1")
-def test_ep_05_ac1_get_v1_jobs_job_id_status_of():
-    """EP-05-AC1: GET /v1/jobs/{job_id}: Status of an explanation job."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("EP-06-AC1")
 def test_ep_06_ac1_get_v1_predictions_ticker_history_from_to():
     """EP-06-AC1: GET /v1/predictions/{ticker}/history?from=&to=&page=: Past predictions
@@ -98,14 +76,6 @@ def test_ep_09_ac1_get_metrics_service_metrics_for_scraping():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("EP-10-AC1")
-def test_ep_10_ac1_get_v1_universe_tickers_in_the_universe():
-    """EP-10-AC1: GET /v1/universe: Tickers in the universe with company names, for ticker
-    autocomplete. Could.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("ER-01-AC2")
 def test_er_01_ac2_system_logs_the_request_no_prediction_stored():
     """ER-01-AC2: System: Logs the request; no prediction stored."""
@@ -115,12 +85,6 @@ def test_er_01_ac2_system_logs_the_request_no_prediction_stored():
 @pytest.mark.req("ER-02-AC2")
 def test_er_02_ac2_system_logs_the_request():
     """ER-02-AC2: System: Logs the request."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ER-03-AC2")
-def test_er_03_ac2_system_rejects_before_lookup():
-    """ER-03-AC2: System: Rejects before lookup."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -137,12 +101,6 @@ def test_er_04_ac2_system_retries_up_to_three_times_then():
     """ER-04-AC2: System: Retries up to three times, then dead-letters the task (PL-02);
     marks the run failed (PL-01); /health shows ingestion degraded; stores no partial event.
     """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ER-05-AC2")
-def test_er_05_ac2_system_returns_retry_after_header():
-    """ER-05-AC2: System: Returns Retry-After header."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -182,26 +140,6 @@ def test_er_11_ac2_system_logs_the_failure_with_prediction_identifier():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("ER-12-AC2")
-def test_er_12_ac2_system_stores_the_failure_reason_and_returns():
-    """ER-12-AC2: System: Stores the failure reason and returns it with the status."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ER-13-AC2")
-def test_er_13_ac2_system_refuses_to_serve_logs_an_error():
-    """ER-13-AC2: System: Refuses to serve; logs an error line with the request identifier
-    and the artefact identifier, and sets the artefact check in /health to failed (SV-08).
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ER-14-AC2")
-def test_er_14_ac2_system_logs_the_request_identifier_returns_no():
-    """ER-14-AC2: System: Logs the request identifier; returns no partial result."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("EX-01-AC1")
 def test_ex_01_ac1_a_claim_with_no_link_is_rejected():
     """EX-01-AC1: A claim with no link is rejected before the explanation is stored."""
@@ -231,14 +169,6 @@ def test_fr_01_ac1_given_a_ticker_with_a_stored_transcript():
     """FR-01-AC1: Given a ticker with a stored transcript and feature vector, when the user
     submits the ticker, then the prediction card shows the class, the three class
     probabilities summing to 1.00 within rounding, a confidence value, and three features.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-01-AC2")
-def test_fr_01_ac2_given_the_same_ticker_submitted_twice_without():
-    """FR-01-AC2: Given the same ticker submitted twice without new data, then the same
-    prediction is returned both times.
     """
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
@@ -391,26 +321,10 @@ def test_fr_18_ac3_given_the_call_being_scored_and_fewer():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("FR-19-AC1")
-def test_fr_19_ac1_given_an_explanation_request_then_the_api():
-    """FR-19-AC1: Given an explanation request, then the API returns a job identifier within
-    500 ms and the job status is pending.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FR-19-AC2")
 def test_fr_19_ac2_given_the_job_completes_then_the_status():
     """FR-19-AC2: Given the job completes, then the status changes to complete and the
     explanation is retrievable by identifier.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-19-AC3")
-def test_fr_19_ac3_given_the_job_fails_then_the_failure():
-    """FR-19-AC3: Given the job fails, then the failure reason is stored and returned with
-    the status.
     """
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 

@@ -627,12 +627,6 @@ def test_sc_04_ac1_reported_tables_state_their_data_source():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("SC-04-AC2")
-def test_sc_04_ac2_the_evaluation_job_refuses_synthetic_input():
-    """SC-04-AC2: The evaluation job refuses synthetic input."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("SC-05-AC1")
 def test_sc_05_ac1_no_rouge_or_bertscore_threshold_exists_in():
     """SC-05-AC1: No ROUGE or BERTScore threshold exists in the evaluation harness."""

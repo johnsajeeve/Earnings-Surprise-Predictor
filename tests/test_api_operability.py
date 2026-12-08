@@ -41,7 +41,7 @@ class Lines(logging.Handler):
         self.lines.append(f"{record.levelname} {record.getMessage()}")
 
 
-@pytest.mark.req("SV-08-AC1", "ER-13", "MD-23-AC1")
+@pytest.mark.req("SV-08-AC1", "ER-13", "MD-23-AC1", "ER-13-AC2")
 @pytest.mark.code("src/earnings/api/artefacts.py", "src/earnings/api/services.py")
 def test_an_altered_artefact_stops_the_prediction_endpoint_and_fails_health(
     client, world, tmp_path

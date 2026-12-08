@@ -480,6 +480,7 @@ def test_a_stored_payload_is_parsed_with_the_network_disabled(test_db, monkeypat
 
 
 @pytest.mark.req("IG-12-AC2")
+@pytest.mark.code("tests/fixtures/hf_transcript_excerpts.json")
 def test_the_transcript_fixture_states_its_origin_and_that_it_is_made_up():
     assert EXCERPTS["source"] == "synthetic" and "SYNTHETIC" in EXCERPTS["note"]
     assert EXCERPTS["shaped_like"] == "kurry/sp500_earnings_transcripts"

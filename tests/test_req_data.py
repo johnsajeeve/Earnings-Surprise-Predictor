@@ -210,12 +210,6 @@ def test_sr_10_ac1_job_log_shows_a_successful_daily_run():
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
 
 
-@pytest.mark.req("SR-11-AC1")
-def test_sr_11_ac1_a_test_fails_any_displayed_excerpt_longer():
-    """SR-11-AC1: A test fails any displayed excerpt longer than the recorded limit."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("TH-02-AC1")
 def test_th_02_ac1_at_least_95():
     """TH-02-AC1: At least 95%"""
@@ -249,12 +243,6 @@ def test_th_09_ac1_4_weeks_20_tickers_daily():
 @pytest.mark.req("TH-10-AC1")
 def test_th_10_ac1_28_of_30_events_agree_within_1():
     """TH-10-AC1: 28 of 30 events agree within 1 cent or 1%"""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("TH-12-AC1")
-def test_th_12_ac1_differences_above_1_listed():
-    """TH-12-AC1: Differences above 1% listed"""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -379,12 +367,3 @@ def test_vl_12_ac1_at_least_28_of_30_estimates_agree():
 def test_vl_12_ac2_otherwise_the_source_cannot_build_the_label():
     """VL-12-AC2: Otherwise the source cannot build the label."""
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
-
-
-@pytest.mark.req("IM-02-AC2")
-def test_im_02_ac2_each_removed_company_record_has_its_date_and_reason():
-    """IM-02-AC2: Each record has a removal date and reason."""
-    not_tested(
-        "NOT IMPLEMENTED",
-        "no last trading date is stored; one removed company has no reason (audit, 26 Nov)",
-    )

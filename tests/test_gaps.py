@@ -269,7 +269,7 @@ def test_every_event_with_an_announced_quarter_keeps_the_filing_of_its_eps(engin
         assert val.event_documents(engine)["no_eps_filing"] == 1, planted
 
 
-@pytest.mark.req("LB-03-AC2", "TH-12")
+@pytest.mark.req("LB-03-AC2", "TH-12", "TH-12-AC1")
 @pytest.mark.code("src/earnings/pressrelease.py")
 def test_the_derived_quarter_comparison_lists_every_difference_above_one_percent():
     def record(stored, press):  # SYNTHETIC comparison records

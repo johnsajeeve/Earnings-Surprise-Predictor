@@ -36,53 +36,11 @@ def test_sv_01_ac2_a_request_makes_no_model_call():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("SV-03-AC1")
-def test_sv_03_ac1_fixture_company_with_a_renamed_ticker_resolves():
-    """SV-03-AC1: Fixture company with a renamed ticker resolves to one company."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SV-03-AC2")
-def test_sv_03_ac2_t0_and_t1_are_returned_as_two():
-    """SV-03-AC2: T0 and T1 are returned as two labelled items."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("SV-04-AC1")
 def test_sv_04_ac1_contract_test_checks_the_envelope_and_the():
     """SV-04-AC1: Contract test checks the envelope and the as-of times on each prediction
     endpoint.
     """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SV-06-AC1")
-def test_sv_06_ac1_two_identical_requests_give_one_job():
-    """SV-06-AC1: Two identical requests give one job."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SV-06-AC2")
-def test_sv_06_ac2_status_never_moves_backwards():
-    """SV-06-AC2: Status never moves backwards."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SV-06-AC3")
-def test_sv_06_ac3_a_queue_failure_leaves_a_failed_row():
-    """SV-06-AC3: A queue failure leaves a failed row."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SV-06-AC4")
-def test_sv_06_ac4_an_unknown_identifier_returns_404():
-    """SV-06-AC4: An unknown identifier returns 404."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SV-07-AC1")
-def test_sv_07_ac1_fixture_with_an_unreleased_event_shows_pending():
-    """SV-07-AC1: Fixture with an unreleased event shows Pending."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 

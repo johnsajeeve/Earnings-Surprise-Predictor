@@ -144,7 +144,7 @@ def test_the_headline_metric_has_no_default_and_the_comparison_needs_both_models
         )
 
 
-@pytest.mark.req("SC-04")
+@pytest.mark.req("SC-04", "SC-04-AC2")
 @pytest.mark.code("src/earnings/report.py")
 def test_the_evaluation_job_refuses_synthetic_input_before_it_touches_anything():
     with pytest.raises(report.SyntheticInput):

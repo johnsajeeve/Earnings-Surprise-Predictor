@@ -206,7 +206,7 @@ def test_a_prediction_with_no_evidence_fails_with_the_message_and_makes_no_call(
     assert result == {"status": "failed", "reason": ev.NO_EVIDENCE} and fake.requests == []
 
 
-@pytest.mark.req("SV-06")
+@pytest.mark.req("SV-06", "SV-06-AC2")
 @pytest.mark.code("src/earnings/migrations/versions/0021_explanation.py")
 def test_a_job_never_moves_back_and_is_born_pending(job):
     engine, _e, _a, ids, _p, jid = job

@@ -142,7 +142,7 @@ def world(worker, tmp_path):
     return ids
 
 
-@pytest.mark.req("API-04", "SV-04", "FR-22", "FR-01")
+@pytest.mark.req("API-04", "SV-04", "FR-22", "FR-01", "SV-03-AC2", "FR-01-AC2")
 @pytest.mark.code("src/earnings/api/services.py", "src/earnings/api/routes.py")
 def test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item(client, world):
     r = client.get("/v1/predictions/syn")  # the ticker is not case sensitive
@@ -180,7 +180,7 @@ def test_three_features_largest_first_and_the_evidence_base_of_the_model(client,
     assert services.TEST_WINDOW == split.PARTS["test"]  # the window is the split's
 
 
-@pytest.mark.req("SV-03", "SV-05")
+@pytest.mark.req("SV-03", "SV-05", "SV-03-AC1")
 @pytest.mark.code("src/earnings/api/repositories.py")
 def test_a_renamed_ticker_resolves_to_one_company_and_the_old_one_still_does(client, world):
     for ticker in ("NEW", "OLD"):
@@ -189,7 +189,7 @@ def test_a_renamed_ticker_resolves_to_one_company_and_the_old_one_still_does(cli
     assert client.get("/v1/predictions/NEW").json()["data"]["event"]["event_id"] == world["two"]
 
 
-@pytest.mark.req("ER-01", "ER-02", "ER-03", "FR-20-AC1", "FR-20-AC2")
+@pytest.mark.req("ER-01", "ER-02", "ER-03", "FR-20-AC1", "FR-20-AC2", "ER-03-AC2")
 @pytest.mark.code("src/earnings/api/services.py")
 def test_no_transcript_unknown_ticker_and_bad_format_have_their_messages_and_statuses(
     client, world, monkeypatch
@@ -228,7 +228,7 @@ def test_every_error_has_code_message_and_request_id_and_unversioned_paths_are_4
     assert client.get("/health").status_code in (200, 503)  # /health stays unversioned
 
 
-@pytest.mark.req("SV-07", "FR-09-AC1", "FR-09-AC2", "API-05-AC1")
+@pytest.mark.req("SV-07", "FR-09-AC1", "FR-09-AC2", "API-05-AC1", "SV-07-AC1")
 @pytest.mark.code("src/earnings/api/services.py", "src/earnings/api/repositories.py")
 def test_history_has_the_realised_outcome_or_pending_and_is_paginated(client, world):
     r = client.get("/v1/predictions/SYN/history")
@@ -272,7 +272,7 @@ def test_history_input_is_checked_before_any_lookup(client, world, monkeypatch):
     assert r.json()["code"] == "invalid_ticker"  # the ticker is looked at first
 
 
-@pytest.mark.req("EP-10")
+@pytest.mark.req("EP-10", "EP-10-AC1")
 @pytest.mark.code("src/earnings/api/repositories.py")
 def test_the_universe_lists_the_tickers_held_today_with_names(client, world):
     body = client.get("/v1/universe").json()
@@ -284,7 +284,7 @@ def test_the_universe_lists_the_tickers_held_today_with_names(client, world):
     ]  # OLD ended in 2020
 
 
-@pytest.mark.req("SV-14-AC1", "ER-14")
+@pytest.mark.req("SV-14-AC1", "ER-14", "ER-14-AC2")
 @pytest.mark.code("src/earnings/api/errors.py")
 def test_a_database_failure_gives_the_er_14_message_the_part_and_a_logged_request_id(
     client, world, monkeypatch

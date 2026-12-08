@@ -17,7 +17,7 @@ def client():
     return TestClient(main.app)
 
 
-@pytest.mark.req("API-07-AC1", "SV-10-AC1", "ER-05")
+@pytest.mark.req("API-07-AC1", "SV-10-AC1", "ER-05", "ER-05-AC2")
 @pytest.mark.code("src/earnings/api/ratelimit.py", "src/earnings/api/middleware.py")
 def test_over_the_limit_a_request_gets_429_with_retry_after(client, monkeypatch):
     calls = []

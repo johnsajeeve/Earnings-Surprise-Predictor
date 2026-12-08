@@ -869,3 +869,8 @@ A run killed by a restart stays "running" in the run records (DR-41). The stored
 - Checks for UX-08 (usage statistics off, no outside script), UX-11 (README command, pin, health check) and UX-10 (task script on file, dated, no session before it). The four old placeholder tests for these were replaced.
 - Streamlit's default was checked, not assumed: usage statistics are on unless the environment variable is set. `get_option` returned the default even with the variable set, so the test reads `streamlit config show`, which is what the server uses.
 - `docs/usability-tasks.md` written for J1 and J2. John to read the prompt wording. No participant is recruited; the ethics route (D-16) is still open.
+
+### 8 Dec 2026: independent audit and fixes A1 to A4
+
+- Audit record: audits/audit_2026-12-08.md. Findings A1 to A4 fixed: 22 acceptance checks re-marked onto the real tests that exercise them (71 stay placeholders), eleven stale assessment rows rewritten, SR-11-AC1 given its two tests, one code marker added.
+- Drift noted, not changed: docs/adr/0002-streamlit-frontend.md says Streamlit is not installed yet.

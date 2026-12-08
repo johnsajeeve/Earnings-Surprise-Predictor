@@ -16,7 +16,7 @@ from requirement_support import not_tested
 @pytest.mark.req("UX-02-AC1")
 def test_ux_02_ac1_one_test_per_error_state_er_01():
     """UX-02-AC1: One test per error state ER-01 to ER-14."""
-    not_tested("BLOCKED", "waits for open decision D-39")
+    not_tested("NOT IMPLEMENTED", "ER-04 is not built and no single test walks ER-01 to ER-14 yet")
 
 
 @pytest.mark.req("UX-12-AC1")
