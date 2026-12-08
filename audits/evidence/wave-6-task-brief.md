@@ -54,3 +54,11 @@ No new open value: the timeout, polling and display limit were approved by C-84.
 5. **Navigation.** A sidebar choice of Prediction, History and Evaluation; the ticker box stays on the first two.
 ## Not buildable in 6.2 (stated on the page and in the report)
 Calibration plot, global SHAP and the label definition text of SCR-06 are not in the stored report rows, so the evaluation page names them as unavailable instead of drawing them. UX-09-AC1's page test covers the cited-sentence limit; a full transcript is never requested because no endpoint serves one.
+
+
+## Wave 6.3 readings (8 December 2026)
+- UX-08: Streamlit's default for usage statistics is on in the installed version (1.67.0), checked with `streamlit config show`, not assumed. It is switched off by an environment variable in the dashboard image and in the Compose service. Test: both, and the resolved value. Page source: no script tag, `components.html` or `unsafe_allow_html` in the dashboard code; the served page's scripts are all relative.
+- UX-11: the service, pin, lock file and health check were built in 6.1 under the approval of C-84. 6.3 adds the check: the README command, the pin, Streamlit absent from the pending list, the live health answer.
+- UX-10: task script for J1 and J2 in `docs/usability-tasks.md`, dated 8 December 2026, with the success rule and the counter-metric from the requirement. Nothing is recruited. The wording of the two prompts is mine and is for John to read. Ethics (D-16, ET-01) is still open, and the test cannot show that approval.
+- No new open value. Out of scope: any session, any recruitment, Cloud Run.
+- Test support: `dashboard` added to the no-proxy host list in `tests/conftest.py` so the live check can reach the service.

@@ -18,7 +18,7 @@ class ExternalNetworkBlocked(AssertionError):
 _connect = socket.socket.connect
 # Libraries that do not use Python sockets (yfinance's curl) are sent to a closed local port.
 _DEAD_PROXY = "http://127.0.0.1:9"
-_LOCAL_NAMES = "localhost,127.0.0.1,::1,db,redis,api,worker"
+_LOCAL_NAMES = "localhost,127.0.0.1,::1,db,redis,api,worker,dashboard"
 
 
 def _guarded_connect(sock, address):

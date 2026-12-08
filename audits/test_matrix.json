@@ -35,10 +35,14 @@
     "Dockerfile": {
       "requirements": [
         "EQ-04",
-        "UX-01-AC1"
+        "UX-01-AC1",
+        "UX-08-AC1",
+        "UX-11-AC1"
       ],
       "tests": [
         "tests/test_dashboard.py::test_the_dashboard_container_has_no_database_credentials_and_no_provider_key",
+        "tests/test_dashboard_stack.py::test_the_dashboard_service_is_pinned_started_by_the_readme_command_and_healthy",
+        "tests/test_dashboard_stack.py::test_usage_statistics_are_off_where_the_dashboard_runs",
         "tests/test_req_project_wide.py::test_eq_04_images_are_pinned_to_exact_tags",
         "tests/test_req_project_wide.py::test_eq_04_the_dependency_files_in_the_repository_are_pinned"
       ]
@@ -102,10 +106,14 @@
         "EQ-04",
         "NFR-04-AC1",
         "SV-15-AC1",
-        "UX-01-AC1"
+        "UX-01-AC1",
+        "UX-08-AC1",
+        "UX-11-AC1"
       ],
       "tests": [
         "tests/test_dashboard.py::test_the_dashboard_container_has_no_database_credentials_and_no_provider_key",
+        "tests/test_dashboard_stack.py::test_the_dashboard_service_is_pinned_started_by_the_readme_command_and_healthy",
+        "tests/test_dashboard_stack.py::test_usage_statistics_are_off_where_the_dashboard_runs",
         "tests/test_req_database.py::test_the_worker_service_does_not_receive_the_superuser_password",
         "tests/test_req_project_wide.py::test_eq_04_images_are_pinned_to_exact_tags",
         "tests/test_stack_integration.py::test_health_reports_all_services_ok",
@@ -165,6 +173,14 @@
         "tests/test_req_project_wide.py::test_do_05_ac1_the_id_checker_reports_no_duplicate_definition"
       ]
     },
+    "docs/usability-tasks.md": {
+      "requirements": [
+        "UX-10-AC1"
+      ],
+      "tests": [
+        "tests/test_dashboard_stack.py::test_the_usability_task_script_is_on_file_dated_and_before_any_session"
+      ]
+    },
     "notebooks/eda.ipynb": {
       "requirements": [
         "FE-32-AC1",
@@ -180,6 +196,14 @@
       ],
       "tests": [
         "tests/test_req_project_wide.py::test_eq_02_ci_runs_lint_format_and_type_checks"
+      ]
+    },
+    "requirements-dashboard.txt": {
+      "requirements": [
+        "UX-11-AC1"
+      ],
+      "tests": [
+        "tests/test_dashboard_stack.py::test_the_dashboard_service_is_pinned_started_by_the_readme_command_and_healthy"
       ]
     },
     "requirements-pending.txt": {
@@ -298,6 +322,7 @@
         "UX-05-AC1",
         "UX-06-AC1",
         "UX-07-AC1",
+        "UX-08-AC2",
         "UX-09",
         "UX-09-AC1",
         "UX-12",
@@ -318,6 +343,7 @@
         "tests/test_dashboard.py::test_the_card_says_how_many_events_the_model_rests_on",
         "tests/test_dashboard.py::test_the_dashboard_imports_no_database_model_feature_or_agent_code",
         "tests/test_dashboard.py::test_the_report_link_shows_only_when_the_owner_has_set_a_web_address",
+        "tests/test_dashboard_stack.py::test_the_dashboard_source_and_the_served_page_load_no_outside_script",
         "tests/test_dashboard_views.py::test_a_cited_sentence_over_the_display_limit_is_clipped_and_nothing_else_is_shown",
         "tests/test_dashboard_views.py::test_a_failed_job_shows_the_stated_message_and_reason_and_keeps_the_prediction",
         "tests/test_dashboard_views.py::test_a_full_model_that_loses_to_the_baseline_is_stated_in_plain_words",
@@ -352,7 +378,8 @@
         "UX-01-AC2",
         "UX-02",
         "UX-03",
-        "UX-07-AC1"
+        "UX-07-AC1",
+        "UX-08-AC2"
       ],
       "tests": [
         "tests/test_dashboard.py::test_er_01_no_transcript",
@@ -363,6 +390,7 @@
         "tests/test_dashboard.py::test_er_14_every_other_failure_is_the_same_message_and_shows_no_exception",
         "tests/test_dashboard.py::test_every_call_has_a_timeout_and_sends_the_token_in_the_header_only",
         "tests/test_dashboard.py::test_the_dashboard_imports_no_database_model_feature_or_agent_code",
+        "tests/test_dashboard_stack.py::test_the_dashboard_source_and_the_served_page_load_no_outside_script",
         "tests/test_dashboard_views.py::test_a_full_model_that_loses_to_the_baseline_is_stated_in_plain_words",
         "tests/test_dashboard_views.py::test_a_job_that_cannot_be_started_is_the_one_503_message",
         "tests/test_dashboard_views.py::test_starting_a_job_posts_with_the_short_timeout_and_the_job_stays_in_the_session",
@@ -10626,7 +10654,7 @@
           "fingerprint": "d41bc263f70c",
           "ref": "UX-08-AC1",
           "tests": [
-            "tests/test_req_frontend.py::test_ux_08_ac1_configuration_test"
+            "tests/test_dashboard_stack.py::test_usage_statistics_are_off_where_the_dashboard_runs"
           ],
           "text": "Configuration test."
         },
@@ -10634,7 +10662,7 @@
           "fingerprint": "351e86adcfd9",
           "ref": "UX-08-AC2",
           "tests": [
-            "tests/test_req_frontend.py::test_ux_08_ac2_page_source_lists_no_external_script"
+            "tests/test_dashboard_stack.py::test_the_dashboard_source_and_the_served_page_load_no_outside_script"
           ],
           "text": "Page source lists no external script."
         }
@@ -10664,7 +10692,7 @@
           "fingerprint": "a220daae1f8a",
           "ref": "UX-10-AC1",
           "tests": [
-            "tests/test_req_frontend.py::test_ux_10_ac1_task_script_is_on_file_and_dated"
+            "tests/test_dashboard_stack.py::test_the_usability_task_script_is_on_file_dated_and_before_any_session"
           ],
           "text": "Task script is on file and dated before the first session."
         }
@@ -10678,7 +10706,7 @@
           "fingerprint": "8ab50ef609d1",
           "ref": "UX-11-AC1",
           "tests": [
-            "tests/test_req_frontend.py::test_ux_11_ac1_service_starts_from_the_readme_command_and"
+            "tests/test_dashboard_stack.py::test_the_dashboard_service_is_pinned_started_by_the_readme_command_and_healthy"
           ],
           "text": "Service starts from the README command and its health check passes."
         }
@@ -12206,6 +12234,46 @@
       "kind": "real check",
       "requirements": [
         "UX-13"
+      ]
+    },
+    "tests/test_dashboard_stack.py::test_the_dashboard_service_is_pinned_started_by_the_readme_command_and_healthy": {
+      "code": [
+        "Dockerfile",
+        "docker-compose.yml",
+        "requirements-dashboard.txt"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-11-AC1"
+      ]
+    },
+    "tests/test_dashboard_stack.py::test_the_dashboard_source_and_the_served_page_load_no_outside_script": {
+      "code": [
+        "src/dashboard/app.py",
+        "src/dashboard/client.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-08-AC2"
+      ]
+    },
+    "tests/test_dashboard_stack.py::test_the_usability_task_script_is_on_file_dated_and_before_any_session": {
+      "code": [
+        "docs/usability-tasks.md"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-10-AC1"
+      ]
+    },
+    "tests/test_dashboard_stack.py::test_usage_statistics_are_off_where_the_dashboard_runs": {
+      "code": [
+        "Dockerfile",
+        "docker-compose.yml"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-08-AC1"
       ]
     },
     "tests/test_dashboard_views.py::test_a_cited_sentence_over_the_display_limit_is_clipped_and_nothing_else_is_shown": {
@@ -15841,34 +15909,6 @@
       "kind": "not tested (BLOCKED)",
       "requirements": [
         "UX-02-AC1"
-      ]
-    },
-    "tests/test_req_frontend.py::test_ux_08_ac1_configuration_test": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "UX-08-AC1"
-      ]
-    },
-    "tests/test_req_frontend.py::test_ux_08_ac2_page_source_lists_no_external_script": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "UX-08-AC2"
-      ]
-    },
-    "tests/test_req_frontend.py::test_ux_10_ac1_task_script_is_on_file_and_dated": {
-      "code": [],
-      "kind": "not tested (NEEDS PERSON)",
-      "requirements": [
-        "UX-10-AC1"
-      ]
-    },
-    "tests/test_req_frontend.py::test_ux_11_ac1_service_starts_from_the_readme_command_and": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "UX-11-AC1"
       ]
     },
     "tests/test_req_frontend.py::test_ux_12_ac1_placeholder": {
