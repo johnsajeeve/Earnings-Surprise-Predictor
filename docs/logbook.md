@@ -874,3 +874,10 @@ A run killed by a restart stays "running" in the run records (DR-41). The stored
 
 - Audit record: audits/audit_2026-12-08.md. Findings A1 to A4 fixed: 22 acceptance checks re-marked onto the real tests that exercise them (71 stay placeholders), eleven stale assessment rows rewritten, SR-11-AC1 given its two tests, one code marker added.
 - Drift noted, not changed: docs/adr/0002-streamlit-frontend.md says Streamlit is not installed yet.
+
+### 8 Dec 2026: Wave 7.1, resilience: two of three fault tests FAIL
+
+- John approved the brief. Built `scripts/fault_injection.py` (throwaway Compose project, your stack untouched), a test-only task and four tests (clean, worker, database, Redis), and the DB-17 test.
+- Result: database restart passes. A worker killed with SIGKILL leaves 8 of 20 tasks unacked in Redis and a 10 second Redis outage leaves 6; they come back only after the 4 hour visibility timeout (IG-04), so EQ-06 fails. I read the unacked set in Redis to confirm. Evidence: audits/evidence/wave-7.1.md.
+- Waiting on John: choose an option for the redelivery (recommended: prefetch 1 plus restoring unacked messages at worker start). Nothing was changed in the worker.
+- DB-17: Section 11 matches the schema except two surrogate keys the document omits and ActualEps, which has no table. Strict expected failure until John decides. The document is not edited.

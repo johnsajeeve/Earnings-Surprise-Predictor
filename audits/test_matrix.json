@@ -163,6 +163,14 @@
         "tests/test_req_ingestion_and_preparation.py::test_ig_16_ac1_the_spike_result_is_in_data_section_12"
       ]
     },
+    "docs/requirements/product-requirements.md": {
+      "requirements": [
+        "DB-17-AC1"
+      ],
+      "tests": [
+        "tests/test_req_database.py::test_db_17_ac1_section_11_matches_the_migrated_schema"
+      ]
+    },
     "docs/tools/check_requirements.py": {
       "requirements": [
         "DO-05-AC1",
@@ -278,6 +286,14 @@
       ],
       "tests": [
         "tests/test_req_deployment_and_operations.py::test_dp_07_ci_runs_the_requirement_consistency_checks"
+      ]
+    },
+    "scripts/fault_injection.py": {
+      "requirements": [
+        "EQ-06-AC1"
+      ],
+      "tests": [
+        "tests/test_fault_injection.py::test_a_killed_worker_a_restarted_database_and_an_unavailable_redis_each_recover_cleanly"
       ]
     },
     "scripts/test_matrix.py": {
@@ -1559,6 +1575,7 @@
         "DB-12-AC1",
         "DB-13",
         "DB-14",
+        "DB-17-AC1",
         "DV-03-AC1",
         "FD-02-AC1",
         "FD-03",
@@ -1622,6 +1639,7 @@
         "tests/test_req_database.py::test_db_04_company_id_is_one_canonical_cik_form",
         "tests/test_req_database.py::test_db_05_company_duplicate_is_refused_by_the_database",
         "tests/test_req_database.py::test_db_07_ac1_schema_query_finds_no_timestamp_without_zone",
+        "tests/test_req_database.py::test_db_17_ac1_section_11_matches_the_migrated_schema",
         "tests/test_req_database.py::test_no_table_uses_a_ticker_as_its_key",
         "tests/test_req_product.py::test_pl_05_ac1_migration_history_matches_the_deployed_schema_on",
         "tests/test_sentence_scores.py::test_scoring_twice_writes_nothing_and_scores_no_sentence_again",
@@ -2058,12 +2076,14 @@
     },
     "src/earnings/tasking.py": {
       "requirements": [
+        "EQ-06-AC1",
         "IG-02",
         "IG-02-AC1",
         "IG-04",
         "PL-02-AC1"
       ],
       "tests": [
+        "tests/test_fault_injection.py::test_a_killed_worker_a_restarted_database_and_an_unavailable_redis_each_recover_cleanly",
         "tests/test_ingestion_framework.py::test_a_task_that_recovers_leaves_no_dead_letter",
         "tests/test_ingestion_framework.py::test_an_injected_failure_gives_three_retries_and_one_dead_letter_row",
         "tests/test_ingestion_framework.py::test_retry_settings_and_late_acknowledgement_follow_decision_c_45",
@@ -2475,6 +2495,14 @@
       "tests": [
         "tests/test_req_database.py::test_db_16_ac1_the_test_configuration_refuses_to_start_against",
         "tests/test_storage_rules.py::test_no_feature_code_reads_a_versioned_table_directly"
+      ]
+    },
+    "tests/fault_tasks.py": {
+      "requirements": [
+        "EQ-06-AC1"
+      ],
+      "tests": [
+        "tests/test_fault_injection.py::test_a_killed_worker_a_restarted_database_and_an_unavailable_redis_each_recover_cleanly"
       ]
     },
     "tests/fixtures/edgar_companyfacts_aapl_trimmed.json": {
@@ -4595,7 +4623,7 @@
           "fingerprint": "da5d12f4deec",
           "ref": "EQ-06-AC1",
           "tests": [
-            "tests/test_req_project_wide.py::test_eq_06_ac1_three_scripted_tests_pass"
+            "tests/test_fault_injection.py::test_a_killed_worker_a_restarted_database_and_an_unavailable_redis_each_recover_cleanly"
           ],
           "text": "Three scripted tests pass."
         }
@@ -13316,6 +13344,17 @@
         "AG-18-AC2"
       ]
     },
+    "tests/test_fault_injection.py::test_a_killed_worker_a_restarted_database_and_an_unavailable_redis_each_recover_cleanly": {
+      "code": [
+        "scripts/fault_injection.py",
+        "src/earnings/tasking.py",
+        "tests/fault_tasks.py"
+      ],
+      "kind": "expected failure (requirement not met yet)",
+      "requirements": [
+        "EQ-06-AC1"
+      ]
+    },
     "tests/test_features.py::test_a_call_that_is_not_scored_is_an_error_and_not_a_row_of_missing_values": {
       "code": [
         "src/earnings/features.py"
@@ -15616,8 +15655,11 @@
       ]
     },
     "tests/test_req_database.py::test_db_17_ac1_section_11_matches_the_migrated_schema": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
+      "code": [
+        "docs/requirements/product-requirements.md",
+        "src/earnings/migrations/versions"
+      ],
+      "kind": "expected failure (requirement not met yet)",
       "requirements": [
         "DB-17-AC1"
       ]
@@ -17115,13 +17157,6 @@
       "kind": "not tested (NEEDS MEASUREMENT)",
       "requirements": [
         "EQ-05-AC1"
-      ]
-    },
-    "tests/test_req_project_wide.py::test_eq_06_ac1_three_scripted_tests_pass": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "EQ-06-AC1"
       ]
     },
     "tests/test_req_project_wide.py::test_eq_07_ac1_every_registered_task_has_a_run_twice_test": {

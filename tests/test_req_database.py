@@ -17,7 +17,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 
 from db_support import assert_test_database, project_database
-from requirement_support import ROOT, not_tested
+from requirement_support import ROOT, not_tested, repo_path
 
 _OTHER_DATABASES = {"sqlite3", "pymongo", "mysql", "duckdb", "lmdb", "shelve", "dbm", "tinydb"}
 
@@ -322,6 +322,54 @@ def test_db_05_company_duplicate_is_refused_by_the_database(test_db):
 
 
 @pytest.mark.req("DB-17-AC1")
-def test_db_17_ac1_section_11_matches_the_migrated_schema():
-    """DB-17-AC1: Section 11 matches the migrated schema."""
-    not_tested("BLOCKED", "waits for open decision D-38")
+@pytest.mark.code("docs/requirements/product-requirements.md", "src/earnings/migrations/versions")
+@pytest.mark.xfail(
+    strict=True,
+    reason="NOT MET: Section 11 omits the surrogate keys ticker_history_id and "
+    "index_membership_id, and lists ActualEps, which has no table. The document is changed "
+    "only with John's approval",
+)
+def test_db_17_ac1_section_11_matches_the_migrated_schema(test_db):
+    from sqlalchemy import inspect
+
+    from earnings.db import get_engine
+
+    doc = repo_path("docs/requirements/product-requirements.md").read_text("utf-8")
+    section = doc.split("## 11. Data Model", 1)[1].split("\n## ", 1)[0]
+    insp = inspect(get_engine("api"))
+    tables = set(insp.get_table_names())
+    # Switched off for the December scope (C-29, Product SRS-14): no table is expected.
+    switched_off = {"SectorAssignment", "SectorBenchmark"}
+    differences = []
+    for line in section.splitlines():
+        if not line.startswith("| ") or line.startswith(("| Entity", "|---")):
+            continue
+        cells = [c.strip() for c in line.strip("|").split(" | ")]
+        entity, fields, notes = cells[0], cells[1], cells[2] if len(cells) > 2 else ""
+        named = re.search(r"Table `(\w+)`", notes)
+        table = named.group(1) if named else re.sub(r"(?<!^)(?=[A-Z])", "_", entity).lower()
+        if table not in tables:
+            if entity not in switched_off:
+                differences.append(f"{entity}: no table {table}")
+            continue
+        listed = _field_names(fields)
+        columns = {c["name"] for c in insp.get_columns(table)}
+        if listed - columns:
+            differences.append(f"{table}: in Section 11 only {sorted(listed - columns)}")
+        if columns - listed:
+            differences.append(f"{table}: in the database only {sorted(columns - listed)}")
+    assert differences == [], differences
+
+
+def _field_names(cell):
+    """The field names of a Section 11 row: split on commas outside brackets, drop the notes."""
+    names, depth, current = [], 0, ""
+    for ch in cell:
+        depth += (ch == "(") - (ch == ")")
+        if ch == "," and depth == 0:
+            names.append(current)
+            current = ""
+        else:
+            current += ch
+    names.append(current)
+    return {re.sub(r"\s*\(.*\)", "", n).strip() for n in names if n.strip()}

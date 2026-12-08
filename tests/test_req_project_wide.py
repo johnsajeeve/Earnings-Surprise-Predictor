@@ -420,12 +420,6 @@ def test_eq_05_ac1_load_test_report_exists():
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
 
 
-@pytest.mark.req("EQ-06-AC1")
-def test_eq_06_ac1_three_scripted_tests_pass():
-    """EQ-06-AC1: Three scripted tests pass."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 # Each registered task and the test that runs it twice and compares state (EQ-07). A new task
 # that is not listed here fails the test below, so no task can be added without one.
 RUN_TWICE_TESTS = {

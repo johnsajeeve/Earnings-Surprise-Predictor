@@ -51,10 +51,10 @@ ASSESSED = {
         "A fresh clone of 1878329 built and every service became healthy with one documented command (27 Nov, separate project and ports). check_pins passes on all six requirement files; a planted unpinned line fails it (test). The spaCy model is installed from a release file checked by SHA-256.",
     ),
     "EQ-06": (
-        "PARTIAL",
-        "docker-compose.yml; src/earnings/api/main.py",
-        "none",
-        "Stopping the worker, Redis and the database was observed by hand: /health returned 503 naming the failing parts and the stack recovered after restart (audit 3.2). No scripted tests exist and there are no jobs or rows, so duplicate or missing rows could not be checked.",
+        "FAIL",
+        "scripts/fault_injection.py; tests/fault_tasks.py; tests/fault/compose.fault.yml; src/earnings/tasking.py",
+        "tests/test_fault_injection.py",
+        "Scripted run of 8 December 2026 on a throwaway stack (audits/evidence/wave-7.1.md): clean run and database restart pass (20 of 20 rows, same hash). A worker killed with SIGKILL leaves 8 of 20 tasks unacked in Redis, and an unavailable Redis leaves 6 of 20; neither is redelivered within 60 seconds (the redelivery wait is the 4 hour visibility timeout). By Claude, not independently audited.",
     ),
     "EQ-07": (
         "UNVERIFIED",
