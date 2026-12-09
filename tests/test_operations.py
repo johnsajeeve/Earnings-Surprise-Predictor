@@ -61,6 +61,8 @@ def _compose_limits():
     compose = yaml.safe_load(repo_path("docker-compose.yml").read_text(encoding="utf-8"))
     limits = {}
     for name, service in compose["services"].items():
+        if service.get("profiles"):  # the test services are not part of the stack
+            continue
         match = re.fullmatch(r"(\d+)m", str(service.get("mem_limit", "")))
         assert match, f"{name} has no mem_limit in MiB"
         limits[name] = int(match.group(1))
@@ -249,10 +251,12 @@ def _check_report(report):
 
 
 @pytest.mark.req("EQ-05-AC1", "NFR-01-AC1")
-@pytest.mark.code("scripts/load_test.py", "src/earnings/api/routes.py")
+@pytest.mark.code(
+    "scripts/load_test.py", "src/earnings/api/routes.py", "src/earnings/api/connection.py"
+)
 def test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms():
     for name in ("load-test-spread.json", "load-test-spread-2.json", "load-test-spread-3.json",
-                 "load-test-spread-limited.json"):  # fmt: skip
+                 "load-test-spread-limited.json", "load-test-final.json", "load-test-final-2.json"):  # fmt: skip
         report = _record(name)
         _check_report(report)
         assert report["mode"] == "spread"
@@ -273,17 +277,17 @@ def test_eq_05_ac1_100_requests_from_one_client_get_the_rate_limit_at_60():
 
 
 @pytest.mark.req("NFR-01")
-@pytest.mark.code("src/earnings/api/routes.py")
+@pytest.mark.code("src/earnings/api/connection.py")
 def test_a_request_takes_no_pooled_connection_until_its_route_uses_one(test_db):
     import asyncio
 
-    from earnings.api import routes
+    from earnings.api import connection as connection_module
     from earnings.db import get_engine
 
     pool = get_engine("api").pool
 
     async def scenario():
-        generator = routes.connection()
+        generator = connection_module.connection()
         conn = await generator.__anext__()
         assert pool.checkedout() == 0  # the dependency alone holds nothing
         conn.execute(text("SELECT 1"))
@@ -295,13 +299,14 @@ def test_a_request_takes_no_pooled_connection_until_its_route_uses_one(test_db):
 
 
 @pytest.mark.req("NFR-01")
-@pytest.mark.code("src/earnings/api/routes.py")
+@pytest.mark.code("src/earnings/api/routes.py", "src/earnings/api/connection.py")
 def test_a_route_gives_its_connection_back_before_the_response_is_built_also_on_an_error(test_db):
     from earnings.api import routes
+    from earnings.api.connection import LazyConnection
     from earnings.db import get_engine
 
     pool = get_engine("api").pool
-    lazy = routes.LazyConnection()
+    lazy = LazyConnection()
 
     @routes.released
     def route(conn, fail):

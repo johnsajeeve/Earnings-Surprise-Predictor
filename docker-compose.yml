@@ -172,6 +172,29 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  # Run the test suite and other one-off development commands (README, CI). Not part of the stack
+  # (profile "tests"): `docker compose up` does not start them, and they are not in the memory table
+  # of DP-02. They exist because the `api` service's limit (128 MiB) is too small for pytest.
+  tests:
+    profiles: ["tests"]
+    build:
+      context: .
+      target: app
+    environment: *app-env
+    mem_limit: 2048m
+    volumes:
+      - data:/data
+
+  tests-worker:
+    profiles: ["tests"]
+    build:
+      context: .
+      target: worker
+    environment: *common-env
+    mem_limit: 3072m
+    volumes:
+      - data:/data
+
 volumes:
   request_logs:
   pgdata:

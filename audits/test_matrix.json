@@ -36,6 +36,7 @@
     },
     "Dockerfile": {
       "requirements": [
+        "DP-03-AC1",
         "DP-06-AC2",
         "EQ-04",
         "SP-05-AC2",
@@ -47,10 +48,21 @@
         "tests/test_dashboard.py::test_the_dashboard_container_has_no_database_credentials_and_no_provider_key",
         "tests/test_dashboard_stack.py::test_the_dashboard_service_is_pinned_started_by_the_readme_command_and_healthy",
         "tests/test_dashboard_stack.py::test_usage_statistics_are_off_where_the_dashboard_runs",
+        "tests/test_operations.py::test_dp_03_ac1_the_api_image_has_no_model_package_and_is_within_its_recorded_size",
+        "tests/test_operations.py::test_dp_03_ac1_the_image_on_this_host_is_not_larger_than_its_record",
         "tests/test_req_project_wide.py::test_eq_04_images_are_pinned_to_exact_tags",
         "tests/test_req_project_wide.py::test_eq_04_the_dependency_files_in_the_repository_are_pinned",
         "tests/test_security_packaging.py::test_no_secret_value_of_the_env_file_is_in_the_history_or_config_of_any_image",
         "tests/test_security_packaging.py::test_the_request_log_keeps_thirty_days_and_each_rollover_deletes_older_files"
+      ]
+    },
+    "README.md": {
+      "requirements": [
+        "DO-01-AC1",
+        "DP-01-AC2"
+      ],
+      "tests": [
+        "tests/test_operations.py::test_dp_01_ac2_a_timed_start_from_a_clean_checkout_is_recorded_with_health_200"
       ]
     },
     "audits/evidence/wave-1.3/report.json": {
@@ -109,6 +121,7 @@
         "API-06-AC1",
         "DB-02",
         "DP-01-AC1",
+        "DP-02-AC2",
         "EQ-04",
         "NFR-04-AC1",
         "SP-05-AC2",
@@ -121,6 +134,7 @@
         "tests/test_dashboard.py::test_the_dashboard_container_has_no_database_credentials_and_no_provider_key",
         "tests/test_dashboard_stack.py::test_the_dashboard_service_is_pinned_started_by_the_readme_command_and_healthy",
         "tests/test_dashboard_stack.py::test_usage_statistics_are_off_where_the_dashboard_runs",
+        "tests/test_operations.py::test_dp_02_ac2_the_peak_memory_table_gives_every_service_a_limit_that_follows_the_rule",
         "tests/test_req_database.py::test_the_worker_service_does_not_receive_the_superuser_password",
         "tests/test_req_project_wide.py::test_eq_04_images_are_pinned_to_exact_tags",
         "tests/test_security_packaging.py::test_the_request_log_keeps_thirty_days_and_each_rollover_deletes_older_files",
@@ -177,6 +191,15 @@
       ],
       "tests": [
         "tests/test_req_database.py::test_db_17_ac1_section_11_matches_the_migrated_schema"
+      ]
+    },
+    "docs/runbook.md": {
+      "requirements": [
+        "DO-04-AC1",
+        "DP-05-AC1"
+      ],
+      "tests": [
+        "tests/test_operations.py::test_dp_05_ac1_every_runbook_step_has_a_dated_record_of_a_successful_run"
       ]
     },
     "docs/tools/check_requirements.py": {
@@ -262,10 +285,12 @@
     },
     "requirements.txt": {
       "requirements": [
+        "DP-03-AC1",
         "EQ-04",
         "SC-02-AC2"
       ],
       "tests": [
+        "tests/test_operations.py::test_dp_03_ac1_the_api_image_has_no_model_package_and_is_within_its_recorded_size",
         "tests/test_req_project_wide.py::test_eq_04_the_dependency_files_in_the_repository_are_pinned",
         "tests/test_req_project_wide.py::test_sc_02_ac2_only_one_frontend_framework_is_in_the_repository"
       ]
@@ -314,12 +339,68 @@
         "tests/test_security_packaging.py::test_the_scanner_ci_uses_fails_on_a_planted_key_and_is_quiet_without_one"
       ]
     },
+    "scripts/db_backup.py": {
+      "requirements": [
+        "DP-04",
+        "DP-04-AC1"
+      ],
+      "tests": [
+        "tests/test_operations.py::test_a_restore_refuses_a_database_name_that_does_not_end_in_restore",
+        "tests/test_operations.py::test_dp_04_ac1_the_restore_record_shows_every_table_with_matching_counts"
+      ]
+    },
     "scripts/fault_injection.py": {
       "requirements": [
         "EQ-06-AC1"
       ],
       "tests": [
         "tests/test_fault_injection.py::test_a_killed_worker_a_restarted_database_and_an_unavailable_redis_each_recover_cleanly"
+      ]
+    },
+    "scripts/load_test.py": {
+      "requirements": [
+        "EQ-05-AC1",
+        "NFR-01-AC1"
+      ],
+      "tests": [
+        "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms",
+        "tests/test_operations.py::test_eq_05_ac1_100_requests_from_one_client_get_the_rate_limit_at_60"
+      ]
+    },
+    "scripts/measure_memory.py": {
+      "requirements": [
+        "DP-02",
+        "DP-02-AC1",
+        "DP-02-AC2"
+      ],
+      "tests": [
+        "tests/test_operations.py::test_a_docker_stats_memory_reading_is_parsed_in_binary_and_decimal_units",
+        "tests/test_operations.py::test_dp_02_ac1_the_pipeline_run_with_the_limits_on_finishes_with_no_out_of_memory_kill",
+        "tests/test_operations.py::test_dp_02_ac2_the_peak_memory_table_gives_every_service_a_limit_that_follows_the_rule",
+        "tests/test_operations.py::test_the_limits_use_the_highest_peak_of_every_run_and_fold_in_one_off_containers",
+        "tests/test_operations.py::test_the_memory_limit_rule_is_the_peak_times_1_25_up_to_the_next_128_mib"
+      ]
+    },
+    "scripts/ops_pipeline_run.sh": {
+      "requirements": [
+        "DP-02-AC1"
+      ],
+      "tests": [
+        "tests/test_operations.py::test_dp_02_ac1_the_pipeline_run_with_the_limits_on_finishes_with_no_out_of_memory_kill"
+      ]
+    },
+    "scripts/run_step.py": {
+      "requirements": [
+        "DO-01-AC1",
+        "DO-04-AC1",
+        "DP-01-AC2",
+        "DP-05",
+        "DP-05-AC1"
+      ],
+      "tests": [
+        "tests/test_operations.py::test_a_step_record_holds_the_date_command_result_and_time_and_a_failure_is_recorded",
+        "tests/test_operations.py::test_dp_01_ac2_a_timed_start_from_a_clean_checkout_is_recorded_with_health_200",
+        "tests/test_operations.py::test_dp_05_ac1_every_runbook_step_has_a_dated_record_of_a_successful_run"
       ]
     },
     "scripts/test_matrix.py": {
@@ -501,6 +582,18 @@
         "tests/test_stack_integration.py::test_the_running_api_refuses_a_request_without_a_token_and_health_is_open"
       ]
     },
+    "src/earnings/api/connection.py": {
+      "requirements": [
+        "EQ-05-AC1",
+        "NFR-01",
+        "NFR-01-AC1"
+      ],
+      "tests": [
+        "tests/test_operations.py::test_a_request_takes_no_pooled_connection_until_its_route_uses_one",
+        "tests/test_operations.py::test_a_route_gives_its_connection_back_before_the_response_is_built_also_on_an_error",
+        "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms"
+      ]
+    },
     "src/earnings/api/errors.py": {
       "requirements": [
         "API-02-AC1",
@@ -567,6 +660,7 @@
         "API-06",
         "API-06-AC1",
         "API-07-AC1",
+        "DP-09-AC1",
         "ER-05",
         "ER-05-AC2",
         "NFR-11-AC1",
@@ -602,6 +696,7 @@
     "src/earnings/api/ratelimit.py": {
       "requirements": [
         "API-07-AC1",
+        "EQ-05-AC1",
         "ER-05",
         "ER-05-AC2",
         "SP-05",
@@ -611,7 +706,8 @@
       "tests": [
         "tests/test_api_ratelimit.py::test_over_the_limit_a_request_gets_429_with_retry_after",
         "tests/test_api_ratelimit.py::test_redis_down_lets_the_request_through_and_logs_a_warning",
-        "tests/test_api_ratelimit.py::test_the_values_are_the_approved_ones_and_the_address_is_hashed"
+        "tests/test_api_ratelimit.py::test_the_values_are_the_approved_ones_and_the_address_is_hashed",
+        "tests/test_operations.py::test_eq_05_ac1_100_requests_from_one_client_get_the_rate_limit_at_60"
       ]
     },
     "src/earnings/api/repositories.py": {
@@ -658,11 +754,14 @@
         "API-04",
         "EP-04",
         "EP-04-AC1",
+        "EQ-05-AC1",
         "FR-01",
         "FR-01-AC2",
         "FR-19",
         "FR-19-AC1",
         "FR-22",
+        "NFR-01",
+        "NFR-01-AC1",
         "SV-03-AC2",
         "SV-04",
         "SV-06"
@@ -670,7 +769,9 @@
       "tests": [
         "tests/test_api_explanation.py::test_a_request_makes_one_pending_row_queues_it_and_answers_fast",
         "tests/test_api_predictions.py::test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item",
-        "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1"
+        "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1",
+        "tests/test_operations.py::test_a_route_gives_its_connection_back_before_the_response_is_built_also_on_an_error",
+        "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms"
       ]
     },
     "src/earnings/api/schemas.py": {
@@ -805,6 +906,7 @@
     },
     "src/earnings/celery_app.py": {
       "requirements": [
+        "DP-09-AC1",
         "EQ-06",
         "IG-01",
         "IG-04",
@@ -817,6 +919,7 @@
         "tests/test_consensus_capture.py::test_sr_10_daily_schedule_runs_at_22_30_utc",
         "tests/test_ingestion_framework.py::test_a_job_missing_from_the_schedule_file_does_not_run",
         "tests/test_ingestion_framework.py::test_the_redis_redelivery_timeout_is_four_hours",
+        "tests/test_redelivery.py::test_dp_09_ac1_a_plain_log_line_written_inside_a_task_carries_the_task_id",
         "tests/test_redelivery.py::test_the_worker_takes_one_task_at_a_time_and_restores_unacknowledged_ones_when_it_starts",
         "tests/test_req_project_wide.py::test_sc_01_ac1_adr_records_celery_with_redis_as_accepted",
         "tests/test_stack_integration.py::test_celery_task_round_trip_through_redis_and_worker"
@@ -3879,7 +3982,7 @@
           "fingerprint": "9d83b765c4c5",
           "ref": "DO-01-AC1",
           "tests": [
-            "tests/test_req_project_wide.py::test_do_01_ac1_timed_run_recorded"
+            "tests/test_operations.py::test_dp_01_ac2_a_timed_start_from_a_clean_checkout_is_recorded_with_health_200"
           ],
           "text": "Timed run recorded."
         }
@@ -3930,7 +4033,7 @@
           "fingerprint": "5f356026f9bc",
           "ref": "DO-04-AC1",
           "tests": [
-            "tests/test_req_project_wide.py::test_do_04_ac1_each_step_has_a_dated_run_record"
+            "tests/test_operations.py::test_dp_05_ac1_every_runbook_step_has_a_dated_record_of_a_successful_run"
           ],
           "text": "Each step has a dated run record."
         }
@@ -3967,7 +4070,7 @@
           "fingerprint": "dc236f7e260d",
           "ref": "DP-01-AC2",
           "tests": [
-            "tests/test_req_deployment_and_operations.py::test_dp_01_ac2_timed_run_is_recorded"
+            "tests/test_operations.py::test_dp_01_ac2_a_timed_start_from_a_clean_checkout_is_recorded_with_health_200"
           ],
           "text": "Timed run is recorded."
         }
@@ -3981,7 +4084,7 @@
           "fingerprint": "b1ccd35cbb4a",
           "ref": "DP-02-AC1",
           "tests": [
-            "tests/test_req_deployment_and_operations.py::test_dp_02_ac1_the_100_company_pipeline_finishes_with_no"
+            "tests/test_operations.py::test_dp_02_ac1_the_pipeline_run_with_the_limits_on_finishes_with_no_out_of_memory_kill"
           ],
           "text": "The 100-company pipeline finishes with no out-of-memory kill."
         },
@@ -3989,13 +4092,17 @@
           "fingerprint": "f2235b07075a",
           "ref": "DP-02-AC2",
           "tests": [
-            "tests/test_req_deployment_and_operations.py::test_dp_02_ac2_peak_memory_table_exists"
+            "tests/test_operations.py::test_dp_02_ac2_the_peak_memory_table_gives_every_service_a_limit_that_follows_the_rule"
           ],
           "text": "Peak memory table exists."
         }
       ],
       "document": "deployment-and-operations-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_operations.py::test_a_docker_stats_memory_reading_is_parsed_in_binary_and_decimal_units",
+        "tests/test_operations.py::test_the_limits_use_the_highest_peak_of_every_run_and_fold_in_one_off_containers",
+        "tests/test_operations.py::test_the_memory_limit_rule_is_the_peak_times_1_25_up_to_the_next_128_mib"
+      ]
     },
     "DP-03": {
       "checks": [
@@ -4003,7 +4110,8 @@
           "fingerprint": "2d9d5fb2bd86",
           "ref": "DP-03-AC1",
           "tests": [
-            "tests/test_req_deployment_and_operations.py::test_dp_03_ac1_api_image_has_none_of_the_model"
+            "tests/test_operations.py::test_dp_03_ac1_the_api_image_has_no_model_package_and_is_within_its_recorded_size",
+            "tests/test_operations.py::test_dp_03_ac1_the_image_on_this_host_is_not_larger_than_its_record"
           ],
           "text": "API image has none of the model packages and is under the size recorded at the last build."
         }
@@ -4019,13 +4127,15 @@
           "fingerprint": "d898428fe775",
           "ref": "DP-04-AC1",
           "tests": [
-            "tests/test_req_deployment_and_operations.py::test_dp_04_ac1_restore_record_shows_matching_counts"
+            "tests/test_operations.py::test_dp_04_ac1_the_restore_record_shows_every_table_with_matching_counts"
           ],
           "text": "Restore record shows matching counts."
         }
       ],
       "document": "deployment-and-operations-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_operations.py::test_a_restore_refuses_a_database_name_that_does_not_end_in_restore"
+      ]
     },
     "DP-05": {
       "checks": [
@@ -4033,13 +4143,15 @@
           "fingerprint": "5f356026f9bc",
           "ref": "DP-05-AC1",
           "tests": [
-            "tests/test_req_deployment_and_operations.py::test_dp_05_ac1_each_step_has_a_dated_run_record"
+            "tests/test_operations.py::test_dp_05_ac1_every_runbook_step_has_a_dated_record_of_a_successful_run"
           ],
           "text": "Each step has a dated run record."
         }
       ],
       "document": "deployment-and-operations-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_operations.py::test_a_step_record_holds_the_date_command_result_and_time_and_a_failure_is_recorded"
+      ]
     },
     "DP-06": {
       "checks": [
@@ -4109,7 +4221,8 @@
           "fingerprint": "e662c31c4502",
           "ref": "DP-09-AC1",
           "tests": [
-            "tests/test_req_deployment_and_operations.py::test_dp_09_ac1_log_schema_test_project_wide_sp_05"
+            "tests/test_redelivery.py::test_dp_09_ac1_a_plain_log_line_written_inside_a_task_carries_the_task_id",
+            "tests/test_req_project_wide.py::test_sp_05_ac1_the_request_log_holds_only_the_allowed_fields"
           ],
           "text": "Log schema test (Project-Wide SP-05)."
         }
@@ -4655,7 +4768,8 @@
           "fingerprint": "723e57131636",
           "ref": "EQ-05-AC1",
           "tests": [
-            "tests/test_req_project_wide.py::test_eq_05_ac1_load_test_report_exists"
+            "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms",
+            "tests/test_operations.py::test_eq_05_ac1_100_requests_from_one_client_get_the_rate_limit_at_60"
           ],
           "text": "Load test report exists."
         }
@@ -8287,13 +8401,16 @@
           "fingerprint": "729a6be1c450",
           "ref": "NFR-01-AC1",
           "tests": [
-            "tests/test_req_product.py::test_nfr_01_ac1_under_500_ms"
+            "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms"
           ],
           "text": "Under 500 ms"
         }
       ],
       "document": "product-requirements.md",
-      "id_level_tests": []
+      "id_level_tests": [
+        "tests/test_operations.py::test_a_request_takes_no_pooled_connection_until_its_route_uses_one",
+        "tests/test_operations.py::test_a_route_gives_its_connection_back_before_the_response_is_built_also_on_an_error"
+      ]
     },
     "NFR-02": {
       "checks": [
@@ -14788,6 +14905,162 @@
         "FE-32-AC2"
       ]
     },
+    "tests/test_operations.py::test_a_docker_stats_memory_reading_is_parsed_in_binary_and_decimal_units": {
+      "code": [
+        "scripts/measure_memory.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DP-02"
+      ]
+    },
+    "tests/test_operations.py::test_a_request_takes_no_pooled_connection_until_its_route_uses_one": {
+      "code": [
+        "src/earnings/api/connection.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "NFR-01"
+      ]
+    },
+    "tests/test_operations.py::test_a_restore_refuses_a_database_name_that_does_not_end_in_restore": {
+      "code": [
+        "scripts/db_backup.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DP-04"
+      ]
+    },
+    "tests/test_operations.py::test_a_route_gives_its_connection_back_before_the_response_is_built_also_on_an_error": {
+      "code": [
+        "src/earnings/api/connection.py",
+        "src/earnings/api/routes.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "NFR-01"
+      ]
+    },
+    "tests/test_operations.py::test_a_step_record_holds_the_date_command_result_and_time_and_a_failure_is_recorded": {
+      "code": [
+        "scripts/run_step.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DP-05"
+      ]
+    },
+    "tests/test_operations.py::test_dp_01_ac2_a_timed_start_from_a_clean_checkout_is_recorded_with_health_200": {
+      "code": [
+        "README.md",
+        "scripts/run_step.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DO-01-AC1",
+        "DP-01-AC2"
+      ]
+    },
+    "tests/test_operations.py::test_dp_02_ac1_the_pipeline_run_with_the_limits_on_finishes_with_no_out_of_memory_kill": {
+      "code": [
+        "scripts/measure_memory.py",
+        "scripts/ops_pipeline_run.sh"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DP-02-AC1"
+      ]
+    },
+    "tests/test_operations.py::test_dp_02_ac2_the_peak_memory_table_gives_every_service_a_limit_that_follows_the_rule": {
+      "code": [
+        "docker-compose.yml",
+        "scripts/measure_memory.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DP-02-AC2"
+      ]
+    },
+    "tests/test_operations.py::test_dp_03_ac1_the_api_image_has_no_model_package_and_is_within_its_recorded_size": {
+      "code": [
+        "Dockerfile",
+        "requirements.txt"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DP-03-AC1"
+      ]
+    },
+    "tests/test_operations.py::test_dp_03_ac1_the_image_on_this_host_is_not_larger_than_its_record": {
+      "code": [
+        "Dockerfile"
+      ],
+      "kind": "not tested (NEEDS ENVIRONMENT)",
+      "requirements": [
+        "DP-03-AC1"
+      ]
+    },
+    "tests/test_operations.py::test_dp_04_ac1_the_restore_record_shows_every_table_with_matching_counts": {
+      "code": [
+        "scripts/db_backup.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DP-04-AC1"
+      ]
+    },
+    "tests/test_operations.py::test_dp_05_ac1_every_runbook_step_has_a_dated_record_of_a_successful_run": {
+      "code": [
+        "docs/runbook.md",
+        "scripts/run_step.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DO-04-AC1",
+        "DP-05-AC1"
+      ]
+    },
+    "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms": {
+      "code": [
+        "scripts/load_test.py",
+        "src/earnings/api/connection.py",
+        "src/earnings/api/routes.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "EQ-05-AC1",
+        "NFR-01-AC1"
+      ]
+    },
+    "tests/test_operations.py::test_eq_05_ac1_100_requests_from_one_client_get_the_rate_limit_at_60": {
+      "code": [
+        "scripts/load_test.py",
+        "src/earnings/api/ratelimit.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "EQ-05-AC1"
+      ]
+    },
+    "tests/test_operations.py::test_the_limits_use_the_highest_peak_of_every_run_and_fold_in_one_off_containers": {
+      "code": [
+        "scripts/measure_memory.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DP-02"
+      ]
+    },
+    "tests/test_operations.py::test_the_memory_limit_rule_is_the_peak_times_1_25_up_to_the_next_128_mib": {
+      "code": [
+        "scripts/measure_memory.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DP-02"
+      ]
+    },
     "tests/test_pressrelease.py::test_a_filing_is_fetched_once_stored_and_then_read_from_the_stored_copy": {
       "code": [
         "src/earnings/pressrelease.py"
@@ -14985,6 +15258,15 @@
       "requirements": [
         "EQ-06",
         "IG-01"
+      ]
+    },
+    "tests/test_redelivery.py::test_dp_09_ac1_a_plain_log_line_written_inside_a_task_carries_the_task_id": {
+      "code": [
+        "src/earnings/celery_app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DP-09-AC1"
       ]
     },
     "tests/test_redelivery.py::test_the_worker_takes_one_task_at_a_time_and_restores_unacknowledged_ones_when_it_starts": {
@@ -15794,48 +16076,6 @@
         "DB-02"
       ]
     },
-    "tests/test_req_deployment_and_operations.py::test_dp_01_ac2_timed_run_is_recorded": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "DP-01-AC2"
-      ]
-    },
-    "tests/test_req_deployment_and_operations.py::test_dp_02_ac1_the_100_company_pipeline_finishes_with_no": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "DP-02-AC1"
-      ]
-    },
-    "tests/test_req_deployment_and_operations.py::test_dp_02_ac2_peak_memory_table_exists": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "DP-02-AC2"
-      ]
-    },
-    "tests/test_req_deployment_and_operations.py::test_dp_03_ac1_api_image_has_none_of_the_model": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "DP-03-AC1"
-      ]
-    },
-    "tests/test_req_deployment_and_operations.py::test_dp_04_ac1_restore_record_shows_matching_counts": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "DP-04-AC1"
-      ]
-    },
-    "tests/test_req_deployment_and_operations.py::test_dp_05_ac1_each_step_has_a_dated_run_record": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "DP-05-AC1"
-      ]
-    },
     "tests/test_req_deployment_and_operations.py::test_dp_06_ac1_secret_scan_passes_project_wide_sp_06": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -15874,13 +16114,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "DP-08-AC2"
-      ]
-    },
-    "tests/test_req_deployment_and_operations.py::test_dp_09_ac1_log_schema_test_project_wide_sp_05": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "DP-09-AC1"
       ]
     },
     "tests/test_req_deployment_and_operations.py::test_dp_10_ac1_no_private_file_is_tracked_by_git": {
@@ -16559,13 +16792,6 @@
         "MR-06-AC1"
       ]
     },
-    "tests/test_req_product.py::test_nfr_01_ac1_under_500_ms": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "NFR-01-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_nfr_02_ac1_under_10_s_or_returned_as_pending": {
       "code": [],
       "kind": "not tested (NEEDS MEASUREMENT)",
@@ -17047,13 +17273,6 @@
         "ASM-06-AC2"
       ]
     },
-    "tests/test_req_project_wide.py::test_do_01_ac1_timed_run_recorded": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "DO-01-AC1"
-      ]
-    },
     "tests/test_req_project_wide.py::test_do_02_ac1_adr_list_is_complete_before_week_6": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -17132,13 +17351,6 @@
       "kind": "real check",
       "requirements": [
         "DO-03"
-      ]
-    },
-    "tests/test_req_project_wide.py::test_do_04_ac1_each_step_has_a_dated_run_record": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "DO-04-AC1"
       ]
     },
     "tests/test_req_project_wide.py::test_do_05_ac1_the_id_checker_reports_no_duplicate_definition": {
@@ -17227,13 +17439,6 @@
       "kind": "real check",
       "requirements": [
         "EQ-04"
-      ]
-    },
-    "tests/test_req_project_wide.py::test_eq_05_ac1_load_test_report_exists": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "EQ-05-AC1"
       ]
     },
     "tests/test_req_project_wide.py::test_eq_07_ac1_every_registered_task_has_a_run_twice_test": {
@@ -17482,6 +17687,7 @@
       ],
       "kind": "real check",
       "requirements": [
+        "DP-09-AC1",
         "SP-05-AC1"
       ]
     },

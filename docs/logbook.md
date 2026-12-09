@@ -896,3 +896,12 @@ A run killed by a restart stays "running" in the run records (DR-41). The stored
 - Read the CI result of yesterday's pushes: red since 8 December. Fixed three dashboard tests that read repository files the CI job does not mount; found that my Wave 7.2 test added two more secret-scan findings (DR-72, needs John, same choice as DR-70). Corrected in the tree; the scanner is now run on staged changes before I commit.
 - Wave 7.3 brief written (`audits/evidence/wave-7.3-task-brief.md`); not built: it needs your values (memory limit rule, the 100-company run, load-test data, rollback meaning, who does the DO-01 run).
 - Independent audit: `audits/audit_2026-12-09.md`. Main findings: secret scan red (B1), forward consensus capture stopped on 27 November (B2), DP-03 assessed PASS on a size that no longer holds (B3).
+
+### 9 Dec 2026: Wave 7.3, operations and performance (partly built)
+- You approved all proposals. Built: memory limits from measured peaks (db 1664 MiB, worker 1280, dashboard 256, api, migrate and redis 128 each; 3,584 of 8,192 MiB), the run with limits on (no out-of-memory kill, on 60 of 3,394 transcripts: **not** the full corpus, which needs about 14.7 hours and waits for your word), database dump and a restore with matching counts (26 tables, 2,085,044 rows), `docs/runbook.md` with nine steps each run once (rollback 317 s of 600), a timed clean start (30 s, warm cache, by me), and a load test.
+- The load test found a real defect: with 100 concurrent requests, 75 to 80 answered 503 and p95 was about 20 s. I fixed how the API takes database connections (DR-73; **please confirm or reverse**). After the fix 100 of 100 succeed, p95 307 to 438 ms. The data is synthetic.
+- Also fixed: worker log lines now carry the task id (DP-09). Added `tests` and `tests-worker` Compose services because the API's 128 MiB limit killed pytest. CI not yet run on GitHub for this.
+- The API image is 877 MB, not the recorded 857 (DP-03); new baseline recorded, cause not found.
+- Still John's: the full 100-company run, who does the independent DO-01 run, confirm the 30 days (C-86) and the connection fix.
+- Evidence: audits/evidence/wave-7.3.md.
+

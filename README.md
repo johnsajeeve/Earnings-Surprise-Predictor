@@ -29,9 +29,9 @@ python3 scripts/check_pins.py requirements.txt requirements.lock requirements-wo
 docker run --rm -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD:/work" -w /work python:3.12.16-slim sh -c \
   'pip install -q --root-user-action=ignore -r requirements.txt -c requirements.lock -r requirements-dev.txt \
    && ruff check --no-cache . && ruff format --check --no-cache . && mypy --cache-dir=/tmp/mypycache'
-docker compose run --rm --no-deps -v "$PWD/tests:/app/tests:ro" -v "$PWD/requirements-dev.txt:/app/requirements-dev.txt:ro" api sh -c \
+docker compose run --rm --no-deps -v "$PWD/tests:/app/tests:ro" -v "$PWD/requirements-dev.txt:/app/requirements-dev.txt:ro" tests sh -c \
   'pip install --user -q -r requirements-dev.txt && python -m pytest -p no:cacheprovider tests'
-docker compose run --rm --no-deps -v "$PWD/tests:/app/tests:ro" -v "$PWD/requirements-dev.txt:/app/requirements-dev.txt:ro" worker sh -c \
+docker compose run --rm --no-deps -v "$PWD/tests:/app/tests:ro" -v "$PWD/requirements-dev.txt:/app/requirements-dev.txt:ro" tests-worker sh -c \
   'pip install --user -q -r requirements-dev.txt && python -m pytest -p no:cacheprovider tests/test_sentence_models.py tests/test_model_packages.py tests/test_train.py tests/test_tune.py'
 ```
 
@@ -92,7 +92,7 @@ docker compose exec worker python -m earnings.eda report /tmp/features.json
 The EDA notebook (`notebooks/eda.ipynb`) reads the stored data and needs the development tools:
 
 ```bash
-docker compose run --rm --no-deps -v "$PWD:/repo" -w /repo -e PYTHONPATH=/repo/src api sh -c \
+docker compose run --rm --no-deps -v "$PWD:/repo" -w /repo -e PYTHONPATH=/repo/src tests sh -c \
   'pip install --user -q -r requirements-dev.txt && ~/.local/bin/jupyter execute notebooks/eda.ipynb --output=/tmp/eda-run.ipynb'
 ```
 
