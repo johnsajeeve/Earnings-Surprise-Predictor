@@ -255,8 +255,11 @@ def _check_report(report):
     "scripts/load_test.py", "src/earnings/api/routes.py", "src/earnings/api/connection.py"
 )
 def test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms():
-    for name in ("load-test-spread.json", "load-test-spread-2.json", "load-test-spread-3.json",
-                 "load-test-spread-limited.json", "load-test-final.json", "load-test-final-2.json"):  # fmt: skip
+    reports = [
+        "load-test-spread.json", "load-test-spread-2.json", "load-test-spread-3.json",
+        "load-test-spread-limited.json", "load-test-final.json", "load-test-final-2.json",
+    ]  # fmt: skip
+    for name in reports:
         report = _record(name)
         _check_report(report)
         assert report["mode"] == "spread"
