@@ -1,6 +1,10 @@
 """Celery application. Redis is the broker and the result store."""
 
+from typing import Any
+
 from celery import Celery
+from celery.app.log import TaskFormatter
+from celery.signals import after_setup_logger
 
 from earnings.config import get_settings
 from earnings.redelivery import RestoreUnacked
@@ -35,3 +39,16 @@ celery_app.conf.update(
 
 # Tasks left unacknowledged by a dead worker or a lost connection are put back (C-85).
 celery_app.steps["consumer"].add(RestoreUnacked)
+
+
+# Every worker log line carries the task id of the task that wrote it, also lines written by plain
+# loggers inside task code (Deployment DP-09). Outside a task the fields read "???".
+WORKER_LOG_FORMAT = (
+    "[%(asctime)s: %(levelname)s/%(processName)s] %(task_name)s[%(task_id)s] %(message)s"
+)
+
+
+@after_setup_logger.connect
+def put_task_id_in_log_lines(logger: Any, **_: Any) -> None:
+    for handler in logger.handlers:
+        handler.setFormatter(TaskFormatter(WORKER_LOG_FORMAT, use_color=False))

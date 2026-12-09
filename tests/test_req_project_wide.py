@@ -151,7 +151,7 @@ def test_do_05_ac1_the_id_checker_reports_no_duplicate_definition():
     assert result.returncode == 0, result.stdout + result.stderr
 
 
-@pytest.mark.req("SP-05-AC1")
+@pytest.mark.req("SP-05-AC1", "DP-09-AC1")
 @pytest.mark.code("src/earnings/api/middleware.py")
 def test_sp_05_ac1_the_request_log_holds_only_the_allowed_fields(request_log):
     from fastapi.testclient import TestClient
@@ -366,12 +366,6 @@ def test_asm_06_ac2_claim_checklist_asm_02_has_a_label():
     not_tested("NEEDS PERSON", "needs a sign-off, review or approval by a person")
 
 
-@pytest.mark.req("DO-01-AC1")
-def test_do_01_ac1_timed_run_recorded():
-    """DO-01-AC1: Timed run recorded."""
-    not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
-
-
 @pytest.mark.req("DO-02-AC1")
 def test_do_02_ac1_adr_list_is_complete_before_week_6():
     """DO-02-AC1: ADR list is complete before Week 6."""
@@ -382,12 +376,6 @@ def test_do_02_ac1_adr_list_is_complete_before_week_6():
 def test_do_03_ac1_no_requirement_without_evidence_at_submission():
     """DO-03-AC1: No requirement without evidence at submission."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("DO-04-AC1")
-def test_do_04_ac1_each_step_has_a_dated_run_record():
-    """DO-04-AC1: Each step has a dated run record."""
-    not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
 
 
 @pytest.mark.req("EQ-01-AC1")
@@ -412,12 +400,6 @@ def test_eq_03_ac1_branch_protection_is_on_in_the_repository():
 def test_eq_04_ac1_build_succeeds_on_a_fresh_clone_in():
     """EQ-04-AC1: Build succeeds on a fresh clone in a clean environment."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("EQ-05-AC1")
-def test_eq_05_ac1_load_test_report_exists():
-    """EQ-05-AC1: Load test report exists."""
-    not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
 
 
 # Each registered task and the test that runs it twice and compares state (EQ-07). A new task

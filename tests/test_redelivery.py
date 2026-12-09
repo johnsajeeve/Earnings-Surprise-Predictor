@@ -59,3 +59,42 @@ def test_with_nothing_unacknowledged_nothing_is_changed(broker):
 def test_the_worker_takes_one_task_at_a_time_and_restores_unacknowledged_ones_when_it_starts():
     assert celery_app.conf.worker_prefetch_multiplier == 1
     assert RestoreUnacked in celery_app.steps["consumer"]
+
+
+@pytest.mark.req("DP-09-AC1")
+@pytest.mark.code("src/earnings/celery_app.py")
+def test_dp_09_ac1_a_plain_log_line_written_inside_a_task_carries_the_task_id():
+    """The worker log format puts the task id on lines from ordinary loggers, not only on
+    Celery's own lines (DP-09)."""
+    import io
+    import logging
+
+    from celery import Celery
+    from celery.app.log import TaskFormatter
+
+    from earnings import celery_app as module
+
+    stream = io.StringIO()
+    handler = logging.StreamHandler(stream)
+    root = logging.Logger("probe-root")  # stands for the logger Celery hands to the signal
+    root.addHandler(handler)
+    module.put_task_id_in_log_lines(root)
+    assert isinstance(handler.formatter, TaskFormatter)
+    plain = logging.getLogger("earnings.plain-logger-probe")
+    plain.addHandler(handler)
+    plain.setLevel(logging.INFO)
+    app = Celery("probe")
+
+    @app.task(name="probe.say")
+    def say() -> str:
+        plain.info("inside the task")
+        return "done"
+
+    plain.info("outside any task")
+    result = say.apply(task_id="00000000-aaaa-bbbb-cccc-000000000001")
+    assert result.get() == "done"
+    lines = stream.getvalue().splitlines()
+    assert any(
+        "probe.say[00000000-aaaa-bbbb-cccc-000000000001] inside the task" in x for x in lines
+    )
+    assert any("???[???] outside any task" in x for x in lines)

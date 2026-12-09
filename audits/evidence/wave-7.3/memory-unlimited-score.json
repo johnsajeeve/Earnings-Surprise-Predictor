@@ -1,0 +1,32 @@
+{
+ "project": "earnings-ops",
+ "command": [
+  "docker",
+  "compose",
+  "-p",
+  "earnings-ops",
+  "-f",
+  "docker-compose.yml",
+  "-f",
+  "ops/compose.ops.yml",
+  "run",
+  "--rm",
+  "-T",
+  "worker",
+  "python",
+  "-m",
+  "earnings.finbert",
+  "score"
+ ],
+ "started": "2026-12-09T18:23:49.389284+00:00",
+ "seconds": 903.7,
+ "samples": 128,
+ "interval_seconds": 5.0,
+ "exit_code": 0,
+ "peak_mib": {
+  "db": 853.1,
+  "redis": 9.5,
+  "worker": 175.5,
+  "worker (run)": 928.4
+ }
+}

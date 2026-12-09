@@ -44,3 +44,6 @@ audits/evidence/wave-2.4/safe_harbour_v3_examples.md
 audits/evidence/wave-2.4/safe_harbour_v4_examples.md
 audits/evidence/speaker-rule/examples.md
 audits/evidence/disclaimer_rule_examples.md
+
+# Database dumps (Deployment DP-04)
+backups/

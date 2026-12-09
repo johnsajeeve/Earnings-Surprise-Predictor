@@ -498,12 +498,6 @@ def test_mr_06_ac1_rank_change_flag_fires_on_a_planted():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("NFR-01-AC1")
-def test_nfr_01_ac1_under_500_ms():
-    """NFR-01-AC1: Under 500 ms"""
-    not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
-
-
 @pytest.mark.req("NFR-02-AC1")
 def test_nfr_02_ac1_under_10_s_or_returned_as_pending():
     """NFR-02-AC1: Under 10 s, or returned as pending"""
