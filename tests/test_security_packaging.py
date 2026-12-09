@@ -9,6 +9,7 @@ import importlib.util
 import logging
 import os
 import shutil
+import uuid
 from datetime import date, timedelta
 
 import pytest
@@ -48,17 +49,25 @@ def test_no_secret_value_of_the_env_file_is_in_the_history_or_config_of_any_imag
 @pytest.mark.code("scripts/check_image_secrets.py")
 def test_the_image_check_finds_a_planted_value_and_never_prints_it():
     check = _script("check_image_secrets")
-    env = (
-        "# comment\nPOSTGRES_PASSWORD=synthetic-password-1\nDB_API_PASSWORD='synthetic-api-2'\n"
-        "API_TOKEN_SECRET=\nSEC_USER_AGENT=a long contact string\nCAPTURE_CATCH_UP=false\n"
-        "GEMINI_API_KEY=short\n"
+    # Made up at run time, so no key-shaped value is ever written in this file.
+    first, second = f"x{uuid.uuid4().hex}", f"y{uuid.uuid4().hex}"
+    env = "\n".join(
+        [
+            "# comment",
+            f"POSTGRES_PASSWORD={first}",
+            f"DB_API_PASSWORD='{second}'",
+            "API_TOKEN_SECRET=",
+            "SEC_USER_AGENT=a long contact string",
+            "CAPTURE_CATCH_UP=false",
+            "GEMINI_API_KEY=short",
+        ]
     )
     secrets = check.secret_values(env)
     assert secrets == {  # only secret-looking names with a value of 8 or more characters
-        "POSTGRES_PASSWORD": "synthetic-password-1",
-        "DB_API_PASSWORD": "synthetic-api-2",
+        "POSTGRES_PASSWORD": first,
+        "DB_API_PASSWORD": second,
     }
-    assert check.leaks(secrets, "RUN echo synthetic-password-1 > /x") == ["POSTGRES_PASSWORD"]
+    assert check.leaks(secrets, f"RUN echo {first} > /x") == ["POSTGRES_PASSWORD"]
     assert check.leaks(secrets, "RUN pip install something") == []
 
 
