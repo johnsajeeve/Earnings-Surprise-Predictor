@@ -1,11 +1,11 @@
 {
- "started": "2026-12-08T21:37:09+00:00",
+ "started": "2026-12-09T12:29:53+00:00",
  "units": 20,
  "results": [
   {
    "scenario": "clean",
-   "run": "clean-8fdafa47",
-   "recovered_in_seconds": 17.7,
+   "run": "clean-e5b3e3d2",
+   "recovered_in_seconds": 19.2,
    "limit_seconds": 60,
    "rows": 20,
    "missing_units": [],
@@ -17,8 +17,8 @@
   },
   {
    "scenario": "worker",
-   "run": "worker-df9e0e25",
-   "recovered_in_seconds": 15.1,
+   "run": "worker-5dd3ed13",
+   "recovered_in_seconds": 15.8,
    "limit_seconds": 60,
    "rows": 20,
    "missing_units": [],
@@ -30,8 +30,8 @@
   },
   {
    "scenario": "database",
-   "run": "database-f08299bc",
-   "recovered_in_seconds": 12.8,
+   "run": "database-775fad8f",
+   "recovered_in_seconds": 11.5,
    "limit_seconds": 60,
    "rows": 20,
    "missing_units": [],
@@ -43,8 +43,8 @@
   },
   {
    "scenario": "redis",
-   "run": "redis-429af187",
-   "recovered_in_seconds": 17.7,
+   "run": "redis-bef54ca1",
+   "recovered_in_seconds": 18.4,
    "limit_seconds": 60,
    "rows": 20,
    "missing_units": [],

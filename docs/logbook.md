@@ -891,3 +891,8 @@ A run killed by a restart stays "running" in the run records (DR-41). The stored
 - John approved the proposals. Built: request logs also go to a file rolled at midnight and kept 30 days (a named volume; the 30 is the requirement's proposed period, which I read as approved with my recommendation: **please confirm the number**); `scripts/check_image_secrets.py` (no `.env` value in any image: none found in 6 images); `scripts/check_secret_scanner.py` (the scanner fails on a key planted at run time); the 20-case injection test now also names SP-03-AC1; the OWASP first pass refreshed. Two CI steps added (not yet run on GitHub).
 - Still John's: DR-70 (the secret scan stays red), SP-04 (provider register entry), the SP-02 sign-off, confirm 30 days.
 - Evidence: audits/evidence/wave-7.2.md.
+
+### 9 Dec 2026: CI fixes, Wave 7.3 brief and an independent audit
+- Read the CI result of yesterday's pushes: red since 8 December. Fixed three dashboard tests that read repository files the CI job does not mount; found that my Wave 7.2 test added two more secret-scan findings (DR-72, needs John, same choice as DR-70). Corrected in the tree; the scanner is now run on staged changes before I commit.
+- Wave 7.3 brief written (`audits/evidence/wave-7.3-task-brief.md`); not built: it needs your values (memory limit rule, the 100-company run, load-test data, rollback meaning, who does the DO-01 run).
+- Independent audit: `audits/audit_2026-12-09.md`. Main findings: secret scan red (B1), forward consensus capture stopped on 27 November (B2), DP-03 assessed PASS on a size that no longer holds (B3).
