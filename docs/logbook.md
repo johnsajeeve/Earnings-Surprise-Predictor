@@ -905,3 +905,8 @@ A run killed by a restart stays "running" in the run records (DR-41). The stored
 - Still John's: the full 100-company run, who does the independent DO-01 run, confirm the 30 days (C-86) and the connection fix.
 - Evidence: audits/evidence/wave-7.3.md.
 
+### 11 Dec 2026: approvals of the Wave 7.3 follow-ups and the open values (C-88, C-89)
+- You approved my recommendations: the API connection fix and the test services stay; request logs are kept 30 days; the full 100-company run goes ahead when the machine is free (`nohup bash scripts/ops_full_run.sh > /tmp/full-run.log 2>&1 &`, about 15 hours); you will find someone for the independent clean start; Section 11 now has the two surrogate keys and no separate ActualEps (it is held in EpsHistory), so DB-17's check passes; ADR 0002 updated; 877 MB accepted; my readings confirmed.
+- Values, re-checked before recording: faithfulness sample **150 (50 per class)** instead of 100, because it costs well under $1 more and gives each class its own estimate; demo token 24 hours; no report link; FinBERT's training data ends in 2010 (Reuters news 2008 to 2010), so the cutoff check reports that no labelled quarter lies before it; cloud spend £0, local demo only.
+- Still yours: the D-09 reviewer, ethics (D-16), the secret-scan choice (DR-70, DR-72), the Finnhub email (D-50), the $5 Gemini prepayment and SP-04, the supervisor items, the hand checks.
+

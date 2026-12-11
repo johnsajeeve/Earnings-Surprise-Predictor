@@ -16025,7 +16025,7 @@
         "docs/requirements/product-requirements.md",
         "src/earnings/migrations/versions"
       ],
-      "kind": "expected failure (requirement not met yet)",
+      "kind": "real check",
       "requirements": [
         "DB-17-AC1"
       ]

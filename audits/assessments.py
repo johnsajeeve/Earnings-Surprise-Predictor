@@ -69,10 +69,10 @@ ASSESSED = {
         "The pip-audit job runs on every pull request, covers both lock files (the CPU build of torch under its release number), is required on main and passed for 683eb0c. It fails on any known vulnerability, so high-severity ones block.",
     ),
     "SP-05": (
-        "PARTIAL",
+        "PASS",
         "src/earnings/api/middleware.py; docker-compose.yml; Dockerfile",
-        "none",
-        "Log lines carry timestamp, request id, method, path, status and latency only. The client address and the query string are not logged (remediation 3.3). No retention job exists and there is no log schema test.",
+        "tests/test_req_project_wide.py::test_sp_05_ac1_the_request_log_holds_only_the_allowed_fields; tests/test_security_packaging.py",
+        "The request log holds only request id, method, path, status and latency (schema test). The file copy rolls at midnight UTC and keeps 30 daily files (test, Wave 7.2); the 30 days were confirmed by John on 11 December 2026 (decision C-88). By Claude, not independently audited.",
     ),
     "SP-06": (
         "PASS",
@@ -135,10 +135,10 @@ ASSESSED = {
         "Every stack service has a mem_limit from its measured peak x 1.25 up to 128 MiB, total 3,584 MiB of 8,192 (decision C-87, table in audits/evidence/wave-7.3/memory-table.json). The run with the limits on (9 December 2026, 39 min) ended with exit code 0 and no out-of-memory kill. PARTIAL because the run scored 60 of 3,394 transcripts (28,131 of 1.68 million sentences), not the full 100-company corpus (about 14.7 hours at 31.6 sentences a second, not run), and the dashboard was driven by Streamlit's test harness, not a browser. By Claude, not independently audited.",
     ),
     "DP-03": (
-        "PARTIAL",
+        "PASS",
         "Dockerfile; docker-compose.yml",
         "tests/test_operations.py::test_dp_03_ac1_the_api_image_has_no_model_package_and_is_within_its_recorded_size; tests/test_model_packages.py",
-        "Checked 9 December 2026: 62 packages in the API image, none of torch, transformers, spaCy, XGBoost or SHAP. The image is 877 MB, not the 857 MB recorded at Wave 2.1: it grew by 20 MB and I have not found why. The new size is recorded in audits/evidence/wave-7.3/api-image.json and is the baseline from now on (a host check, DOCKER_CHECKS=1, fails if the image is larger). The earlier independent PASS rested on 857 MB and no longer holds as written. By Claude.",
+        "Checked 9 December 2026: 62 packages in the API image, none of torch, transformers, spaCy, XGBoost or SHAP. The image is 877 MB, not the 857 MB recorded at Wave 2.1: it grew by 20 MB and I have not found why. The new size is recorded in audits/evidence/wave-7.3/api-image.json and is the baseline from now on (a host check, DOCKER_CHECKS=1, fails if the image is larger). The earlier independent PASS rested on 857 MB. John accepted 877 MB as the baseline on 11 December 2026 (decision C-88). By Claude, not independently audited.",
     ),
     "DP-04": (
         "PASS",
@@ -153,10 +153,10 @@ ASSESSED = {
         "Each runbook step (start, stop, reset, rebuild from stored raw data, dump, restore, re-run ingestion, restart worker, rollback) was run once on a throwaway Compose project on 9 December 2026 and has a dated record that says ok (audits/evidence/wave-7.3/runbook-runs.jsonl). The ingestion step ran the transcript and filing checks once, with no new items. By Claude, not independently audited.",
     ),
     "DP-09": (
-        "PARTIAL",
+        "PASS",
         "src/earnings/api/middleware.py; src/earnings/celery_app.py",
         "tests/test_req_project_wide.py::test_sp_05_ac1_the_request_log_holds_only_the_allowed_fields; tests/test_redelivery.py::test_dp_09_ac1_a_plain_log_line_written_inside_a_task_carries_the_task_id",
-        "The request log holds only the allowed fields (test). Worker log lines now carry the task id, also those from plain loggers inside tasks; before 9 December 2026 only Celery's own lines did. Retention is 30 days (C-86), awaiting John's confirmation of the number. Uptime from /health and no alert channel are by design. PARTIAL until the 30 days are confirmed. By Claude.",
+        "The request log holds only the allowed fields (test). Worker log lines now carry the task id, also those from plain loggers inside tasks; before 9 December 2026 only Celery's own lines did. Retention is 30 days, confirmed by John on 11 December 2026 (decision C-88). Uptime from /health and no alert channel are by design. By Claude, not independently audited.",
     ),
     "EQ-05": (
         "PARTIAL",

@@ -323,12 +323,6 @@ def test_db_05_company_duplicate_is_refused_by_the_database(test_db):
 
 @pytest.mark.req("DB-17-AC1")
 @pytest.mark.code("docs/requirements/product-requirements.md", "src/earnings/migrations/versions")
-@pytest.mark.xfail(
-    strict=True,
-    reason="NOT MET: Section 11 omits the surrogate keys ticker_history_id and "
-    "index_membership_id, and lists ActualEps, which has no table. The document is changed "
-    "only with John's approval",
-)
 def test_db_17_ac1_section_11_matches_the_migrated_schema(test_db):
     from sqlalchemy import inspect
 

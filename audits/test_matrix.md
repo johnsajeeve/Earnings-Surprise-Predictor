@@ -481,7 +481,7 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | DB-14-AC1 | c41d812d12fd | test_req_database.py::test_db_14_ac1_explain_output_for_each_named_query_is | not tested (NOT IMPLEMENTED) |
 | DB-15-AC1 | 1333b5197f76 | test_events.py::test_the_size_report_keeps_measured_and_estimated_figures_apart | real check |
 | DB-16-AC1 | 931636ac485f | test_req_database.py::test_db_16_ac1_the_test_configuration_refuses_to_start_against | real check |
-| DB-17-AC1 | 76b4852da8d3 | test_req_database.py::test_db_17_ac1_section_11_matches_the_migrated_schema | expected failure (requirement not met yet) |
+| DB-17-AC1 | 76b4852da8d3 | test_req_database.py::test_db_17_ac1_section_11_matches_the_migrated_schema | real check |
 | UX-01-AC1 | 56226558b098 | test_dashboard.py::test_the_dashboard_container_has_no_database_credentials_and_no_provider_key | real check |
 | UX-01-AC2 | aad81e4365ca | test_dashboard.py::test_the_dashboard_imports_no_database_model_feature_or_agent_code | real check |
 | UX-02-AC1 | f0a847e44f9b | test_req_frontend.py::test_ux_02_ac1_one_test_per_error_state_er_01 | not tested (NOT IMPLEMENTED) |
@@ -1142,7 +1142,7 @@ The fingerprint identifies the wording of the check the tests were reviewed agai
 | test_req_database.py::test_db_04_company_id_is_one_canonical_cik_form | DB-04 | src/earnings/identifiers.py, src/earnings/migrations/versions | real check |
 | test_req_database.py::test_no_table_uses_a_ticker_as_its_key | DB-04 | src/earnings/migrations/versions | real check |
 | test_req_database.py::test_db_05_company_duplicate_is_refused_by_the_database | DB-05 | src/earnings/migrations/versions | real check |
-| test_req_database.py::test_db_17_ac1_section_11_matches_the_migrated_schema | DB-17-AC1 | docs/requirements/product-requirements.md, src/earnings/migrations/versions | expected failure (requirement not met yet) |
+| test_req_database.py::test_db_17_ac1_section_11_matches_the_migrated_schema | DB-17-AC1 | docs/requirements/product-requirements.md, src/earnings/migrations/versions | real check |
 | test_req_deployment_and_operations.py::test_dp_07_ci_runs_the_requirement_consistency_checks | DP-07 | .github/workflows/ci.yml, docs/tools/check_requirements.py, scripts/check_commit_refs.py, scripts/check_requirement_refs.py | real check |
 | test_req_deployment_and_operations.py::test_dp_10_ac1_no_private_file_is_tracked_by_git | DP-10-AC1 | .gitignore | real check |
 | test_req_deployment_and_operations.py::test_dp_06_ac1_secret_scan_passes_project_wide_sp_06 | DP-06-AC1 | none yet | not tested (NOT IMPLEMENTED) |
