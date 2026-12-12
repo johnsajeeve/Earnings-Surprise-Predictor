@@ -167,7 +167,10 @@ def parse_acceptance(text):
 
 
 def open_decisions():
-    return set(re.findall(r"^\| (D-\d+) \|", read(DECISIONS), re.M))
+    """Decisions with no answer yet. A row that stays in the table but begins "**Closed by" or
+    "**Values closed by" has been answered."""
+    closed = r"(?!\*\*(?:Closed by|Values closed by))"
+    return set(re.findall(rf"^\| (D-\d+) \| {closed}", read(DECISIONS), re.M))
 
 
 def marked_tests():

@@ -6,7 +6,7 @@ Status: DRAFT, written 18 November 2026 for the owner's approval. Nothing here i
 
 This document owns how PostgreSQL is used: access, keys, time handling, append-only rules, raw data, writes, performance and the schema additions the other documents need. The entity list is Product Section 11, which this document does not repeat. The central rule of the project is that every row carries the date it became knowable (pipeline.md Step 2), so most requirements here protect that rule.
 
-Every requirement has a "Traces to" entry naming where in the project it comes from. A requirement that fixes a value the project leaves open says "pending D-38", and it is not final until John decides D-38 in the [decision log](../decision-log.md) (Project-Wide SS-02). Ideas that do not trace to the project are not requirements. They are listed in decision D-41.
+Every requirement has a "Traces to" entry naming where in the project it comes from. A requirement that fixes a value the project leaves open names D-38. D-38 is decided (C-75 in the [decision log](../decision-log.md)) (Project-Wide SS-02). Ideas that do not trace to the project are not requirements. They are listed in decision D-41.
 
 | Already defined elsewhere | Where |
 |---|---|

@@ -7,6 +7,7 @@ the pages said on the date given. It is not legal advice.
 """
 
 import csv
+import json
 import re
 from datetime import date
 from pathlib import Path
@@ -14,6 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 DATASETS = HERE / "source_register.csv"
 THIRD_PARTY = HERE / "third_party_register.csv"
+DEMO_BUNDLE = HERE / "demo_bundle.json"
 
 CLASSES = {
     "permissive": "reuse, change and redistribution allowed, with notices",
@@ -94,6 +96,23 @@ def bundle_violations(manifest: list[str], rows: list[dict[str, str]] | None = N
     return out
 
 
+def demo_bundle() -> list[str]:
+    """The dataset ids of the committed public demo bundle (Data SR-03)."""
+    return list(json.loads(DEMO_BUNDLE.read_text("utf-8"))["datasets"])
+
+
+def bundle_listing(manifest: list[str]) -> list[str]:
+    """One line per dataset of the bundle: its source and licence (SR-03-AC1). An id with no
+    register row says so."""
+    known = {r["dataset_id"]: r for r in datasets()}
+    return [
+        f"{d}: {known[d]['source']} | licence: {known[d]['licence']} [{known[d]['licence_class']}]"
+        if d in known
+        else f"{d}: not in the source register"
+        for d in manifest
+    ]
+
+
 def software_exceptions(rows: list[dict[str, str]] | None = None) -> dict[str, str]:
     """Libraries and images in use whose class is not allowed for a deployed system (LC-11)."""
     return {
@@ -151,8 +170,10 @@ def main(argv: list[str]) -> int:
         return 0
     print("not deployable data:", not_deployable_datasets())
     print("software exceptions:", software_exceptions())
-    if len(argv) > 2 and argv[1] == "bundle":
-        found = bundle_violations(argv[2:])
+    if len(argv) > 1 and argv[1] == "bundle":
+        manifest = argv[2:] or demo_bundle()  # no ids: the committed public demo bundle
+        print("\n".join(bundle_listing(manifest)))
+        found = bundle_violations(manifest)
         print("\n".join(found) or "bundle allowed")
         return 1 if found else 0
     return 0

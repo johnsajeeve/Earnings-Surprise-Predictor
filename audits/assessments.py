@@ -182,6 +182,12 @@ ASSESSED = {
         "tests/test_operations.py::test_dp_05_ac1_every_runbook_step_has_a_dated_record_of_a_successful_run",
         "Every step has a dated record. Rollback (previous commit checked out in a separate working copy, images rebuilt, stack started over the same volumes, /health 200) took 316.9 s against the 10 minute limit. The meaning of rollback is in decision C-87. By Claude, not independently audited.",
     ),
+    "SR-03": (
+        "PARTIAL",
+        "src/earnings/demo_bundle.json; src/earnings/licensing.py",
+        "tests/test_licensing.py",
+        "Wave 7.4, 12 December 2026: the public demo bundle lists five datasets with their source and licence, all of a class that may be deployed, and a personal-use (restricted) source in it fails the check (both acceptance checks have real tests). PARTIAL because no public demo exists yet: what the recorded demo shows is not decided (cited transcript sentences may not be published while D-18 is open), and SR-03 is about the data in that demo. By Claude, not independently audited.",
+    ),
     "FE-01": (
         "PARTIAL",
         "src/earnings/sentences.py",

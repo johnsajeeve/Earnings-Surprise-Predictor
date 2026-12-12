@@ -5,25 +5,10 @@ A requirement listed here cites a decision that is still open. Before a build ta
 
 | Requirement | Open decisions it cites |
 |---|---|
-| AG-06 | D-37 |
-| AG-13 | D-37 |
 | AG-20 | D-27 |
-| AG-22 | D-37 |
-| AG-24 | D-06, D-37 |
-| DB-17 | D-38 |
-| DP-11 | D-15 |
-| DP-12 | D-15 |
+| AG-24 | D-06 |
 | DP-13 | D-18 |
 | IG-21 | D-28 |
-| MD-05 | D-42 |
-| MD-11 | D-42 |
-| MD-13 | D-42 |
-| MD-19 | D-42 |
-| MD-20 | D-22 |
 | SS-03 | D-40, D-46 |
-| SV-05 | D-43 |
-| SV-10 | D-43 |
-| UX-02 | D-39 |
-| UX-03 | D-39 |
 | UX-09 | D-18 |
 | UX-11 | D-28 |

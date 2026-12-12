@@ -147,18 +147,6 @@ def test_every_source_the_code_fetches_from_has_a_register_row():
     assert "hugging face" in text_  # the transcripts are read from it from Wave 1.5
 
 
-@pytest.mark.req("SR-03-AC1")
-def test_sr_03_ac1_demo_bundle_manifest_lists_each_source_and():
-    """SR-03-AC1: Demo bundle manifest lists each source and its licence."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SR-03-AC2")
-def test_sr_03_ac2_any_personal_use_source_fails_the_check():
-    """SR-03-AC2: Any personal-use source fails the check."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("SR-05-AC1")
 def test_sr_05_ac1_written_answer_or_dated_refusal_on_file():
     """SR-05-AC1: Written answer or dated refusal on file, or a decision log entry that no

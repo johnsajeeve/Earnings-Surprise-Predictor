@@ -222,3 +222,31 @@ def test_every_library_and_image_in_use_may_be_used_in_a_deployed_system():
 @pytest.mark.code("src/earnings/licensing.py", "src/earnings/third_party_register.csv")
 def test_the_software_exceptions_are_exactly_the_ones_recorded():
     assert lic.software_exceptions() == {"python": "unclear"}
+
+
+@pytest.mark.req("SR-03-AC1")
+@pytest.mark.code("src/earnings/licensing.py", "src/earnings/demo_bundle.json")
+def test_the_demo_bundle_manifest_lists_every_dataset_with_its_source_and_licence(capsys):
+    manifest = lic.demo_bundle()
+    assert manifest and len(manifest) == len(set(manifest))
+    rows = {r["dataset_id"]: r for r in lic.datasets()}
+    for dataset, line in zip(manifest, lic.bundle_listing(manifest), strict=True):
+        assert rows[dataset]["source"] and rows[dataset]["licence"], dataset
+        assert line.startswith(f"{dataset}: {rows[dataset]['source']} | licence: ")
+        assert rows[dataset]["licence"] in line
+    assert lic.main(["x", "bundle"]) == 0  # the committed bundle is allowed
+    out = capsys.readouterr().out
+    assert "bundle allowed" in out and all(d in out for d in manifest)
+
+
+@pytest.mark.req("SR-03-AC2")
+@pytest.mark.code("src/earnings/licensing.py", "src/earnings/source_register.csv")
+def test_a_personal_use_source_in_the_demo_bundle_fails_the_check(monkeypatch, tmp_path):
+    personal = [r["dataset_id"] for r in lic.datasets() if r["licence_class"] == "restricted"]
+    assert "prices_yfinance" in personal and "consensus_finnhub" in personal
+    for bad in personal:
+        manifest = tmp_path / f"{bad}.json"
+        manifest.write_text(f'{{"datasets": ["eps_actuals", "{bad}"]}}', "utf-8")
+        monkeypatch.setattr(lic, "DEMO_BUNDLE", manifest)
+        assert lic.main(["x", "bundle"]) == 1, bad
+    assert not set(lic.demo_bundle()) - {*personal, "eps_actuals"}  # the patched file was read

@@ -910,3 +910,8 @@ A run killed by a restart stays "running" in the run records (DR-41). The stored
 - Values, re-checked before recording: faithfulness sample **150 (50 per class)** instead of 100, because it costs well under $1 more and gives each class its own estimate; demo token 24 hours; no report link; FinBERT's training data ends in 2010 (Reuters news 2008 to 2010), so the cutoff check reports that no labelled quarter lies before it; cloud spend £0, local demo only.
 - Still yours: the D-09 reviewer, ethics (D-16), the secret-scan choice (DR-70, DR-72), the Finnhub email (D-50), the $5 Gemini prepayment and SP-04, the supervisor items, the hand checks.
 
+### 12 Dec 2026: requirement wording brought up to date, full run started, Wave 7.4 begun (C-90)
+- You asked for the requirement and log updates. The component documents no longer say "pending" for values you have decided; the pending-values list is down from 22 requirements to 7, all really open (D-06 thresholds, D-18 transcript licence, D-27 register entry, D-28 scope, D-40 and D-46 document approvals). No rule or acceptance check changed.
+- The full 100-company run is started in the background on a scratch copy (about 15 hours; your stack is not touched). Keep the laptop on and plugged in. To stop it: see the message of today, or `pkill -f ops_full_run; docker compose -p earnings-ops -f docker-compose.yml -f ops/compose.ops.yml down -v`.
+- Wave 7.4 (local demo only, C-89): the public demo bundle lists five deployable datasets with source and licence, and a personal-use source fails the check (SR-03). Not done: the recording. It needs your choice, because the dashboard shows cited transcript sentences and that licence is unclear (D-18); I recommend recording with clearly labelled synthetic data.
+

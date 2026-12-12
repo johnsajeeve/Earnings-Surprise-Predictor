@@ -1084,6 +1084,14 @@
         "tests/test_stack_integration.py::test_postgres_accepts_a_query_with_the_app_credentials"
       ]
     },
+    "src/earnings/demo_bundle.json": {
+      "requirements": [
+        "SR-03-AC1"
+      ],
+      "tests": [
+        "tests/test_licensing.py::test_the_demo_bundle_manifest_lists_every_dataset_with_its_source_and_licence"
+      ]
+    },
     "src/earnings/eda.py": {
       "requirements": [
         "FE-06-AC2",
@@ -1525,16 +1533,20 @@
         "LC-10-AC1",
         "LC-11",
         "SR-01",
-        "SR-03"
+        "SR-03",
+        "SR-03-AC1",
+        "SR-03-AC2"
       ],
       "tests": [
         "tests/test_licensing.py::test_a_bundle_with_a_dataset_that_may_not_be_deployed_is_refused",
         "tests/test_licensing.py::test_a_licence_check_older_than_ninety_days_is_listed_as_stale",
+        "tests/test_licensing.py::test_a_personal_use_source_in_the_demo_bundle_fails_the_check",
         "tests/test_licensing.py::test_every_locked_package_and_container_image_has_a_licence_row",
         "tests/test_licensing.py::test_every_row_uses_a_listed_class_and_only_two_data_classes_may_be_deployed",
         "tests/test_licensing.py::test_every_scheduled_job_declares_what_it_collects_and_a_barred_source_is_found",
         "tests/test_licensing.py::test_every_source_name_in_the_code_has_a_register_row",
         "tests/test_licensing.py::test_the_committed_notices_are_the_ones_the_registers_produce",
+        "tests/test_licensing.py::test_the_demo_bundle_manifest_lists_every_dataset_with_its_source_and_licence",
         "tests/test_licensing.py::test_the_gap_in_dataset_licences_is_exactly_the_one_recorded",
         "tests/test_licensing.py::test_the_software_exceptions_are_exactly_the_ones_recorded"
       ]
@@ -2114,6 +2126,7 @@
         "OR-02-AC1",
         "SR-01",
         "SR-01-AC1",
+        "SR-03-AC2",
         "SR-06-AC1",
         "SR-09-AC1",
         "SR-11-AC1",
@@ -2123,6 +2136,7 @@
       "tests": [
         "tests/test_dashboard_views.py::test_the_display_limit_is_the_one_in_the_source_register",
         "tests/test_explain_agent.py::test_no_fixture_exceeds_the_recorded_excerpt_limit_and_every_file_states_its_origin",
+        "tests/test_licensing.py::test_a_personal_use_source_in_the_demo_bundle_fails_the_check",
         "tests/test_licensing.py::test_every_dataset_the_project_imports_may_be_deployed",
         "tests/test_licensing.py::test_the_gap_in_dataset_licences_is_exactly_the_one_recorded",
         "tests/test_req_data.py::test_every_source_the_code_fetches_from_has_a_register_row",
@@ -9444,7 +9458,7 @@
           "fingerprint": "e1655f8a9749",
           "ref": "SR-03-AC1",
           "tests": [
-            "tests/test_req_data.py::test_sr_03_ac1_demo_bundle_manifest_lists_each_source_and"
+            "tests/test_licensing.py::test_the_demo_bundle_manifest_lists_every_dataset_with_its_source_and_licence"
           ],
           "text": "Demo bundle manifest lists each source and its licence."
         },
@@ -9452,7 +9466,7 @@
           "fingerprint": "ab2d77d9f586",
           "ref": "SR-03-AC2",
           "tests": [
-            "tests/test_req_data.py::test_sr_03_ac2_any_personal_use_source_fails_the_check"
+            "tests/test_licensing.py::test_a_personal_use_source_in_the_demo_bundle_fails_the_check"
           ],
           "text": "Any personal-use source fails the check."
         }
@@ -14366,6 +14380,16 @@
         "LC-10-AC1"
       ]
     },
+    "tests/test_licensing.py::test_a_personal_use_source_in_the_demo_bundle_fails_the_check": {
+      "code": [
+        "src/earnings/licensing.py",
+        "src/earnings/source_register.csv"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SR-03-AC2"
+      ]
+    },
     "tests/test_licensing.py::test_every_committed_fixture_says_which_dataset_it_comes_from": {
       "code": [
         "tests/fixtures/fixture_sources.csv"
@@ -14470,6 +14494,16 @@
       "kind": "real check",
       "requirements": [
         "LC-05-AC1"
+      ]
+    },
+    "tests/test_licensing.py::test_the_demo_bundle_manifest_lists_every_dataset_with_its_source_and_licence": {
+      "code": [
+        "src/earnings/demo_bundle.json",
+        "src/earnings/licensing.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SR-03-AC1"
       ]
     },
     "tests/test_licensing.py::test_the_gap_in_dataset_licences_is_exactly_the_one_recorded": {
@@ -15678,20 +15712,6 @@
       "kind": "real check",
       "requirements": [
         "SR-01-AC1"
-      ]
-    },
-    "tests/test_req_data.py::test_sr_03_ac1_demo_bundle_manifest_lists_each_source_and": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SR-03-AC1"
-      ]
-    },
-    "tests/test_req_data.py::test_sr_03_ac2_any_personal_use_source_fails_the_check": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SR-03-AC2"
       ]
     },
     "tests/test_req_data.py::test_sr_05_ac1_written_answer_or_dated_refusal_on_file": {

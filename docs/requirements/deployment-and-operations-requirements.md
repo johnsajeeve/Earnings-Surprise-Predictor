@@ -6,7 +6,7 @@ Status: DRAFT, written 18 November 2026 for the owner's approval. Nothing here i
 
 This document owns where and how the system runs: the local Docker build, resource limits, secrets, continuous integration, logs and metrics, backups, release tagging and the optional Cloud Run deployment. Project-Wide EQ, SP, OR and DO and decision C-07 set the rules (local Docker first, then Cloud Run if time allows). This document turns them into build requirements.
 
-Every requirement has a "Traces to" entry naming where in the project it comes from. A requirement that fixes a value the project leaves open says "pending D-44", and it is not final until John decides D-44 in the [decision log](../decision-log.md) (Project-Wide SS-02). Research on the internet informed the options in Section 2 and is listed in Section 6. It is not a requirement by itself.
+Every requirement has a "Traces to" entry naming where in the project it comes from. A requirement that fixes a value the project leaves open names D-44. D-44 is decided (C-89 in the [decision log](../decision-log.md)) (Project-Wide SS-02). Research on the internet informed the options in Section 2 and is listed in Section 6. It is not a requirement by itself.
 
 | Already defined elsewhere | Where |
 |---|---|
