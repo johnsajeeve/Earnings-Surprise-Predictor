@@ -6,7 +6,7 @@ Status: DRAFT, written 18 November 2026 for the owner's approval. Nothing here i
 
 This document owns how the Streamlit dashboard is built and how it behaves: structure, calls to the API, job states, content rules, privacy and testing. What the screens contain is in Product Sections 3, 12 and 14 and the UI requirements (UI-01 to UI-05). The framework is Streamlit (decision C-16, ADR 0002). This document does not repeat them.
 
-Every requirement has a "Traces to" entry naming where in the project it comes from. A requirement that fixes a value the project leaves open says "pending D-39", and it is not final until John decides D-39 in the [decision log](../decision-log.md) (Project-Wide SS-02). Ideas that do not trace to the project are not requirements. They are listed in decision D-41.
+Every requirement has a "Traces to" entry naming where in the project it comes from. A requirement that fixes a value the project leaves open names D-39. D-39 is decided (C-84 and C-89 in the [decision log](../decision-log.md)) (Project-Wide SS-02). Ideas that do not trace to the project are not requirements. They are listed in decision D-41.
 
 | Already defined elsewhere | Where |
 |---|---|
@@ -28,13 +28,13 @@ Every requirement has a "Traces to" entry naming where in the project it comes f
 | ID | Priority | Requirement | Acceptance check | Traces to |
 |---|---|---|---|---|
 | UX-01 | Must | The dashboard is a client of the API only. It has no database connection and imports no model, feature or agent code. Everything it shows comes from an API response, so authentication and request logging (Product API-06, NFR-11) apply to it. | The dashboard's container has no database credentials. A search finds no database import. | Product API-06, NFR-11; pipeline.md Step 8; ADR 0002 |
-| UX-02 | Must | All API calls go through one client module with a timeout, and it maps each failure to the matching Product Section 12 message. Raw exceptions and stack traces are never shown. Each error state in Section 12 (ER-01 to ER-14) has a test against a stubbed API. The timeout value is pending D-39. | One test per error state ER-01 to ER-14. | Product Section 12; pending D-39 |
+| UX-02 | Must | All API calls go through one client module with a timeout, and it maps each failure to the matching Product Section 12 message. Raw exceptions and stack traces are never shown. Each error state in Section 12 (ER-01 to ER-14) has a test against a stubbed API. The timeout value is set by decision D-39 (C-84 and C-89). | One test per error state ER-01 to ER-14. | Product Section 12; set by D-39 |
 
 ## 3. Behaviour
 
 | ID | Priority | Requirement | Acceptance check | Traces to |
 |---|---|---|---|---|
-| UX-03 | Must | Explanation jobs (Product FR-19) show pending, complete and failed. The page checks status at a fixed interval until a limit, then tells the user to check again later. The user can leave and return, using the job id kept in the session. A failed job shows the stored reason. Interval and limit are pending D-39. | Stubbed job that completes after 6 seconds shows the three states. | Product FR-19, NFR-02; pending D-39 |
+| UX-03 | Must | Explanation jobs (Product FR-19) show pending, complete and failed. The page checks status at a fixed interval until a limit, then tells the user to check again later. The user can leave and return, using the job id kept in the session. A failed job shows the stored reason. Interval and limit are set by decision D-39 (C-84 and C-89). | Stubbed job that completes after 6 seconds shows the three states. | Product FR-19, NFR-02; set by D-39 |
 
 ## 4. Content and honesty
 
@@ -51,6 +51,15 @@ Every requirement has a "Traces to" entry naming where in the project it comes f
 |---|---|---|---|---|
 | UX-08 | Should | Streamlit's usage statistics are switched off in configuration, and the dashboard loads no third-party scripts or trackers, so the statement that no end-user data is stored stays true. Whether the default is on in the installed version is to be checked, not assumed. | Configuration test. Page source lists no external script. | Market Section 6 (data protection); Project-Wide SP-05 |
 | UX-09 | Must | The dashboard displays only the cited sentences, never a full transcript, until the licence question in decision D-18 is settled. Cited sentences stay within the quotation limit in the source register (Data SR-11). | A page test finds no transcript text beyond the cited sentences and none over the limit. | Data SR-03, SR-11; decision D-18 |
+
+## 5A. Improvements from comparable products (DRAFT, added 26 November 2026, awaiting approval)
+
+Extensions to the proposal, can be dropped (Project-Wide SS-04).
+
+| ID | Priority | Requirement | Acceptance check | Traces to |
+|---|---|---|---|---|
+| UX-12 | Should | The prediction card shows what the company's result rests on: the number of past events used, any missing data that affects it, and whether the company has left the index. | A fixture company with missing data and a removed company each show their notes on the card. | Data TX-07, IM-02; NIST AI RMF Map 2.2 |
+| UX-13 | Could | The dashboard links to a way to report a wrong or disputed output. It collects no account and no personal data. | The link is on the prediction card and the page it opens asks for no personal data. | NIST AI RMF Measure 3.3; Product NG4 |
 
 ## 6. Testing and packaging
 

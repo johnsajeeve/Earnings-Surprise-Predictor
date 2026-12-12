@@ -1,0 +1,4 @@
+# The dashboard image only (Frontend UX-01, UX-11; decision C-84). Exact pins (Project-Wide EQ-04).
+# It holds no database, model or agent package: the dashboard is a client of the API.
+streamlit==1.67.0
+requests==2.34.2

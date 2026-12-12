@@ -20,6 +20,6 @@ Use Streamlit. No React code or dependencies are added to the repository.
 
 ## Consequences and open points
 
-- Streamlit is not installed yet. It is listed in `requirements-pending.txt` and moves to `requirements.txt` when the frontend step starts.
-- Whether Streamlit can deliver every Must screen in Product Section 14, and the accessibility requirement NFR-07, has not been checked. It is checked when the dashboard is built.
+- Streamlit 1.67.0 is installed, pinned in `requirements-dashboard.txt` and its lock file, in the dashboard's own image (Wave 6.1, decision C-84). It is not in the API or worker images. (Updated 11 December 2026, decision C-88; this line said "not installed yet" before.)
+- Whether Streamlit can deliver every Must screen in Product Section 14, and the accessibility requirement NFR-07, has not been checked. It is checked when the dashboard is built. (11 December 2026: the screens are built and tested with Streamlit's AppTest in Waves 6.1 to 6.3; the accessibility check NFR-07 has not been run.)
 - If this decision changes, SC-02 and the technology table in the SSOT are affected. The SSOT is edited only by the owner.

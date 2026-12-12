@@ -1,0 +1,5 @@
+company_id,ticker,call_date,from_accession,to_accession,evidence
+0000051143,IBM,2016-01-20,0001104659-16-090528,0001104659-16-090410,"The 8-K of 19 January 2016 holds the press release dated that day. The filing of 20 January holds the presentation remarks and refers back to it. Read on sec.gov 29 November 2026."
+0001013462,ANSS,2020-02-27,0001193125-20-052357,0001171843-20-001283,"The 8-K accepted 26 February 2020 after the close holds the fourth-quarter results release. The filing of 27 February, accepted after the call began, is a copy of it. Read on sec.gov 29 November 2026."
+0000033185,EFX,2021-02-11,0000033185-21-000017,0000033185-21-000013,"The results release was accepted 10 February 2021 at 22:09 UTC; the filing linked before is a later copy the same evening. Same date, earlier time. Read on sec.gov 29 November 2026."
+0000277948,CSX,2015-01-14,0000277948-15-000005,0000277948-15-000003,"The results release was accepted 13 January 2015 at 21:01 UTC; the filing linked before is an 8-K/A the same evening. Same date, earlier time. Read on sec.gov 29 November 2026."

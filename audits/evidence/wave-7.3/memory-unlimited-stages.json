@@ -1,0 +1,31 @@
+{
+ "project": "earnings-ops",
+ "command": [
+  "docker",
+  "compose",
+  "-p",
+  "earnings-ops",
+  "-f",
+  "docker-compose.yml",
+  "-f",
+  "ops/compose.ops.yml",
+  "exec",
+  "-T",
+  "worker",
+  "sh",
+  "-c",
+  "python -m earnings.linguistic count && python -m earnings.finbert remark && python -m earnings.features store"
+ ],
+ "started": "2026-12-09T18:39:22.630843+00:00",
+ "seconds": 1360.0,
+ "samples": 191,
+ "interval_seconds": 5.0,
+ "exit_code": 0,
+ "peak_mib": {
+  "api": 88.0,
+  "dashboard": 71.8,
+  "db": 1257.5,
+  "redis": 12.8,
+  "worker": 683.2
+ }
+}

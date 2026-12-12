@@ -1,0 +1,61 @@
+{
+ "started": "2026-12-09T12:29:53+00:00",
+ "units": 20,
+ "results": [
+  {
+   "scenario": "clean",
+   "run": "clean-e5b3e3d2",
+   "recovered_in_seconds": 19.2,
+   "limit_seconds": 60,
+   "rows": 20,
+   "missing_units": [],
+   "unexpected_units": [],
+   "units_run_more_than_once": [],
+   "table_hash": "0309058c71626f62",
+   "clean_hash": "0309058c71626f62",
+   "pass": true
+  },
+  {
+   "scenario": "worker",
+   "run": "worker-5dd3ed13",
+   "recovered_in_seconds": 15.8,
+   "limit_seconds": 60,
+   "rows": 20,
+   "missing_units": [],
+   "unexpected_units": [],
+   "units_run_more_than_once": [],
+   "table_hash": "0309058c71626f62",
+   "clean_hash": "0309058c71626f62",
+   "pass": true
+  },
+  {
+   "scenario": "database",
+   "run": "database-775fad8f",
+   "recovered_in_seconds": 11.5,
+   "limit_seconds": 60,
+   "rows": 20,
+   "missing_units": [],
+   "unexpected_units": [],
+   "units_run_more_than_once": [],
+   "table_hash": "0309058c71626f62",
+   "clean_hash": "0309058c71626f62",
+   "pass": true
+  },
+  {
+   "scenario": "redis",
+   "run": "redis-bef54ca1",
+   "recovered_in_seconds": 18.4,
+   "limit_seconds": 60,
+   "rows": 20,
+   "missing_units": [],
+   "unexpected_units": [],
+   "units_run_more_than_once": [
+    2,
+    3
+   ],
+   "table_hash": "0309058c71626f62",
+   "clean_hash": "0309058c71626f62",
+   "pass": true
+  }
+ ]
+}

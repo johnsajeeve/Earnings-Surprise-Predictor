@@ -1,0 +1,12 @@
+{
+ "project": "earnings-ops",
+ "command": [
+  "docker compose run --rm migrate sh -c 'python -m earnings.migrate; cat /sys/fs/cgroup/memory.peak'"
+ ],
+ "method": "cgroup memory.peak read inside the container (the one-off step ends in under a second, shorter than a docker stats sample)",
+ "started": "2026-12-09",
+ "exit_code": 0,
+ "peak_mib": {
+  "migrate": 48.8
+ }
+}

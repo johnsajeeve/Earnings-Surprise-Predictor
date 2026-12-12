@@ -1,0 +1,38 @@
+# Override for the scratch stack of the operations runs (Deployment DP-02, DP-04, DP-05; Project-Wide
+# EQ-05, DO-04). Used with
+#   docker compose -p earnings-ops -f docker-compose.yml -f ops/compose.ops.yml ...
+# No host ports and no scheduler. The images of the running stack are reused (run `docker compose
+# build` first). The scratch database and the scratch `data` volume belong to this project only. The
+# worker reads the model files from the live data volume, read-only, so FinBERT is not downloaded
+# again and the live volume cannot be changed from here. Your running stack is not touched.
+services:
+  migrate:
+    build: !reset null
+    image: earnings-surprise-predictor-migrate:latest
+    pull_policy: never
+  db:
+    ports: !reset []
+  redis:
+    ports: !reset []
+  worker:
+    build: !reset null
+    image: earnings-surprise-predictor-worker:latest
+    pull_policy: never
+    command: celery -A earnings.celery_app worker --loglevel=info --concurrency=2
+    volumes: !override
+      - livedata:/data:ro
+  api:
+    build: !reset null
+    image: earnings-surprise-predictor-api:latest
+    pull_policy: never
+    ports: !reset []
+  dashboard:
+    build: !reset null
+    image: earnings-surprise-predictor-dashboard:latest
+    pull_policy: never
+    ports: !reset []
+
+volumes:
+  livedata:
+    external: true
+    name: earnings-surprise-predictor_data

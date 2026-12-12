@@ -1,0 +1,10 @@
+{
+  "about": "Datasets a public demo may carry (Data SR-03, Licensing LC-04). Checked by python -m earnings.licensing bundle and by tests/test_licensing.py. Transcripts, prices, consensus and share-alike data are not in it.",
+  "datasets": [
+    "eps_actuals",
+    "announcement_times",
+    "fundamentals",
+    "company_identifiers",
+    "index_membership"
+  ]
+}
