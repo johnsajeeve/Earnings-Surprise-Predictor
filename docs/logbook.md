@@ -915,3 +915,10 @@ A run killed by a restart stays "running" in the run records (DR-41). The stored
 - The full 100-company run is started in the background on a scratch copy (about 15 hours; your stack is not touched). Keep the laptop on and plugged in. To stop it: see the message of today, or `pkill -f ops_full_run; docker compose -p earnings-ops -f docker-compose.yml -f ops/compose.ops.yml down -v`.
 - Wave 7.4 (local demo only, C-89): the public demo bundle lists five deployable datasets with source and licence, and a personal-use source fails the check (SR-03). Not done: the recording. It needs your choice, because the dashboard shows cited transcript sentences and that licence is unclear (D-18); I recommend recording with clearly labelled synthetic data.
 
+### 24 Dec 2026: leftovers closed, secret scan cleared, independent audit (C-91)
+- The three secret-scan findings in history (DR-70, DR-72) now have one ignore line each, as in C-68. The scan of all 107 commits reports no leaks. These are made-up test values, not secrets.
+- The interrupted full run is resumable (`RESUME=1 bash scripts/ops_full_run.sh`) and was restarted on the scratch stack. It continues with the transcripts not yet scored; the result goes into `memory-full-run.json` when it ends.
+- Wave 7.4: steps for a recording on synthetic data are in `docs/demo-recording.md`. The recording needs you.
+- Four acceptance checks moved from placeholders onto the real tests that exercise them (FR-01-AC1, FR-01-AC3, FR-04-AC1, FR-22-AC2).
+- API memory limit kept at 128 MiB (no out-of-memory kill; the rule needs a measurement to change it).
+

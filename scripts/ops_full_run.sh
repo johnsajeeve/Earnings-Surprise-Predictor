@@ -11,11 +11,14 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 OPS="docker compose -p earnings-ops -f docker-compose.yml -f ops/compose.ops.yml"
 DUMP=$(ls -t backups/*.dump | head -1)
-$OPS up -d --wait db redis
-$OPS run --rm -T migrate
-docker exec -i earnings-ops-db-1 sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists' < "$DUMP"
-$OPS up -d --wait api
-$OPS exec -T -e OPS_SCRATCH=1 api python - < scripts/ops_seed_synthetic.py
-TRANSCRIPTS=all OUT_SUFFIX=-full python3 scripts/measure_memory.py earnings-ops \
+# RESUME=1 continues an interrupted run on the existing scratch stack (no restore, no delete).
+if [ "${RESUME:-0}" != 1 ]; then
+  $OPS up -d --wait db redis
+  $OPS run --rm -T migrate
+  docker exec -i earnings-ops-db-1 sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists' < "$DUMP"
+  $OPS up -d --wait api
+  $OPS exec -T -e OPS_SCRATCH=1 api python - < scripts/ops_seed_synthetic.py
+fi
+RESUME="${RESUME:-0}" TRANSCRIPTS=all OUT_SUFFIX=-full python3 scripts/measure_memory.py earnings-ops \
   audits/evidence/wave-7.3/memory-full-run.json -- bash scripts/ops_pipeline_run.sh
 $OPS down -v

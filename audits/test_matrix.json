@@ -431,6 +431,9 @@
         "ER-12-AC1",
         "ER-13-AC1",
         "ER-14-AC1",
+        "FR-01-AC1",
+        "FR-01-AC3",
+        "FR-22-AC2",
         "SCR-01-AC1",
         "SCR-02-AC1",
         "SCR-03-AC1",
@@ -497,6 +500,7 @@
         "ER-12-AC1",
         "ER-13-AC1",
         "ER-14-AC1",
+        "FR-01-AC3",
         "SCR-01-AC1",
         "SCR-05-AC1",
         "UX-01-AC2",
@@ -806,7 +810,9 @@
         "ER-13-AC2",
         "ER-14",
         "FR-01",
+        "FR-01-AC1",
         "FR-01-AC2",
+        "FR-04-AC1",
         "FR-06",
         "FR-09-AC1",
         "FR-09-AC2",
@@ -6070,7 +6076,8 @@
           "fingerprint": "dde66cae075f",
           "ref": "FR-01-AC1",
           "tests": [
-            "tests/test_req_product.py::test_fr_01_ac1_given_a_ticker_with_a_stored_transcript"
+            "tests/test_api_predictions.py::test_three_features_largest_first_and_the_evidence_base_of_the_model",
+            "tests/test_dashboard.py::test_scr_02_the_card_shows_class_probabilities_confidence_evidence_as_of_and_the_notice"
           ],
           "text": "Given a ticker with a stored transcript and feature vector, when the user submits the ticker, then the prediction card shows the class, the three class probabilities summing to 1.00 within rounding, a confidence value, and three features."
         },
@@ -6086,7 +6093,7 @@
           "fingerprint": "201fa5229861",
           "ref": "FR-01-AC3",
           "tests": [
-            "tests/test_req_product.py::test_fr_01_ac3_given_a_ticker_with_no_earlier_transcript"
+            "tests/test_dashboard.py::test_er_01_no_transcript"
           ],
           "text": "Given a ticker with no earlier transcript (a cold-start ticker), then the card shows \"No transcript available for this ticker\" and no class."
         }
@@ -6154,7 +6161,7 @@
           "fingerprint": "0843ebf0d876",
           "ref": "FR-04-AC1",
           "tests": [
-            "tests/test_req_product.py::test_fr_04_ac1_given_a_prediction_when_the_explanation_is"
+            "tests/test_api_predictions.py::test_three_features_largest_first_and_the_evidence_base_of_the_model"
           ],
           "text": "Given a prediction, when the explanation is requested, then three features are returned in descending absolute SHAP value."
         },
@@ -6591,7 +6598,7 @@
           "fingerprint": "d36ab68f476a",
           "ref": "FR-22-AC2",
           "tests": [
-            "tests/test_req_product.py::test_fr_22_ac2_given_the_prediction_card_then_the_timestamps"
+            "tests/test_dashboard.py::test_scr_02_the_card_shows_class_probabilities_confidence_evidence_as_of_and_the_notice"
           ],
           "text": "Given the prediction card, then the timestamps are visible in the same view or one click away."
         }
@@ -11713,6 +11720,8 @@
       "kind": "real check",
       "requirements": [
         "FR-01",
+        "FR-01-AC1",
+        "FR-04-AC1",
         "FR-21"
       ]
     },
@@ -12358,7 +12367,8 @@
       ],
       "kind": "real check",
       "requirements": [
-        "ER-01-AC1"
+        "ER-01-AC1",
+        "FR-01-AC3"
       ]
     },
     "tests/test_dashboard.py::test_er_02_ticker_not_in_universe": {
@@ -12440,6 +12450,8 @@
       ],
       "kind": "real check",
       "requirements": [
+        "FR-01-AC1",
+        "FR-22-AC2",
         "SCR-02-AC1"
       ]
     },
@@ -16525,27 +16537,6 @@
         "EX-05-AC1"
       ]
     },
-    "tests/test_req_product.py::test_fr_01_ac1_given_a_ticker_with_a_stored_transcript": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-01-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_01_ac3_given_a_ticker_with_no_earlier_transcript": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-01-AC3"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_04_ac1_given_a_prediction_when_the_explanation_is": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-04-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_fr_04_ac2_given_a_feature_with_a_positive_shap": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -16663,13 +16654,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FR-21-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_22_ac2_given_the_prediction_card_then_the_timestamps": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-22-AC2"
       ]
     },
     "tests/test_req_product.py::test_fr_23_ac1_given_the_evaluation_page_then_the_thresholds": {

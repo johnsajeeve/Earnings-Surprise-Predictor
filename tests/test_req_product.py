@@ -164,31 +164,6 @@ def test_ex_05_ac1_agreement_statistic_exists_for_the_sample():
     not_tested("NEEDS PERSON", "needs a sign-off, review or approval by a person")
 
 
-@pytest.mark.req("FR-01-AC1")
-def test_fr_01_ac1_given_a_ticker_with_a_stored_transcript():
-    """FR-01-AC1: Given a ticker with a stored transcript and feature vector, when the user
-    submits the ticker, then the prediction card shows the class, the three class
-    probabilities summing to 1.00 within rounding, a confidence value, and three features.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-01-AC3")
-def test_fr_01_ac3_given_a_ticker_with_no_earlier_transcript():
-    """FR-01-AC3: Given a ticker with no earlier transcript (a cold-start ticker), then the
-    card shows "No transcript available for this ticker" and no class.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-04-AC1")
-def test_fr_04_ac1_given_a_prediction_when_the_explanation_is():
-    """FR-04-AC1: Given a prediction, when the explanation is requested, then three features
-    are returned in descending absolute SHAP value.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FR-04-AC2")
 def test_fr_04_ac2_given_a_feature_with_a_positive_shap():
     """FR-04-AC2: Given a feature with a positive SHAP value for miss, then its direction is
@@ -333,14 +308,6 @@ def test_fr_19_ac2_given_the_job_completes_then_the_status():
 def test_fr_21_ac1_given_any_prediction_card_then_all_four():
     """FR-21-AC1: Given any prediction card, then all four values are shown and match the
     ModelVersion record of the model that produced it.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-22-AC2")
-def test_fr_22_ac2_given_the_prediction_card_then_the_timestamps():
-    """FR-22-AC2: Given the prediction card, then the timestamps are visible in the same
-    view or one click away.
     """
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 

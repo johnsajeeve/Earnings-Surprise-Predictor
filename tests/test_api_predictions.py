@@ -167,7 +167,7 @@ def test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item(
     assert r.json() == client.get("/v1/predictions/SYN").json()  # the same answer twice (FR-01)
 
 
-@pytest.mark.req("FR-01", "FR-21")
+@pytest.mark.req("FR-01", "FR-21", "FR-01-AC1", "FR-04-AC1")
 @pytest.mark.code("src/earnings/api/services.py")
 def test_three_features_largest_first_and_the_evidence_base_of_the_model(client, world):
     data = client.get("/v1/predictions/SYN").json()["data"]

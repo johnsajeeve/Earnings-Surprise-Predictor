@@ -8,6 +8,8 @@
 # TRANSCRIPTS=60 (default) re-scores the first 60 transcripts; TRANSCRIPTS=all re-scores every one
 # (the full 100-company run, about 15 hours on the owner's machine, decision C-88).
 #
+# RESUME=1 skips the delete, so a run that was interrupted continues with the unscored transcripts.
+#
 # Steps: score the sentences of the first TRANSCRIPTS transcripts again (their stored scores are deleted
 # first, in the SCRATCH database only), count linguistic features, re-mark roles, store the feature
 # records, then 100 concurrent requests to the API and 30 dashboard page loads.
@@ -21,7 +23,8 @@ $OPS up -d --force-recreate worker api dashboard
 TRANSCRIPTS="${TRANSCRIPTS:-60}"
 LIMIT=$([ "$TRANSCRIPTS" = all ] && echo "ALL" || echo "$TRANSCRIPTS")
 echo "step: score $TRANSCRIPTS transcripts"
-docker exec earnings-ops-db-1 $SQL "DELETE FROM transcript_sentence WHERE transcript_id IN (SELECT transcript_id FROM transcript WHERE status = 'kept' ORDER BY call_date, transcript_id LIMIT $LIMIT)"
+# RESUME=1 keeps the scores already stored (an interrupted full run continues where it stopped).
+[ "${RESUME:-0}" = 1 ] || docker exec earnings-ops-db-1 $SQL "DELETE FROM transcript_sentence WHERE transcript_id IN (SELECT transcript_id FROM transcript WHERE status = 'kept' ORDER BY call_date, transcript_id LIMIT $LIMIT)"
 $OPS run --rm -T worker python -m earnings.finbert score
 echo "step: linguistic count, remark, features store"
 $OPS exec -T worker sh -c 'python -m earnings.linguistic count && python -m earnings.finbert remark && python -m earnings.features store'

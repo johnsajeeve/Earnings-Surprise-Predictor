@@ -168,7 +168,7 @@ def test_the_dashboard_container_has_no_database_credentials_and_no_provider_key
 # ---- UX-02 and the error states ------------------------------------------------------------------
 
 
-@pytest.mark.req("ER-01-AC1")
+@pytest.mark.req("ER-01-AC1", "FR-01-AC3")
 @pytest.mark.code("src/dashboard/client.py", "src/dashboard/app.py")
 def test_er_01_no_transcript(monkeypatch):
     at, _ = page(
@@ -251,7 +251,7 @@ def test_every_call_has_a_timeout_and_sends_the_token_in_the_header_only(monkeyp
 # ---- the card: SCR-02, SCR-03, UX-05, UX-06, UX-12, UX-13 ----------------------------------------
 
 
-@pytest.mark.req("SCR-02-AC1")
+@pytest.mark.req("SCR-02-AC1", "FR-01-AC1", "FR-22-AC2")
 @pytest.mark.code("src/dashboard/app.py")
 def test_scr_02_the_card_shows_class_probabilities_confidence_evidence_as_of_and_the_notice(
     monkeypatch,
