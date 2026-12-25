@@ -1,0 +1,23 @@
+{
+ "decision": "C-74",
+ "written": "2026-12-01",
+ "seed": 2026,
+ "trials": 50,
+ "max_rounds": 1000,
+ "patience": 50,
+ "models": ["tabular", "full"],
+ "prediction_points": ["T0", "T1"],
+ "headline": {"compare": ["full", "tabular"], "prediction_point": "T0"},
+ "further_comparisons_method": "holm",
+ "space": {
+  "max_depth": [2, 3, 4, 5],
+  "learning_rate": [0.01, 0.03, 0.05, 0.1],
+  "min_child_weight": [1, 5, 10, 20],
+  "subsample": [0.6, 0.8, 1.0],
+  "colsample_bytree": [0.6, 0.8, 1.0],
+  "reg_lambda": [1, 5, 10],
+  "reg_alpha": [0, 0.1, 1],
+  "gamma": [0, 0.5, 1],
+  "class_weights": [true, false]
+ }
+}

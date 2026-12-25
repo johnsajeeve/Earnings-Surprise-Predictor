@@ -1,0 +1,31 @@
+{
+ "services": {
+  "api": {
+   "peak_mib": 88.0,
+   "limit_mib": 128
+  },
+  "dashboard": {
+   "peak_mib": 184.9,
+   "limit_mib": 256
+  },
+  "db": {
+   "peak_mib": 1257.5,
+   "limit_mib": 1664
+  },
+  "migrate": {
+   "peak_mib": 48.8,
+   "limit_mib": 128
+  },
+  "redis": {
+   "peak_mib": 12.8,
+   "limit_mib": 128
+  },
+  "worker": {
+   "peak_mib": 928.4,
+   "limit_mib": 1280
+  }
+ },
+ "total_limit_mib": 3584,
+ "total_ceiling_mib": 8192,
+ "within_ceiling": true
+}

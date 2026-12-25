@@ -1,0 +1,218 @@
+# ruff: noqa: F811  (pytest fixtures are imported and then used as arguments)
+"""Checks added on 25 December 2026 for acceptance checks that had only a placeholder: no model
+call in a request (SV-01-AC2), no ROUGE or BERTScore gate (SC-05-AC1), the demo service account
+cannot write the evaluation tables (OR-03-AC1). Every row is SYNTHETIC."""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import pytest
+from sqlalchemy import text
+from sqlalchemy.exc import DBAPIError
+
+from earnings.db import get_engine
+from test_api_predictions import PROBS, client, worker, world  # noqa: F401
+
+SRC = Path(__file__).resolve().parents[1] / "src" / "earnings"
+MODEL_PACKAGES = ("xgboost", "torch", "transformers", "spacy", "shap", "sklearn", "lightgbm")
+
+
+@pytest.mark.req("SV-01-AC2")
+@pytest.mark.code("src/earnings/api/routes.py", "src/earnings/api/services.py")
+def test_a_request_makes_no_model_call_even_if_every_model_package_is_unimportable(
+    client,
+    world,
+    monkeypatch,  # noqa: F811
+):
+    for name in MODEL_PACKAGES:
+        monkeypatch.setitem(sys.modules, name, None)  # an import now raises ImportError
+    for path in ("/v1/predictions/SYN", "/v1/predictions/SYN/history", "/v1/universe", "/health"):
+        r = client.get(path)
+        assert r.status_code == 200, (path, r.text[:200])
+
+
+@pytest.mark.req("SC-05-AC1")
+@pytest.mark.code("src/earnings/explain_agent.py", "src/earnings/verify.py")
+def test_no_rouge_or_bertscore_measure_or_threshold_exists_in_the_code():
+    found = [
+        str(p.relative_to(SRC))
+        for p in SRC.rglob("*.py")
+        if re.search(r"rouge|bert_?score", p.read_text("utf-8"), re.IGNORECASE)
+    ]
+    assert found == []
+
+
+@pytest.mark.req("OR-03-AC1")
+@pytest.mark.code("src/earnings/migrations/versions/0018_report_test_read_signoff.py")
+def test_the_api_role_cannot_write_any_table_of_the_evaluation_or_training_data(world):  # noqa: F811
+    api = get_engine("api")
+    statements = (
+        "INSERT INTO evaluation_report (model_version, prediction_point, metric, value, "
+        "label_route) VALUES ('x', 'T0', 'm', 1, 'time-series')",
+        "UPDATE earnings_event SET sue = 0",
+        "UPDATE prediction SET confidence = 1",
+        "UPDATE feature_vector SET features = '{}'",
+        "DELETE FROM test_read_log",
+        "INSERT INTO signoff DEFAULT VALUES",
+    )
+    for sql in statements:
+        with pytest.raises(DBAPIError) as caught:
+            with api.begin() as conn:
+                conn.execute(text(sql))
+        assert "permission denied" in str(caught.value), sql
+
+
+@pytest.mark.req("UX-12-AC1")
+@pytest.mark.code("src/earnings/api/repositories.py", "src/earnings/api/services.py")
+def test_the_prediction_says_whether_the_company_is_in_the_index_left_it_or_is_not_recorded(
+    client,
+    world,
+    worker,  # noqa: F811
+):
+    from test_api_predictions import CO1, CO2
+
+    with worker.begin() as conn:
+        conn.execute(text("INSERT INTO index_membership (company_id, valid_from, valid_to) "
+                          "VALUES (:c, '2010-01-01', '2023-06-01')"), {"c": CO1})  # fmt: skip
+        conn.execute(text("INSERT INTO index_membership (company_id, valid_from) "
+                          "VALUES (:c, '2010-01-01')"), {"c": CO2})  # fmt: skip
+    left = client.get("/v1/predictions/SYN").json()["data"]["index_status"]
+    assert left == {"status": "left", "left_on": "2023-06-01"}
+    member = client.get("/v1/predictions/NEW").json()["data"]["index_status"]
+    assert member == {"status": "member", "left_on": None}
+    from datetime import date
+
+    from earnings.api import repositories
+
+    with worker.connect() as conn:  # company 3 has no membership row stored
+        assert repositories.index_status(conn, "0000000003", date(2026, 1, 1)) == {
+            "status": "unknown", "left_on": None}  # fmt: skip
+
+
+def _strings_shown_to_people(folder):
+    """Every string literal in the modules except docstrings (what a user could be shown)."""
+    import ast
+
+    found = []
+    for path in (
+        sorted((SRC.parent / folder).rglob("*.py"))
+        if folder == "dashboard"
+        else sorted((SRC / folder).rglob("*.py"))
+    ):
+        tree = ast.parse(path.read_text("utf-8"))
+        docs = set()
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                body = node.body
+                if (
+                    body
+                    and isinstance(body[0], ast.Expr)
+                    and isinstance(body[0].value, ast.Constant)
+                ):
+                    docs.add(id(body[0].value))
+        for node in ast.walk(tree):
+            if (
+                isinstance(node, ast.Constant)
+                and isinstance(node.value, str)
+                and id(node) not in docs
+            ):
+                found.append((path.name, node.value))
+    return found
+
+
+@pytest.mark.req("ET-04-AC1")
+@pytest.mark.code("src/dashboard/app.py", "src/earnings/api/services.py")
+def test_no_text_the_dashboard_or_the_api_can_show_uses_buy_sell_hold_or_target_language():
+    from earnings import explain_agent
+
+    shown = _strings_shown_to_people("dashboard") + _strings_shown_to_people("api")
+    assert len(shown) > 100  # the scan reached the code
+    hits = [(f, s[:80]) for f, s in shown if explain_agent.BANNED.search(s)]
+    assert hits == []
+
+
+@pytest.mark.req("SRS-14-AC1", "ER-09-AC2")
+@pytest.mark.code("src/earnings/feature_registry.csv", "src/earnings/api/services.py")
+def test_with_sector_scoring_switched_off_no_sector_column_exists_and_the_card_says_so():
+    from earnings import features as ft
+    from earnings.api import services
+
+    for point in ("T0", "T1"):
+        assert not [c for c in ft.columns(point) if "sector" in c.lower()]
+    registry = (SRC / "feature_registry.csv").read_text("utf-8").lower()
+    assert "sector" not in registry
+    assert "Sector comparison unavailable." in services.STANDING_WARNINGS
+
+
+@pytest.mark.req("API-04-AC1", "SV-04-AC1")
+@pytest.mark.code("src/earnings/api/schemas.py", "src/earnings/api/services.py")
+def test_each_prediction_endpoint_returns_the_envelope_and_the_as_of_times(client, world):  # noqa: F811
+    latest = client.get("/v1/predictions/SYN").json()
+    history = client.get("/v1/predictions/SYN/history").json()
+    for body in (latest, history):
+        assert {"data", "warnings", "model_version"} <= set(body)
+        assert isinstance(body["warnings"], list)
+    for item in latest["data"]["predictions"]:  # the as-of times of the inputs
+        assert item["input_as_of"]["transcript"].endswith("Z")
+    assert latest["model_version"] == "run-1"
+    for row in history["data"]:  # when each prediction was made, and by which model
+        assert row["predicted_at"] and row["model_version"] == "run-1"
+
+
+@pytest.mark.req("EQ-02-AC1")
+@pytest.mark.code(".github/workflows/ci.yml", "pyproject.toml")
+def test_a_planted_style_error_fails_the_command_the_lint_job_runs(tmp_path):
+    import subprocess
+
+    root = SRC.parents[1]
+    assert "- run: ruff check ." in (root / ".github/workflows/ci.yml").read_text("utf-8")
+    ruff = [
+        sys.executable,
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "--config",
+        str(root / "pyproject.toml"),
+    ]
+    probe = subprocess.run([*ruff, "--version"], capture_output=True, text=True)  # noqa: S603
+    if probe.returncode != 0:
+        from requirement_support import not_tested
+
+        not_tested("NEEDS ENVIRONMENT", "ruff is not installed in this environment")
+    bad = tmp_path / "planted.py"
+    bad.write_text("import os\n", "utf-8")  # an unused import
+    failed = subprocess.run([*ruff, str(bad)], capture_output=True, text=True)  # noqa: S603
+    assert failed.returncode == 1 and "F401" in failed.stdout
+    good = tmp_path / "clean.py"
+    good.write_text("VALUE = 1\n", "utf-8")
+    assert subprocess.run([*ruff, str(good)], capture_output=True).returncode == 0  # noqa: S603
+
+
+@pytest.mark.req("FR-11-AC1")
+@pytest.mark.code("src/earnings/migrations/versions/0020_prediction.py")
+def test_a_stored_prediction_names_a_registered_model_and_the_feature_set_of_that_model(
+    world,
+    worker,  # noqa: F811
+):
+    from sqlalchemy.exc import IntegrityError
+
+    with worker.connect() as conn:
+        rows = conn.execute(text(
+            "SELECT p.model_version, p.feature_set_version, m.feature_set_version, m.checksum "
+            "FROM prediction p JOIN model_version m USING (model_version)"
+        )).all()  # fmt: skip
+        everything = conn.execute(text("SELECT count(*) FROM prediction")).scalar_one()
+    assert rows and len(rows) == everything  # every prediction joins to a registered model
+    for model, feature_set, model_feature_set, checksum in rows:
+        assert model and feature_set == model_feature_set and len(checksum) == 64
+    with pytest.raises(IntegrityError, match="prediction_model_version_fkey"):
+        with worker.begin() as conn:
+            conn.execute(text(
+                "INSERT INTO prediction (event_id, prediction_point, model_version, "
+                "feature_set_version, predicted_class, probabilities, confidence, top_features, "
+                "input_as_of) VALUES (:e, 'T1', 'not-registered', 'fv1', 'beat', "
+                "CAST(:p AS jsonb), 0.5, '[]', '{}')"
+            ), {"e": world["a"], "p": json.dumps(PROBS)})  # fmt: skip

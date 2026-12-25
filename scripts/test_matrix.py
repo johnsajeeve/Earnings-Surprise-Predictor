@@ -52,7 +52,7 @@ LOCK_HEADER = (
 )
 # Skip reasons that mean the environment or an open decision stops the test, not a missing person
 # or measurement.
-BLOCKED_KINDS = ("BLOCKED", "NEEDS REPO")
+BLOCKED_KINDS = ("BLOCKED", "NEEDS REPO", "NEEDS ENVIRONMENT")
 
 
 def fingerprint(text):

@@ -1,0 +1,11 @@
+# Two false positives, approved by John on 27 November 2026 (decision C-68): SHA-256 hashes of public
+# FinBERT files pinned in finbert.py, beside file names that contain "token". Each line names one
+# finding in one commit; nothing else is ignored.
+b1ff4d90f4d301aebf49b207203e3e590f301a35:src/earnings/finbert.py:generic-api-key:33
+b1ff4d90f4d301aebf49b207203e3e590f301a35:src/earnings/finbert.py:generic-api-key:34
+# Three findings in two commits, made-up test values that are not secrets (DR-70, DR-72). Approved
+# by John on 24 December 2026 ("use the recommended answers", decision C-91). Each line names one
+# finding in one commit; the working tree builds these values at run time.
+70ed32d064e344975cbc83f7d706f89ae9773c35:tests/test_api_auth.py:generic-api-key:16
+211fafc499ed21e46300746f5e86ec8c4b905917:tests/test_security_packaging.py:generic-api-key:52
+211fafc499ed21e46300746f5e86ec8c4b905917:tests/test_security_packaging.py:generic-api-key:59

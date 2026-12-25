@@ -1,0 +1,16 @@
+{
+ "recorded_utc": "2026-12-09 18:49:26",
+ "image": "earnings-surprise-predictor-api:latest",
+ "size_bytes": 876943758,
+ "size_mb_decimal": 877,
+ "packages": 62,
+ "model_packages_found": [],
+ "checked_for": [
+  "torch",
+  "transformers",
+  "spacy",
+  "xgboost",
+  "shap"
+ ],
+ "previous_record": "857 MB (Wave 2.1, audits/evidence/wave-2.1.md)"
+}

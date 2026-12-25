@@ -1,0 +1,43 @@
+import re, collections
+from sqlalchemy import text
+from earnings.db import get_engine
+from earnings import transcripts as tr
+EXEC_LISTS = {"executives", "company representatives", "company participants", "corporate participants"}
+ANALYST_LISTS = {"analysts"}
+def plain(s): return " " + re.sub(r"[^a-z0-9 ]+", " ", s.lower()).strip() + " "
+def person(s): return re.sub(r"\s+", " ", re.split(r"\s+[-–—]\s+", s)[0]).strip().lower()
+def name_parts(n):
+    p = [w for w in plain(n).split() if w not in ("jr", "sr", "ii", "iii", "iv", "phd", "md", "dr", "mr", "ms")]
+    return p
+def listed(speaker, ex, an):
+    """The list a speaker is on: 'management', 'analyst', or None if neither or both."""
+    p = name_parts(person(speaker))
+    if len(p) < 2: return None
+    first, last = p[0], p[-1]
+    def hit(t):
+        if f" {' '.join(p)} " in t: return True
+        # same surname with a first name or initial just before it (middle names, initials)
+        return re.search(rf" {first[0]}[a-z]* (?:[a-z]+ )?{last} ", t) is not None
+    a, b = hit(ex), hit(an)
+    return "management" if a and not b else "analyst" if b and not a else None
+def load(upto="2021-12-31"):
+    e = get_engine("worker")
+    with e.connect() as c:
+        ts = c.execute(text("select transcript_id, company_id, ticker, call_date, boundary_turn, turns from transcript where status='kept' and call_date<=:d order by call_date, transcript_id"), {"d": upto}).all()
+    return ts
+def lists_of(turns):
+    ex = " ".join(plain(u["text"]) for u in turns if u["speaker"].strip().lower() in EXEC_LISTS)
+    an = " ".join(plain(u["text"]) for u in turns if u["speaker"].strip().lower() in ANALYST_LISTS)
+    return ex, an
+def gold(turns):
+    """{turn index: role} for turns whose speaker is on exactly one of the two lists."""
+    ex, an = lists_of(turns)
+    if not ex or not an: return {}
+    cache = {}
+    out = {}
+    for i, u in enumerate(turns):
+        if tr.is_operator(u["speaker"]) or tr.is_participant_list(u["speaker"]): continue
+        s = u["speaker"]
+        if s not in cache: cache[s] = listed(s, ex, an)
+        if cache[s]: out[i] = cache[s]
+    return out

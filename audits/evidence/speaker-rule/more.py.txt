@@ -1,0 +1,40 @@
+# Calls without both lists (where the rule would be the only source of roles), by year; and what it would change.
+import sys, collections
+sys.path.insert(0, "/out")
+from common import *
+exec(open("/out/rules.py").read())
+ts = load(); res = predict_all(ts); new = res["A handover start + blocks roles"]
+without = [t for t in ts if not gold(t.turns)]
+print("calls without both lists:", len(without), "by year:", dict(sorted(collections.Counter(t.call_date.year for t in without).items())))
+ch = collections.Counter(); calls = set()
+for t in without:
+    b, roles = new[t.transcript_id]
+    for u, r in zip(t.turns, roles):
+        if u["role"] != r: ch[(u["role"], r)] += 1; calls.add(t.transcript_id)
+print("turn roles the rule would change there:", dict(ch), "in", len(calls), "calls; Q&A start moved in", sum(new[t.transcript_id][0] != t.boundary_turn for t in without))
+# a check with no lists: speaker labels that carry a role word or a firm after a dash
+def hint(s):
+    low = s.lower()
+    if re.search(r"[-–—].*\b(analyst)\b", low): return "analyst"
+    if re.search(r"[-–—].*\b(ceo|cfo|chief|president|chairman|officer|investor relations|vp|treasurer)\b", low): return "management"
+    return None
+for name in ("current (stored)", "A handover start + blocks roles"):
+    right = total = 0
+    for t in without:
+        for u, r in zip(t.turns, res[name][t.transcript_id][1]):
+            h = hint(u["speaker"])
+            if h and not tr.is_operator(u["speaker"]): total += 1; right += r == h
+    print(f"  {name}: agrees with titles in speaker labels on {right} of {total}")
+rng_calls = sorted(calls)
+import random
+pick = random.Random(72).sample(rng_calls, min(12, len(rng_calls)))
+byid = {t.transcript_id: t for t in without}
+out = ["# Final candidate rule: 12 sample changes in calls without lists (private: transcript text)", ""]
+for k in pick:
+    t = byid[k]; b, roles = new[k]
+    out.append(f"## {t.ticker} {t.call_date} (transcript {k}): Q&A start old {t.boundary_turn}, new {b}")
+    idx = [i for i, (u, r) in enumerate(zip(t.turns, roles)) if u["role"] != r]
+    for i in idx[:4]:
+        out.append(f"- turn {i} {t.turns[i]['speaker']}: {t.turns[i]['role']} -> {roles[i]} | {t.turns[i]['text'][:200]!r}")
+    out += ["", "Right or wrong? -> ", ""]
+open("/out2/speaker_rule_v2_examples.md", "w").write("\n".join(out))

@@ -35,3 +35,15 @@ Thumbs.db
 
 # Proposal PDF and planning notes stay local; the repository is public (decision C-21)
 docs/source/
+audits/evidence/wave-1.5/boundary_review_sheet.md
+audits/evidence/wave-2.1/safe_harbour_examples.md
+audits/evidence/wave-2.2/d34_examples.md
+Loughran-McDonald*.csv
+audits/evidence/wave-2.4/speaker_rule_examples.md
+audits/evidence/wave-2.4/safe_harbour_v3_examples.md
+audits/evidence/wave-2.4/safe_harbour_v4_examples.md
+audits/evidence/speaker-rule/examples.md
+audits/evidence/disclaimer_rule_examples.md
+
+# Database dumps (Deployment DP-04)
+backups/
