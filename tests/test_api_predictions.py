@@ -142,7 +142,7 @@ def world(worker, tmp_path):
     return ids
 
 
-@pytest.mark.req("API-04", "SV-04", "FR-22", "FR-01", "SV-03-AC2", "FR-01-AC2")
+@pytest.mark.req("API-04", "SV-04", "FR-22", "FR-01", "SV-03-AC2", "FR-01-AC2", "EP-01-AC1")
 @pytest.mark.code("src/earnings/api/services.py", "src/earnings/api/routes.py")
 def test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item(client, world):
     r = client.get("/v1/predictions/syn")  # the ticker is not case sensitive
@@ -167,7 +167,7 @@ def test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item(
     assert r.json() == client.get("/v1/predictions/SYN").json()  # the same answer twice (FR-01)
 
 
-@pytest.mark.req("FR-01", "FR-21", "FR-01-AC1", "FR-04-AC1")
+@pytest.mark.req("FR-01", "FR-21", "FR-01-AC1", "FR-04-AC1", "EP-01-AC1", "FR-21-AC1")
 @pytest.mark.code("src/earnings/api/services.py")
 def test_three_features_largest_first_and_the_evidence_base_of_the_model(client, world):
     data = client.get("/v1/predictions/SYN").json()["data"]
@@ -228,7 +228,7 @@ def test_every_error_has_code_message_and_request_id_and_unversioned_paths_are_4
     assert client.get("/health").status_code in (200, 503)  # /health stays unversioned
 
 
-@pytest.mark.req("SV-07", "FR-09-AC1", "FR-09-AC2", "API-05-AC1", "SV-07-AC1")
+@pytest.mark.req("SV-07", "FR-09-AC1", "FR-09-AC2", "API-05-AC1", "SV-07-AC1", "EP-06-AC1")
 @pytest.mark.code("src/earnings/api/services.py", "src/earnings/api/repositories.py")
 def test_history_has_the_realised_outcome_or_pending_and_is_paginated(client, world):
     r = client.get("/v1/predictions/SYN/history")

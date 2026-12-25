@@ -73,7 +73,7 @@ def claims(engine, job_id):
             {"i": job_id}).mappings()]  # fmt: skip
 
 
-@pytest.mark.req("AG-26-AC1", "AG-01")
+@pytest.mark.req("AG-26-AC1", "AG-01", "AI-01-AC1")
 @pytest.mark.code(
     "src/earnings/explanations.py", "src/earnings/migrations/versions/0021_explanation.py"
 )

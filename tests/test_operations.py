@@ -184,7 +184,7 @@ def test_a_restore_refuses_a_database_name_that_does_not_end_in_restore():
             tool.restore(None, "", tool.BACKUPS / "none.dump", name, keep=False)
 
 
-@pytest.mark.req("DP-04-AC1")
+@pytest.mark.req("DP-04-AC1", "OR-01-AC1")
 @pytest.mark.code("scripts/db_backup.py")
 def test_dp_04_ac1_the_restore_record_shows_every_table_with_matching_counts():
     record = _record("backup-restore-record.json")
@@ -215,7 +215,7 @@ def test_a_step_record_holds_the_date_command_result_and_time_and_a_failure_is_r
     assert bad["result"] == "FAILED" and bad["exit_code"] == 3 and bad["within_limit"] is None
 
 
-@pytest.mark.req("DP-05-AC1", "DO-04-AC1")
+@pytest.mark.req("DP-05-AC1", "DO-04-AC1", "DP-14-AC1")
 @pytest.mark.code("scripts/run_step.py", "docs/runbook.md")
 def test_dp_05_ac1_every_runbook_step_has_a_dated_record_of_a_successful_run():
     runbook = repo_path("docs/runbook.md").read_text(encoding="utf-8")
@@ -250,7 +250,7 @@ def _check_report(report):
     assert report["warm_up_status"] == 200
 
 
-@pytest.mark.req("EQ-05-AC1", "NFR-01-AC1")
+@pytest.mark.req("EQ-05-AC1", "NFR-01-AC1", "SV-09-AC1")
 @pytest.mark.code(
     "scripts/load_test.py", "src/earnings/api/routes.py", "src/earnings/api/connection.py"
 )

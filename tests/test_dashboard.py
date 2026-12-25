@@ -251,7 +251,7 @@ def test_every_call_has_a_timeout_and_sends_the_token_in_the_header_only(monkeyp
 # ---- the card: SCR-02, SCR-03, UX-05, UX-06, UX-12, UX-13 ----------------------------------------
 
 
-@pytest.mark.req("SCR-02-AC1", "FR-01-AC1", "FR-22-AC2")
+@pytest.mark.req("SCR-02-AC1", "FR-01-AC1", "FR-22-AC2", "FR-08-AC1", "ET-04-AC2", "FR-21-AC1")
 @pytest.mark.code("src/dashboard/app.py")
 def test_scr_02_the_card_shows_class_probabilities_confidence_evidence_as_of_and_the_notice(
     monkeypatch,
@@ -342,3 +342,24 @@ def test_text_from_the_api_is_shown_as_the_characters_it_holds(monkeypatch):
     for value in [h.value for h in at.header] + [w.value for w in at.warning]:
         assert "\\[" in value or "\\<" in value  # the Markdown and HTML characters are escaped
         assert "](" not in value.replace("\\]\\(", "")
+
+
+@pytest.mark.req("UX-12-AC1")
+@pytest.mark.code("src/dashboard/app.py")
+def test_the_card_notes_missing_inputs_and_whether_the_company_left_the_index(monkeypatch):
+    removed = body()
+    removed["data"]["index_status"] = {"status": "left", "left_on": "2023-06-01"}
+    at, _ = page(monkeypatch, Response(200, removed))
+    text_ = shown(at)
+    assert "This company left the index on 2023-06-01." in text_
+    assert "Inputs missing for this result: f2." in text_  # the fixture's f2 has no value
+    member = body()
+    member["data"]["index_status"] = {"status": "member", "left_on": None}
+    member["data"]["predictions"][0]["top_features"][1]["value"] = 1.0  # nothing missing now
+    at, _ = page(monkeypatch, Response(200, member))
+    assert "This company is in the index." in shown(at)
+    assert "Inputs missing" not in shown(at)
+    unknown = body()
+    unknown["data"]["index_status"] = {"status": "unknown", "left_on": None}
+    at, _ = page(monkeypatch, Response(200, unknown))
+    assert "Index membership is not recorded for this company." in shown(at)

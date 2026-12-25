@@ -30,6 +30,21 @@ def company_for(conn: Connection, ticker: str, today: date) -> tuple[str, str] |
     return None if row is None else (row[0], row[1])
 
 
+def index_status(conn: Connection, company_id: str, today: date) -> dict[str, Any]:
+    """UX-12: whether the company is in the index today. "member", "left" (with the day its last
+    membership ended) or "unknown" when no membership is stored."""
+    row = conn.execute(
+        text("SELECT valid_from, valid_to FROM index_membership WHERE company_id = :c "
+             "AND valid_from <= :d ORDER BY valid_from DESC LIMIT 1"),
+        {"c": company_id, "d": today},
+    ).first()  # fmt: skip
+    if row is None:
+        return {"status": "unknown", "left_on": None}
+    if row[1] is None or row[1] > today:
+        return {"status": "member", "left_on": None}
+    return {"status": "left", "left_on": row[1]}
+
+
 def latest_event(conn: Connection, company_id: str, today: date) -> dict[str, Any] | None:
     """The most recent event of the company whose cutoff has passed and that has a stored T0
     prediction."""

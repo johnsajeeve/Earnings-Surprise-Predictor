@@ -298,7 +298,7 @@ def open_evaluation(monkeypatch, routes):
     return at, session
 
 
-@pytest.mark.req("UX-07-AC1")
+@pytest.mark.req("UX-07-AC1", "FR-06-AC3")
 @pytest.mark.code("src/dashboard/app.py", "src/dashboard/client.py")
 def test_a_full_model_that_loses_to_the_baseline_is_stated_in_plain_words(monkeypatch, clock):
     at, _ = open_evaluation(monkeypatch, evaluation_routes())
@@ -355,3 +355,57 @@ def test_when_no_report_is_stored_the_page_says_so(monkeypatch, clock):
         {f"model={m}": none for m in ("majority", "previous", "consensus", "tabular", "full")},
     )
     assert [e.value for e in at.error] == ["No evaluation report is stored for this model."]
+
+
+def _tables(at):
+    return [t.value for t in at.table if "Model" in t.value.columns]
+
+
+@pytest.mark.req("FR-29-AC1", "FR-29-AC2", "FR-06-AC1", "TR-01-AC1")
+@pytest.mark.code("src/dashboard/app.py")
+def test_the_t1_result_has_its_own_labelled_table_with_the_same_rows_metrics_and_intervals(
+    monkeypatch, clock
+):
+    at, _ = open_evaluation(monkeypatch, evaluation_routes())
+    titles = [s.value for s in at.subheader if s.value.startswith("Results")]
+    assert titles == [
+        "Results before the call (pre-call forecast)",
+        "Results after the call (post-call nowcast, not a forecast)",
+    ]
+    t0, t1 = _tables(at)
+    assert list(t0.columns) == list(t1.columns) and list(t0["Model"]) == list(t1["Model"])
+    for needed in ("accuracy", "weighted f1", "auc three class", "auc beat against miss",
+                   "brier", "precision at top 20"):  # fmt: skip
+        assert needed in t0.columns, needed  # FR-06-AC1: the metrics of every model shown
+    for table in (t0, t1):  # TR-01-AC1: a stored value is shown with its interval
+        for column in ("accuracy", "brier"):
+            for cell in table[column]:
+                assert cell == "unavailable" or "[" in cell, (column, cell)
+    # FR-29-AC2: the headline claim says which point it is about
+    assert [t.value for t in at.text if t.value.startswith("Before the call")]
+
+
+@pytest.mark.req("TR-01-AC1")
+@pytest.mark.code("src/dashboard/app.py")
+def test_a_stored_value_without_an_interval_is_shown_as_having_none():
+    from dashboard import app
+
+    assert app.interval({"value": 0.5, "low": None, "high": None}) == "0.500 (no interval stored)"
+    assert app.interval({"value": 0.5, "low": 0.4, "high": 0.6}) == "0.500 [0.400, 0.600]"
+
+
+@pytest.mark.req("FR-28-AC1", "FR-28-AC2")
+@pytest.mark.code("src/dashboard/app.py")
+def test_the_notice_is_shown_on_a_first_visit_and_can_be_reopened_from_every_view(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    from dashboard import client as api
+    from test_dashboard import APP
+
+    monkeypatch.setattr(api, "from_environment", lambda: api.ApiClient("http://api", "t", None))
+    at = AppTest.from_file(APP, default_timeout=30).run()  # a first visit: nothing asked yet
+    assert [i.value for i in at.info][:1] == [dash_app.DISCLAIMER]
+    for view in ("Prediction", "History"):
+        at.sidebar.radio[0].set_value(view).run()
+        notice = [e for e in at.sidebar.expander if e.label == "Notice"]
+        assert len(notice) == 1 and dash_app.DISCLAIMER in [m.value for m in notice[0].markdown]

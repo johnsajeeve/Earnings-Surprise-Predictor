@@ -92,7 +92,7 @@ def test_the_weights_are_stored_and_rows_of_2022_cannot_change_them(tmp_path):
     assert set(json.loads((plain / train.RECORD_FILE).read_text())["class_weights"].values()) == {1}
 
 
-@pytest.mark.req("MD-07", "ML-01")
+@pytest.mark.req("MD-07", "ML-01", "MD-07-AC1", "ML-01-AC1")
 @pytest.mark.code("src/earnings/train.py")
 def test_two_runs_give_the_same_model_and_the_run_records_what_made_it(tmp_path):
     one, two = trained(tmp_path, "a"), trained(tmp_path, "b")

@@ -50,7 +50,7 @@ def test_a_correct_claim_passes_every_check():
     assert got.summary == "The model used the features above."
 
 
-@pytest.mark.req("AG-14-AC1")
+@pytest.mark.req("AG-14-AC1", "EX-01-AC1")
 @pytest.mark.code("src/earnings/verify.py")
 @pytest.mark.parametrize(
     ("bad", "check"),
@@ -80,7 +80,7 @@ def test_a_quoted_number_matches_the_stored_value_after_rounding():
     assert vf.check_claim(claim(statement="It was 0.7."), evidence()) == "value"
 
 
-@pytest.mark.req("AG-15-AC1")
+@pytest.mark.req("AG-15-AC1", "EX-02-AC1", "ER-11-AC2", "FR-05-AC2")
 @pytest.mark.code("src/earnings/verify.py")
 def test_some_failed_claims_are_removed_logged_and_the_rest_marked_partially_verified(caplog):
     with caplog.at_level(logging.WARNING):

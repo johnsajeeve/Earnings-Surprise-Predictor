@@ -186,7 +186,7 @@ def test_an_id_that_was_not_sent_is_rejected(register):
         assert run(Fake(response(out)), register).status == "failed"
 
 
-@pytest.mark.req("AG-11-AC2")
+@pytest.mark.req("AG-11-AC2", "FR-05-AC1")
 @pytest.mark.code("src/earnings/explain_agent.py")
 def test_the_displayed_excerpt_is_the_stored_text_byte_for_byte():
     e = make_evidence()

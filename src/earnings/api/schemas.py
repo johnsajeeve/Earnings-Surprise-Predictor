@@ -1,7 +1,7 @@
 """Response shapes. The OpenAPI specification is generated from these and the routes (API-01)."""
 
 from datetime import date, datetime
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel
 
@@ -43,12 +43,20 @@ class EventInfo(BaseModel):
     announcement_date: date
 
 
+class IndexStatus(BaseModel):
+    """Frontend UX-12: whether the company is still in the index."""
+
+    status: Literal["member", "left", "unknown"]
+    left_on: date | None
+
+
 class PredictionData(BaseModel):
     ticker: str
     company: str
     event: EventInfo
     predictions: list[PredictionItem]
     evidence_base: EvidenceBase
+    index_status: IndexStatus
 
 
 class PredictionResponse(BaseModel):

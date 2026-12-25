@@ -149,7 +149,7 @@ def add_sentence(worker, body):
             {"t": tid, "s": sec, "x": body}).scalar_one()  # fmt: skip
 
 
-@pytest.mark.req("EP-03", "AG-11-AC2", "EP-03-AC1")
+@pytest.mark.req("EP-03", "AG-11-AC2", "EP-03-AC1", "FR-19-AC2")
 @pytest.mark.code("src/earnings/api/services.py", "src/earnings/api/repositories.py")
 def test_a_complete_explanation_shows_verified_claims_with_the_stored_text(
     client, world, worker, sent

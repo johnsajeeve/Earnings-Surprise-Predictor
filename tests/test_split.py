@@ -224,7 +224,7 @@ def test_tuning_without_2022_rows_stops(worker):
         tune.rows_for_tuning(worker, "T0", "v1")
 
 
-@pytest.mark.req("MD-08-AC2", "ML-02")
+@pytest.mark.req("MD-08-AC2", "ML-02", "ML-02-AC1")
 @pytest.mark.code("src/earnings/split.py", "src/earnings/migrations/versions")
 def test_the_test_years_are_read_once_and_the_log_shows_that_one_read(worker):
     ids = _matrix(worker, "v1")

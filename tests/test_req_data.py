@@ -175,12 +175,6 @@ def test_sr_06_ac1_register_lists_a_fallback_per_dataset_and():
     assert not gaps, f"no fallback or no recorded test result: {gaps}"
 
 
-@pytest.mark.req("SR-07-AC2")
-def test_sr_07_ac2_no_scraped_source_appears_in_the_demo():
-    """SR-07-AC2: No scraped source appears in the demo bundle."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("SR-09-AC1")
 @pytest.mark.code("src/earnings/source_register.csv")
 def test_sr_09_ac1_source_register_has_a_cost_column_and():

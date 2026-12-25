@@ -294,12 +294,6 @@ def test_do_03_the_matrix_can_be_walked_in_both_directions():
 
 # Placeholders written by scripts/requirement_tests.py scaffold. Replace the call to
 # not_tested() with a real check when the code this test exercises is built.
-@pytest.mark.req("AI-01-AC1")
-def test_ai_01_ac1_all_three_fields_are_non_null_on():
-    """AI-01-AC1: All three fields are non-null on every stored explanation."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("AI-02-AC1")
 def test_ai_02_ac1_regression_report_exists_for_each_change():
     """AI-02-AC1: Regression report exists for each change."""
@@ -381,12 +375,6 @@ def test_do_03_ac1_no_requirement_without_evidence_at_submission():
 @pytest.mark.req("EQ-01-AC1")
 def test_eq_01_ac1_merge_is_blocked_by_a_planted_failing():
     """EQ-01-AC1: Merge is blocked by a planted failing test."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("EQ-02-AC1")
-def test_eq_02_ac1_a_planted_style_error_fails_the_job():
-    """EQ-02-AC1: A planted style error fails the job."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -503,30 +491,12 @@ def test_et_03_ac1_register_is_complete_before_the_demo():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("ET-04-AC1")
-def test_et_04_ac1_text_scan_of_all_alert_templates():
-    """ET-04-AC1: Text scan of all alert templates."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ET-04-AC2")
-def test_et_04_ac2_disclaimer_test_passes():
-    """ET-04-AC2: Disclaimer test passes."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("ET-05-AC1")
 def test_et_05_ac1_written_confirmation_of_the_tier_and_declaration():
     """ET-05-AC1: Written confirmation of the tier and declaration format from the unit lead
     for each assessed item.
     """
     not_tested("NEEDS PERSON", "needs a sign-off, review or approval by a person")
-
-
-@pytest.mark.req("OR-01-AC1")
-def test_or_01_ac1_restore_test_log_exists():
-    """OR-01-AC1: Restore test log exists."""
-    not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
 
 
 @pytest.mark.req("OR-02-AC1")
@@ -540,12 +510,6 @@ def test_or_02_ac1_source_register_shows_zero_cost_for_every():
 @pytest.mark.req("OR-02-AC2")
 def test_or_02_ac2_budget_alert_exists_before_any_spend():
     """OR-02-AC2: Budget alert exists before any spend."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("OR-03-AC1")
-def test_or_03_ac1_demo_service_account_has_no_write_rights():
-    """OR-03-AC1: Demo service account has no write rights on the evaluation schema."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -600,12 +564,6 @@ def test_sc_03_ac1_review_checklist_includes_the_five_items():
 @pytest.mark.req("SC-04-AC1")
 def test_sc_04_ac1_reported_tables_state_their_data_source():
     """SC-04-AC1: Reported tables state their data source."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SC-05-AC1")
-def test_sc_05_ac1_no_rouge_or_bertscore_threshold_exists_in():
-    """SC-05-AC1: No ROUGE or BERTScore threshold exists in the evaluation harness."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 

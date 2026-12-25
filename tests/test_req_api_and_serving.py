@@ -30,47 +30,9 @@ def test_sv_01_ac1_the_api_code_imports_no_model_package():
 
 # Placeholders written by scripts/requirement_tests.py scaffold. Replace the call to
 # not_tested() with a real check when the code this test exercises is built.
-@pytest.mark.req("SV-01-AC2")
-def test_sv_01_ac2_a_request_makes_no_model_call():
-    """SV-01-AC2: A request makes no model call."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SV-04-AC1")
-def test_sv_04_ac1_contract_test_checks_the_envelope_and_the():
-    """SV-04-AC1: Contract test checks the envelope and the as-of times on each prediction
-    endpoint.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("SV-08-AC2")
 def test_sv_08_ac2_the_error_log_line_exists():
     """SV-08-AC2: The error log line exists."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SV-09-AC1")
-def test_sv_09_ac1_load_test_report_states_the_95th_percentile():
-    """SV-09-AC1: Load test report states the 95th percentile against 500 ms."""
-    not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
-
-
-@pytest.mark.req("SV-10-AC2")
-def test_sv_10_ac2_redis_stopped_requests_pass_and_a_warning():
-    """SV-10-AC2: Redis stopped: requests pass and a warning is logged."""
-    not_tested("BLOCKED", "waits for open decision D-43")
-
-
-@pytest.mark.req("SV-12-AC2")
-def test_sv_12_ac2_secret_scan_of_the_response_passes():
-    """SV-12-AC2: Secret scan of the response passes."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("SV-13-AC2")
-def test_sv_13_ac2_a_cross_origin_test_request_from_an():
-    """SV-13-AC2: A cross-origin test request from an arbitrary origin is refused."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 

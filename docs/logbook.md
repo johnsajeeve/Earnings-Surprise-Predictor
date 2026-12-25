@@ -922,3 +922,10 @@ A run killed by a restart stays "running" in the run records (DR-41). The stored
 - Four acceptance checks moved from placeholders onto the real tests that exercise them (FR-01-AC1, FR-01-AC3, FR-04-AC1, FR-22-AC2).
 - API memory limit kept at 128 MiB (no out-of-memory kill; the rule needs a measurement to change it).
 
+### 25 Dec 2026: gap closure after the independent audit (C-91, follow-up)
+- The independent audit (`audits/audit_2026-12-24.md`) said NOT PASS (PARTIAL). I worked down its list: not-implemented checks went from 148 to 106, measurements from 56 to 53.
+- Code changes: migration 0022 makes the database refuse a prediction whose class probabilities are out of range, malformed or do not sum to 1 (DB-06). The prediction card now says whether the company is in the index or has left it, and lists inputs that are missing (UX-12). The evaluation page labels the after-call table "post-call nowcast, not a forecast" and says when a value has no stored interval (FR-29, TR-01). The notice shows on a first visit and can be reopened from the sidebar (FR-28).
+- New real tests: duplicates refused for each table (DB-05), no model call in a request (SV-01), no ROUGE or BERTScore gate (SC-05), the API role cannot write evaluation or training data (OR-03), no buy, sell or hold wording (ET-04), the drift checks fail on planted defects (DP-07), a planted style error fails the lint command (EQ-02, needs ruff), sector off state (SRS-14).
+- The full suite: 721 passed, 217 skipped, 5 expected failures, 0 failed. ruff, ruff format and mypy are clean.
+- What needs you, and why each remaining check is stuck: `audits/evidence/wave-8.1-gap-closure.md`.
+

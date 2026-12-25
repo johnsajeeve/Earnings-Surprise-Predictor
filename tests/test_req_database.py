@@ -206,18 +206,6 @@ def test_db_03_ac2_a_long_query_is_cancelled(test_db):
     assert cfg["idle_in_transaction_session_timeout"] == "60s"
 
 
-@pytest.mark.req("DB-05-AC1")
-def test_db_05_ac1_inserting_a_duplicate_of_each_fails():
-    """DB-05-AC1: Inserting a duplicate of each fails."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("DB-06-AC1")
-def test_db_06_ac1_insert_of_an_out_of_range_probability():
-    """DB-06-AC1: Insert of an out-of-range probability fails."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("DB-07-AC1")
 @pytest.mark.code("src/earnings/migrations/versions")
 def test_db_07_ac1_schema_query_finds_no_timestamp_without_zone(test_db_name):

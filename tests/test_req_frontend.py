@@ -19,14 +19,6 @@ def test_ux_02_ac1_one_test_per_error_state_er_01():
     not_tested("NOT IMPLEMENTED", "ER-04 is not built and no single test walks ER-01 to ER-14 yet")
 
 
-@pytest.mark.req("UX-12-AC1")
-def test_ux_12_ac1_placeholder():
-    """UX-12-AC1: A fixture company with missing data and a removed company each show their
-    notes on the card.
-    """
-    not_tested("NOT IMPLEMENTED", "the dashboard is not built (Wave 6)")
-
-
 @pytest.mark.req("UX-13-AC1")
 def test_ux_13_ac1_placeholder():
     """UX-13-AC1: The link is on the prediction card and the page it opens asks for no personal

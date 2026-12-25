@@ -81,7 +81,30 @@ def prediction_card(p: dict[str, Any]) -> None:
     st.text(f"Model {p.get('model_version', 'unknown')}, stored {p.get('created_at', 'unknown')}")
 
 
-def evidence_base(base: dict[str, Any]) -> None:
+def index_note(index: dict[str, Any]) -> str:
+    status = index.get("status")
+    if status == "left":
+        return f"This company left the index on {index.get('left_on')}."
+    if status == "member":
+        return "This company is in the index."
+    return "Index membership is not recorded for this company."
+
+
+def missing_inputs(predictions: list[dict[str, Any]]) -> list[str]:
+    """The top features of any prediction whose value is missing (UX-12)."""
+    names: list[str] = []
+    for p in predictions:
+        for f in p.get("top_features", []):
+            if f.get("value") is None and f.get("feature") not in names:
+                names.append(str(f.get("feature")))
+    return names
+
+
+def evidence_base(
+    base: dict[str, Any],
+    index: dict[str, Any] | None = None,
+    predictions: list[dict[str, Any]] | None = None,
+) -> None:
     """UX-12: what the result rests on."""
     st.markdown("**What this result rests on**")
     st.text(
@@ -90,6 +113,11 @@ def evidence_base(base: dict[str, Any]) -> None:
         f"last retrained {base.get('last_retrained') or 'not recorded'}. "
         f"Test window: {base.get('test_window_from')} to {base.get('test_window_to')}."
     )
+    if index is not None:
+        st.text(index_note(index))
+    missing = missing_inputs(predictions or [])
+    if missing:
+        st.text("Inputs missing for this result: " + ", ".join(plain(m) for m in missing) + ".")
 
 
 def show(reply: api.Reply) -> None:
@@ -109,7 +137,9 @@ def show(reply: api.Reply) -> None:
     for p in sorted(data.get("predictions", []), key=lambda x: x.get("prediction_point", "")):
         with st.container(border=True):
             prediction_card(p)
-    evidence_base(data.get("evidence_base") or {})
+    evidence_base(
+        data.get("evidence_base") or {}, data.get("index_status") or {}, data.get("predictions", [])
+    )
     link = os.environ.get("REPORT_LINK", "")
     if re.match(r"^https?://", link):  # UX-13: the owner sets it; no link until then
         st.link_button("Report a wrong or disputed output", link)
@@ -250,15 +280,19 @@ ROWS = [("majority", "Majority class"), ("previous", "Previous class"),
         ("consensus", "Consensus revision"), ("tabular", "Tabular features only"),
         ("full", "Full model (text and tabular)")]  # fmt: skip
 POINT_NAMES = {"T0": "before the call", "T1": "after the call"}
+POINT_TITLES = {  # FR-29: the T1 result is never presented as a forecast
+    "T0": "Results before the call (pre-call forecast)",
+    "T1": "Results after the call (post-call nowcast, not a forecast)",
+}
 NOT_SHOWN = (
-    "Not shown because the stored report does not hold them: the calibration plot, the global "
+    "Not shown because the stored report does not contain them: the calibration plot, the global "
     "SHAP table and the label definition text."
 )
 
 
 def interval(row: dict[str, Any]) -> str:
     if row.get("low") is None or row.get("high") is None:
-        return f"{row['value']:.3f}"
+        return f"{row['value']:.3f} (no interval stored)"  # TR-01: a missing interval is said
     return f"{row['value']:.3f} [{row['low']:.3f}, {row['high']:.3f}]"
 
 
@@ -314,7 +348,7 @@ def evaluation_page() -> None:
             for k in METRICS:
                 table[k.replace("_", " ")].append(interval(have[k]) if k in have else "unavailable")
         if any(stored[m] for m, _ in ROWS):
-            st.subheader(f"Results {POINT_NAMES[point]}")
+            st.subheader(POINT_TITLES[point])
             st.table(pd.DataFrame(table))
     st.caption("Each cell is the value and its 95% interval. Brier is better when lower.")
     for row in stored["full"]:
@@ -338,6 +372,10 @@ def main() -> None:
     st.set_page_config(page_title="Earnings surprise predictor", layout="wide")
     st.title("Earnings surprise predictor")
     view = st.sidebar.radio("View", ["Prediction", "History", "Evaluation"])
+    with st.sidebar.expander("Notice"):  # FR-28: reachable from every screen
+        st.write(DISCLAIMER)
+    if st.session_state.get("reply") is None and view == "Prediction":
+        st.info(DISCLAIMER)  # FR-28: before the first prediction is shown
     if view == "Evaluation":
         evaluation_page()
         return

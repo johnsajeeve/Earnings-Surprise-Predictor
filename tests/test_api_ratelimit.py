@@ -40,7 +40,7 @@ def test_over_the_limit_a_request_gets_429_with_retry_after(client, monkeypatch)
     assert calls == []  # /health and /metrics are not limited
 
 
-@pytest.mark.req("SV-10-AC1")
+@pytest.mark.req("SV-10-AC1", "SV-10-AC2")
 @pytest.mark.code("src/earnings/api/ratelimit.py")
 def test_redis_down_lets_the_request_through_and_logs_a_warning(monkeypatch):
     seen = []

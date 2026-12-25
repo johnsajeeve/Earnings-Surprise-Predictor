@@ -34,45 +34,11 @@ def test_nfr_11_ac1_every_request_is_logged_with_id_latency_and_status(request_l
 
 # Placeholders written by scripts/requirement_tests.py scaffold. Replace the call to
 # not_tested() with a real check when the code this test exercises is built.
-@pytest.mark.req("API-04-AC1")
-def test_api_04_ac1_contract_test_on_each_prediction_endpoint():
-    """API-04-AC1: Contract test on each prediction endpoint."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("EP-01-AC1")
-def test_ep_01_ac1_get_v1_predictions_ticker_latest_prediction_top():
-    """EP-01-AC1: GET /v1/predictions/{ticker}: Latest prediction, top three features,
-    evidence base, input as-of times and sector context.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("EP-02-AC1")
 def test_ep_02_ac1_get_v1_predictions_ticker_sector_peer_list():
     """EP-02-AC1: GET /v1/predictions/{ticker}/sector: Peer list and statistics behind the
     sector context and realised score.
     """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("EP-06-AC1")
-def test_ep_06_ac1_get_v1_predictions_ticker_history_from_to():
-    """EP-06-AC1: GET /v1/predictions/{ticker}/history?from=&to=&page=: Past predictions
-    with outcomes and realised sector scores.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("EP-08-AC1")
-def test_ep_08_ac1_get_health_service_data_freshness_and_ingestion():
-    """EP-08-AC1: GET /health: Service, data freshness and ingestion status."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("EP-09-AC1")
-def test_ep_09_ac1_get_metrics_service_metrics_for_scraping():
-    """EP-09-AC1: GET /metrics: Service metrics for scraping."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -122,33 +88,9 @@ def test_er_08_ac2_system_stores_sector_features_as_unavailable_srs():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("ER-09-AC2")
-def test_er_09_ac2_system_sector_features_switched_off_srs_14():
-    """ER-09-AC2: System: Sector features switched off (SRS-14)."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("ER-10-AC2")
 def test_er_10_ac2_system_no_value_computed_srs_09():
     """ER-10-AC2: System: No value computed (SRS-09)."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ER-11-AC2")
-def test_er_11_ac2_system_logs_the_failure_with_prediction_identifier():
-    """ER-11-AC2: System: Logs the failure with prediction identifier."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("EX-01-AC1")
-def test_ex_01_ac1_a_claim_with_no_link_is_rejected():
-    """EX-01-AC1: A claim with no link is rejected before the explanation is stored."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("EX-02-AC1")
-def test_ex_02_ac1_every_stored_claim_has_a_label_and():
-    """EX-02-AC1: Every stored claim has a label and a reason."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -172,48 +114,10 @@ def test_fr_04_ac2_given_a_feature_with_a_positive_shap():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("FR-05-AC1")
-def test_fr_05_ac1_given_an_explanation_citing_a_sentence_when():
-    """FR-05-AC1: Given an explanation citing a sentence, when the source transcript is
-    checked, then the sentence is present verbatim, or the citation is removed and the
-    explanation is marked "partially verified".
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-05-AC2")
-def test_fr_05_ac2_given_a_citation_that_cannot_be_found():
-    """FR-05-AC2: Given a citation that cannot be found, then the failure is logged with the
-    prediction identifier.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-06-AC1")
-def test_fr_06_ac1_given_the_evaluation_page_loads_then_every():
-    """FR-06-AC1: Given the evaluation page loads, then every model shown has accuracy,
-    weighted F1, three-class AUC (one-against-rest, macro average), binary AUC (beat against
-    miss, in-line excluded), Brier score and precision at top 20%, computed on the same
-    rows. The consensus-revision baseline, where it exists, is shown in its own table on the
-    prospective set, with the full and tabular models re-scored on those same rows.
-    Accuracy, weighted F1 and binary AUC follow the SAE-FiRE definitions so that tables line
-    up with the literature.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FR-06-AC2")
 def test_fr_06_ac2_given_any_headline_metric_then_tr_01():
     """FR-06-AC2: Given any headline metric, then TR-01 (confidence intervals) and TR-02
     (variants tried) apply.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-06-AC3")
-def test_fr_06_ac3_given_the_full_model_does_not_outperform():
-    """FR-06-AC3: Given the full model does not outperform a baseline, then the page states
-    this without hiding either result.
     """
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
@@ -249,14 +153,6 @@ def test_fr_07_ac3_given_a_ticker_with_too_little_history():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("FR-08-AC1")
-def test_fr_08_ac1_given_any_prediction_or_explanation_is_shown():
-    """FR-08-AC1: Given any prediction or explanation is shown, then the notice appears in
-    the same view, not behind a link.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FR-10-AC1")
 def test_fr_10_ac1_given_the_evaluation_page_then_a_calibration():
     """FR-10-AC1: Given the evaluation page, then a calibration plot and the precision at
@@ -273,14 +169,6 @@ def test_fr_10_ac2_given_the_evaluation_page_then_calibration_by():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("FR-11-AC1")
-def test_fr_11_ac1_given_a_prediction_is_stored_then_both():
-    """FR-11-AC1: Given a prediction is stored, then both version identifiers are present
-    and match a registered model artefact.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FR-12-AC1")
 def test_fr_12_ac1_srs_01_to_srs_14_pass():
     """FR-12-AC1: SRS-01 to SRS-14 pass."""
@@ -292,22 +180,6 @@ def test_fr_18_ac3_given_the_call_being_scored_and_fewer():
     """FR-18-AC3: Given the call being scored and fewer than four calls before it, then the
     prediction carries the "Limited history" label (FR-07). At T0 the call being scored is
     the most recent earlier call.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-19-AC2")
-def test_fr_19_ac2_given_the_job_completes_then_the_status():
-    """FR-19-AC2: Given the job completes, then the status changes to complete and the
-    explanation is retrievable by identifier.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-21-AC1")
-def test_fr_21_ac1_given_any_prediction_card_then_all_four():
-    """FR-21-AC1: Given any prediction card, then all four values are shown and match the
-    ModelVersion record of the model that produced it.
     """
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
@@ -398,47 +270,6 @@ def test_fr_27_ac4_given_the_public_demo_then_no_benchmark():
     (Data SR-03).
     """
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
-
-
-@pytest.mark.req("FR-28-AC1")
-def test_fr_28_ac1_given_a_first_visit_then_the_notice():
-    """FR-28-AC1: Given a first visit, then the notice is shown before the first prediction."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-28-AC2")
-def test_fr_28_ac2_given_any_screen_then_the_notice_can():
-    """FR-28-AC2: Given any screen, then the notice can be reopened from that screen."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-29-AC1")
-def test_fr_29_ac1_given_the_evaluation_page_then_the_t1():
-    """FR-29-AC1: Given the evaluation page, then the T1 result is in its own table labelled
-    "post-call nowcast, not a forecast", with the same metrics, intervals and rows as the T0
-    table.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-29-AC2")
-def test_fr_29_ac2_given_any_headline_claim_then_it_names():
-    """FR-29-AC2: Given any headline claim, then it names T0 or T1."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ML-01-AC1")
-def test_ml_01_ac1_two_runs_with_the_same_seed_and():
-    """ML-01-AC1: Two runs with the same seed and snapshot produce identical predictions,
-    and the metrics match to two decimal places.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ML-02-AC1")
-def test_ml_02_ac1_access_log_shows_test_rows_read_only():
-    """ML-02-AC1: Access log shows test rows read only in the final evaluation job."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
 @pytest.mark.req("ML-04-AC1")
@@ -919,20 +750,6 @@ def test_srs_13_ac1_coverage_table_exists_in_the_evaluation_report():
     not_tested("NEEDS MEASUREMENT", "needs a measured run on real data or hardware")
 
 
-@pytest.mark.req("SRS-14-AC1")
-def test_srs_14_ac1_configuration_test_with_sector_history_missing_no():
-    """SRS-14-AC1: Configuration test: with sector history missing, no sector column is
-    produced and the card shows "Sector comparison unavailable".
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("TR-01-AC1")
-def test_tr_01_ac1_every_headline_metric_on_the_evaluation_page():
-    """TR-01-AC1: Every headline metric on the evaluation page has a 95% interval."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("TR-02-AC1")
 def test_tr_02_ac1_the_evaluation_page_states_the_variant_count():
     """TR-02-AC1: The evaluation page states the variant count and the adjustment."""
@@ -948,12 +765,6 @@ def test_tr_04_ac1_per_year_table_exists_and_a_per():
 @pytest.mark.req("TR-05-AC1")
 def test_tr_05_ac1_decile_calibration_plot_exists():
     """TR-05-AC1: Decile calibration plot exists."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("TR-06-AC1")
-def test_tr_06_ac1_both_appear_in_the_fr_06_table():
-    """TR-06-AC1: Both appear in the FR-06 table on the same rows."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 

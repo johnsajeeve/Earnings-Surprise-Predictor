@@ -5,12 +5,14 @@
         "DP-07",
         "EQ-01",
         "EQ-02",
+        "EQ-02-AC1",
         "EQ-08-AC1",
         "EQ-09-AC1",
         "SP-06-AC1",
         "SP-06-AC2"
       ],
       "tests": [
+        "tests/test_gap_closure.py::test_a_planted_style_error_fails_the_command_the_lint_job_runs",
         "tests/test_req_deployment_and_operations.py::test_dp_07_ci_runs_the_requirement_consistency_checks",
         "tests/test_req_project_wide.py::test_eq_01_ci_runs_the_tests_on_every_pull_request",
         "tests/test_req_project_wide.py::test_eq_02_ci_runs_lint_format_and_type_checks",
@@ -98,6 +100,14 @@
       ],
       "tests": [
         "tests/test_eda.py::test_the_frozen_record_of_the_real_data_exists_and_no_year_has_a_class_under_10_percent"
+      ]
+    },
+    "audits/generate_traceability.py": {
+      "requirements": [
+        "DP-07-AC1"
+      ],
+      "tests": [
+        "tests/test_drift_checks.py::test_a_stale_generated_file_differs_from_what_the_generator_writes_now"
       ]
     },
     "audits/test_matrix.json": {
@@ -196,7 +206,8 @@
     "docs/runbook.md": {
       "requirements": [
         "DO-04-AC1",
-        "DP-05-AC1"
+        "DP-05-AC1",
+        "DP-14-AC1"
       ],
       "tests": [
         "tests/test_operations.py::test_dp_05_ac1_every_runbook_step_has_a_dated_record_of_a_successful_run"
@@ -205,9 +216,11 @@
     "docs/tools/check_requirements.py": {
       "requirements": [
         "DO-05-AC1",
-        "DP-07"
+        "DP-07",
+        "DP-07-AC1"
       ],
       "tests": [
+        "tests/test_drift_checks.py::test_a_duplicate_id_and_a_test_with_an_unknown_reference_each_fail_their_check",
         "tests/test_req_deployment_and_operations.py::test_dp_07_ci_runs_the_requirement_consistency_checks",
         "tests/test_req_project_wide.py::test_do_05_ac1_the_id_checker_reports_no_duplicate_definition"
       ]
@@ -231,9 +244,11 @@
     },
     "pyproject.toml": {
       "requirements": [
-        "EQ-02"
+        "EQ-02",
+        "EQ-02-AC1"
       ],
       "tests": [
+        "tests/test_gap_closure.py::test_a_planted_style_error_fails_the_command_the_lint_job_runs",
         "tests/test_req_project_wide.py::test_eq_02_ci_runs_lint_format_and_type_checks"
       ]
     },
@@ -300,6 +315,7 @@
         "DP-07"
       ],
       "tests": [
+        "tests/test_drift_checks.py::test_a_code_commit_without_a_requirement_id_fails_and_one_with_an_id_passes",
         "tests/test_req_deployment_and_operations.py::test_dp_07_ci_runs_the_requirement_consistency_checks"
       ]
     },
@@ -325,9 +341,11 @@
     },
     "scripts/check_requirement_refs.py": {
       "requirements": [
-        "DP-07"
+        "DP-07",
+        "DP-07-AC1"
       ],
       "tests": [
+        "tests/test_drift_checks.py::test_a_duplicate_id_and_a_test_with_an_unknown_reference_each_fail_their_check",
         "tests/test_req_deployment_and_operations.py::test_dp_07_ci_runs_the_requirement_consistency_checks"
       ]
     },
@@ -342,7 +360,8 @@
     "scripts/db_backup.py": {
       "requirements": [
         "DP-04",
-        "DP-04-AC1"
+        "DP-04-AC1",
+        "OR-01-AC1"
       ],
       "tests": [
         "tests/test_operations.py::test_a_restore_refuses_a_database_name_that_does_not_end_in_restore",
@@ -360,7 +379,8 @@
     "scripts/load_test.py": {
       "requirements": [
         "EQ-05-AC1",
-        "NFR-01-AC1"
+        "NFR-01-AC1",
+        "SV-09-AC1"
       ],
       "tests": [
         "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms",
@@ -395,7 +415,8 @@
         "DO-04-AC1",
         "DP-01-AC2",
         "DP-05",
-        "DP-05-AC1"
+        "DP-05-AC1",
+        "DP-14-AC1"
       ],
       "tests": [
         "tests/test_operations.py::test_a_step_record_holds_the_date_command_result_and_time_and_a_failure_is_recorded",
@@ -431,15 +452,26 @@
         "ER-12-AC1",
         "ER-13-AC1",
         "ER-14-AC1",
+        "ET-04-AC1",
+        "ET-04-AC2",
         "FR-01-AC1",
         "FR-01-AC3",
+        "FR-06-AC1",
+        "FR-06-AC3",
+        "FR-08-AC1",
+        "FR-21-AC1",
         "FR-22-AC2",
+        "FR-28-AC1",
+        "FR-28-AC2",
+        "FR-29-AC1",
+        "FR-29-AC2",
         "SCR-01-AC1",
         "SCR-02-AC1",
         "SCR-03-AC1",
         "SCR-04-AC1",
         "SCR-05-AC1",
         "SR-11-AC1",
+        "TR-01-AC1",
         "UX-01-AC2",
         "UX-02",
         "UX-03",
@@ -453,6 +485,7 @@
         "UX-09",
         "UX-09-AC1",
         "UX-12",
+        "UX-12-AC1",
         "UX-13"
       ],
       "tests": [
@@ -467,6 +500,7 @@
         "tests/test_dashboard.py::test_scr_03_horizontal_bars_by_direction_and_the_same_numbers_as_a_table",
         "tests/test_dashboard.py::test_t0_and_t1_are_two_labelled_cards_and_the_t1_one_says_it_is_not_a_forecast",
         "tests/test_dashboard.py::test_text_from_the_api_is_shown_as_the_characters_it_holds",
+        "tests/test_dashboard.py::test_the_card_notes_missing_inputs_and_whether_the_company_left_the_index",
         "tests/test_dashboard.py::test_the_card_says_how_many_events_the_model_rests_on",
         "tests/test_dashboard.py::test_the_dashboard_imports_no_database_model_feature_or_agent_code",
         "tests/test_dashboard.py::test_the_report_link_shows_only_when_the_owner_has_set_a_web_address",
@@ -479,6 +513,7 @@
         "tests/test_dashboard_views.py::test_a_job_that_completes_after_six_seconds_shows_the_three_states",
         "tests/test_dashboard_views.py::test_a_partially_verified_explanation_says_so_at_the_top",
         "tests/test_dashboard_views.py::test_a_stored_explanation_is_found_on_lookup_with_no_button",
+        "tests/test_dashboard_views.py::test_a_stored_value_without_an_interval_is_shown_as_having_none",
         "tests/test_dashboard_views.py::test_a_win_and_a_tie_are_stated_with_the_same_prominence",
         "tests/test_dashboard_views.py::test_after_120_seconds_the_page_stops_checking_and_says_so",
         "tests/test_dashboard_views.py::test_each_claim_shows_its_label_reason_cited_sentence_date_and_status",
@@ -486,8 +521,11 @@
         "tests/test_dashboard_views.py::test_the_display_limit_is_the_one_in_the_source_register",
         "tests/test_dashboard_views.py::test_the_history_page_controls_move_between_pages",
         "tests/test_dashboard_views.py::test_the_history_table_shows_date_class_confidence_outcome_and_pending",
+        "tests/test_dashboard_views.py::test_the_notice_is_shown_on_a_first_visit_and_can_be_reopened_from_every_view",
         "tests/test_dashboard_views.py::test_the_page_shows_the_unpromoted_warning_the_consensus_reason_and_what_it_cannot_show",
-        "tests/test_dashboard_views.py::test_when_no_report_is_stored_the_page_says_so"
+        "tests/test_dashboard_views.py::test_the_t1_result_has_its_own_labelled_table_with_the_same_rows_metrics_and_intervals",
+        "tests/test_dashboard_views.py::test_when_no_report_is_stored_the_page_says_so",
+        "tests/test_gap_closure.py::test_no_text_the_dashboard_or_the_api_can_show_uses_buy_sell_hold_or_target_language"
       ]
     },
     "src/dashboard/client.py": {
@@ -501,6 +539,7 @@
         "ER-13-AC1",
         "ER-14-AC1",
         "FR-01-AC3",
+        "FR-06-AC3",
         "SCR-01-AC1",
         "SCR-05-AC1",
         "UX-01-AC2",
@@ -590,7 +629,8 @@
       "requirements": [
         "EQ-05-AC1",
         "NFR-01",
-        "NFR-01-AC1"
+        "NFR-01-AC1",
+        "SV-09-AC1"
       ],
       "tests": [
         "tests/test_operations.py::test_a_request_takes_no_pooled_connection_until_its_route_uses_one",
@@ -626,12 +666,14 @@
         "API-02-AC1",
         "API-03-AC1",
         "DP-01-AC1",
+        "EP-08-AC1",
         "NFR-03",
         "NFR-04-AC1",
         "PL-03-AC1",
         "SP-06",
         "SV-01-AC1",
-        "SV-12-AC1"
+        "SV-12-AC1",
+        "SV-12-AC2"
       ],
       "tests": [
         "tests/test_api_operability.py::test_health_lists_the_latest_transcript_date_per_ticker_and_the_ingestion_runs",
@@ -650,6 +692,7 @@
     },
     "src/earnings/api/metrics.py": {
       "requirements": [
+        "EP-09-AC1",
         "NFR-12-AC1",
         "SV-11",
         "SV-11-AC1"
@@ -665,6 +708,7 @@
         "API-06-AC1",
         "API-07-AC1",
         "DP-09-AC1",
+        "EP-09-AC1",
         "ER-05",
         "ER-05-AC2",
         "NFR-11-AC1",
@@ -676,6 +720,7 @@
         "SV-10-AC1",
         "SV-11-AC1",
         "SV-13-AC1",
+        "SV-13-AC2",
         "SV-15",
         "SV-15-AC1",
         "SV-15-AC2",
@@ -705,7 +750,8 @@
         "ER-05-AC2",
         "SP-05",
         "SV-10",
-        "SV-10-AC1"
+        "SV-10-AC1",
+        "SV-10-AC2"
       ],
       "tests": [
         "tests/test_api_ratelimit.py::test_over_the_limit_a_request_gets_429_with_retry_after",
@@ -720,6 +766,7 @@
         "API-05-AC1",
         "EP-03",
         "EP-03-AC1",
+        "EP-06-AC1",
         "EP-07-AC1",
         "EP-10",
         "EP-10-AC1",
@@ -727,6 +774,7 @@
         "FR-06",
         "FR-09-AC1",
         "FR-09-AC2",
+        "FR-19-AC2",
         "MD-21",
         "ML-06",
         "SV-01",
@@ -736,7 +784,8 @@
         "SV-06",
         "SV-06-AC3",
         "SV-07",
-        "SV-07-AC1"
+        "SV-07-AC1",
+        "UX-12-AC1"
       ],
       "tests": [
         "tests/test_api_evaluation.py::test_a_model_without_a_sign_off_is_reported_as_not_promoted",
@@ -748,7 +797,8 @@
         "tests/test_api_predictions.py::test_history_has_the_realised_outcome_or_pending_and_is_paginated",
         "tests/test_api_predictions.py::test_the_cutoff_is_the_earlier_of_the_call_day_and_the_announcement_day",
         "tests/test_api_predictions.py::test_the_universe_lists_the_tickers_held_today_with_names",
-        "tests/test_api_predictions.py::test_when_an_event_has_two_stored_predictions_the_newest_is_served"
+        "tests/test_api_predictions.py::test_when_an_event_has_two_stored_predictions_the_newest_is_served",
+        "tests/test_gap_closure.py::test_the_prediction_says_whether_the_company_is_in_the_index_left_it_or_is_not_recorded"
       ]
     },
     "src/earnings/api/routes.py": {
@@ -756,6 +806,7 @@
         "API-01-AC1",
         "API-02",
         "API-04",
+        "EP-01-AC1",
         "EP-04",
         "EP-04-AC1",
         "EQ-05-AC1",
@@ -766,14 +817,17 @@
         "FR-22",
         "NFR-01",
         "NFR-01-AC1",
+        "SV-01-AC2",
         "SV-03-AC2",
         "SV-04",
-        "SV-06"
+        "SV-06",
+        "SV-09-AC1"
       ],
       "tests": [
         "tests/test_api_explanation.py::test_a_request_makes_one_pending_row_queues_it_and_answers_fast",
         "tests/test_api_predictions.py::test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item",
         "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1",
+        "tests/test_gap_closure.py::test_a_request_makes_no_model_call_even_if_every_model_package_is_unimportable",
         "tests/test_operations.py::test_a_route_gives_its_connection_back_before_the_response_is_built_also_on_an_error",
         "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms"
       ]
@@ -781,10 +835,13 @@
     "src/earnings/api/schemas.py": {
       "requirements": [
         "API-01-AC1",
-        "API-02"
+        "API-02",
+        "API-04-AC1",
+        "SV-04-AC1"
       ],
       "tests": [
-        "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1"
+        "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1",
+        "tests/test_gap_closure.py::test_each_prediction_endpoint_returns_the_envelope_and_the_as_of_times"
       ]
     },
     "src/earnings/api/services.py": {
@@ -792,23 +849,28 @@
         "AG-11-AC2",
         "AG-21",
         "API-04",
+        "API-04-AC1",
         "API-05-AC1",
+        "EP-01-AC1",
         "EP-03",
         "EP-03-AC1",
         "EP-04",
         "EP-04-AC1",
         "EP-05",
         "EP-05-AC1",
+        "EP-06-AC1",
         "EP-07-AC1",
         "ER-01",
         "ER-02",
         "ER-03",
         "ER-03-AC2",
+        "ER-09-AC2",
         "ER-12",
         "ER-12-AC2",
         "ER-13",
         "ER-13-AC2",
         "ER-14",
+        "ET-04-AC1",
         "FR-01",
         "FR-01-AC1",
         "FR-01-AC2",
@@ -818,17 +880,22 @@
         "FR-09-AC2",
         "FR-19",
         "FR-19-AC1",
+        "FR-19-AC2",
         "FR-19-AC3",
         "FR-20",
         "FR-20-AC1",
         "FR-20-AC2",
         "FR-21",
+        "FR-21-AC1",
         "FR-22",
         "MD-21",
         "MD-23-AC1",
         "ML-06",
+        "SRS-14-AC1",
+        "SV-01-AC2",
         "SV-03-AC2",
         "SV-04",
+        "SV-04-AC1",
         "SV-05",
         "SV-05-AC1",
         "SV-06",
@@ -839,7 +906,8 @@
         "SV-07-AC1",
         "SV-07-AC2",
         "SV-08-AC1",
-        "SV-14"
+        "SV-14",
+        "UX-12-AC1"
       ],
       "tests": [
         "tests/test_api_evaluation.py::test_a_model_with_no_stored_report_is_404",
@@ -864,7 +932,12 @@
         "tests/test_api_predictions.py::test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item",
         "tests/test_api_predictions.py::test_the_outcome_class_rule_is_the_analysis_rule",
         "tests/test_api_predictions.py::test_three_features_largest_first_and_the_evidence_base_of_the_model",
-        "tests/test_api_ratelimit.py::test_a_range_over_ten_years_is_refused_and_ten_years_is_allowed"
+        "tests/test_api_ratelimit.py::test_a_range_over_ten_years_is_refused_and_ten_years_is_allowed",
+        "tests/test_gap_closure.py::test_a_request_makes_no_model_call_even_if_every_model_package_is_unimportable",
+        "tests/test_gap_closure.py::test_each_prediction_endpoint_returns_the_envelope_and_the_as_of_times",
+        "tests/test_gap_closure.py::test_no_text_the_dashboard_or_the_api_can_show_uses_buy_sell_hold_or_target_language",
+        "tests/test_gap_closure.py::test_the_prediction_says_whether_the_company_is_in_the_index_left_it_or_is_not_recorded",
+        "tests/test_gap_closure.py::test_with_sector_scoring_switched_off_no_sector_column_exists_and_the_card_says_so"
       ]
     },
     "src/earnings/backfill.py": {
@@ -1092,6 +1165,7 @@
     },
     "src/earnings/demo_bundle.json": {
       "requirements": [
+        "DP-13-AC1",
         "SR-03-AC1"
       ],
       "tests": [
@@ -1256,6 +1330,8 @@
         "AG-18-AC2",
         "AG-20-AC1",
         "AG-22-AC1",
+        "FR-05-AC1",
+        "SC-05-AC1",
         "SP-03",
         "SP-03-AC1"
       ],
@@ -1283,6 +1359,7 @@
         "tests/test_explain_agent.py::test_the_result_carries_every_setting_used",
         "tests/test_explain_agent.py::test_twenty_fixture_outputs_hold_none_of_the_banned_phrases",
         "tests/test_explain_agent.py::test_with_the_cap_at_zero_no_call_is_made_and_the_reason_is_budget_reached",
+        "tests/test_gap_closure.py::test_no_rouge_or_bertscore_measure_or_threshold_exists_in_the_code",
         "tests/test_verify.py::test_a_planted_direction_instruction_that_a_model_obeys_is_removed",
         "tests/test_verify.py::test_a_planted_link_instruction_that_a_model_obeys_is_shown_as_plain_text",
         "tests/test_verify.py::test_every_one_of_the_twenty_planted_cases_is_stopped"
@@ -1297,6 +1374,7 @@
         "AG-21-AC1",
         "AG-22-AC1",
         "AG-26-AC1",
+        "AI-01-AC1",
         "FR-19"
       ],
       "tests": [
@@ -1314,12 +1392,15 @@
       "requirements": [
         "AG-04",
         "AG-04-AC1",
+        "ER-09-AC2",
         "FE-27-AC1",
-        "SR-02-AC1"
+        "SR-02-AC1",
+        "SRS-14-AC1"
       ],
       "tests": [
         "tests/test_evidence.py::test_every_registered_feature_has_an_evidence_entry",
-        "tests/test_features.py::test_every_column_of_a_record_has_a_registry_entry_with_a_source"
+        "tests/test_features.py::test_every_column_of_a_record_has_a_registry_entry_with_a_source",
+        "tests/test_gap_closure.py::test_with_sector_scoring_switched_off_no_sector_column_exists_and_the_card_says_so"
       ]
     },
     "src/earnings/features.py": {
@@ -1529,6 +1610,7 @@
     "src/earnings/licensing.py": {
       "requirements": [
         "DP-13",
+        "DP-13-AC1",
         "LC-01-AC1",
         "LC-02-AC1",
         "LC-03",
@@ -1541,7 +1623,8 @@
         "SR-01",
         "SR-03",
         "SR-03-AC1",
-        "SR-03-AC2"
+        "SR-03-AC2",
+        "SR-07-AC2"
       ],
       "tests": [
         "tests/test_licensing.py::test_a_bundle_with_a_dataset_that_may_not_be_deployed_is_refused",
@@ -1551,6 +1634,7 @@
         "tests/test_licensing.py::test_every_row_uses_a_listed_class_and_only_two_data_classes_may_be_deployed",
         "tests/test_licensing.py::test_every_scheduled_job_declares_what_it_collects_and_a_barred_source_is_found",
         "tests/test_licensing.py::test_every_source_name_in_the_code_has_a_register_row",
+        "tests/test_licensing.py::test_no_source_reached_by_a_scraping_library_or_a_wiki_request_is_in_the_demo_bundle",
         "tests/test_licensing.py::test_the_committed_notices_are_the_ones_the_registers_produce",
         "tests/test_licensing.py::test_the_demo_bundle_manifest_lists_every_dataset_with_its_source_and_licence",
         "tests/test_licensing.py::test_the_gap_in_dataset_licences_is_exactly_the_one_recorded",
@@ -1715,6 +1799,7 @@
         "DB-04",
         "DB-04-AC1",
         "DB-05",
+        "DB-05-AC1",
         "DB-06",
         "DB-07-AC1",
         "DB-08",
@@ -1753,6 +1838,7 @@
         "LB-04",
         "MD-08-AC2",
         "ML-02",
+        "ML-02-AC1",
         "PL-01-AC1",
         "PL-02-AC1",
         "PL-05-AC1",
@@ -1773,6 +1859,7 @@
         "tests/test_consensus_capture.py::test_sr_08_ac1_snapshot_rows_without_capture_time_or_before_start_are_rejected",
         "tests/test_consensus_capture.py::test_sr_08_snapshots_are_append_only_for_the_worker_role",
         "tests/test_consensus_capture.py::test_the_start_date_in_the_code_and_in_the_migration_are_the_same",
+        "tests/test_database_constraints.py::test_a_second_row_with_the_same_key_is_refused_by_the_database_for_each_table",
         "tests/test_edgar_client.py::test_raw_payloads_are_insert_only_and_the_length_is_checked",
         "tests/test_events.py::test_a_new_snapshot_is_a_new_row_and_the_earlier_one_is_unchanged",
         "tests/test_events.py::test_events_carry_three_dates_and_a_route_and_a_late_transcript_is_excluded",
@@ -1828,11 +1915,28 @@
         "tests/test_as_of_periods.py::test_another_company_and_the_other_kind_of_value_never_join_two_periods"
       ]
     },
+    "src/earnings/migrations/versions/0018_report_test_read_signoff.py": {
+      "requirements": [
+        "OR-03-AC1"
+      ],
+      "tests": [
+        "tests/test_gap_closure.py::test_the_api_role_cannot_write_any_table_of_the_evaluation_or_training_data"
+      ]
+    },
+    "src/earnings/migrations/versions/0020_prediction.py": {
+      "requirements": [
+        "FR-11-AC1"
+      ],
+      "tests": [
+        "tests/test_gap_closure.py::test_a_stored_prediction_names_a_registered_model_and_the_feature_set_of_that_model"
+      ]
+    },
     "src/earnings/migrations/versions/0021_explanation.py": {
       "requirements": [
         "AG-01",
         "AG-21",
         "AG-26-AC1",
+        "AI-01-AC1",
         "DB-02",
         "SV-06",
         "SV-06-AC2"
@@ -1841,6 +1945,14 @@
         "tests/test_explanations.py::test_a_job_never_moves_back_and_is_born_pending",
         "tests/test_explanations.py::test_a_job_runs_once_and_every_field_of_the_run_is_stored",
         "tests/test_explanations.py::test_the_api_role_may_insert_a_pending_row_and_mark_only_a_pending_row_failed"
+      ]
+    },
+    "src/earnings/migrations/versions/0022_prediction_probabilities_check.py": {
+      "requirements": [
+        "DB-06-AC1"
+      ],
+      "tests": [
+        "tests/test_database_constraints.py::test_an_out_of_range_or_malformed_probability_is_refused_and_a_valid_one_is_kept"
       ]
     },
     "src/earnings/parsing.py": {
@@ -1936,6 +2048,7 @@
         "MD-08-AC1",
         "MD-09",
         "MD-11",
+        "MD-11-AC1",
         "MD-21",
         "ML-02",
         "ML-03",
@@ -1986,7 +2099,8 @@
         "ML-02",
         "SC-04",
         "SC-04-AC2",
-        "TR-01"
+        "TR-01",
+        "TR-06-AC1"
       ],
       "tests": [
         "tests/test_report.py::test_a_failure_after_the_read_resumes_from_the_saved_rows_without_a_second_read",
@@ -2127,6 +2241,7 @@
     "src/earnings/source_register.csv": {
       "requirements": [
         "AG-19-AC1",
+        "DP-13-AC1",
         "LC-03",
         "LC-03-AC1",
         "OR-02-AC1",
@@ -2134,6 +2249,7 @@
         "SR-01-AC1",
         "SR-03-AC2",
         "SR-06-AC1",
+        "SR-07-AC2",
         "SR-09-AC1",
         "SR-11-AC1",
         "TH-14-AC1",
@@ -2144,6 +2260,7 @@
         "tests/test_explain_agent.py::test_no_fixture_exceeds_the_recorded_excerpt_limit_and_every_file_states_its_origin",
         "tests/test_licensing.py::test_a_personal_use_source_in_the_demo_bundle_fails_the_check",
         "tests/test_licensing.py::test_every_dataset_the_project_imports_may_be_deployed",
+        "tests/test_licensing.py::test_no_source_reached_by_a_scraping_library_or_a_wiki_request_is_in_the_demo_bundle",
         "tests/test_licensing.py::test_the_gap_in_dataset_licences_is_exactly_the_one_recorded",
         "tests/test_req_data.py::test_every_source_the_code_fetches_from_has_a_register_row",
         "tests/test_req_data.py::test_sr_01_ac1_register_has_one_row_per_dataset_each",
@@ -2177,7 +2294,8 @@
         "MD-08",
         "MD-08-AC2",
         "MD-21",
-        "ML-02"
+        "ML-02",
+        "ML-02-AC1"
       ],
       "tests": [
         "tests/test_report.py::test_the_final_job_reads_the_test_years_once_and_a_second_run_is_refused",
@@ -2361,6 +2479,7 @@
         "MD-05-AC3",
         "MD-06-AC1",
         "MD-07",
+        "MD-07-AC1",
         "MD-08",
         "MD-09",
         "MD-09-AC1",
@@ -2368,6 +2487,7 @@
         "MD-11",
         "MD-19",
         "ML-01",
+        "ML-01-AC1",
         "ML-03-AC1",
         "SP-01-AC1"
       ],
@@ -2621,10 +2741,16 @@
         "AG-14-AC1",
         "AG-15-AC1",
         "AG-17-AC1",
+        "ER-11-AC2",
+        "EX-01-AC1",
+        "EX-02-AC1",
+        "FR-05-AC2",
+        "SC-05-AC1",
         "SP-03",
         "SP-03-AC1"
       ],
       "tests": [
+        "tests/test_gap_closure.py::test_no_rouge_or_bertscore_measure_or_threshold_exists_in_the_code",
         "tests/test_verify.py::test_a_correct_claim_passes_every_check",
         "tests/test_verify.py::test_a_planted_direction_instruction_that_a_model_obeys_is_removed",
         "tests/test_verify.py::test_a_planted_link_instruction_that_a_model_obeys_is_shown_as_plain_text",
@@ -3312,7 +3438,7 @@
           "fingerprint": "9c6191e11e06",
           "ref": "AI-01-AC1",
           "tests": [
-            "tests/test_req_project_wide.py::test_ai_01_ac1_all_three_fields_are_non_null_on"
+            "tests/test_explanations.py::test_a_job_runs_once_and_every_field_of_the_run_is_stored"
           ],
           "text": "All three fields are non-null on every stored explanation."
         }
@@ -3400,7 +3526,7 @@
           "fingerprint": "31af49257988",
           "ref": "API-04-AC1",
           "tests": [
-            "tests/test_req_product.py::test_api_04_ac1_contract_test_on_each_prediction_endpoint"
+            "tests/test_gap_closure.py::test_each_prediction_endpoint_returns_the_envelope_and_the_as_of_times"
           ],
           "text": "Contract test on each prediction endpoint."
         }
@@ -3766,7 +3892,7 @@
           "fingerprint": "4c8dd45eb9d1",
           "ref": "DB-05-AC1",
           "tests": [
-            "tests/test_req_database.py::test_db_05_ac1_inserting_a_duplicate_of_each_fails"
+            "tests/test_database_constraints.py::test_a_second_row_with_the_same_key_is_refused_by_the_database_for_each_table"
           ],
           "text": "Inserting a duplicate of each fails."
         }
@@ -3783,7 +3909,7 @@
           "fingerprint": "1da7d438cbc2",
           "ref": "DB-06-AC1",
           "tests": [
-            "tests/test_req_database.py::test_db_06_ac1_insert_of_an_out_of_range_probability"
+            "tests/test_database_constraints.py::test_an_out_of_range_or_malformed_probability_is_refused_and_a_valid_one_is_kept"
           ],
           "text": "Insert of an out-of-range probability fails."
         }
@@ -4203,13 +4329,15 @@
           "fingerprint": "8e88a0fc0ecd",
           "ref": "DP-07-AC1",
           "tests": [
-            "tests/test_req_deployment_and_operations.py::test_dp_07_ac1_a_planted_duplicate_id_a_stale_generated"
+            "tests/test_drift_checks.py::test_a_duplicate_id_and_a_test_with_an_unknown_reference_each_fail_their_check",
+            "tests/test_drift_checks.py::test_a_stale_generated_file_differs_from_what_the_generator_writes_now"
           ],
           "text": "A planted duplicate ID, a stale generated file, a test with an unknown reference and a code commit with no requirement ID each fail the job."
         }
       ],
       "document": "deployment-and-operations-requirements.md",
       "id_level_tests": [
+        "tests/test_drift_checks.py::test_a_code_commit_without_a_requirement_id_fails_and_one_with_an_id_passes",
         "tests/test_req_deployment_and_operations.py::test_dp_07_ci_runs_the_requirement_consistency_checks"
       ]
     },
@@ -4300,7 +4428,8 @@
           "fingerprint": "9d205bb6f8cf",
           "ref": "DP-13-AC1",
           "tests": [
-            "tests/test_req_deployment_and_operations.py::test_dp_13_ac1_the_demo_bundle_manifest_lists_each_source"
+            "tests/test_licensing.py::test_a_personal_use_source_in_the_demo_bundle_fails_the_check",
+            "tests/test_licensing.py::test_the_demo_bundle_manifest_lists_every_dataset_with_its_source_and_licence"
           ],
           "text": "The demo bundle manifest lists each source and its licence with no personal-use source."
         }
@@ -4316,7 +4445,7 @@
           "fingerprint": "bc0fcb558011",
           "ref": "DP-14-AC1",
           "tests": [
-            "tests/test_req_deployment_and_operations.py::test_dp_14_ac1_rollback_is_timed_once"
+            "tests/test_operations.py::test_dp_05_ac1_every_runbook_step_has_a_dated_record_of_a_successful_run"
           ],
           "text": "Rollback is timed once."
         },
@@ -4565,7 +4694,8 @@
           "fingerprint": "922da7f943ad",
           "ref": "EP-01-AC1",
           "tests": [
-            "tests/test_req_product.py::test_ep_01_ac1_get_v1_predictions_ticker_latest_prediction_top"
+            "tests/test_api_predictions.py::test_the_latest_prediction_has_the_envelope_and_a_separate_labelled_t1_item",
+            "tests/test_api_predictions.py::test_three_features_largest_first_and_the_evidence_base_of_the_model"
           ],
           "text": "GET /v1/predictions/{ticker}: Latest prediction, top three features, evidence base, input as-of times and sector context."
         }
@@ -4641,7 +4771,7 @@
           "fingerprint": "32bc0ebe7e46",
           "ref": "EP-06-AC1",
           "tests": [
-            "tests/test_req_product.py::test_ep_06_ac1_get_v1_predictions_ticker_history_from_to"
+            "tests/test_api_predictions.py::test_history_has_the_realised_outcome_or_pending_and_is_paginated"
           ],
           "text": "GET /v1/predictions/{ticker}/history?from=&to=&page=: Past predictions with outcomes and realised sector scores."
         }
@@ -4672,7 +4802,7 @@
           "fingerprint": "956dbf3e0cce",
           "ref": "EP-08-AC1",
           "tests": [
-            "tests/test_req_product.py::test_ep_08_ac1_get_health_service_data_freshness_and_ingestion"
+            "tests/test_api_operability.py::test_health_lists_the_latest_transcript_date_per_ticker_and_the_ingestion_runs"
           ],
           "text": "GET /health: Service, data freshness and ingestion status."
         }
@@ -4686,7 +4816,7 @@
           "fingerprint": "cc90caf74ed8",
           "ref": "EP-09-AC1",
           "tests": [
-            "tests/test_req_product.py::test_ep_09_ac1_get_metrics_service_metrics_for_scraping"
+            "tests/test_api_operability.py::test_metrics_count_by_route_template_and_never_name_a_ticker"
           ],
           "text": "GET /metrics: Service metrics for scraping."
         }
@@ -4732,7 +4862,7 @@
           "fingerprint": "421118f7991f",
           "ref": "EQ-02-AC1",
           "tests": [
-            "tests/test_req_project_wide.py::test_eq_02_ac1_a_planted_style_error_fails_the_job"
+            "tests/test_gap_closure.py::test_a_planted_style_error_fails_the_command_the_lint_job_runs"
           ],
           "text": "A planted style error fails the job."
         }
@@ -5068,7 +5198,7 @@
           "fingerprint": "814e8fbba723",
           "ref": "ER-09-AC2",
           "tests": [
-            "tests/test_req_product.py::test_er_09_ac2_system_sector_features_switched_off_srs_14"
+            "tests/test_gap_closure.py::test_with_sector_scoring_switched_off_no_sector_column_exists_and_the_card_says_so"
           ],
           "text": "System: Sector features switched off (SRS-14)."
         }
@@ -5112,7 +5242,7 @@
           "fingerprint": "ba54640010a8",
           "ref": "ER-11-AC2",
           "tests": [
-            "tests/test_req_product.py::test_er_11_ac2_system_logs_the_failure_with_prediction_identifier"
+            "tests/test_verify.py::test_some_failed_claims_are_removed_logged_and_the_rest_marked_partially_verified"
           ],
           "text": "System: Logs the failure with prediction identifier."
         }
@@ -5254,7 +5384,7 @@
           "fingerprint": "d6c8d0d9f8c5",
           "ref": "ET-04-AC1",
           "tests": [
-            "tests/test_req_project_wide.py::test_et_04_ac1_text_scan_of_all_alert_templates"
+            "tests/test_gap_closure.py::test_no_text_the_dashboard_or_the_api_can_show_uses_buy_sell_hold_or_target_language"
           ],
           "text": "Text scan of all alert templates."
         },
@@ -5262,7 +5392,7 @@
           "fingerprint": "cd8eed7aae31",
           "ref": "ET-04-AC2",
           "tests": [
-            "tests/test_req_project_wide.py::test_et_04_ac2_disclaimer_test_passes"
+            "tests/test_dashboard.py::test_scr_02_the_card_shows_class_probabilities_confidence_evidence_as_of_and_the_notice"
           ],
           "text": "Disclaimer test passes."
         }
@@ -5290,7 +5420,7 @@
           "fingerprint": "5b23993b322e",
           "ref": "EX-01-AC1",
           "tests": [
-            "tests/test_req_product.py::test_ex_01_ac1_a_claim_with_no_link_is_rejected"
+            "tests/test_verify.py::test_each_kind_of_wrong_claim_is_caught_by_its_check"
           ],
           "text": "A claim with no link is rejected before the explanation is stored."
         }
@@ -5306,7 +5436,7 @@
           "fingerprint": "7ec000d61137",
           "ref": "EX-02-AC1",
           "tests": [
-            "tests/test_req_product.py::test_ex_02_ac1_every_stored_claim_has_a_label_and"
+            "tests/test_verify.py::test_some_failed_claims_are_removed_logged_and_the_rest_marked_partially_verified"
           ],
           "text": "Every stored claim has a label and a reason."
         }
@@ -6185,7 +6315,7 @@
           "fingerprint": "506220d3f64f",
           "ref": "FR-05-AC1",
           "tests": [
-            "tests/test_req_product.py::test_fr_05_ac1_given_an_explanation_citing_a_sentence_when"
+            "tests/test_explain_agent.py::test_the_displayed_excerpt_is_the_stored_text_byte_for_byte"
           ],
           "text": "Given an explanation citing a sentence, when the source transcript is checked, then the sentence is present verbatim, or the citation is removed and the explanation is marked \"partially verified\"."
         },
@@ -6193,7 +6323,7 @@
           "fingerprint": "d5ee09f7c206",
           "ref": "FR-05-AC2",
           "tests": [
-            "tests/test_req_product.py::test_fr_05_ac2_given_a_citation_that_cannot_be_found"
+            "tests/test_verify.py::test_some_failed_claims_are_removed_logged_and_the_rest_marked_partially_verified"
           ],
           "text": "Given a citation that cannot be found, then the failure is logged with the prediction identifier."
         }
@@ -6207,7 +6337,7 @@
           "fingerprint": "da3da46a2f3e",
           "ref": "FR-06-AC1",
           "tests": [
-            "tests/test_req_product.py::test_fr_06_ac1_given_the_evaluation_page_loads_then_every"
+            "tests/test_dashboard_views.py::test_the_t1_result_has_its_own_labelled_table_with_the_same_rows_metrics_and_intervals"
           ],
           "text": "Given the evaluation page loads, then every model shown has accuracy, weighted F1, three-class AUC (one-against-rest, macro average), binary AUC (beat against miss, in-line excluded), Brier score and precision at top 20%, computed on the same rows. The consensus-revision baseline, where it exists, is shown in its own table on the prospective set, with the full and tabular models re-scored on those same rows. Accuracy, weighted F1 and binary AUC follow the SAE-FiRE definitions so that tables line up with the literature."
         },
@@ -6223,7 +6353,7 @@
           "fingerprint": "3cdee2108820",
           "ref": "FR-06-AC3",
           "tests": [
-            "tests/test_req_product.py::test_fr_06_ac3_given_the_full_model_does_not_outperform"
+            "tests/test_dashboard_views.py::test_a_full_model_that_loses_to_the_baseline_is_stated_in_plain_words"
           ],
           "text": "Given the full model does not outperform a baseline, then the page states this without hiding either result."
         }
@@ -6273,7 +6403,7 @@
           "fingerprint": "26662efea647",
           "ref": "FR-08-AC1",
           "tests": [
-            "tests/test_req_product.py::test_fr_08_ac1_given_any_prediction_or_explanation_is_shown"
+            "tests/test_dashboard.py::test_scr_02_the_card_shows_class_probabilities_confidence_evidence_as_of_and_the_notice"
           ],
           "text": "Given any prediction or explanation is shown, then the notice appears in the same view, not behind a link."
         }
@@ -6331,7 +6461,7 @@
           "fingerprint": "99b543e9602f",
           "ref": "FR-11-AC1",
           "tests": [
-            "tests/test_req_product.py::test_fr_11_ac1_given_a_prediction_is_stored_then_both"
+            "tests/test_gap_closure.py::test_a_stored_prediction_names_a_registered_model_and_the_feature_set_of_that_model"
           ],
           "text": "Given a prediction is stored, then both version identifiers are present and match a registered model artefact."
         }
@@ -6523,7 +6653,7 @@
           "fingerprint": "c65fe28378a5",
           "ref": "FR-19-AC2",
           "tests": [
-            "tests/test_req_product.py::test_fr_19_ac2_given_the_job_completes_then_the_status"
+            "tests/test_api_explanation.py::test_a_complete_explanation_shows_verified_claims_with_the_stored_text"
           ],
           "text": "Given the job completes, then the status changes to complete and the explanation is retrievable by identifier."
         },
@@ -6573,7 +6703,8 @@
           "fingerprint": "e78883e25a40",
           "ref": "FR-21-AC1",
           "tests": [
-            "tests/test_req_product.py::test_fr_21_ac1_given_any_prediction_card_then_all_four"
+            "tests/test_api_predictions.py::test_three_features_largest_first_and_the_evidence_base_of_the_model",
+            "tests/test_dashboard.py::test_scr_02_the_card_shows_class_probabilities_confidence_evidence_as_of_and_the_notice"
           ],
           "text": "Given any prediction card, then all four values are shown and match the ModelVersion record of the model that produced it."
         }
@@ -6726,7 +6857,7 @@
           "fingerprint": "4d62bfb86f62",
           "ref": "FR-28-AC1",
           "tests": [
-            "tests/test_req_product.py::test_fr_28_ac1_given_a_first_visit_then_the_notice"
+            "tests/test_dashboard_views.py::test_the_notice_is_shown_on_a_first_visit_and_can_be_reopened_from_every_view"
           ],
           "text": "Given a first visit, then the notice is shown before the first prediction."
         },
@@ -6734,7 +6865,7 @@
           "fingerprint": "ba9fabaeaabf",
           "ref": "FR-28-AC2",
           "tests": [
-            "tests/test_req_product.py::test_fr_28_ac2_given_any_screen_then_the_notice_can"
+            "tests/test_dashboard_views.py::test_the_notice_is_shown_on_a_first_visit_and_can_be_reopened_from_every_view"
           ],
           "text": "Given any screen, then the notice can be reopened from that screen."
         }
@@ -6748,7 +6879,7 @@
           "fingerprint": "6fe7f882966a",
           "ref": "FR-29-AC1",
           "tests": [
-            "tests/test_req_product.py::test_fr_29_ac1_given_the_evaluation_page_then_the_t1"
+            "tests/test_dashboard_views.py::test_the_t1_result_has_its_own_labelled_table_with_the_same_rows_metrics_and_intervals"
           ],
           "text": "Given the evaluation page, then the T1 result is in its own table labelled \"post-call nowcast, not a forecast\", with the same metrics, intervals and rows as the T0 table."
         },
@@ -6756,7 +6887,7 @@
           "fingerprint": "e5b6a2aa5449",
           "ref": "FR-29-AC2",
           "tests": [
-            "tests/test_req_product.py::test_fr_29_ac2_given_any_headline_claim_then_it_names"
+            "tests/test_dashboard_views.py::test_the_t1_result_has_its_own_labelled_table_with_the_same_rows_metrics_and_intervals"
           ],
           "text": "Given any headline claim, then it names T0 or T1."
         }
@@ -7833,7 +7964,7 @@
           "fingerprint": "06f978a48b74",
           "ref": "MD-07-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_07_ac1_two_runs_give_identical_predictions_and_matching"
+            "tests/test_train.py::test_two_runs_give_the_same_model_and_the_run_records_what_made_it"
           ],
           "text": "Two runs give identical predictions and matching metrics (Product ML-01)."
         }
@@ -7923,7 +8054,7 @@
           "fingerprint": "79d91f4c2222",
           "ref": "MD-11-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_11_ac1_calibration_parameters_are_in_the_modelversion_record"
+            "tests/test_registry.py::test_registration_fails_without_the_stored_report_and_then_succeeds"
           ],
           "text": "Calibration parameters are in the ModelVersion record."
         },
@@ -8243,7 +8374,7 @@
           "fingerprint": "03cf3b6a3912",
           "ref": "ML-01-AC1",
           "tests": [
-            "tests/test_req_product.py::test_ml_01_ac1_two_runs_with_the_same_seed_and"
+            "tests/test_train.py::test_two_runs_give_the_same_model_and_the_run_records_what_made_it"
           ],
           "text": "Two runs with the same seed and snapshot produce identical predictions, and the metrics match to two decimal places."
         }
@@ -8261,7 +8392,7 @@
           "fingerprint": "e504b0c165c6",
           "ref": "ML-02-AC1",
           "tests": [
-            "tests/test_req_product.py::test_ml_02_ac1_access_log_shows_test_rows_read_only"
+            "tests/test_split.py::test_the_test_years_are_read_once_and_the_log_shows_that_one_read"
           ],
           "text": "Access log shows test rows read only in the final evaluation job."
         }
@@ -8571,7 +8702,7 @@
           "fingerprint": "be6242d842c2",
           "ref": "OR-01-AC1",
           "tests": [
-            "tests/test_req_project_wide.py::test_or_01_ac1_restore_test_log_exists"
+            "tests/test_operations.py::test_dp_04_ac1_the_restore_record_shows_every_table_with_matching_counts"
           ],
           "text": "Restore test log exists."
         }
@@ -8607,7 +8738,7 @@
           "fingerprint": "2b9c2a8bc125",
           "ref": "OR-03-AC1",
           "tests": [
-            "tests/test_req_project_wide.py::test_or_03_ac1_demo_service_account_has_no_write_rights"
+            "tests/test_gap_closure.py::test_the_api_role_cannot_write_any_table_of_the_evaluation_or_training_data"
           ],
           "text": "Demo service account has no write rights on the evaluation schema."
         }
@@ -8933,7 +9064,7 @@
           "fingerprint": "8cb59c91c091",
           "ref": "SC-05-AC1",
           "tests": [
-            "tests/test_req_project_wide.py::test_sc_05_ac1_no_rouge_or_bertscore_threshold_exists_in"
+            "tests/test_gap_closure.py::test_no_rouge_or_bertscore_measure_or_threshold_exists_in_the_code"
           ],
           "text": "No ROUGE or BERTScore threshold exists in the evaluation harness."
         }
@@ -9539,7 +9670,7 @@
           "fingerprint": "7b1966ebfc7f",
           "ref": "SR-07-AC2",
           "tests": [
-            "tests/test_req_data.py::test_sr_07_ac2_no_scraped_source_appears_in_the_demo"
+            "tests/test_licensing.py::test_no_source_reached_by_a_scraping_library_or_a_wiki_request_is_in_the_demo_bundle"
           ],
           "text": "No scraped source appears in the demo bundle."
         }
@@ -9851,7 +9982,7 @@
           "fingerprint": "7a9e4971cc77",
           "ref": "SRS-14-AC1",
           "tests": [
-            "tests/test_req_product.py::test_srs_14_ac1_configuration_test_with_sector_history_missing_no"
+            "tests/test_gap_closure.py::test_with_sector_scoring_switched_off_no_sector_column_exists_and_the_card_says_so"
           ],
           "text": "Configuration test: with sector history missing, no sector column is produced and the card shows \"Sector comparison unavailable\"."
         }
@@ -9938,7 +10069,7 @@
           "fingerprint": "c4e2a3048447",
           "ref": "SV-01-AC2",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_01_ac2_a_request_makes_no_model_call"
+            "tests/test_gap_closure.py::test_a_request_makes_no_model_call_even_if_every_model_package_is_unimportable"
           ],
           "text": "A request makes no model call."
         }
@@ -9994,7 +10125,7 @@
           "fingerprint": "d89b093f1b75",
           "ref": "SV-04-AC1",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_04_ac1_contract_test_checks_the_envelope_and_the"
+            "tests/test_gap_closure.py::test_each_prediction_endpoint_returns_the_envelope_and_the_as_of_times"
           ],
           "text": "Contract test checks the envelope and the as-of times on each prediction endpoint."
         }
@@ -10124,7 +10255,7 @@
           "fingerprint": "f8dfad5bd77e",
           "ref": "SV-09-AC1",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_09_ac1_load_test_report_states_the_95th_percentile"
+            "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms"
           ],
           "text": "Load test report states the 95th percentile against 500 ms."
         }
@@ -10147,7 +10278,7 @@
           "fingerprint": "2c03478e9709",
           "ref": "SV-10-AC2",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_10_ac2_redis_stopped_requests_pass_and_a_warning"
+            "tests/test_api_ratelimit.py::test_redis_down_lets_the_request_through_and_logs_a_warning"
           ],
           "text": "Redis stopped: requests pass and a warning is logged."
         }
@@ -10187,7 +10318,7 @@
           "fingerprint": "25c1a7d88de4",
           "ref": "SV-12-AC2",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_12_ac2_secret_scan_of_the_response_passes"
+            "tests/test_api_operability.py::test_health_lists_the_latest_transcript_date_per_ticker_and_the_ingestion_runs"
           ],
           "text": "Secret scan of the response passes."
         }
@@ -10209,7 +10340,7 @@
           "fingerprint": "3f3e3e77269e",
           "ref": "SV-13-AC2",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_13_ac2_a_cross_origin_test_request_from_an"
+            "tests/test_api_operability.py::test_an_oversized_body_is_refused_and_no_origin_is_allowed_across_sites"
           ],
           "text": "A cross-origin test request from an arbitrary origin is refused."
         }
@@ -10509,7 +10640,8 @@
           "fingerprint": "ea21f084c276",
           "ref": "TR-01-AC1",
           "tests": [
-            "tests/test_req_product.py::test_tr_01_ac1_every_headline_metric_on_the_evaluation_page"
+            "tests/test_dashboard_views.py::test_a_stored_value_without_an_interval_is_shown_as_having_none",
+            "tests/test_dashboard_views.py::test_the_t1_result_has_its_own_labelled_table_with_the_same_rows_metrics_and_intervals"
           ],
           "text": "Every headline metric on the evaluation page has a 95% interval."
         }
@@ -10567,7 +10699,7 @@
           "fingerprint": "db5a1caf7833",
           "ref": "TR-06-AC1",
           "tests": [
-            "tests/test_req_product.py::test_tr_06_ac1_both_appear_in_the_fr_06_table"
+            "tests/test_report.py::test_every_model_and_both_baselines_are_scored_on_the_same_events_with_the_exclusion_count"
           ],
           "text": "Both appear in the FR-06 table on the same rows."
         }
@@ -10981,7 +11113,8 @@
           "fingerprint": "15e68f80026d",
           "ref": "UX-12-AC1",
           "tests": [
-            "tests/test_req_frontend.py::test_ux_12_ac1_placeholder"
+            "tests/test_dashboard.py::test_the_card_notes_missing_inputs_and_whether_the_company_left_the_index",
+            "tests/test_gap_closure.py::test_the_prediction_says_whether_the_company_is_in_the_index_left_it_or_is_not_recorded"
           ],
           "text": "A fixture company with missing data and a removed company each show their notes on the card."
         }
@@ -11442,7 +11575,8 @@
       "requirements": [
         "AG-11-AC2",
         "EP-03",
-        "EP-03-AC1"
+        "EP-03-AC1",
+        "FR-19-AC2"
       ]
     },
     "tests/test_api_explanation.py::test_a_failed_job_returns_its_reason_and_the_stated_message": {
@@ -11534,7 +11668,8 @@
       ],
       "kind": "real check",
       "requirements": [
-        "SV-13-AC1"
+        "SV-13-AC1",
+        "SV-13-AC2"
       ]
     },
     "tests/test_api_operability.py::test_health_lists_the_latest_transcript_date_per_ticker_and_the_ingestion_runs": {
@@ -11543,9 +11678,11 @@
       ],
       "kind": "real check",
       "requirements": [
+        "EP-08-AC1",
         "NFR-03",
         "PL-03-AC1",
-        "SV-12-AC1"
+        "SV-12-AC1",
+        "SV-12-AC2"
       ]
     },
     "tests/test_api_operability.py::test_metrics_count_by_route_template_and_never_name_a_ticker": {
@@ -11555,6 +11692,7 @@
       ],
       "kind": "real check",
       "requirements": [
+        "EP-09-AC1",
         "NFR-12-AC1",
         "SV-11-AC1"
       ]
@@ -11619,6 +11757,7 @@
       "kind": "real check",
       "requirements": [
         "API-05-AC1",
+        "EP-06-AC1",
         "FR-09-AC1",
         "FR-09-AC2",
         "SV-07",
@@ -11675,6 +11814,7 @@
       "kind": "real check",
       "requirements": [
         "API-04",
+        "EP-01-AC1",
         "FR-01",
         "FR-01-AC2",
         "FR-22",
@@ -11719,10 +11859,12 @@
       ],
       "kind": "real check",
       "requirements": [
+        "EP-01-AC1",
         "FR-01",
         "FR-01-AC1",
         "FR-04-AC1",
-        "FR-21"
+        "FR-21",
+        "FR-21-AC1"
       ]
     },
     "tests/test_api_predictions.py::test_when_an_event_has_two_stored_predictions_the_newest_is_served": {
@@ -11762,7 +11904,8 @@
       ],
       "kind": "real check",
       "requirements": [
-        "SV-10-AC1"
+        "SV-10-AC1",
+        "SV-10-AC2"
       ]
     },
     "tests/test_api_ratelimit.py::test_the_values_are_the_approved_ones_and_the_address_is_hashed": {
@@ -12450,7 +12593,10 @@
       ],
       "kind": "real check",
       "requirements": [
+        "ET-04-AC2",
         "FR-01-AC1",
+        "FR-08-AC1",
+        "FR-21-AC1",
         "FR-22-AC2",
         "SCR-02-AC1"
       ]
@@ -12480,6 +12626,15 @@
       "kind": "real check",
       "requirements": [
         "UX-05"
+      ]
+    },
+    "tests/test_dashboard.py::test_the_card_notes_missing_inputs_and_whether_the_company_left_the_index": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-12-AC1"
       ]
     },
     "tests/test_dashboard.py::test_the_card_says_how_many_events_the_model_rests_on": {
@@ -12587,6 +12742,7 @@
       ],
       "kind": "real check",
       "requirements": [
+        "FR-06-AC3",
         "UX-07-AC1"
       ]
     },
@@ -12636,6 +12792,15 @@
       "kind": "real check",
       "requirements": [
         "UX-03"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_a_stored_value_without_an_interval_is_shown_as_having_none": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "TR-01-AC1"
       ]
     },
     "tests/test_dashboard_views.py::test_a_win_and_a_tie_are_stated_with_the_same_prominence": {
@@ -12707,6 +12872,16 @@
         "SCR-05-AC1"
       ]
     },
+    "tests/test_dashboard_views.py::test_the_notice_is_shown_on_a_first_visit_and_can_be_reopened_from_every_view": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FR-28-AC1",
+        "FR-28-AC2"
+      ]
+    },
     "tests/test_dashboard_views.py::test_the_page_shows_the_unpromoted_warning_the_consensus_reason_and_what_it_cannot_show": {
       "code": [
         "src/dashboard/app.py"
@@ -12714,6 +12889,18 @@
       "kind": "real check",
       "requirements": [
         "UX-07-AC1"
+      ]
+    },
+    "tests/test_dashboard_views.py::test_the_t1_result_has_its_own_labelled_table_with_the_same_rows_metrics_and_intervals": {
+      "code": [
+        "src/dashboard/app.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FR-06-AC1",
+        "FR-29-AC1",
+        "FR-29-AC2",
+        "TR-01-AC1"
       ]
     },
     "tests/test_dashboard_views.py::test_when_no_report_is_stored_the_page_says_so": {
@@ -12724,6 +12911,52 @@
       "kind": "real check",
       "requirements": [
         "UX-07-AC1"
+      ]
+    },
+    "tests/test_database_constraints.py::test_a_second_row_with_the_same_key_is_refused_by_the_database_for_each_table": {
+      "code": [
+        "src/earnings/migrations/versions"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DB-05-AC1"
+      ]
+    },
+    "tests/test_database_constraints.py::test_an_out_of_range_or_malformed_probability_is_refused_and_a_valid_one_is_kept": {
+      "code": [
+        "src/earnings/migrations/versions/0022_prediction_probabilities_check.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DB-06-AC1"
+      ]
+    },
+    "tests/test_drift_checks.py::test_a_code_commit_without_a_requirement_id_fails_and_one_with_an_id_passes": {
+      "code": [
+        "scripts/check_commit_refs.py"
+      ],
+      "kind": "not tested (NEEDS ENVIRONMENT)",
+      "requirements": [
+        "DP-07"
+      ]
+    },
+    "tests/test_drift_checks.py::test_a_duplicate_id_and_a_test_with_an_unknown_reference_each_fail_their_check": {
+      "code": [
+        "docs/tools/check_requirements.py",
+        "scripts/check_requirement_refs.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DP-07-AC1"
+      ]
+    },
+    "tests/test_drift_checks.py::test_a_stale_generated_file_differs_from_what_the_generator_writes_now": {
+      "code": [
+        "audits/generate_traceability.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DP-07-AC1"
       ]
     },
     "tests/test_eda.py::test_a_planted_later_row_changes_no_threshold_figure": {
@@ -13379,7 +13612,8 @@
       ],
       "kind": "real check",
       "requirements": [
-        "AG-11-AC2"
+        "AG-11-AC2",
+        "FR-05-AC1"
       ]
     },
     "tests/test_explain_agent.py::test_the_output_that_hit_the_token_limit_is_refused": {
@@ -13463,7 +13697,8 @@
       "kind": "real check",
       "requirements": [
         "AG-01",
-        "AG-26-AC1"
+        "AG-26-AC1",
+        "AI-01-AC1"
       ]
     },
     "tests/test_explanations.py::test_a_job_that_is_not_pending_makes_no_second_provider_call": {
@@ -13977,6 +14212,96 @@
         "FE-09-AC1"
       ]
     },
+    "tests/test_gap_closure.py::test_a_planted_style_error_fails_the_command_the_lint_job_runs": {
+      "code": [
+        ".github/workflows/ci.yml",
+        "pyproject.toml"
+      ],
+      "kind": "not tested (NEEDS ENVIRONMENT)",
+      "requirements": [
+        "EQ-02-AC1"
+      ]
+    },
+    "tests/test_gap_closure.py::test_a_request_makes_no_model_call_even_if_every_model_package_is_unimportable": {
+      "code": [
+        "src/earnings/api/routes.py",
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SV-01-AC2"
+      ]
+    },
+    "tests/test_gap_closure.py::test_a_stored_prediction_names_a_registered_model_and_the_feature_set_of_that_model": {
+      "code": [
+        "src/earnings/migrations/versions/0020_prediction.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FR-11-AC1"
+      ]
+    },
+    "tests/test_gap_closure.py::test_each_prediction_endpoint_returns_the_envelope_and_the_as_of_times": {
+      "code": [
+        "src/earnings/api/schemas.py",
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "API-04-AC1",
+        "SV-04-AC1"
+      ]
+    },
+    "tests/test_gap_closure.py::test_no_rouge_or_bertscore_measure_or_threshold_exists_in_the_code": {
+      "code": [
+        "src/earnings/explain_agent.py",
+        "src/earnings/verify.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SC-05-AC1"
+      ]
+    },
+    "tests/test_gap_closure.py::test_no_text_the_dashboard_or_the_api_can_show_uses_buy_sell_hold_or_target_language": {
+      "code": [
+        "src/dashboard/app.py",
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ET-04-AC1"
+      ]
+    },
+    "tests/test_gap_closure.py::test_the_api_role_cannot_write_any_table_of_the_evaluation_or_training_data": {
+      "code": [
+        "src/earnings/migrations/versions/0018_report_test_read_signoff.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "OR-03-AC1"
+      ]
+    },
+    "tests/test_gap_closure.py::test_the_prediction_says_whether_the_company_is_in_the_index_left_it_or_is_not_recorded": {
+      "code": [
+        "src/earnings/api/repositories.py",
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "UX-12-AC1"
+      ]
+    },
+    "tests/test_gap_closure.py::test_with_sector_scoring_switched_off_no_sector_column_exists_and_the_card_says_so": {
+      "code": [
+        "src/earnings/api/services.py",
+        "src/earnings/feature_registry.csv"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-09-AC2",
+        "SRS-14-AC1"
+      ]
+    },
     "tests/test_gaps.py::test_a_four_day_capture_gap_is_reported_and_the_events_in_it_are_flagged": {
       "code": [
         "src/earnings/consensus.py",
@@ -14399,6 +14724,7 @@
       ],
       "kind": "real check",
       "requirements": [
+        "DP-13-AC1",
         "SR-03-AC2"
       ]
     },
@@ -14499,6 +14825,16 @@
         "LC-08-AC1"
       ]
     },
+    "tests/test_licensing.py::test_no_source_reached_by_a_scraping_library_or_a_wiki_request_is_in_the_demo_bundle": {
+      "code": [
+        "src/earnings/licensing.py",
+        "src/earnings/source_register.csv"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "SR-07-AC2"
+      ]
+    },
     "tests/test_licensing.py::test_the_committed_notices_are_the_ones_the_registers_produce": {
       "code": [
         "src/earnings/licensing.py"
@@ -14515,6 +14851,7 @@
       ],
       "kind": "real check",
       "requirements": [
+        "DP-13-AC1",
         "SR-03-AC1"
       ]
     },
@@ -15053,7 +15390,8 @@
       ],
       "kind": "real check",
       "requirements": [
-        "DP-04-AC1"
+        "DP-04-AC1",
+        "OR-01-AC1"
       ]
     },
     "tests/test_operations.py::test_dp_05_ac1_every_runbook_step_has_a_dated_record_of_a_successful_run": {
@@ -15064,7 +15402,8 @@
       "kind": "real check",
       "requirements": [
         "DO-04-AC1",
-        "DP-05-AC1"
+        "DP-05-AC1",
+        "DP-14-AC1"
       ]
     },
     "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms": {
@@ -15076,7 +15415,8 @@
       "kind": "real check",
       "requirements": [
         "EQ-05-AC1",
-        "NFR-01-AC1"
+        "NFR-01-AC1",
+        "SV-09-AC1"
       ]
     },
     "tests/test_operations.py::test_eq_05_ac1_100_requests_from_one_client_get_the_rate_limit_at_60": {
@@ -15381,6 +15721,7 @@
       "kind": "real check",
       "requirements": [
         "MD-08-AC1",
+        "MD-11-AC1",
         "ML-05-AC1"
       ]
     },
@@ -15439,7 +15780,8 @@
       "kind": "real check",
       "requirements": [
         "FR-06",
-        "MD-18-AC1"
+        "MD-18-AC1",
+        "TR-06-AC1"
       ]
     },
     "tests/test_report.py::test_the_evaluation_job_refuses_synthetic_input_before_it_touches_anything": {
@@ -15532,53 +15874,11 @@
         "SV-01-AC1"
       ]
     },
-    "tests/test_req_api_and_serving.py::test_sv_01_ac2_a_request_makes_no_model_call": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-01-AC2"
-      ]
-    },
-    "tests/test_req_api_and_serving.py::test_sv_04_ac1_contract_test_checks_the_envelope_and_the": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-04-AC1"
-      ]
-    },
     "tests/test_req_api_and_serving.py::test_sv_08_ac2_the_error_log_line_exists": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "SV-08-AC2"
-      ]
-    },
-    "tests/test_req_api_and_serving.py::test_sv_09_ac1_load_test_report_states_the_95th_percentile": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "SV-09-AC1"
-      ]
-    },
-    "tests/test_req_api_and_serving.py::test_sv_10_ac2_redis_stopped_requests_pass_and_a_warning": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "SV-10-AC2"
-      ]
-    },
-    "tests/test_req_api_and_serving.py::test_sv_12_ac2_secret_scan_of_the_response_passes": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-12-AC2"
-      ]
-    },
-    "tests/test_req_api_and_serving.py::test_sv_13_ac2_a_cross_origin_test_request_from_an": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-13-AC2"
       ]
     },
     "tests/test_req_api_and_serving.py::test_sv_16_ac1_secret_scan_passes": {
@@ -15740,13 +16040,6 @@
       "kind": "expected failure (requirement not met yet)",
       "requirements": [
         "SR-06-AC1"
-      ]
-    },
-    "tests/test_req_data.py::test_sr_07_ac2_no_scraped_source_appears_in_the_demo": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SR-07-AC2"
       ]
     },
     "tests/test_req_data.py::test_sr_09_ac1_source_register_has_a_cost_column_and": {
@@ -16003,13 +16296,6 @@
         "DB-04"
       ]
     },
-    "tests/test_req_database.py::test_db_05_ac1_inserting_a_duplicate_of_each_fails": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "DB-05-AC1"
-      ]
-    },
     "tests/test_req_database.py::test_db_05_company_duplicate_is_refused_by_the_database": {
       "code": [
         "src/earnings/migrations/versions"
@@ -16017,13 +16303,6 @@
       "kind": "real check",
       "requirements": [
         "DB-05"
-      ]
-    },
-    "tests/test_req_database.py::test_db_06_ac1_insert_of_an_out_of_range_probability": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "DB-06-AC1"
       ]
     },
     "tests/test_req_database.py::test_db_07_ac1_schema_query_finds_no_timestamp_without_zone": {
@@ -16115,13 +16394,6 @@
         "DP-06-AC1"
       ]
     },
-    "tests/test_req_deployment_and_operations.py::test_dp_07_ac1_a_planted_duplicate_id_a_stale_generated": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "DP-07-AC1"
-      ]
-    },
     "tests/test_req_deployment_and_operations.py::test_dp_07_ci_runs_the_requirement_consistency_checks": {
       "code": [
         ".github/workflows/ci.yml",
@@ -16169,20 +16441,6 @@
       "kind": "not tested (BLOCKED)",
       "requirements": [
         "DP-12-AC1"
-      ]
-    },
-    "tests/test_req_deployment_and_operations.py::test_dp_13_ac1_the_demo_bundle_manifest_lists_each_source": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "DP-13-AC1"
-      ]
-    },
-    "tests/test_req_deployment_and_operations.py::test_dp_14_ac1_rollback_is_timed_once": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "DP-14-AC1"
       ]
     },
     "tests/test_req_deployment_and_operations.py::test_dp_14_ac2_service_scales_to_zero_in_a_test": {
@@ -16290,13 +16548,6 @@
         "UX-02-AC1"
       ]
     },
-    "tests/test_req_frontend.py::test_ux_12_ac1_placeholder": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "UX-12-AC1"
-      ]
-    },
     "tests/test_req_frontend.py::test_ux_13_ac1_placeholder": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -16348,20 +16599,6 @@
         "MD-02-AC1"
       ]
     },
-    "tests/test_req_modelling_and_evaluation.py::test_md_07_ac1_two_runs_give_identical_predictions_and_matching": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MD-07-AC1"
-      ]
-    },
-    "tests/test_req_modelling_and_evaluation.py::test_md_11_ac1_calibration_parameters_are_in_the_modelversion_record": {
-      "code": [],
-      "kind": "not tested (BLOCKED)",
-      "requirements": [
-        "MD-11-AC1"
-      ]
-    },
     "tests/test_req_modelling_and_evaluation.py::test_md_21_ac1_number_on_the_page_equals_the_stored": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -16397,46 +16634,11 @@
         "MD-27-AC1"
       ]
     },
-    "tests/test_req_product.py::test_api_04_ac1_contract_test_on_each_prediction_endpoint": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "API-04-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_ep_01_ac1_get_v1_predictions_ticker_latest_prediction_top": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "EP-01-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_ep_02_ac1_get_v1_predictions_ticker_sector_peer_list": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "EP-02-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_ep_06_ac1_get_v1_predictions_ticker_history_from_to": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "EP-06-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_ep_08_ac1_get_health_service_data_freshness_and_ingestion": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "EP-08-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_ep_09_ac1_get_metrics_service_metrics_for_scraping": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "EP-09-AC1"
       ]
     },
     "tests/test_req_product.py::test_er_01_ac2_system_logs_the_request_no_prediction_stored": {
@@ -16488,39 +16690,11 @@
         "ER-08-AC2"
       ]
     },
-    "tests/test_req_product.py::test_er_09_ac2_system_sector_features_switched_off_srs_14": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-09-AC2"
-      ]
-    },
     "tests/test_req_product.py::test_er_10_ac2_system_no_value_computed_srs_09": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "ER-10-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_er_11_ac2_system_logs_the_failure_with_prediction_identifier": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-11-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_ex_01_ac1_a_claim_with_no_link_is_rejected": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "EX-01-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_ex_02_ac1_every_stored_claim_has_a_label_and": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "EX-02-AC1"
       ]
     },
     "tests/test_req_product.py::test_ex_03_ac1_rank_agreement_test_on_the_evaluation_sample": {
@@ -16544,39 +16718,11 @@
         "FR-04-AC2"
       ]
     },
-    "tests/test_req_product.py::test_fr_05_ac1_given_an_explanation_citing_a_sentence_when": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-05-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_05_ac2_given_a_citation_that_cannot_be_found": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-05-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_06_ac1_given_the_evaluation_page_loads_then_every": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-06-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_fr_06_ac2_given_any_headline_metric_then_tr_01": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FR-06-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_06_ac3_given_the_full_model_does_not_outperform": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-06-AC3"
       ]
     },
     "tests/test_req_product.py::test_fr_07_ac1_given_a_data_source_returns_an_error": {
@@ -16600,13 +16746,6 @@
         "FR-07-AC3"
       ]
     },
-    "tests/test_req_product.py::test_fr_08_ac1_given_any_prediction_or_explanation_is_shown": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-08-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_fr_10_ac1_given_the_evaluation_page_then_a_calibration": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -16621,13 +16760,6 @@
         "FR-10-AC2"
       ]
     },
-    "tests/test_req_product.py::test_fr_11_ac1_given_a_prediction_is_stored_then_both": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-11-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_fr_12_ac1_srs_01_to_srs_14_pass": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -16640,20 +16772,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FR-18-AC3"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_19_ac2_given_the_job_completes_then_the_status": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-19-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_21_ac1_given_any_prediction_card_then_all_four": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-21-AC1"
       ]
     },
     "tests/test_req_product.py::test_fr_23_ac1_given_the_evaluation_page_then_the_thresholds": {
@@ -16724,48 +16842,6 @@
       "kind": "not tested (NEEDS MEASUREMENT)",
       "requirements": [
         "FR-27-AC4"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_28_ac1_given_a_first_visit_then_the_notice": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-28-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_28_ac2_given_any_screen_then_the_notice_can": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-28-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_29_ac1_given_the_evaluation_page_then_the_t1": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-29-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_29_ac2_given_any_headline_claim_then_it_names": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-29-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_ml_01_ac1_two_runs_with_the_same_seed_and": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ML-01-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_ml_02_ac1_access_log_shows_test_rows_read_only": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ML-02-AC1"
       ]
     },
     "tests/test_req_product.py::test_ml_04_ac1_explainer_and_model_share_the_artefact_identifier": {
@@ -17116,20 +17192,6 @@
         "SRS-13-AC1"
       ]
     },
-    "tests/test_req_product.py::test_srs_14_ac1_configuration_test_with_sector_history_missing_no": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SRS-14-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_tr_01_ac1_every_headline_metric_on_the_evaluation_page": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "TR-01-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_tr_02_ac1_the_evaluation_page_states_the_variant_count": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -17149,13 +17211,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "TR-05-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_tr_06_ac1_both_appear_in_the_fr_06_table": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "TR-06-AC1"
       ]
     },
     "tests/test_req_product.py::test_ui_01_ac1_typing_two_letters_shows_matching_tickers": {
@@ -17191,13 +17246,6 @@
       "kind": "not tested (NEEDS MEASUREMENT)",
       "requirements": [
         "UI-05-AC1"
-      ]
-    },
-    "tests/test_req_project_wide.py::test_ai_01_ac1_all_three_fields_are_non_null_on": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "AI-01-AC1"
       ]
     },
     "tests/test_req_project_wide.py::test_ai_02_ac1_regression_report_exists_for_each_change": {
@@ -17383,13 +17431,6 @@
         "EQ-01"
       ]
     },
-    "tests/test_req_project_wide.py::test_eq_02_ac1_a_planted_style_error_fails_the_job": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "EQ-02-AC1"
-      ]
-    },
     "tests/test_req_project_wide.py::test_eq_02_ci_runs_lint_format_and_type_checks": {
       "code": [
         ".github/workflows/ci.yml",
@@ -17503,32 +17544,11 @@
         "ET-03-AC1"
       ]
     },
-    "tests/test_req_project_wide.py::test_et_04_ac1_text_scan_of_all_alert_templates": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ET-04-AC1"
-      ]
-    },
-    "tests/test_req_project_wide.py::test_et_04_ac2_disclaimer_test_passes": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ET-04-AC2"
-      ]
-    },
     "tests/test_req_project_wide.py::test_et_05_ac1_written_confirmation_of_the_tier_and_declaration": {
       "code": [],
       "kind": "not tested (NEEDS PERSON)",
       "requirements": [
         "ET-05-AC1"
-      ]
-    },
-    "tests/test_req_project_wide.py::test_or_01_ac1_restore_test_log_exists": {
-      "code": [],
-      "kind": "not tested (NEEDS MEASUREMENT)",
-      "requirements": [
-        "OR-01-AC1"
       ]
     },
     "tests/test_req_project_wide.py::test_or_02_ac1_source_register_shows_zero_cost_for_every": {
@@ -17545,13 +17565,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "OR-02-AC2"
-      ]
-    },
-    "tests/test_req_project_wide.py::test_or_03_ac1_demo_service_account_has_no_write_rights": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "OR-03-AC1"
       ]
     },
     "tests/test_req_project_wide.py::test_pd_01_ac1_capacity_check_is_recorded_at_each_milestone": {
@@ -17644,13 +17657,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "SC-04-AC1"
-      ]
-    },
-    "tests/test_req_project_wide.py::test_sc_05_ac1_no_rouge_or_bertscore_threshold_exists_in": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SC-05-AC1"
       ]
     },
     "tests/test_req_project_wide.py::test_sc_06_ac1_an_adr_records_plain_sql_retrieval_with_the_licence_check": {
@@ -18338,7 +18344,8 @@
       "kind": "real check",
       "requirements": [
         "MD-08-AC2",
-        "ML-02"
+        "ML-02",
+        "ML-02-AC1"
       ]
     },
     "tests/test_split.py::test_the_test_years_cannot_be_loaded": {
@@ -18849,7 +18856,9 @@
       "kind": "real check",
       "requirements": [
         "MD-07",
-        "ML-01"
+        "MD-07-AC1",
+        "ML-01",
+        "ML-01-AC1"
       ]
     },
     "tests/test_transcripts.py::test_a_call_before_the_release_is_noted_and_one_far_after_it_is_a_violation": {
@@ -19583,7 +19592,8 @@
       ],
       "kind": "real check",
       "requirements": [
-        "AG-14-AC1"
+        "AG-14-AC1",
+        "EX-01-AC1"
       ]
     },
     "tests/test_verify.py::test_every_one_of_the_twenty_planted_cases_is_stopped": {
@@ -19603,7 +19613,10 @@
       ],
       "kind": "real check",
       "requirements": [
-        "AG-15-AC1"
+        "AG-15-AC1",
+        "ER-11-AC2",
+        "EX-02-AC1",
+        "FR-05-AC2"
       ]
     },
     "tests/test_verify.py::test_when_every_claim_fails_the_job_fails_with_the_stated_reason": {

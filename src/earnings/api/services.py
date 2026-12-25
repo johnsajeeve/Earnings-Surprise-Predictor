@@ -98,6 +98,7 @@ def latest_prediction(conn: Connection, raw_ticker: str, now: date | None = None
     return {
         "data": {
             "ticker": ticker, "company": name, "event": event, "predictions": items,
+            "index_status": repo.index_status(conn, company_id, now),
             "evidence_base": {
                 "training_window_from": record["trained_on_from"],
                 "training_window_to": record["trained_on_to"],

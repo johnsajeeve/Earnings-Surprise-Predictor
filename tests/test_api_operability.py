@@ -75,7 +75,7 @@ def test_a_missing_artefact_fails_and_no_stored_prediction_is_not_a_failure(clie
     assert artefacts.verify("/nowhere/at/all", "a" * 64) is False
 
 
-@pytest.mark.req("SV-12-AC1", "PL-03-AC1", "NFR-03")
+@pytest.mark.req("SV-12-AC1", "PL-03-AC1", "NFR-03", "SV-12-AC2", "EP-08-AC1")
 @pytest.mark.code("src/earnings/api/main.py")
 def test_health_lists_the_latest_transcript_date_per_ticker_and_the_ingestion_runs(
     client, world, worker
@@ -97,7 +97,7 @@ def test_health_lists_the_latest_transcript_date_per_ticker_and_the_ingestion_ru
             assert value not in r.text, name
 
 
-@pytest.mark.req("SV-11-AC1", "NFR-12-AC1")
+@pytest.mark.req("SV-11-AC1", "NFR-12-AC1", "EP-09-AC1")
 @pytest.mark.code("src/earnings/api/metrics.py", "src/earnings/api/middleware.py")
 def test_metrics_count_by_route_template_and_never_name_a_ticker(client, world):
     client.get("/v1/predictions/SYN")
@@ -131,7 +131,7 @@ def test_the_histogram_counts_each_request_in_every_bucket_at_or_above_it():
     assert 'api_request_seconds_sum{method="GET",route="/x"} 0.730000' in body
 
 
-@pytest.mark.req("SV-13-AC1")
+@pytest.mark.req("SV-13-AC1", "SV-13-AC2")
 @pytest.mark.code("src/earnings/api/middleware.py")
 def test_an_oversized_body_is_refused_and_no_origin_is_allowed_across_sites(client, world):
     r = client.post("/v1/universe", content=b"x" * 5000)

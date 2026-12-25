@@ -22,18 +22,6 @@ def test_md_02_ac1_report_lists_the_three_models_with_the():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("MD-07-AC1")
-def test_md_07_ac1_two_runs_give_identical_predictions_and_matching():
-    """MD-07-AC1: Two runs give identical predictions and matching metrics (Product ML-01)."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MD-11-AC1")
-def test_md_11_ac1_calibration_parameters_are_in_the_modelversion_record():
-    """MD-11-AC1: Calibration parameters are in the ModelVersion record."""
-    not_tested("BLOCKED", "waits for open decision D-42")
-
-
 @pytest.mark.req("MD-21-AC1")
 def test_md_21_ac1_number_on_the_page_equals_the_stored():
     """MD-21-AC1: Number on the page equals the stored row."""

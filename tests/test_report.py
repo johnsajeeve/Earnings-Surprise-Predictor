@@ -51,7 +51,7 @@ def by(rows, version=None, metric=None, point="T0"):
     return got
 
 
-@pytest.mark.req("MD-18-AC1", "FR-06")
+@pytest.mark.req("MD-18-AC1", "FR-06", "TR-06-AC1")
 @pytest.mark.code("src/earnings/report.py")
 def test_every_model_and_both_baselines_are_scored_on_the_same_events_with_the_exclusion_count():
     rows, base = make()
