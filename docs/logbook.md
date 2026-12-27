@@ -929,3 +929,10 @@ A run killed by a restart stays "running" in the run records (DR-41). The stored
 - The full suite: 721 passed, 217 skipped, 5 expected failures, 0 failed. ruff, ruff format and mypy are clean.
 - What needs you, and why each remaining check is stuck: `audits/evidence/wave-8.1-gap-closure.md`.
 
+
+### 27 Dec 2026: the buildable group, first part (C-91, follow-up)
+- The dashboard now says "Data refresh failed on <date>. Showing the last stored result." beside a stored prediction when the health call reports a failed ingestion job (ER-04-AC1). A failed health call never hides the prediction.
+- Events of two label routes can no longer be loaded as one set (CE-05). The model card now has direct use, out-of-scope use, limitations with a recommendation each, and what was not measured (MD-24, MD-27). The report refuses to write rows whose interval, period, baselines or label route do not agree (MD-26).
+- Real tests added for ER-01-AC2, ER-02-AC2, FR-07-AC2 (database or Redis down), ER-06-AC2, UI-02, UI-03 and MD-21. Their placeholders are removed.
+- Not built, and why: MD-25 needs the confidence-band edges (open value, yours to give). UX-02 stays open: ER-08 to ER-10 are sector features, which are off (C-29). The model-library upgrade for the pip-audit finding waits for your yes and for the scoring run to end.
+- The full suite: all tests pass, none fail. ruff, ruff format and mypy are clean.

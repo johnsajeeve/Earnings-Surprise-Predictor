@@ -443,6 +443,7 @@
         "ER-01-AC1",
         "ER-02-AC1",
         "ER-03-AC1",
+        "ER-04-AC1",
         "ER-05-AC1",
         "ER-06-AC1",
         "ER-07-AC1",
@@ -465,6 +466,7 @@
         "FR-28-AC2",
         "FR-29-AC1",
         "FR-29-AC2",
+        "MD-21-AC1",
         "SCR-01-AC1",
         "SCR-02-AC1",
         "SCR-03-AC1",
@@ -472,6 +474,8 @@
         "SCR-05-AC1",
         "SR-11-AC1",
         "TR-01-AC1",
+        "UI-02-AC1",
+        "UI-03-AC1",
         "UX-01-AC2",
         "UX-02",
         "UX-03",
@@ -492,6 +496,7 @@
         "tests/test_dashboard.py::test_er_01_no_transcript",
         "tests/test_dashboard.py::test_er_02_ticker_not_in_universe",
         "tests/test_dashboard.py::test_er_03_a_bad_ticker_is_refused_before_any_call",
+        "tests/test_dashboard.py::test_er_04_a_failed_refresh_is_noted_beside_the_stored_result",
         "tests/test_dashboard.py::test_er_05_rate_limit_message_and_retry_after",
         "tests/test_dashboard.py::test_er_13_artefact_fault_is_the_one_503_message_with_no_detail",
         "tests/test_dashboard.py::test_er_14_every_other_failure_is_the_same_message_and_shows_no_exception",
@@ -533,6 +538,7 @@
         "ER-01-AC1",
         "ER-02-AC1",
         "ER-03-AC1",
+        "ER-04-AC1",
         "ER-05-AC1",
         "ER-10-AC1",
         "ER-12-AC1",
@@ -540,6 +546,7 @@
         "ER-14-AC1",
         "FR-01-AC3",
         "FR-06-AC3",
+        "MD-21-AC1",
         "SCR-01-AC1",
         "SCR-05-AC1",
         "UX-01-AC2",
@@ -552,6 +559,7 @@
         "tests/test_dashboard.py::test_er_01_no_transcript",
         "tests/test_dashboard.py::test_er_02_ticker_not_in_universe",
         "tests/test_dashboard.py::test_er_03_a_bad_ticker_is_refused_before_any_call",
+        "tests/test_dashboard.py::test_er_04_a_failed_refresh_is_noted_beside_the_stored_result",
         "tests/test_dashboard.py::test_er_05_rate_limit_message_and_retry_after",
         "tests/test_dashboard.py::test_er_13_artefact_fault_is_the_one_503_message_with_no_detail",
         "tests/test_dashboard.py::test_er_14_every_other_failure_is_the_same_message_and_shows_no_exception",
@@ -628,11 +636,13 @@
     "src/earnings/api/connection.py": {
       "requirements": [
         "EQ-05-AC1",
+        "FR-07-AC2",
         "NFR-01",
         "NFR-01-AC1",
         "SV-09-AC1"
       ],
       "tests": [
+        "tests/test_gap_closure.py::test_with_the_database_down_every_data_endpoint_is_503_and_with_redis_down_only_the_job_is",
         "tests/test_operations.py::test_a_request_takes_no_pooled_connection_until_its_route_uses_one",
         "tests/test_operations.py::test_a_route_gives_its_connection_back_before_the_response_is_built_also_on_an_error",
         "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms"
@@ -709,6 +719,8 @@
         "API-07-AC1",
         "DP-09-AC1",
         "EP-09-AC1",
+        "ER-01-AC2",
+        "ER-02-AC2",
         "ER-05",
         "ER-05-AC2",
         "NFR-11-AC1",
@@ -736,6 +748,7 @@
         "tests/test_api_operability.py::test_an_oversized_body_is_refused_and_no_origin_is_allowed_across_sites",
         "tests/test_api_operability.py::test_metrics_count_by_route_template_and_never_name_a_ticker",
         "tests/test_api_ratelimit.py::test_over_the_limit_a_request_gets_429_with_retry_after",
+        "tests/test_gap_closure.py::test_a_ticker_with_no_transcript_or_not_in_the_universe_is_logged_and_stores_nothing",
         "tests/test_req_api_and_serving.py::test_sv_01_ac1_the_api_code_imports_no_model_package",
         "tests/test_req_product.py::test_nfr_11_ac1_every_request_is_logged_with_id_latency_and_status",
         "tests/test_req_project_wide.py::test_sp_05_ac1_the_request_log_holds_only_the_allowed_fields",
@@ -776,6 +789,7 @@
         "FR-09-AC2",
         "FR-19-AC2",
         "MD-21",
+        "MD-21-AC1",
         "ML-06",
         "SV-01",
         "SV-03",
@@ -861,7 +875,9 @@
         "EP-06-AC1",
         "EP-07-AC1",
         "ER-01",
+        "ER-01-AC2",
         "ER-02",
+        "ER-02-AC2",
         "ER-03",
         "ER-03-AC2",
         "ER-09-AC2",
@@ -876,6 +892,7 @@
         "FR-01-AC2",
         "FR-04-AC1",
         "FR-06",
+        "FR-07-AC2",
         "FR-09-AC1",
         "FR-09-AC2",
         "FR-19",
@@ -889,6 +906,7 @@
         "FR-21-AC1",
         "FR-22",
         "MD-21",
+        "MD-21-AC1",
         "MD-23-AC1",
         "ML-06",
         "SRS-14-AC1",
@@ -934,10 +952,12 @@
         "tests/test_api_predictions.py::test_three_features_largest_first_and_the_evidence_base_of_the_model",
         "tests/test_api_ratelimit.py::test_a_range_over_ten_years_is_refused_and_ten_years_is_allowed",
         "tests/test_gap_closure.py::test_a_request_makes_no_model_call_even_if_every_model_package_is_unimportable",
+        "tests/test_gap_closure.py::test_a_ticker_with_no_transcript_or_not_in_the_universe_is_logged_and_stores_nothing",
         "tests/test_gap_closure.py::test_each_prediction_endpoint_returns_the_envelope_and_the_as_of_times",
         "tests/test_gap_closure.py::test_no_text_the_dashboard_or_the_api_can_show_uses_buy_sell_hold_or_target_language",
         "tests/test_gap_closure.py::test_the_prediction_says_whether_the_company_is_in_the_index_left_it_or_is_not_recorded",
-        "tests/test_gap_closure.py::test_with_sector_scoring_switched_off_no_sector_column_exists_and_the_card_says_so"
+        "tests/test_gap_closure.py::test_with_sector_scoring_switched_off_no_sector_column_exists_and_the_card_says_so",
+        "tests/test_gap_closure.py::test_with_the_database_down_every_data_endpoint_is_503_and_with_redis_down_only_the_job_is"
       ]
     },
     "src/earnings/backfill.py": {
@@ -1795,6 +1815,7 @@
         "AE-04-AC1",
         "CE-02-AC2",
         "CE-05",
+        "CE-05-AC1",
         "DB-01-AC2",
         "DB-04",
         "DB-04-AC1",
@@ -2050,6 +2071,8 @@
         "MD-11",
         "MD-11-AC1",
         "MD-21",
+        "MD-24-AC1",
+        "MD-27-AC1",
         "ML-02",
         "ML-03",
         "ML-05",
@@ -2066,6 +2089,7 @@
         "tests/test_registry.py::test_promotion_needs_the_report_the_test_read_and_a_signoff_by_another_person",
         "tests/test_registry.py::test_registration_fails_without_the_stored_report_and_then_succeeds",
         "tests/test_registry.py::test_registration_is_repeatable_and_refuses_a_different_artefact_or_no_calibration",
+        "tests/test_registry.py::test_the_card_has_direct_use_out_of_scope_use_limitations_with_advice_and_what_was_not_measured",
         "tests/test_registry.py::test_the_one_read_names_every_model_frozen_together_and_each_one_counts",
         "tests/test_report.py::test_the_rows_are_stored_and_a_registered_version_reads_them_back"
       ]
@@ -2096,6 +2120,7 @@
         "MD-18-AC1",
         "MD-19-AC1",
         "MD-21",
+        "MD-26-AC1",
         "ML-02",
         "SC-04",
         "SC-04-AC2",
@@ -2104,6 +2129,7 @@
       ],
       "tests": [
         "tests/test_report.py::test_a_failure_after_the_read_resumes_from_the_saved_rows_without_a_second_read",
+        "tests/test_report.py::test_a_figure_without_its_interval_period_events_label_or_baselines_fails_the_check",
         "tests/test_report.py::test_a_saved_file_without_a_logged_read_is_refused",
         "tests/test_report.py::test_both_the_uncalibrated_and_the_calibrated_brier_score_are_reported",
         "tests/test_report.py::test_every_model_and_both_baselines_are_scored_on_the_same_events_with_the_exclusion_count",
@@ -2283,6 +2309,7 @@
     },
     "src/earnings/split.py": {
       "requirements": [
+        "CE-05-AC1",
         "FR-03",
         "FR-03-AC1",
         "FR-03-AC2",
@@ -2302,6 +2329,7 @@
         "tests/test_split.py::test_a_database_with_no_test_event_gives_no_read_and_no_log_row",
         "tests/test_split.py::test_a_read_that_fails_leaves_no_log_row_and_returns_nothing",
         "tests/test_split.py::test_an_event_without_a_record_stops_the_load_and_other_versions_do_not_count",
+        "tests/test_split.py::test_events_of_two_label_routes_are_never_loaded_as_one_set",
         "tests/test_split.py::test_fr_03_ac1_a_training_row_dated_after_2021_fails_and_is_named",
         "tests/test_split.py::test_the_split_boundaries_hold_against_the_feature_matrix",
         "tests/test_split.py::test_the_test_years_are_read_once_and_the_log_shows_that_one_read",
@@ -2315,6 +2343,7 @@
       "requirements": [
         "AG-04",
         "DB-09",
+        "ER-06-AC2",
         "EX-01",
         "FD-02",
         "FD-03",
@@ -3762,7 +3791,8 @@
           "fingerprint": "aa8e468ea0de",
           "ref": "CE-05-AC1",
           "tests": [
-            "tests/test_req_data.py::test_ce_05_ac1_dataset_version_has_a_label_route_value"
+            "tests/test_events.py::test_the_event_table_refuses_missing_dates_unmarked_and_a_made_up_route",
+            "tests/test_split.py::test_events_of_two_label_routes_are_never_loaded_as_one_set"
           ],
           "text": "Dataset version has a label_route value."
         },
@@ -5012,7 +5042,7 @@
           "fingerprint": "9ff6a0d1163c",
           "ref": "ER-01-AC2",
           "tests": [
-            "tests/test_req_product.py::test_er_01_ac2_system_logs_the_request_no_prediction_stored"
+            "tests/test_gap_closure.py::test_a_ticker_with_no_transcript_or_not_in_the_universe_is_logged_and_stores_nothing"
           ],
           "text": "System: Logs the request; no prediction stored."
         }
@@ -5036,7 +5066,7 @@
           "fingerprint": "1e8af13e40aa",
           "ref": "ER-02-AC2",
           "tests": [
-            "tests/test_req_product.py::test_er_02_ac2_system_logs_the_request"
+            "tests/test_gap_closure.py::test_a_ticker_with_no_transcript_or_not_in_the_universe_is_logged_and_stores_nothing"
           ],
           "text": "System: Logs the request."
         }
@@ -5076,7 +5106,7 @@
           "fingerprint": "e9eebe03f4e9",
           "ref": "ER-04-AC1",
           "tests": [
-            "tests/test_req_product.py::test_er_04_ac1_user_sees_data_refresh_failed_on_date"
+            "tests/test_dashboard.py::test_er_04_a_failed_refresh_is_noted_beside_the_stored_result"
           ],
           "text": "User sees \"Data refresh failed on <date>. Showing the last stored result.\" beside the stored prediction."
         },
@@ -5130,7 +5160,7 @@
           "fingerprint": "565ce6241b4c",
           "ref": "ER-06-AC2",
           "tests": [
-            "tests/test_req_product.py::test_er_06_ac2_system_marks_trailing_features_as_unavailable"
+            "tests/test_tabular.py::test_three_earlier_surprises_are_limited_history"
           ],
           "text": "System: Marks trailing features as unavailable."
         }
@@ -6381,7 +6411,7 @@
           "fingerprint": "0c3d6cda0a30",
           "ref": "FR-07-AC2",
           "tests": [
-            "tests/test_req_product.py::test_fr_07_ac2_given_postgresql_is_unavailable_then_every_data"
+            "tests/test_gap_closure.py::test_with_the_database_down_every_data_endpoint_is_503_and_with_redis_down_only_the_job_is"
           ],
           "text": "Given PostgreSQL is unavailable, then every data endpoint returns 503 \"Service temporarily unavailable.\" with no partial result. Given Redis is unavailable, then only the explanation job endpoint returns 503, and other endpoints are unaffected."
         },
@@ -8254,7 +8284,8 @@
           "fingerprint": "169bf1a3d358",
           "ref": "MD-21-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_21_ac1_number_on_the_page_equals_the_stored"
+            "tests/test_api_evaluation.py::test_the_full_model_gives_its_stored_rows_with_their_ids_and_the_scored_events",
+            "tests/test_dashboard_views.py::test_a_full_model_that_loses_to_the_baseline_is_stated_in_plain_words"
           ],
           "text": "Number on the page equals the stored row."
         }
@@ -8318,7 +8349,7 @@
           "fingerprint": "84b32dc1b464",
           "ref": "MD-24-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_24_ac1_placeholder"
+            "tests/test_registry.py::test_the_card_has_direct_use_out_of_scope_use_limitations_with_advice_and_what_was_not_measured"
           ],
           "text": "The card has sections for direct use, out-of-scope use, and limitations each with a recommendation."
         }
@@ -8346,7 +8377,7 @@
           "fingerprint": "3dcb0aa36de1",
           "ref": "MD-26-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_26_ac1_placeholder"
+            "tests/test_report.py::test_a_figure_without_its_interval_period_events_label_or_baselines_fails_the_check"
           ],
           "text": "A figure missing any of these fails the report check."
         }
@@ -8360,7 +8391,7 @@
           "fingerprint": "4240befad35c",
           "ref": "MD-27-AC1",
           "tests": [
-            "tests/test_req_modelling_and_evaluation.py::test_md_27_ac1_placeholder"
+            "tests/test_registry.py::test_the_card_has_direct_use_out_of_scope_use_limitations_with_advice_and_what_was_not_measured"
           ],
           "text": "The report has a not-measured section with at least the coverage and survivorship gaps."
         }
@@ -10871,7 +10902,7 @@
           "fingerprint": "f8119b414c82",
           "ref": "UI-02-AC1",
           "tests": [
-            "tests/test_req_product.py::test_ui_02_ac1_automated_accessibility_check_finds_no_chart_without"
+            "tests/test_dashboard.py::test_scr_03_horizontal_bars_by_direction_and_the_same_numbers_as_a_table"
           ],
           "text": "Automated accessibility check finds no chart without an alternative."
         }
@@ -10885,7 +10916,7 @@
           "fingerprint": "27268074bc59",
           "ref": "UI-03-AC1",
           "tests": [
-            "tests/test_req_product.py::test_ui_03_ac1_each_citation_in_the_view_has_a"
+            "tests/test_dashboard_views.py::test_each_claim_shows_its_label_reason_cited_sentence_date_and_status"
           ],
           "text": "Each citation in the view has a visible status."
         }
@@ -11553,7 +11584,8 @@
       "requirements": [
         "EP-07-AC1",
         "FR-06",
-        "MD-21"
+        "MD-21",
+        "MD-21-AC1"
       ]
     },
     "tests/test_api_explanation.py::test_a_bad_or_unknown_ticker_is_refused_before_any_row_is_made": {
@@ -12535,6 +12567,16 @@
         "SCR-01-AC1"
       ]
     },
+    "tests/test_dashboard.py::test_er_04_a_failed_refresh_is_noted_beside_the_stored_result": {
+      "code": [
+        "src/dashboard/app.py",
+        "src/dashboard/client.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-04-AC1"
+      ]
+    },
     "tests/test_dashboard.py::test_er_05_rate_limit_message_and_retry_after": {
       "code": [
         "src/dashboard/app.py",
@@ -12607,7 +12649,8 @@
       ],
       "kind": "real check",
       "requirements": [
-        "SCR-03-AC1"
+        "SCR-03-AC1",
+        "UI-02-AC1"
       ]
     },
     "tests/test_dashboard.py::test_t0_and_t1_are_two_labelled_cards_and_the_t1_one_says_it_is_not_a_forecast": {
@@ -12743,6 +12786,7 @@
       "kind": "real check",
       "requirements": [
         "FR-06-AC3",
+        "MD-21-AC1",
         "UX-07-AC1"
       ]
     },
@@ -12828,6 +12872,7 @@
       "kind": "real check",
       "requirements": [
         "SCR-04-AC1",
+        "UI-03-AC1",
         "UX-04-AC1"
       ]
     },
@@ -13229,6 +13274,7 @@
       "kind": "real check",
       "requirements": [
         "CE-05",
+        "CE-05-AC1",
         "DB-06"
       ]
     },
@@ -14241,6 +14287,17 @@
         "FR-11-AC1"
       ]
     },
+    "tests/test_gap_closure.py::test_a_ticker_with_no_transcript_or_not_in_the_universe_is_logged_and_stores_nothing": {
+      "code": [
+        "src/earnings/api/middleware.py",
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-01-AC2",
+        "ER-02-AC2"
+      ]
+    },
     "tests/test_gap_closure.py::test_each_prediction_endpoint_returns_the_envelope_and_the_as_of_times": {
       "code": [
         "src/earnings/api/schemas.py",
@@ -14300,6 +14357,16 @@
       "requirements": [
         "ER-09-AC2",
         "SRS-14-AC1"
+      ]
+    },
+    "tests/test_gap_closure.py::test_with_the_database_down_every_data_endpoint_is_503_and_with_redis_down_only_the_job_is": {
+      "code": [
+        "src/earnings/api/connection.py",
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FR-07-AC2"
       ]
     },
     "tests/test_gaps.py::test_a_four_day_capture_gap_is_reported_and_the_events_in_it_are_flagged": {
@@ -15735,6 +15802,16 @@
         "ML-05"
       ]
     },
+    "tests/test_registry.py::test_the_card_has_direct_use_out_of_scope_use_limitations_with_advice_and_what_was_not_measured": {
+      "code": [
+        "src/earnings/registry.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-24-AC1",
+        "MD-27-AC1"
+      ]
+    },
     "tests/test_registry.py::test_the_one_read_names_every_model_frozen_together_and_each_one_counts": {
       "code": [
         "src/earnings/registry.py"
@@ -15753,6 +15830,15 @@
       "requirements": [
         "MD-08-AC2",
         "ML-02"
+      ]
+    },
+    "tests/test_report.py::test_a_figure_without_its_interval_period_events_label_or_baselines_fails_the_check": {
+      "code": [
+        "src/earnings/report.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "MD-26-AC1"
       ]
     },
     "tests/test_report.py::test_a_saved_file_without_a_logged_read_is_refused": {
@@ -15914,13 +16000,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "CE-04-AC1"
-      ]
-    },
-    "tests/test_req_data.py::test_ce_05_ac1_dataset_version_has_a_label_route_value": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "CE-05-AC1"
       ]
     },
     "tests/test_req_data.py::test_ce_06_ac1_test_a_planted_forecast_dated_d_or": {
@@ -16599,39 +16678,11 @@
         "MD-02-AC1"
       ]
     },
-    "tests/test_req_modelling_and_evaluation.py::test_md_21_ac1_number_on_the_page_equals_the_stored": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MD-21-AC1"
-      ]
-    },
-    "tests/test_req_modelling_and_evaluation.py::test_md_24_ac1_placeholder": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MD-24-AC1"
-      ]
-    },
     "tests/test_req_modelling_and_evaluation.py::test_md_25_ac1_placeholder": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "MD-25-AC1"
-      ]
-    },
-    "tests/test_req_modelling_and_evaluation.py::test_md_26_ac1_placeholder": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MD-26-AC1"
-      ]
-    },
-    "tests/test_req_modelling_and_evaluation.py::test_md_27_ac1_placeholder": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "MD-27-AC1"
       ]
     },
     "tests/test_req_product.py::test_ep_02_ac1_get_v1_predictions_ticker_sector_peer_list": {
@@ -16641,39 +16692,11 @@
         "EP-02-AC1"
       ]
     },
-    "tests/test_req_product.py::test_er_01_ac2_system_logs_the_request_no_prediction_stored": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-01-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_er_02_ac2_system_logs_the_request": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-02-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_er_04_ac1_user_sees_data_refresh_failed_on_date": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-04-AC1"
-      ]
-    },
     "tests/test_req_product.py::test_er_04_ac2_system_retries_up_to_three_times_then": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "ER-04-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_er_06_ac2_system_marks_trailing_features_as_unavailable": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-06-AC2"
       ]
     },
     "tests/test_req_product.py::test_er_08_ac1_user_sees_insufficient_peers_in_the_sector": {
@@ -16730,13 +16753,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FR-07-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_07_ac2_given_postgresql_is_unavailable_then_every_data": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-07-AC2"
       ]
     },
     "tests/test_req_product.py::test_fr_07_ac3_given_a_ticker_with_too_little_history": {
@@ -17218,20 +17234,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "UI-01-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_ui_02_ac1_automated_accessibility_check_finds_no_chart_without": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "UI-02-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_ui_03_ac1_each_citation_in_the_view_has_a": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "UI-03-AC1"
       ]
     },
     "tests/test_req_product.py::test_ui_04_ac1_view_lists_every_peer_used_in_the": {
@@ -18266,6 +18268,15 @@
         "MD-03"
       ]
     },
+    "tests/test_split.py::test_events_of_two_label_routes_are_never_loaded_as_one_set": {
+      "code": [
+        "src/earnings/split.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "CE-05-AC1"
+      ]
+    },
     "tests/test_split.py::test_fr_03_ac1_a_training_row_dated_after_2021_fails_and_is_named": {
       "code": [
         "src/earnings/split.py",
@@ -18698,6 +18709,7 @@
       ],
       "kind": "real check",
       "requirements": [
+        "ER-06-AC2",
         "FE-21-AC2"
       ]
     },

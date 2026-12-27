@@ -22,37 +22,9 @@ def test_md_02_ac1_report_lists_the_three_models_with_the():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("MD-21-AC1")
-def test_md_21_ac1_number_on_the_page_equals_the_stored():
-    """MD-21-AC1: Number on the page equals the stored row."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("MD-24-AC1")
-def test_md_24_ac1_placeholder():
-    """MD-24-AC1: The card has sections for direct use, out-of-scope use, and limitations each
-    with a recommendation.
-    """
-    not_tested("NOT IMPLEMENTED", "no model card exists yet (Wave 3.5)")
-
-
 @pytest.mark.req("MD-25-AC1")
 def test_md_25_ac1_placeholder():
     """MD-25-AC1: The report has all three breakdowns with counts, and no rate for a group
     under 30 events.
-    """
-    not_tested("NOT IMPLEMENTED", "no evaluation report exists yet (Wave 3.4)")
-
-
-@pytest.mark.req("MD-26-AC1")
-def test_md_26_ac1_placeholder():
-    """MD-26-AC1: A figure missing any of these fails the report check."""
-    not_tested("NOT IMPLEMENTED", "no accuracy figure is produced yet (Wave 3.4)")
-
-
-@pytest.mark.req("MD-27-AC1")
-def test_md_27_ac1_placeholder():
-    """MD-27-AC1: The report has a not-measured section with at least the coverage and
-    survivorship gaps.
     """
     not_tested("NOT IMPLEMENTED", "no evaluation report exists yet (Wave 3.4)")

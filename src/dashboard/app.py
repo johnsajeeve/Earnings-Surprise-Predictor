@@ -120,6 +120,23 @@ def evidence_base(
         st.text("Inputs missing for this result: " + ", ".join(plain(m) for m in missing) + ".")
 
 
+def refresh_failure(health: api.Reply | None) -> str | None:
+    """ER-04: the note beside a stored result when the last data refresh failed, else None."""
+    if health is None or not health.ok or not isinstance(health.data, dict):
+        return None
+    ingestion = health.data.get("ingestion") or {}
+    jobs = ingestion.get("jobs") or {}
+    ended = [
+        str(j.get("ended_at") or "")[:10]
+        for j in jobs.values()
+        if isinstance(j, dict) and j.get("status") == "failed"
+    ]
+    if not ended:
+        return None
+    day = max(ended) or "an unknown date"
+    return f"Data refresh failed on {day}. Showing the last stored result."
+
+
 def show(reply: api.Reply) -> None:
     if not reply.ok or reply.data is None:
         st.error(reply.message or api.UNAVAILABLE)
@@ -129,6 +146,9 @@ def show(reply: api.Reply) -> None:
     body = reply.data
     data = body.get("data", {})
     st.info(DISCLAIMER)
+    note = refresh_failure(st.session_state.get("health"))
+    if note:
+        st.warning(note)  # ER-04
     st.header(plain(f"{data.get('ticker', '')}: {data.get('company', '')}"))
     event = data.get("event") or {}
     st.text(f"Period ending {event.get('period_end')}, announced {event.get('announcement_date')}")
@@ -386,6 +406,7 @@ def main() -> None:
     if go:
         reply = client.prediction(ticker)
         st.session_state["reply"] = reply
+        st.session_state["health"] = client.health() if reply.ok else None
         st.session_state["shown_ticker"] = ticker.strip().upper() if reply.ok else None
         st.session_state["history_page"] = 1
         st.session_state.pop("expl", None)

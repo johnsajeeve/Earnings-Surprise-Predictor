@@ -137,6 +137,37 @@ LIMITS = (
 )
 
 
+RECOMMENDATIONS = (  # one for each limitation above, in the same order (MD-24)
+    "read the 2022 figures as an upper bound, and rely on the test-year figures.",
+    "compare the class shares of the predictions with those of the labels before trusting a class.",
+    "report the result as it is, and do not tune the model to the test years.",
+    "use the output only to study what the model used.",
+)
+DIRECT_USE = (
+    "Predict the class (miss, in-line, beat) of the earnings surprise of a company in the 100 "
+    "company universe. T0 uses what was known before the call; T1 uses the call itself and is a "
+    "nowcast, not a forecast. Recommendation: read the class with its three probabilities, its "
+    "interval and the baselines beside it.",
+)
+OUT_OF_SCOPE = (
+    "Trading or investment decisions, and price targets. Recommendation: do not use the output "
+    "as a signal; it says what a model used, not what the price will do.",
+    "Companies outside the universe, and quarters outside 2015 to 2024. Recommendation: treat "
+    "any answer for them as unsupported.",
+    "Using the T1 result as a forecast. Recommendation: use only the T0 result before the call.",
+)
+NOT_MEASURED = (
+    "Transcript coverage differs between companies still in the index and companies that left "
+    "it, so removed companies may be under-represented (survivorship). The gap is reported "
+    "in the coverage report, not corrected.",
+    "Coverage: events with no transcript get no prediction, and the share of events with one is "
+    "not the share of all announcements.",
+    "Performance by sector: sector scoring is switched off (decision C-29), so no sector result "
+    "exists.",
+    "Behaviour on data after 2024 or on a change of the transcript source.",
+)
+
+
 def model_card(engine: Engine, model_version: str) -> str:
     """MR-02: objective, data, assumptions, limitations and tests, written from the stored
     record and the stored report only."""
@@ -165,8 +196,17 @@ def model_card(engine: Engine, model_version: str) -> str:
         f"- Calibration: {json.dumps(row.calibration, sort_keys=True)}.",
         f"- Owner: {row.owner}. Seed {row.seed}. Artefact checksum {row.checksum}.",
         "",
+        "## Direct use",
+        *[f"- {t}" for t in DIRECT_USE],
+        "",
+        "## Out-of-scope use",
+        *[f"- {t}" for t in OUT_OF_SCOPE],
+        "",
         "## Limitations",
-        *[f"- {t}" for t in LIMITS],
+        *[f"- {t} Recommendation: {r}" for t, r in zip(LIMITS, RECOMMENDATIONS, strict=True)],
+        "",
+        "## Not measured",
+        *[f"- {t}" for t in NOT_MEASURED],
         "",
         "## Tests (stored report; each number links to its row in evaluation_report)",
     ]

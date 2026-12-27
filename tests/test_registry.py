@@ -186,3 +186,27 @@ def test_every_registered_version_has_an_inventory_entry_and_a_model_card(worker
     assert "optimistic" in card and "Not investment advice" in card
     with pytest.raises(registry.RegistryError, match="not registered"):
         registry.model_card(worker, "nope")
+
+
+@pytest.mark.req("MD-24-AC1", "MD-27-AC1")
+@pytest.mark.code("src/earnings/registry.py")
+def test_the_card_has_direct_use_out_of_scope_use_limitations_with_advice_and_what_was_not_measured(
+    worker, tmp_path
+):
+    report(worker, "abc123")
+    registry.register(worker, run_folder(tmp_path), CAL, "John", "Predict the class")
+    card = registry.model_card(worker, "abc123")
+    sections = {}
+    current = None
+    for line in card.splitlines():
+        if line.startswith("## "):
+            current = sections.setdefault(line[3:], [])
+        elif current is not None and line.startswith("- "):
+            current.append(line)
+    for name in ("Direct use", "Out-of-scope use", "Limitations", "Not measured"):
+        assert sections[name], name
+    for name in ("Direct use", "Out-of-scope use"):
+        assert all("Recommendation:" in line for line in sections[name]), name
+    assert all("Recommendation:" in line for line in sections["Limitations"])
+    not_measured = " ".join(sections["Not measured"]).lower()
+    assert "survivorship" in not_measured and "coverage" in not_measured

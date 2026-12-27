@@ -42,37 +42,11 @@ def test_ep_02_ac1_get_v1_predictions_ticker_sector_peer_list():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("ER-01-AC2")
-def test_er_01_ac2_system_logs_the_request_no_prediction_stored():
-    """ER-01-AC2: System: Logs the request; no prediction stored."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ER-02-AC2")
-def test_er_02_ac2_system_logs_the_request():
-    """ER-02-AC2: System: Logs the request."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ER-04-AC1")
-def test_er_04_ac1_user_sees_data_refresh_failed_on_date():
-    """ER-04-AC1: User sees "Data refresh failed on <date>. Showing the last stored result."
-    beside the stored prediction.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("ER-04-AC2")
 def test_er_04_ac2_system_retries_up_to_three_times_then():
     """ER-04-AC2: System: Retries up to three times, then dead-letters the task (PL-02);
     marks the run failed (PL-01); /health shows ingestion degraded; stores no partial event.
     """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("ER-06-AC2")
-def test_er_06_ac2_system_marks_trailing_features_as_unavailable():
-    """ER-06-AC2: System: Marks trailing features as unavailable."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
@@ -130,15 +104,6 @@ def test_fr_07_ac1_given_a_data_source_returns_an_error():
     changing its HTTP status. Predictions already stored are still served, with the warning
     "Data refresh failed on <date>. Showing the last stored result." in the response
     envelope (API-04).
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-07-AC2")
-def test_fr_07_ac2_given_postgresql_is_unavailable_then_every_data():
-    """FR-07-AC2: Given PostgreSQL is unavailable, then every data endpoint returns 503
-    "Service temporarily unavailable." with no partial result. Given Redis is unavailable,
-    then only the explanation job endpoint returns 503, and other endpoints are unaffected.
     """
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
@@ -771,18 +736,6 @@ def test_tr_05_ac1_decile_calibration_plot_exists():
 @pytest.mark.req("UI-01-AC1")
 def test_ui_01_ac1_typing_two_letters_shows_matching_tickers():
     """UI-01-AC1: Typing two letters shows matching tickers."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("UI-02-AC1")
-def test_ui_02_ac1_automated_accessibility_check_finds_no_chart_without():
-    """UI-02-AC1: Automated accessibility check finds no chart without an alternative."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("UI-03-AC1")
-def test_ui_03_ac1_each_citation_in_the_view_has_a():
-    """UI-03-AC1: Each citation in the view has a visible status."""
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 

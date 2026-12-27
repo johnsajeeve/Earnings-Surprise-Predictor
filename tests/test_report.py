@@ -293,3 +293,26 @@ def test_a_saved_file_without_a_logged_read_is_refused(worker, tmp_path):
     (d / report.SAVED_READ).write_text("{}", encoding="utf-8")
     with pytest.raises(report.ReportError, match="log holds no read"):
         report.run(worker, d, "real", "C-TEST", "accuracy", 20, 3)
+
+
+@pytest.mark.req("MD-26-AC1")
+@pytest.mark.code("src/earnings/report.py")
+def test_a_figure_without_its_interval_period_events_label_or_baselines_fails_the_check():
+    rows, _ = make()
+    assert report.figure_problems(rows, "time-series") == []
+    assert report.figure_problems(rows, " ") == ["no label route (the label definition)"]
+    (target,) = by(rows, "full-T0", "accuracy")
+    no_interval = [r if r is not target else report.Row(r.model_version, r.prediction_point,
+                   r.metric, r.value, None, None) for r in rows]  # fmt: skip
+    found = report.figure_problems(no_interval, "time-series")
+    assert found == ["T0 full-T0 accuracy: no interval"]
+    no_baselines = [r for r in rows if r.model_version != "baselines"]
+    assert "T0: no baselines scored on the same events" in report.figure_problems(
+        no_baselines, "time-series"
+    )
+    no_period = [r for r in rows if r.model_version != "labels"]
+    assert "T0: no period (label shares by year)" in report.figure_problems(
+        no_period, "time-series"
+    )
+    no_count = [r for r in rows if r.metric != "n_full"]
+    assert any("no number of events" in p for p in report.figure_problems(no_count, "time-series"))

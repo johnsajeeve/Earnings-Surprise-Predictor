@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 from sqlalchemy import text
-from sqlalchemy.exc import DBAPIError
+from sqlalchemy.exc import DBAPIError, OperationalError
 
 from earnings.db import get_engine
 from test_api_predictions import PROBS, client, worker, world  # noqa: F401
@@ -57,11 +57,14 @@ def test_the_api_role_cannot_write_any_table_of_the_evaluation_or_training_data(
         "DELETE FROM test_read_log",
         "INSERT INTO signoff DEFAULT VALUES",
     )
-    for sql in statements:
-        with pytest.raises(DBAPIError) as caught:
-            with api.begin() as conn:
-                conn.execute(text(sql))
-        assert "permission denied" in str(caught.value), sql
+    try:
+        for sql in statements:
+            with pytest.raises(DBAPIError) as caught:
+                with api.begin() as conn:
+                    conn.execute(text(sql))
+            assert "permission denied" in str(caught.value), sql
+    finally:
+        api.dispose()  # an open pooled connection would stop the test database being dropped
 
 
 @pytest.mark.req("UX-12-AC1")
@@ -220,3 +223,56 @@ def test_a_stored_prediction_names_a_registered_model_and_the_feature_set_of_tha
                 "input_as_of) VALUES (:e, 'T1', 'not-registered', 'fv1', 'beat', "
                 "CAST(:p AS jsonb), 0.5, '[]', '{}')"
             ), {"e": world["a"], "p": json.dumps(PROBS)})  # fmt: skip
+
+
+@pytest.mark.req("ER-01-AC2", "ER-02-AC2")
+@pytest.mark.code("src/earnings/api/middleware.py", "src/earnings/api/services.py")
+def test_a_ticker_with_no_transcript_or_not_in_the_universe_is_logged_and_stores_nothing(
+    client, world, worker, request_log
+):
+    def stored():
+        with worker.connect() as conn:
+            return conn.execute(text("SELECT count(*) FROM prediction")).scalar_one()
+
+    before = stored()
+    no_transcript = client.get("/v1/predictions/NOP")
+    unknown = client.get("/v1/predictions/ZZZ")
+    assert (no_transcript.status_code, unknown.status_code) == (404, 404)
+    assert any(
+        f"request_id={no_transcript.headers['X-Request-ID']} " in line and "status=404" in line
+        for line in request_log
+    )
+    assert any(
+        f"request_id={unknown.headers['X-Request-ID']} " in line and "status=404" in line
+        for line in request_log
+    )
+    assert stored() == before  # no prediction was stored by either request
+
+
+@pytest.mark.req("FR-07-AC2")
+@pytest.mark.code("src/earnings/api/connection.py", "src/earnings/api/services.py")
+def test_with_the_database_down_every_data_endpoint_is_503_and_with_redis_down_only_the_job_is(
+    client, world, monkeypatch
+):
+    from earnings.api import connection, services
+
+    reads = ("/v1/predictions/SYN", "/v1/predictions/SYN/history", "/v1/universe",
+             "/v1/evaluation/metrics?model=full", "/v1/predictions/SYN/explanation")  # fmt: skip
+
+    def redis_down(job):
+        raise ConnectionError("redis down")
+
+    monkeypatch.setattr(services, "enqueue", redis_down)
+    for path in reads:  # Redis down: reads are not affected
+        assert client.get(path).status_code in (200, 404), path
+    assert client.post("/v1/predictions/SYN/explanation/jobs").status_code == 503
+
+    def database_down():
+        raise OperationalError("SELECT 1", {}, Exception("connection refused"))
+
+    monkeypatch.setattr(connection, "get_engine", lambda role="api": database_down())
+    for path in reads:
+        r = client.get(path)
+        assert r.status_code == 503, path
+        assert r.json()["message"] == "Service temporarily unavailable."
+        assert "data" not in r.json(), path  # no partial result

@@ -105,7 +105,7 @@ def test_after_120_seconds_the_page_stops_checking_and_says_so(monkeypatch, cloc
     assert len(session.calls) > checked  # the user can still ask once
 
 
-@pytest.mark.req("UX-04-AC1", "SCR-04-AC1")
+@pytest.mark.req("UX-04-AC1", "SCR-04-AC1", "UI-03-AC1")
 @pytest.mark.code("src/dashboard/app.py")
 def test_each_claim_shows_its_label_reason_cited_sentence_date_and_status(monkeypatch, clock):
     at, _ = page(monkeypatch, Response(200, body()), routes={"/explanation": explanation()})
@@ -298,7 +298,7 @@ def open_evaluation(monkeypatch, routes):
     return at, session
 
 
-@pytest.mark.req("UX-07-AC1", "FR-06-AC3")
+@pytest.mark.req("UX-07-AC1", "FR-06-AC3", "MD-21-AC1")
 @pytest.mark.code("src/dashboard/app.py", "src/dashboard/client.py")
 def test_a_full_model_that_loses_to_the_baseline_is_stated_in_plain_words(monkeypatch, clock):
     at, _ = open_evaluation(monkeypatch, evaluation_routes())

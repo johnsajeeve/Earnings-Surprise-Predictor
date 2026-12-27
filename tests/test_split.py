@@ -268,3 +268,15 @@ def test_a_database_with_no_test_event_gives_no_read_and_no_log_row(worker):
         split.read_test_once(worker, "v1", "m", "j")
     with worker.connect() as conn:
         assert conn.execute(text("SELECT count(*) FROM test_read_log")).scalar() == 0
+
+
+@pytest.mark.req("CE-05-AC1")
+@pytest.mark.code("src/earnings/split.py")
+def test_events_of_two_label_routes_are_never_loaded_as_one_set(worker):
+    ids = _matrix(worker, "v1")
+    assert len(split.load(worker, "train", "T0", "v1")) == 3  # one route: loads
+    with worker.begin() as conn:
+        conn.execute(text("UPDATE earnings_event SET label_route = 'consensus' "
+                          "WHERE event_id = :e"), {"e": ids[DAYS[2]]})  # fmt: skip
+    with pytest.raises(split.SplitError, match="more than one label route"):
+        split.load(worker, "train", "T0", "v1")

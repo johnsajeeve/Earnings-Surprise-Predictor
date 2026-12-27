@@ -174,7 +174,7 @@ def test_events_carry_three_dates_and_a_route_and_a_late_transcript_is_excluded(
         assert conn.execute(text("SELECT count(*) FROM earnings_event")).scalar_one() == 3
 
 
-@pytest.mark.req("DB-06", "CE-05")
+@pytest.mark.req("DB-06", "CE-05", "CE-05-AC1")
 @pytest.mark.code("src/earnings/migrations/versions")
 def test_the_event_table_refuses_missing_dates_unmarked_and_a_made_up_route(engines):
     from sqlalchemy.exc import DBAPIError

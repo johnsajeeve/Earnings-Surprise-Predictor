@@ -40,12 +40,6 @@ def test_ce_04_ac1_exclusion_count_is_reported_per_year():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("CE-05-AC1")
-def test_ce_05_ac1_dataset_version_has_a_label_route_value():
-    """CE-05-AC1: Dataset version has a label_route value."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("CE-06-AC1")
 def test_ce_06_ac1_test_a_planted_forecast_dated_d_or():
     """CE-06-AC1: Test: a planted forecast dated D or later is excluded."""

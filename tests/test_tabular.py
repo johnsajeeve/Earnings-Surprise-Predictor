@@ -258,7 +258,7 @@ def test_only_filings_before_the_day_are_read_and_the_first_filed_value_is_kept(
     assert (latest.revenue, latest.gross_profit) == (110, 22)
 
 
-@pytest.mark.req("FE-21-AC2")
+@pytest.mark.req("FE-21-AC2", "ER-06-AC2")
 @pytest.mark.code("src/earnings/tabular.py")
 def test_three_earlier_surprises_are_limited_history(worker):
     for n, sue in enumerate((1, 2, 3)):

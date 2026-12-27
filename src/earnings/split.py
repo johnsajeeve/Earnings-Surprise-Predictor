@@ -54,7 +54,7 @@ def check_part(rows: Sequence[Row], part: str) -> None:
 def _fetch(conn: Connection, part: str, point: str, version: str) -> list[Row]:
     first, last = PARTS[part]
     found = conn.execute(
-        text("SELECT e.event_id, e.announcement_date, e.sue, f.features FROM "
+        text("SELECT e.event_id, e.announcement_date, e.sue, f.features, e.label_route FROM "
              "earnings_event e LEFT JOIN feature_vector f ON f.event_id = e.event_id AND "
              "f.prediction_point = :p AND f.feature_set_version = :v WHERE "
              "e.status = 'included' AND e.sue IS NOT NULL AND e.announcement_date "
@@ -67,6 +67,9 @@ def _fetch(conn: Connection, part: str, point: str, version: str) -> list[Row]:
             f"{len(missing)} {part} events have no {point} record under version {version}, "
             f"for example {missing[:5]}"
         )
+    routes = sorted({r.label_route for r in found})
+    if len(routes) > 1:  # CE-05: the routes are never mixed in one set
+        raise SplitError(f"the {part} events carry more than one label route: {routes}")
     rows = [Row(r[0], r[1], float(r[2]), r[3]["values"]) for r in found]
     check_part(rows, part)
     return rows

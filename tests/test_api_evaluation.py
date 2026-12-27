@@ -62,7 +62,7 @@ def report(worker):
     return ids
 
 
-@pytest.mark.req("EP-07-AC1", "MD-21", "FR-06")
+@pytest.mark.req("EP-07-AC1", "MD-21", "FR-06", "MD-21-AC1")
 @pytest.mark.code("src/earnings/api/services.py", "src/earnings/api/repositories.py")
 def test_the_full_model_gives_its_stored_rows_with_their_ids_and_the_scored_events(client, report):
     r = client.get("/v1/evaluation/metrics", params={"model": "full"})

@@ -177,6 +177,26 @@ def test_er_01_no_transcript(monkeypatch):
     assert [e.value for e in at.error] == ["No transcript available for this ticker."]
 
 
+@pytest.mark.req("ER-04-AC1")
+@pytest.mark.code("src/dashboard/client.py", "src/dashboard/app.py")
+def test_er_04_a_failed_refresh_is_noted_beside_the_stored_result(monkeypatch):
+    failed = {"ingestion": {"jobs": {
+        "transcripts": {"status": "failed", "started_at": "2026-12-20T01:00:00Z",
+                        "ended_at": "2026-12-20T01:05:00Z"},
+        "prices": {"status": "succeeded", "started_at": None, "ended_at": "2026-12-21T01:00:00Z"},
+    }}}  # fmt: skip
+    at, _ = page(monkeypatch, Response(200, body()), routes={"/health": Response(200, failed)})
+    assert "Data refresh failed on 2026-12-20. Showing the last stored result." in [
+        e.value for e in at.warning
+    ]
+    assert "Synthetic One" in shown(at)  # the stored result is still shown
+    ok = {"ingestion": {"jobs": {"prices": {"status": "succeeded", "ended_at": None}}}}
+    at, _ = page(monkeypatch, Response(200, body()), routes={"/health": Response(200, ok)})
+    assert not any("Data refresh failed" in str(e.value) for e in at.warning)
+    at, _ = page(monkeypatch, Response(200, body()), routes={"/health": Response(503, None)})
+    assert not any("Data refresh failed" in str(e.value) for e in at.warning)
+
+
 @pytest.mark.req("ER-02-AC1")
 @pytest.mark.code("src/dashboard/client.py", "src/dashboard/app.py")
 def test_er_02_ticker_not_in_universe(monkeypatch):
@@ -267,7 +287,7 @@ def test_scr_02_the_card_shows_class_probabilities_confidence_evidence_as_of_and
     assert [i.value for i in at.info][0].startswith("This is not investment advice")  # same view
 
 
-@pytest.mark.req("SCR-03-AC1")
+@pytest.mark.req("SCR-03-AC1", "UI-02-AC1")
 @pytest.mark.code("src/dashboard/app.py")
 def test_scr_03_horizontal_bars_by_direction_and_the_same_numbers_as_a_table(monkeypatch):
     at, _ = page(monkeypatch, Response(200, body()))

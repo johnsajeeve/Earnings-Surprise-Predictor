@@ -151,6 +151,31 @@ def build(
     return rows
 
 
+def figure_problems(rows: Sequence[Row], label_route: str) -> list[str]:
+    """MD-26: every figure of a model or baseline has an interval, and its point has the period
+    (the years of the label shares), the number of events, the label definition (the route) and
+    the baselines scored on the same events. A report with a gap is not written."""
+    problems: list[str] = []
+    if not label_route.strip():
+        problems.append("no label route (the label definition)")
+    points = sorted({r.prediction_point for r in rows})
+    for point in points:
+        here = [r for r in rows if r.prediction_point == point]
+        if not any(r.model_version == "labels" and r.metric.startswith("share:") for r in here):
+            problems.append(f"{point}: no period (label shares by year)")
+        if not any(r.model_version == "baselines" and r.metric == "events_scored" for r in here):
+            problems.append(f"{point}: no baselines scored on the same events")
+        for r in here:
+            figure = r.metric in m.METRICS and r.model_version not in ("labels", "report")
+            if figure and (r.low is None or r.high is None):
+                problems.append(f"{point} {r.model_version} {r.metric}: no interval")
+            if figure and r.model_version.startswith("baseline:") is False:
+                if not any(x.metric.startswith("n_") and x.model_version == r.model_version
+                           for x in here):  # fmt: skip
+                    problems.append(f"{point} {r.model_version} {r.metric}: no number of events")
+    return problems
+
+
 def predict_all(frozen_dir: Path, rows_by_point: dict[str, list[split.Row]]) -> list[Scored]:
     """Load the four frozen models (checksum verified) and give each event's raw and calibrated
     probabilities. Needs XGBoost."""
@@ -281,6 +306,9 @@ def run(
     base = {p: m.comparison_rows(history, ids[p], train_classes) for p in got}
     rows = build(predict_all(frozen_dir, got), ids, classes, years, base, resamples, seed,
                  headline_metric, int(frozen["variants"]))  # fmt: skip
+    problems = figure_problems(rows, label_route)
+    if problems:
+        raise ReportError("the report has figures without their context: " + "; ".join(problems))
     return write_rows(engine, rows, label_route)
 
 
