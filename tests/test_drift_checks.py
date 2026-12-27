@@ -23,6 +23,10 @@ def run(tree, *args):
 def tree(tmp_path):
     """A working copy: the documents, audits and scripts are copied (the checks change them), the
     rest of the repository is linked, and the tests directory holds one SYNTHETIC test file."""
+    if not (ROOT / "docs").is_dir() or not (ROOT / ".github").is_dir():
+        from requirement_support import not_tested
+
+        not_tested("NEEDS REPO", "the test image does not hold docs, audits and .github")
     copy = tmp_path / "copy"
     copy.mkdir()
     skip = shutil.ignore_patterns("__pycache__")

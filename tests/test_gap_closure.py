@@ -24,7 +24,7 @@ MODEL_PACKAGES = ("xgboost", "torch", "transformers", "spacy", "shap", "sklearn"
 def test_a_request_makes_no_model_call_even_if_every_model_package_is_unimportable(
     client,
     world,
-    monkeypatch,  # noqa: F811
+    monkeypatch,
 ):
     for name in MODEL_PACKAGES:
         monkeypatch.setitem(sys.modules, name, None)  # an import now raises ImportError
@@ -46,7 +46,7 @@ def test_no_rouge_or_bertscore_measure_or_threshold_exists_in_the_code():
 
 @pytest.mark.req("OR-03-AC1")
 @pytest.mark.code("src/earnings/migrations/versions/0018_report_test_read_signoff.py")
-def test_the_api_role_cannot_write_any_table_of_the_evaluation_or_training_data(world):  # noqa: F811
+def test_the_api_role_cannot_write_any_table_of_the_evaluation_or_training_data(world):
     api = get_engine("api")
     statements = (
         "INSERT INTO evaluation_report (model_version, prediction_point, metric, value, "
@@ -69,7 +69,7 @@ def test_the_api_role_cannot_write_any_table_of_the_evaluation_or_training_data(
 def test_the_prediction_says_whether_the_company_is_in_the_index_left_it_or_is_not_recorded(
     client,
     world,
-    worker,  # noqa: F811
+    worker,
 ):
     from test_api_predictions import CO1, CO2
 
@@ -148,7 +148,7 @@ def test_with_sector_scoring_switched_off_no_sector_column_exists_and_the_card_s
 
 @pytest.mark.req("API-04-AC1", "SV-04-AC1")
 @pytest.mark.code("src/earnings/api/schemas.py", "src/earnings/api/services.py")
-def test_each_prediction_endpoint_returns_the_envelope_and_the_as_of_times(client, world):  # noqa: F811
+def test_each_prediction_endpoint_returns_the_envelope_and_the_as_of_times(client, world):
     latest = client.get("/v1/predictions/SYN").json()
     history = client.get("/v1/predictions/SYN/history").json()
     for body in (latest, history):
@@ -167,6 +167,10 @@ def test_a_planted_style_error_fails_the_command_the_lint_job_runs(tmp_path):
     import subprocess
 
     root = SRC.parents[1]
+    if not (root / ".github" / "workflows" / "ci.yml").exists():
+        from requirement_support import not_tested
+
+        not_tested("NEEDS REPO", "the test image does not hold .github")
     assert "- run: ruff check ." in (root / ".github/workflows/ci.yml").read_text("utf-8")
     ruff = [
         sys.executable,
@@ -195,7 +199,7 @@ def test_a_planted_style_error_fails_the_command_the_lint_job_runs(tmp_path):
 @pytest.mark.code("src/earnings/migrations/versions/0020_prediction.py")
 def test_a_stored_prediction_names_a_registered_model_and_the_feature_set_of_that_model(
     world,
-    worker,  # noqa: F811
+    worker,
 ):
     from sqlalchemy.exc import IntegrityError
 
