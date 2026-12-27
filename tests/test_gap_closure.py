@@ -276,3 +276,42 @@ def test_with_the_database_down_every_data_endpoint_is_503_and_with_redis_down_o
         assert r.status_code == 503, path
         assert r.json()["message"] == "Service temporarily unavailable."
         assert "data" not in r.json(), path  # no partial result
+
+
+TABLE_FEATURES = {  # the FR-24 table, each row to the registry columns that hold it
+    "finbert scores": ["finbert_positive", "finbert_negative", "finbert_neutral"],
+    "sentiment trajectory": ["sentiment_trajectory"],
+    "uncertainty score": ["uncertainty_score"],
+    "negation frequency": ["negation_frequency"],
+    "question count": ["question_count"],
+    "forward-guidance ratio": ["forward_guidance_ratio"],
+    "q&a sentiment delta": ["qa_sentiment_delta"],
+    "q&a only": ["qa_net_sentiment", "qa_hedge_rate"],
+    "sentiment surprise": ["sentiment_surprise"],
+    "surprise trend": ["surprise_trend"],
+    "margins and growth": ["revenue_growth", "gross_margin", "operating_margin"],
+    "surprise dispersion": ["surprise_dispersion"],
+    "price momentum": ["price_momentum"],
+}
+
+
+@pytest.mark.req("FR-24-AC1")
+@pytest.mark.code("src/earnings/feature_registry.csv", "src/earnings/features.py")
+def test_every_feature_of_the_fr_24_table_is_registered_with_a_source_and_an_as_of_rule():
+    from earnings import features as ft
+
+    reg = ft.registry()  # refuses an empty source, an empty as-of rule or an unknown source tag
+    names = set(reg)
+    for row, columns in TABLE_FEATURES.items():
+        for c in columns:
+            held = [n for n in names if n == c or n.endswith("_" + c)]
+            assert held, f"{row}: no registry column for {c}"
+            assert all(reg[n].source and reg[n].as_of for n in held)
+    # the sector row is not registered, and its drop is recorded in the decision log (C-29)
+    assert not [n for n in names if "sector" in n or "peer" in n]
+    log = SRC.parents[1] / "docs" / "decision-log.md"
+    if not log.exists():
+        from requirement_support import not_tested
+
+        not_tested("NEEDS REPO", "the test image does not hold docs")
+    assert re.search(r"^\| C-29 \| \*\*Sector scoring off", log.read_text("utf-8"), re.M)

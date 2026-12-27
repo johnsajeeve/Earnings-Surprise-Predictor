@@ -936,3 +936,7 @@ A run killed by a restart stays "running" in the run records (DR-41). The stored
 - Real tests added for ER-01-AC2, ER-02-AC2, FR-07-AC2 (database or Redis down), ER-06-AC2, UI-02, UI-03 and MD-21. Their placeholders are removed.
 - Not built, and why: MD-25 needs the confidence-band edges (open value, yours to give). UX-02 stays open: ER-08 to ER-10 are sector features, which are off (C-29). The model-library upgrade for the pip-audit finding waits for your yes and for the scoring run to end.
 - The full suite: all tests pass, none fail. ruff, ruff format and mypy are clean.
+
+### 27 Dec 2026: the buildable group, second part (C-91, follow-up)
+- Five more acceptance checks moved onto real tests: FR-04-AC2 (a positive value for miss reads "toward miss"), SV-08-AC2 (the error log line), FR-07-AC3 and FR-18-AC3 (fewer than four earlier calls or surprises give "Limited history"), and FR-24-AC1 (every feature of the table is registered with a source tag and as-of rule; the sector row is dropped with decision C-29).
+- Left open, with the reason: FR-24-AC2 (needs hand-calculated values from you or a fresh sheet), FR-07-AC1 (the API does not put the refresh warning in its response, only the dashboard does), MD-02 (the report rows carry no feature-set version), DB-14 (needs the loaded 100-company data), IG-09, DV-02-AC2, VL-03, VL-04, AE-03-AC2 (need the full run or measurements), UX-02 (sector error states are off).

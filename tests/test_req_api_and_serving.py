@@ -30,12 +30,6 @@ def test_sv_01_ac1_the_api_code_imports_no_model_package():
 
 # Placeholders written by scripts/requirement_tests.py scaffold. Replace the call to
 # not_tested() with a real check when the code this test exercises is built.
-@pytest.mark.req("SV-08-AC2")
-def test_sv_08_ac2_the_error_log_line_exists():
-    """SV-08-AC2: The error log line exists."""
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("SV-16-AC1")
 def test_sv_16_ac1_secret_scan_passes():
     """SV-16-AC1: Secret scan passes."""

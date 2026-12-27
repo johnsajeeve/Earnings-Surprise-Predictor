@@ -304,7 +304,7 @@ def call_on(engine, day, sentence, ref):
     return tid
 
 
-@pytest.mark.req("FE-18", "FE-26")
+@pytest.mark.req("FE-18", "FE-26", "FR-07-AC3", "FR-18-AC3")
 @pytest.mark.code("src/earnings/linguistic.py")
 def test_a_later_call_planted_after_the_cutoff_changes_nothing(worker):
     sentences = ["Sales grew.", "Sales fell.", "We met.", "Sales grew.", "Sales fell."]

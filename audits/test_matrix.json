@@ -604,7 +604,8 @@
         "ER-13-AC2",
         "MD-23-AC1",
         "SV-08",
-        "SV-08-AC1"
+        "SV-08-AC1",
+        "SV-08-AC2"
       ],
       "tests": [
         "tests/test_api_operability.py::test_a_missing_artefact_fails_and_no_stored_prediction_is_not_a_failure",
@@ -924,6 +925,7 @@
         "SV-07-AC1",
         "SV-07-AC2",
         "SV-08-AC1",
+        "SV-08-AC2",
         "SV-14",
         "UX-12-AC1"
       ],
@@ -1316,6 +1318,7 @@
     },
     "src/earnings/explain.py": {
       "requirements": [
+        "FR-04-AC2",
         "MD-12",
         "MD-12-AC1",
         "MD-12-AC2",
@@ -1414,12 +1417,14 @@
         "AG-04-AC1",
         "ER-09-AC2",
         "FE-27-AC1",
+        "FR-24-AC1",
         "SR-02-AC1",
         "SRS-14-AC1"
       ],
       "tests": [
         "tests/test_evidence.py::test_every_registered_feature_has_an_evidence_entry",
         "tests/test_features.py::test_every_column_of_a_record_has_a_registry_entry_with_a_source",
+        "tests/test_gap_closure.py::test_every_feature_of_the_fr_24_table_is_registered_with_a_source_and_an_as_of_rule",
         "tests/test_gap_closure.py::test_with_sector_scoring_switched_off_no_sector_column_exists_and_the_card_says_so"
       ]
     },
@@ -1442,6 +1447,7 @@
         "FE-29-AC1",
         "FE-31",
         "FE-31-AC1",
+        "FR-24-AC1",
         "IG-02",
         "IG-03-AC2",
         "MD-03",
@@ -1466,6 +1472,7 @@
         "tests/test_features.py::test_storing_twice_leaves_the_same_rows",
         "tests/test_features.py::test_the_version_covers_every_module_that_computes_a_value",
         "tests/test_features.py::test_two_runs_give_the_same_version_and_the_same_values",
+        "tests/test_gap_closure.py::test_every_feature_of_the_fr_24_table_is_registered_with_a_source_and_an_as_of_rule",
         "tests/test_split.py::test_records_are_made_for_2015_to_2022_and_never_for_the_test_years"
       ]
     },
@@ -1696,12 +1703,14 @@
         "FE-26",
         "FE-26-AC1",
         "FE-29",
+        "FR-07-AC3",
         "FR-16",
         "FR-17-AC1",
         "FR-17-AC2",
         "FR-18",
         "FR-18-AC1",
         "FR-18-AC2",
+        "FR-18-AC3",
         "IG-03-AC2",
         "MD-03-AC2"
       ],
@@ -2217,6 +2226,7 @@
     },
     "src/earnings/scoring.py": {
       "requirements": [
+        "FR-18-AC3",
         "FR-22-AC1",
         "MD-12",
         "MD-22",
@@ -2360,6 +2370,7 @@
         "FE-24",
         "FE-26",
         "FE-26-AC1",
+        "FR-07-AC3",
         "FR-24",
         "LB-01",
         "LB-04",
@@ -6329,7 +6340,7 @@
           "fingerprint": "730fd119c349",
           "ref": "FR-04-AC2",
           "tests": [
-            "tests/test_req_product.py::test_fr_04_ac2_given_a_feature_with_a_positive_shap"
+            "tests/test_explain.py::test_the_direction_is_relative_to_the_predicted_class_for_each_class"
           ],
           "text": "Given a feature with a positive SHAP value for miss, then its direction is labelled \"toward miss\"."
         }
@@ -6419,7 +6430,8 @@
           "fingerprint": "c8c1e463b1ee",
           "ref": "FR-07-AC3",
           "tests": [
-            "tests/test_req_product.py::test_fr_07_ac3_given_a_ticker_with_too_little_history"
+            "tests/test_linguistic.py::test_a_later_call_planted_after_the_cutoff_changes_nothing",
+            "tests/test_tabular.py::test_three_earlier_surprises_are_limited_history"
           ],
           "text": "Given a ticker with too little history for a trailing feature (fewer than five earlier calls at T0 for the sentiment surprise, or fewer than four prior SUE values for the surprise trend), then the prediction is returned with the label \"Limited history\" and that feature is marked as unavailable."
         }
@@ -6659,7 +6671,8 @@
           "fingerprint": "42be4d477dce",
           "ref": "FR-18-AC3",
           "tests": [
-            "tests/test_req_product.py::test_fr_18_ac3_given_the_call_being_scored_and_fewer"
+            "tests/test_linguistic.py::test_a_later_call_planted_after_the_cutoff_changes_nothing",
+            "tests/test_scoring.py::test_the_warnings_name_limited_history_and_the_unavailable_count"
           ],
           "text": "Given the call being scored and fewer than four calls before it, then the prediction carries the \"Limited history\" label (FR-07). At T0 the call being scored is the most recent earlier call."
         }
@@ -6789,7 +6802,7 @@
           "fingerprint": "3d1e68d2c13e",
           "ref": "FR-24-AC1",
           "tests": [
-            "tests/test_req_product.py::test_fr_24_ac1_given_the_feature_set_version_then_every"
+            "tests/test_gap_closure.py::test_every_feature_of_the_fr_24_table_is_registered_with_a_source_and_an_as_of_rule"
           ],
           "text": "Given the feature-set version, then every feature in the table is listed with its source tag and as-of rule, or is listed as dropped with a decision-log reference."
         },
@@ -10270,7 +10283,7 @@
           "fingerprint": "b70b8af7fb58",
           "ref": "SV-08-AC2",
           "tests": [
-            "tests/test_req_api_and_serving.py::test_sv_08_ac2_the_error_log_line_exists"
+            "tests/test_api_operability.py::test_an_altered_artefact_stops_the_prediction_endpoint_and_fails_health"
           ],
           "text": "The error log line exists."
         }
@@ -11691,7 +11704,8 @@
         "ER-13",
         "ER-13-AC2",
         "MD-23-AC1",
-        "SV-08-AC1"
+        "SV-08-AC1",
+        "SV-08-AC2"
       ]
     },
     "tests/test_api_operability.py::test_an_oversized_body_is_refused_and_no_origin_is_allowed_across_sites": {
@@ -13494,6 +13508,7 @@
       ],
       "kind": "real check",
       "requirements": [
+        "FR-04-AC2",
         "MD-13-AC1"
       ]
     },
@@ -14309,6 +14324,16 @@
         "SV-04-AC1"
       ]
     },
+    "tests/test_gap_closure.py::test_every_feature_of_the_fr_24_table_is_registered_with_a_source_and_an_as_of_rule": {
+      "code": [
+        "src/earnings/feature_registry.csv",
+        "src/earnings/features.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "FR-24-AC1"
+      ]
+    },
     "tests/test_gap_closure.py::test_no_rouge_or_bertscore_measure_or_threshold_exists_in_the_code": {
       "code": [
         "src/earnings/explain_agent.py",
@@ -14967,7 +14992,9 @@
       "kind": "real check",
       "requirements": [
         "FE-18",
-        "FE-26"
+        "FE-26",
+        "FR-07-AC3",
+        "FR-18-AC3"
       ]
     },
     "tests/test_linguistic.py::test_a_listed_phrase_or_a_later_period_counts_as_forward_guidance": {
@@ -15960,13 +15987,6 @@
         "SV-01-AC1"
       ]
     },
-    "tests/test_req_api_and_serving.py::test_sv_08_ac2_the_error_log_line_exists": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "SV-08-AC2"
-      ]
-    },
     "tests/test_req_api_and_serving.py::test_sv_16_ac1_secret_scan_passes": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -16734,13 +16754,6 @@
         "EX-05-AC1"
       ]
     },
-    "tests/test_req_product.py::test_fr_04_ac2_given_a_feature_with_a_positive_shap": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-04-AC2"
-      ]
-    },
     "tests/test_req_product.py::test_fr_06_ac2_given_any_headline_metric_then_tr_01": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
@@ -16753,13 +16766,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FR-07-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_07_ac3_given_a_ticker_with_too_little_history": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-07-AC3"
       ]
     },
     "tests/test_req_product.py::test_fr_10_ac1_given_the_evaluation_page_then_a_calibration": {
@@ -16783,25 +16789,11 @@
         "FR-12-AC1"
       ]
     },
-    "tests/test_req_product.py::test_fr_18_ac3_given_the_call_being_scored_and_fewer": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-18-AC3"
-      ]
-    },
     "tests/test_req_product.py::test_fr_23_ac1_given_the_evaluation_page_then_the_thresholds": {
       "code": [],
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FR-23-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_24_ac1_given_the_feature_set_version_then_every": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-24-AC1"
       ]
     },
     "tests/test_req_product.py::test_fr_24_ac2_given_a_fixture_event_then_each_computed": {
@@ -17933,6 +17925,7 @@
       ],
       "kind": "real check",
       "requirements": [
+        "FR-18-AC3",
         "MD-22"
       ]
     },
@@ -18710,7 +18703,8 @@
       "kind": "real check",
       "requirements": [
         "ER-06-AC2",
-        "FE-21-AC2"
+        "FE-21-AC2",
+        "FR-07-AC3"
       ]
     },
     "tests/test_test_records.py::test_records_are_made_only_under_the_frozen_version_and_with_a_decision": {

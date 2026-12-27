@@ -59,7 +59,7 @@ def test_an_unexpected_layout_is_refused(tmp_path, monkeypatch):
         explain.explain(booster, wrong, data[:3])
 
 
-@pytest.mark.req("MD-13-AC1")
+@pytest.mark.req("MD-13-AC1", "FR-04-AC2")
 @pytest.mark.code("src/earnings/explain.py")
 def test_the_direction_is_relative_to_the_predicted_class_for_each_class():
     for name in ("miss", "in-line", "beat"):

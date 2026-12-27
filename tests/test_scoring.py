@@ -177,7 +177,7 @@ def test_nothing_is_stored_when_one_record_breaks_the_as_of_rule(worker, tmp_pat
         assert conn.execute(text("SELECT count(*) FROM prediction")).scalar() == 0
 
 
-@pytest.mark.req("MD-22")
+@pytest.mark.req("MD-22", "FR-18-AC3")
 @pytest.mark.code("src/earnings/scoring.py")
 def test_the_warnings_name_limited_history_and_the_unavailable_count():
     assert scoring.warnings_of({}, {"a": 1.0}) == []

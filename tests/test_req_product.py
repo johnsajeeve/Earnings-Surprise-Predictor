@@ -80,14 +80,6 @@ def test_ex_05_ac1_agreement_statistic_exists_for_the_sample():
     not_tested("NEEDS PERSON", "needs a sign-off, review or approval by a person")
 
 
-@pytest.mark.req("FR-04-AC2")
-def test_fr_04_ac2_given_a_feature_with_a_positive_shap():
-    """FR-04-AC2: Given a feature with a positive SHAP value for miss, then its direction is
-    labelled "toward miss".
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FR-06-AC2")
 def test_fr_06_ac2_given_any_headline_metric_then_tr_01():
     """FR-06-AC2: Given any headline metric, then TR-01 (confidence intervals) and TR-02
@@ -104,16 +96,6 @@ def test_fr_07_ac1_given_a_data_source_returns_an_error():
     changing its HTTP status. Predictions already stored are still served, with the warning
     "Data refresh failed on <date>. Showing the last stored result." in the response
     envelope (API-04).
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-07-AC3")
-def test_fr_07_ac3_given_a_ticker_with_too_little_history():
-    """FR-07-AC3: Given a ticker with too little history for a trailing feature (fewer than
-    five earlier calls at T0 for the sentiment surprise, or fewer than four prior SUE values
-    for the surprise trend), then the prediction is returned with the label "Limited
-    history" and that feature is marked as unavailable.
     """
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
@@ -140,28 +122,10 @@ def test_fr_12_ac1_srs_01_to_srs_14_pass():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("FR-18-AC3")
-def test_fr_18_ac3_given_the_call_being_scored_and_fewer():
-    """FR-18-AC3: Given the call being scored and fewer than four calls before it, then the
-    prediction carries the "Limited history" label (FR-07). At T0 the call being scored is
-    the most recent earlier call.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FR-23-AC1")
 def test_fr_23_ac1_given_the_evaluation_page_then_the_thresholds():
     """FR-23-AC1: Given the evaluation page, then the thresholds shown equal the frozen
     values recorded under Data VL-06.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
-@pytest.mark.req("FR-24-AC1")
-def test_fr_24_ac1_given_the_feature_set_version_then_every():
-    """FR-24-AC1: Given the feature-set version, then every feature in the table is listed
-    with its source tag and as-of rule, or is listed as dropped with a decision-log
-    reference.
     """
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
