@@ -351,7 +351,7 @@ def test_a_new_snapshot_is_a_new_row_and_the_earlier_one_is_unchanged(engines):
     assert float(after[1].mean_estimate) == 1.7
 
 
-@pytest.mark.req("PL-04-AC1", "DB-13-AC1", "DB-13-AC2")
+@pytest.mark.req("PL-04-AC1", "DB-13-AC1", "DB-13-AC2", "ER-04-AC2", "FR-07-AC1")
 @pytest.mark.code("src/earnings/events.py")
 def test_short_history_is_rejected_with_its_reason_and_a_failed_build_leaves_whole_events_only(
     engines, monkeypatch

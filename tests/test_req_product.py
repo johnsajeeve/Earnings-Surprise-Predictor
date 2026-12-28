@@ -42,14 +42,6 @@ def test_ep_02_ac1_get_v1_predictions_ticker_sector_peer_list():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("ER-04-AC2")
-def test_er_04_ac2_system_retries_up_to_three_times_then():
-    """ER-04-AC2: System: Retries up to three times, then dead-letters the task (PL-02);
-    marks the run failed (PL-01); /health shows ingestion degraded; stores no partial event.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("ER-08-AC1")
 def test_er_08_ac1_user_sees_insufficient_peers_in_the_sector():
     """ER-08-AC1: User sees "Insufficient peers" in the sector section."""

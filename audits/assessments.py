@@ -852,3 +852,21 @@ for _status, _ids in _FOURTH.items():
                 f"Fourth independent audit, 1 December: {_status} "
                 f"(evidence/independent-audit-fourth-2026-12-01.md). Before it: {_was}. {_why}",
             )  # fmt: skip
+
+
+# ---- the independent audit of 28 December 2026 -----------------------------------------------------
+# It re-ran the suite and judged every requirement from the current repository. Where it assessed a
+# requirement the ledger already held, its class stands (it is the later, independent reading) and the
+# earlier entry is kept in the text. A requirement it classifies that had no entry is entered now.
+from assessments_2026_12_28 import AUDIT_2026_12_28  # noqa: E402
+
+for _id, (_status, _why) in AUDIT_2026_12_28.items():
+    _note = (
+        f"Independent audit, 28 December 2026 (audit_2026-12-28.md, Section 4): {_status}. {_why}"
+    )
+    if _id in ASSESSED:
+        _was, _files, _tests, _before = ASSESSED[_id]
+        _text = _note if _was == _status else f"{_note} Before it: {_was}. {_before}"
+        ASSESSED[_id] = (_status, _files, _tests, _text)
+    else:
+        ASSESSED[_id] = (_status, "-", "-", _note)

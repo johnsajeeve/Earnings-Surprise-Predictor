@@ -135,10 +135,6 @@ class ApiClient:
             return Reply(message=UNAVAILABLE, kind="unavailable")
         return self._get(f"/v1/evaluation/metrics?model={model}")
 
-    def health(self) -> Reply:
-        """The service health, for the ER-04 note. A failure here never hides the prediction."""
-        return self._get("/health")
-
 
 def from_environment() -> ApiClient:
     return ApiClient(

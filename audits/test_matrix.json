@@ -368,6 +368,14 @@
         "tests/test_operations.py::test_dp_04_ac1_the_restore_record_shows_every_table_with_matching_counts"
       ]
     },
+    "scripts/explain_queries.py": {
+      "requirements": [
+        "DB-14-AC1"
+      ],
+      "tests": [
+        "tests/test_gap_closure.py::test_the_stored_plans_of_the_six_named_queries_use_an_index_on_the_loaded_data"
+      ]
+    },
     "scripts/fault_injection.py": {
       "requirements": [
         "EQ-06-AC1"
@@ -383,8 +391,9 @@
         "SV-09-AC1"
       ],
       "tests": [
-        "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms",
-        "tests/test_operations.py::test_eq_05_ac1_100_requests_from_one_client_get_the_rate_limit_at_60"
+        "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_on_the_synthetic_data_runs",
+        "tests/test_operations.py::test_eq_05_ac1_100_requests_from_one_client_get_the_rate_limit_at_60",
+        "tests/test_operations.py::test_nfr_01_ac1_the_newest_full_data_load_test_has_p95_under_500_ms"
       ]
     },
     "scripts/measure_memory.py": {
@@ -496,7 +505,7 @@
         "tests/test_dashboard.py::test_er_01_no_transcript",
         "tests/test_dashboard.py::test_er_02_ticker_not_in_universe",
         "tests/test_dashboard.py::test_er_03_a_bad_ticker_is_refused_before_any_call",
-        "tests/test_dashboard.py::test_er_04_a_failed_refresh_is_noted_beside_the_stored_result",
+        "tests/test_dashboard.py::test_er_04_the_refresh_warning_of_the_api_is_shown_once_beside_the_stored_result",
         "tests/test_dashboard.py::test_er_05_rate_limit_message_and_retry_after",
         "tests/test_dashboard.py::test_er_13_artefact_fault_is_the_one_503_message_with_no_detail",
         "tests/test_dashboard.py::test_er_14_every_other_failure_is_the_same_message_and_shows_no_exception",
@@ -538,7 +547,6 @@
         "ER-01-AC1",
         "ER-02-AC1",
         "ER-03-AC1",
-        "ER-04-AC1",
         "ER-05-AC1",
         "ER-10-AC1",
         "ER-12-AC1",
@@ -559,7 +567,6 @@
         "tests/test_dashboard.py::test_er_01_no_transcript",
         "tests/test_dashboard.py::test_er_02_ticker_not_in_universe",
         "tests/test_dashboard.py::test_er_03_a_bad_ticker_is_refused_before_any_call",
-        "tests/test_dashboard.py::test_er_04_a_failed_refresh_is_noted_beside_the_stored_result",
         "tests/test_dashboard.py::test_er_05_rate_limit_message_and_retry_after",
         "tests/test_dashboard.py::test_er_13_artefact_fault_is_the_one_503_message_with_no_detail",
         "tests/test_dashboard.py::test_er_14_every_other_failure_is_the_same_message_and_shows_no_exception",
@@ -638,15 +645,13 @@
       "requirements": [
         "EQ-05-AC1",
         "FR-07-AC2",
-        "NFR-01",
-        "NFR-01-AC1",
-        "SV-09-AC1"
+        "NFR-01"
       ],
       "tests": [
         "tests/test_gap_closure.py::test_with_the_database_down_every_data_endpoint_is_503_and_with_redis_down_only_the_job_is",
         "tests/test_operations.py::test_a_request_takes_no_pooled_connection_until_its_route_uses_one",
         "tests/test_operations.py::test_a_route_gives_its_connection_back_before_the_response_is_built_also_on_an_error",
-        "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms"
+        "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_on_the_synthetic_data_runs"
       ]
     },
     "src/earnings/api/errors.py": {
@@ -678,6 +683,8 @@
         "API-03-AC1",
         "DP-01-AC1",
         "EP-08-AC1",
+        "ER-04-AC2",
+        "FR-07-AC1",
         "NFR-03",
         "NFR-04-AC1",
         "PL-03-AC1",
@@ -847,7 +854,8 @@
         "tests/test_api_predictions.py::test_the_specification_is_generated_and_lists_every_endpoint_under_v1",
         "tests/test_gap_closure.py::test_a_request_makes_no_model_call_even_if_every_model_package_is_unimportable",
         "tests/test_operations.py::test_a_route_gives_its_connection_back_before_the_response_is_built_also_on_an_error",
-        "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms"
+        "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_on_the_synthetic_data_runs",
+        "tests/test_operations.py::test_nfr_01_ac1_the_newest_full_data_load_test_has_p95_under_500_ms"
       ]
     },
     "src/earnings/api/schemas.py": {
@@ -958,6 +966,7 @@
         "tests/test_api_predictions.py::test_the_outcome_class_rule_is_the_analysis_rule",
         "tests/test_api_predictions.py::test_three_features_largest_first_and_the_evidence_base_of_the_model",
         "tests/test_api_ratelimit.py::test_a_range_over_ten_years_is_refused_and_ten_years_is_allowed",
+        "tests/test_dashboard.py::test_er_04_the_refresh_warning_of_the_api_is_shown_once_beside_the_stored_result",
         "tests/test_gap_closure.py::test_a_failed_refresh_puts_the_warning_in_the_prediction_response",
         "tests/test_gap_closure.py::test_a_request_makes_no_model_call_even_if_every_model_package_is_unimportable",
         "tests/test_gap_closure.py::test_a_ticker_with_no_transcript_or_not_in_the_universe_is_logged_and_stores_nothing",
@@ -1233,9 +1242,11 @@
         "DB-13-AC2",
         "DB-15-AC1",
         "DV-08-AC1",
+        "ER-04-AC2",
         "FR-02",
         "FR-02-AC1",
         "FR-02-AC2",
+        "FR-07-AC1",
         "FR-14",
         "FR-14-AC2",
         "IG-01-AC2",
@@ -1851,6 +1862,7 @@
         "DB-14",
         "DB-17-AC1",
         "DV-03-AC1",
+        "ER-04-AC2",
         "FD-02-AC1",
         "FD-03",
         "FD-03-AC1",
@@ -1862,6 +1874,7 @@
         "FE-29-AC1",
         "FR-02-AC1",
         "FR-02-AC2",
+        "FR-07-AC1",
         "FR-13-AC1",
         "FR-14-AC1",
         "FR-16-AC1",
@@ -2183,7 +2196,9 @@
     },
     "src/earnings/runlog.py": {
       "requirements": [
+        "ER-04-AC2",
         "FE-29",
+        "FR-07-AC1",
         "IG-02",
         "IG-03",
         "IG-03-AC1",
@@ -2407,6 +2422,8 @@
     "src/earnings/tasking.py": {
       "requirements": [
         "EQ-06-AC1",
+        "ER-04-AC2",
+        "FR-07-AC1",
         "IG-02",
         "IG-02-AC1",
         "IG-04",
@@ -4115,7 +4132,7 @@
           "fingerprint": "c41d812d12fd",
           "ref": "DB-14-AC1",
           "tests": [
-            "tests/test_req_database.py::test_db_14_ac1_explain_output_for_each_named_query_is"
+            "tests/test_gap_closure.py::test_the_stored_plans_of_the_six_named_queries_use_an_index_on_the_loaded_data"
           ],
           "text": "`EXPLAIN` output for each named query is stored and shows an index scan on the loaded 100-company data."
         }
@@ -4965,7 +4982,7 @@
           "fingerprint": "723e57131636",
           "ref": "EQ-05-AC1",
           "tests": [
-            "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms",
+            "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_on_the_synthetic_data_runs",
             "tests/test_operations.py::test_eq_05_ac1_100_requests_from_one_client_get_the_rate_limit_at_60"
           ],
           "text": "Load test report exists."
@@ -5123,7 +5140,7 @@
           "fingerprint": "e9eebe03f4e9",
           "ref": "ER-04-AC1",
           "tests": [
-            "tests/test_dashboard.py::test_er_04_a_failed_refresh_is_noted_beside_the_stored_result",
+            "tests/test_dashboard.py::test_er_04_the_refresh_warning_of_the_api_is_shown_once_beside_the_stored_result",
             "tests/test_gap_closure.py::test_a_failed_refresh_puts_the_warning_in_the_prediction_response"
           ],
           "text": "User sees \"Data refresh failed on <date>. Showing the last stored result.\" beside the stored prediction."
@@ -5132,7 +5149,10 @@
           "fingerprint": "465b4234c64b",
           "ref": "ER-04-AC2",
           "tests": [
-            "tests/test_req_product.py::test_er_04_ac2_system_retries_up_to_three_times_then"
+            "tests/test_api_operability.py::test_health_lists_the_latest_transcript_date_per_ticker_and_the_ingestion_runs",
+            "tests/test_events.py::test_short_history_is_rejected_with_its_reason_and_a_failed_build_leaves_whole_events_only",
+            "tests/test_ingestion_framework.py::test_a_forced_error_gives_status_failed",
+            "tests/test_ingestion_framework.py::test_an_injected_failure_gives_three_retries_and_one_dead_letter_row"
           ],
           "text": "System: Retries up to three times, then dead-letters the task (PL-02); marks the run failed (PL-01); /health shows ingestion degraded; stores no partial event."
         }
@@ -6421,7 +6441,11 @@
           "fingerprint": "df9202cb3ac2",
           "ref": "FR-07-AC1",
           "tests": [
-            "tests/test_gap_closure.py::test_a_failed_refresh_puts_the_warning_in_the_prediction_response"
+            "tests/test_api_operability.py::test_health_lists_the_latest_transcript_date_per_ticker_and_the_ingestion_runs",
+            "tests/test_events.py::test_short_history_is_rejected_with_its_reason_and_a_failed_build_leaves_whole_events_only",
+            "tests/test_gap_closure.py::test_a_failed_refresh_puts_the_warning_in_the_prediction_response",
+            "tests/test_ingestion_framework.py::test_a_forced_error_gives_status_failed",
+            "tests/test_ingestion_framework.py::test_an_injected_failure_gives_three_retries_and_one_dead_letter_row"
           ],
           "text": "Given a data source returns an error during ingestion, then the task retries and is then dead-lettered (PL-02), the run record shows the failure (PL-01), no partial event is stored (DB-13), and /health reports the ingestion status without changing its HTTP status. Predictions already stored are still served, with the warning \"Data refresh failed on <date>. Showing the last stored result.\" in the response envelope (API-04)."
         },
@@ -8604,7 +8628,7 @@
           "fingerprint": "729a6be1c450",
           "ref": "NFR-01-AC1",
           "tests": [
-            "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms"
+            "tests/test_operations.py::test_nfr_01_ac1_the_newest_full_data_load_test_has_p95_under_500_ms"
           ],
           "text": "Under 500 ms"
         }
@@ -10306,7 +10330,7 @@
           "fingerprint": "f8dfad5bd77e",
           "ref": "SV-09-AC1",
           "tests": [
-            "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms"
+            "tests/test_operations.py::test_nfr_01_ac1_the_newest_full_data_load_test_has_p95_under_500_ms"
           ],
           "text": "Load test report states the 95th percentile against 500 ms."
         }
@@ -11732,6 +11756,8 @@
       "kind": "real check",
       "requirements": [
         "EP-08-AC1",
+        "ER-04-AC2",
+        "FR-07-AC1",
         "NFR-03",
         "PL-03-AC1",
         "SV-12-AC1",
@@ -12588,10 +12614,10 @@
         "SCR-01-AC1"
       ]
     },
-    "tests/test_dashboard.py::test_er_04_a_failed_refresh_is_noted_beside_the_stored_result": {
+    "tests/test_dashboard.py::test_er_04_the_refresh_warning_of_the_api_is_shown_once_beside_the_stored_result": {
       "code": [
         "src/dashboard/app.py",
-        "src/dashboard/client.py"
+        "src/earnings/api/services.py"
       ],
       "kind": "real check",
       "requirements": [
@@ -13254,6 +13280,8 @@
       "requirements": [
         "DB-13-AC1",
         "DB-13-AC2",
+        "ER-04-AC2",
+        "FR-07-AC1",
         "PL-04-AC1"
       ]
     },
@@ -14391,6 +14419,15 @@
         "UX-12-AC1"
       ]
     },
+    "tests/test_gap_closure.py::test_the_stored_plans_of_the_six_named_queries_use_an_index_on_the_loaded_data": {
+      "code": [
+        "scripts/explain_queries.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "DB-14-AC1"
+      ]
+    },
     "tests/test_gap_closure.py::test_with_sector_scoring_switched_off_no_sector_column_exists_and_the_card_says_so": {
       "code": [
         "src/earnings/api/services.py",
@@ -14602,6 +14639,8 @@
       ],
       "kind": "real check",
       "requirements": [
+        "ER-04-AC2",
+        "FR-07-AC1",
         "IG-03-AC2"
       ]
     },
@@ -14649,6 +14688,8 @@
       ],
       "kind": "real check",
       "requirements": [
+        "ER-04-AC2",
+        "FR-07-AC1",
         "IG-02-AC1",
         "PL-02-AC1"
       ]
@@ -15518,7 +15559,7 @@
         "DP-14-AC1"
       ]
     },
-    "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms": {
+    "tests/test_operations.py::test_eq_05_ac1_100_concurrent_requests_all_succeed_on_the_synthetic_data_runs": {
       "code": [
         "scripts/load_test.py",
         "src/earnings/api/connection.py",
@@ -15526,9 +15567,7 @@
       ],
       "kind": "real check",
       "requirements": [
-        "EQ-05-AC1",
-        "NFR-01-AC1",
-        "SV-09-AC1"
+        "EQ-05-AC1"
       ]
     },
     "tests/test_operations.py::test_eq_05_ac1_100_requests_from_one_client_get_the_rate_limit_at_60": {
@@ -15539,6 +15578,17 @@
       "kind": "real check",
       "requirements": [
         "EQ-05-AC1"
+      ]
+    },
+    "tests/test_operations.py::test_nfr_01_ac1_the_newest_full_data_load_test_has_p95_under_500_ms": {
+      "code": [
+        "scripts/load_test.py",
+        "src/earnings/api/routes.py"
+      ],
+      "kind": "expected failure (requirement not met yet)",
+      "requirements": [
+        "NFR-01-AC1",
+        "SV-09-AC1"
       ]
     },
     "tests/test_operations.py::test_the_limits_use_the_highest_peak_of_every_run_and_fold_in_one_off_containers": {
@@ -16431,13 +16481,6 @@
         "DB-07-AC1"
       ]
     },
-    "tests/test_req_database.py::test_db_14_ac1_explain_output_for_each_named_query_is": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "DB-14-AC1"
-      ]
-    },
     "tests/test_req_database.py::test_db_16_ac1_the_test_configuration_refuses_to_start_against": {
       "code": [
         "tests/conftest.py",
@@ -16728,13 +16771,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "EP-02-AC1"
-      ]
-    },
-    "tests/test_req_product.py::test_er_04_ac2_system_retries_up_to_three_times_then": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "ER-04-AC2"
       ]
     },
     "tests/test_req_product.py::test_er_08_ac1_user_sees_insufficient_peers_in_the_sector": {

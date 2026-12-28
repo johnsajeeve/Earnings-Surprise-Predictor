@@ -950,3 +950,10 @@ A run killed by a restart stays "running" in the run records (DR-41). The stored
 ### 28 Dec 2026 (later): fresh hand-check sheets drawn, independent audit started
 - Three sheets are in `audits/evidence/wave-8.1/` (read its README): 100 events for VL-09, 50 calls for the boundary check (IG-18, TX-03; the sheet with excerpts stays local), and 10 events with six features each for FR-24-AC2. All events are announced up to 2021. They need you; I score what you return.
 - An independent audit of the whole repository is running. Its report will be `audits/audit_2026-12-28.md`.
+
+### 28 Dec 2026 (evening): audit result, builder-side fixes, ledger refreshed (C-93)
+- The independent audit (`audits/audit_2026-12-28.md`) says NOT PASS: 289 PASS, 25 PARTIAL, 72 FAIL, 4 BLOCKED, 112 UNVERIFIED. The ledger now holds a class for all 502 requirements, taken from it (before: 135).
+- NFR-01 is shown as failing, as it is: the newest full-data load test missed 500 ms (p95 752 ms). I measured a request that stops at "no transcript": p95 597 ms, so the cost is per request and not the data. The target is yours to keep or change.
+- ER-04 and FR-07-AC1: the dashboard shows the API's warning once (no second health call). The retry, dead-letter, failed-run and no-partial-event tests now carry FR-07-AC1 and ER-04-AC2.
+- DB-14: `scripts/explain_queries.py` stored the plans of the six named queries on the loaded data. Five use an index; the 110-row ticker table is read in full and uses its index when that is switched off.
+- Not done (builder side, bigger): MD-26 in the dashboard and API, MD-27 in the report rows, the checks that need decisions (CE-04, CE-06, LB-07, MD-25), the worker-image and Docker-host tests (DOCKER_CHECKS, FAULT_INJECTION) and a rebuilt worker image with transformers 5.25.0.

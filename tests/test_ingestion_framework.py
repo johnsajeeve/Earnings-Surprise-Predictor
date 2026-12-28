@@ -39,7 +39,7 @@ def _scalar(sql, **params):
         return conn.execute(text(sql), params).scalar_one()
 
 
-@pytest.mark.req("IG-02-AC1", "PL-02-AC1")
+@pytest.mark.req("IG-02-AC1", "PL-02-AC1", "ER-04-AC2", "FR-07-AC1")
 @pytest.mark.code("src/earnings/tasking.py", "src/earnings/migrations/versions")
 def test_an_injected_failure_gives_three_retries_and_one_dead_letter_row(test_db):
     CALLS.clear()
@@ -101,7 +101,7 @@ def test_each_run_produces_a_queryable_row(test_db):
     assert tuple(row) == ("synthetic-job", "synthetic-source", "succeeded", 5, 4, None, True)
 
 
-@pytest.mark.req("IG-03-AC2")
+@pytest.mark.req("IG-03-AC2", "ER-04-AC2", "FR-07-AC1")
 @pytest.mark.code("src/earnings/runlog.py")
 def test_a_forced_error_gives_status_failed(test_db):
     from earnings.db import get_engine

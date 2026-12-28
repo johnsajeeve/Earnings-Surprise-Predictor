@@ -75,7 +75,9 @@ def test_a_missing_artefact_fails_and_no_stored_prediction_is_not_a_failure(clie
     assert artefacts.verify("/nowhere/at/all", "a" * 64) is False
 
 
-@pytest.mark.req("SV-12-AC1", "PL-03-AC1", "NFR-03", "SV-12-AC2", "EP-08-AC1")
+@pytest.mark.req(
+    "SV-12-AC1", "PL-03-AC1", "NFR-03", "SV-12-AC2", "EP-08-AC1", "ER-04-AC2", "FR-07-AC1"
+)
 @pytest.mark.code("src/earnings/api/main.py")
 def test_health_lists_the_latest_transcript_date_per_ticker_and_the_ingestion_runs(
     client, world, worker

@@ -250,11 +250,11 @@ def _check_report(report):
     assert report["warm_up_status"] == 200
 
 
-@pytest.mark.req("EQ-05-AC1", "NFR-01-AC1", "SV-09-AC1")
+@pytest.mark.req("EQ-05-AC1")
 @pytest.mark.code(
     "scripts/load_test.py", "src/earnings/api/routes.py", "src/earnings/api/connection.py"
 )
-def test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms():
+def test_eq_05_ac1_100_concurrent_requests_all_succeed_on_the_synthetic_data_runs():
     reports = [
         "load-test-spread.json", "load-test-spread-2.json", "load-test-spread-3.json",
         "load-test-spread-limited.json", "load-test-final.json", "load-test-final-2.json",
@@ -265,6 +265,21 @@ def test_eq_05_ac1_100_concurrent_requests_all_succeed_with_p95_under_500_ms():
         assert report["mode"] == "spread"
         assert report["statuses"] == {"200": 100}, name
         assert report["all_ms"]["p95"] < report["target_p95_ms"] == 500, name
+
+
+@pytest.mark.req("NFR-01-AC1", "SV-09-AC1")
+@pytest.mark.code("scripts/load_test.py", "src/earnings/api/routes.py")
+@pytest.mark.xfail(
+    strict=True,
+    reason="the newest load test on the full 100-company data gave p95 752.2 ms against 500 ms "
+    "(27 December 2026). A request that stops at 'no transcript' took p95 597 ms on 28 December, "
+    "so the cost is the fixed work of each request in one server process, not the data. John "
+    "decides whether the target or the set-up changes (audit 28 December, F-1).",
+)
+def test_nfr_01_ac1_the_newest_full_data_load_test_has_p95_under_500_ms():
+    report = _record("load-test-spread-limited-full.json")
+    _check_report(report)
+    assert report["all_ms"]["p95"] < report["target_p95_ms"] == 500
 
 
 @pytest.mark.req("EQ-05-AC1")

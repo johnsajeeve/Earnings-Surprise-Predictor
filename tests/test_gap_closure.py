@@ -342,3 +342,25 @@ def test_a_failed_refresh_puts_the_warning_in_the_prediction_response(client, wo
     insert("job-a", "succeeded", "2026-12-21T01:00:00+00:00")  # it has run well since
     again = client.get("/v1/predictions/SYN").json()
     assert not [w for w in again["warnings"] if w.startswith("Data refresh failed")]
+
+
+@pytest.mark.req("DB-14-AC1")
+@pytest.mark.code("scripts/explain_queries.py")
+def test_the_stored_plans_of_the_six_named_queries_use_an_index_on_the_loaded_data():
+    """Reads the record that `scripts/explain_queries.py` wrote from the loaded database. A table
+    of 110 rows (ticker_history) is read in full because that is cheaper; the record shows the
+    index is used when the full read is switched off. The sentence table is never read in full."""
+    path = SRC.parents[1] / "audits" / "evidence" / "wave-8.1" / "explain_queries.json"
+    if not path.exists():
+        from requirement_support import not_tested
+
+        not_tested("NEEDS REPO", "the test image does not hold audits")
+    record = json.loads(path.read_text("utf-8"))
+    assert record["sentences"] > 1_000_000  # the loaded 100-company data
+    assert len(record["queries"]) == 6
+    for name, q in record["queries"].items():
+        assert not [n for n in q["nodes"] if n == "Seq Scan on transcript_sentence"], name
+        natural = [n for n in q["nodes"] if "Index" in n]
+        if not natural:  # a small table: the index must still exist and be usable
+            assert q["rows_in_table"] < 1000, name
+            assert [n for n in q["nodes_with_seq_scan_off"] if "Index" in n], name

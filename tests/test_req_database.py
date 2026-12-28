@@ -17,7 +17,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 
 from db_support import assert_test_database, project_database
-from requirement_support import ROOT, not_tested, repo_path
+from requirement_support import ROOT, repo_path
 
 _OTHER_DATABASES = {"sqlite3", "pymongo", "mysql", "duckdb", "lmdb", "shelve", "dbm", "tinydb"}
 
@@ -216,14 +216,6 @@ def test_db_07_ac1_schema_query_finds_no_timestamp_without_zone(test_db_name):
             "WHERE table_schema = 'public' AND data_type = 'timestamp without time zone'"
         ).fetchall()
     assert bad == []
-
-
-@pytest.mark.req("DB-14-AC1")
-def test_db_14_ac1_explain_output_for_each_named_query_is():
-    """DB-14-AC1: `EXPLAIN` output for each named query is stored and shows an index scan on
-    the loaded 100-company data.
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
 @pytest.mark.req("DB-16")

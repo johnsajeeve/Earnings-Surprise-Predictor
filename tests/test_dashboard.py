@@ -178,22 +178,16 @@ def test_er_01_no_transcript(monkeypatch):
 
 
 @pytest.mark.req("ER-04-AC1")
-@pytest.mark.code("src/dashboard/client.py", "src/dashboard/app.py")
-def test_er_04_a_failed_refresh_is_noted_beside_the_stored_result(monkeypatch):
-    failed = {"ingestion": {"jobs": {
-        "transcripts": {"status": "failed", "started_at": "2026-12-20T01:00:00Z",
-                        "ended_at": "2026-12-20T01:05:00Z"},
-        "prices": {"status": "succeeded", "started_at": None, "ended_at": "2026-12-21T01:00:00Z"},
-    }}}  # fmt: skip
-    at, _ = page(monkeypatch, Response(200, body()), routes={"/health": Response(200, failed)})
-    assert "Data refresh failed on 2026-12-20. Showing the last stored result." in [
-        e.value for e in at.warning
-    ]
+@pytest.mark.code("src/dashboard/app.py", "src/earnings/api/services.py")
+def test_er_04_the_refresh_warning_of_the_api_is_shown_once_beside_the_stored_result(monkeypatch):
+    note = "Data refresh failed on 2026-12-20. Showing the last stored result."
+    at, _ = page(
+        monkeypatch, Response(200, body(warnings=("Sector comparison unavailable.", note)))
+    )
+    shown_notes = [e.value.replace("\\", "") for e in at.warning]  # the page escapes markdown
+    assert shown_notes.count(note) == 1
     assert "Synthetic One" in shown(at)  # the stored result is still shown
-    ok = {"ingestion": {"jobs": {"prices": {"status": "succeeded", "ended_at": None}}}}
-    at, _ = page(monkeypatch, Response(200, body()), routes={"/health": Response(200, ok)})
-    assert not any("Data refresh failed" in str(e.value) for e in at.warning)
-    at, _ = page(monkeypatch, Response(200, body()), routes={"/health": Response(503, None)})
+    at, _ = page(monkeypatch, Response(200, body()))
     assert not any("Data refresh failed" in str(e.value) for e in at.warning)
 
 
