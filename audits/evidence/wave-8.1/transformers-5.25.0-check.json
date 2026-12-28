@@ -1,0 +1,8 @@
+{
+ "sentences": 419,
+ "before": "5.24.1",
+ "after": "5.25.0",
+ "image": "earnings-surprise-predictor-worker:latest rebuilt 28 Dec 2026",
+ "max_abs_difference_between_versions": 0.0,
+ "worker_tests": "58 passed, 1 skipped (NEEDS REPO) in tests-worker: test_sentence_models, test_model_packages, test_train, test_tune, test_explain, test_report_models, test_scoring_models, test_finbert_wrapper, test_sentence_scores"
+}

@@ -957,3 +957,8 @@ A run killed by a restart stays "running" in the run records (DR-41). The stored
 - ER-04 and FR-07-AC1: the dashboard shows the API's warning once (no second health call). The retry, dead-letter, failed-run and no-partial-event tests now carry FR-07-AC1 and ER-04-AC2.
 - DB-14: `scripts/explain_queries.py` stored the plans of the six named queries on the loaded data. Five use an index; the 110-row ticker table is read in full and uses its index when that is switched off.
 - Not done (builder side, bigger): MD-26 in the dashboard and API, MD-27 in the report rows, the checks that need decisions (CE-04, CE-06, LB-07, MD-25), the worker-image and Docker-host tests (DOCKER_CHECKS, FAULT_INJECTION) and a rebuilt worker image with transformers 5.25.0.
+
+### 28 Dec 2026 (night): worker image rebuilt with transformers 5.25.0
+- The worker and tests-worker images were rebuilt: transformers 5.25.0 with kernels 0.19.1 (checked by importing them in the image). The worker-image tests (sentence models, model packages, train, tune, explain, report, scoring, FinBERT wrapper, sentence scores): 58 passed, 1 skipped (NEEDS REPO, a file not in the image), 0 failed. They need the database password in the environment; without it 11 of them error at set-up.
+- 419 stored sentences scored in the rebuilt image: identical to the 5.24.1 scores (largest difference 0.0). Record: `audits/evidence/wave-8.1/transformers-5.25.0-check.json`.
+- The running worker container is still on the old image. It takes the new one at its next recreate; I did not restart your stack.
