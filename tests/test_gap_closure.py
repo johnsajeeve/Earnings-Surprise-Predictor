@@ -315,3 +315,30 @@ def test_every_feature_of_the_fr_24_table_is_registered_with_a_source_and_an_as_
 
         not_tested("NEEDS REPO", "the test image does not hold docs")
     assert re.search(r"^\| C-29 \| \*\*Sector scoring off", log.read_text("utf-8"), re.M)
+
+
+@pytest.mark.req("ER-04-AC1", "FR-07-AC1")
+@pytest.mark.code("src/earnings/api/services.py", "src/earnings/api/repositories.py")
+def test_a_failed_refresh_puts_the_warning_in_the_prediction_response(client, world, worker):
+    note = "Data refresh failed on {}. Showing the last stored result."
+
+    def insert(job, status, day):
+        with worker.begin() as conn:
+            conn.execute(
+                text(
+                    "INSERT INTO ingestion_run (job_name, source, status, started_at, ended_at) "
+                    "VALUES (:j, 'synthetic', :s, :d, :d)"
+                ),
+                {"j": job, "s": status, "d": day},
+            )
+
+    ok = client.get("/v1/predictions/SYN").json()
+    assert not [w for w in ok["warnings"] if w.startswith("Data refresh failed")]
+    insert("job-a", "failed", "2026-12-20T01:00:00+00:00")
+    r = client.get("/v1/predictions/SYN")
+    assert r.status_code == 200  # the stored result is still served
+    assert note.format("2026-12-20") in r.json()["warnings"]
+    assert r.json()["data"]["predictions"]
+    insert("job-a", "succeeded", "2026-12-21T01:00:00+00:00")  # it has run well since
+    again = client.get("/v1/predictions/SYN").json()
+    assert not [w for w in again["warnings"] if w.startswith("Data refresh failed")]

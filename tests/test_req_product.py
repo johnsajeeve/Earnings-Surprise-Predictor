@@ -88,18 +88,6 @@ def test_fr_06_ac2_given_any_headline_metric_then_tr_01():
     not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
 
 
-@pytest.mark.req("FR-07-AC1")
-def test_fr_07_ac1_given_a_data_source_returns_an_error():
-    """FR-07-AC1: Given a data source returns an error during ingestion, then the task
-    retries and is then dead-lettered (PL-02), the run record shows the failure (PL-01), no
-    partial event is stored (DB-13), and /health reports the ingestion status without
-    changing its HTTP status. Predictions already stored are still served, with the warning
-    "Data refresh failed on <date>. Showing the last stored result." in the response
-    envelope (API-04).
-    """
-    not_tested("NOT IMPLEMENTED", "the code this check exercises is not built yet")
-
-
 @pytest.mark.req("FR-10-AC1")
 def test_fr_10_ac1_given_the_evaluation_page_then_a_calibration():
     """FR-10-AC1: Given the evaluation page, then a calibration plot and the precision at

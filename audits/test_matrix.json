@@ -784,8 +784,10 @@
         "EP-07-AC1",
         "EP-10",
         "EP-10-AC1",
+        "ER-04-AC1",
         "ER-14",
         "FR-06",
+        "FR-07-AC1",
         "FR-09-AC1",
         "FR-09-AC2",
         "FR-19-AC2",
@@ -813,6 +815,7 @@
         "tests/test_api_predictions.py::test_the_cutoff_is_the_earlier_of_the_call_day_and_the_announcement_day",
         "tests/test_api_predictions.py::test_the_universe_lists_the_tickers_held_today_with_names",
         "tests/test_api_predictions.py::test_when_an_event_has_two_stored_predictions_the_newest_is_served",
+        "tests/test_gap_closure.py::test_a_failed_refresh_puts_the_warning_in_the_prediction_response",
         "tests/test_gap_closure.py::test_the_prediction_says_whether_the_company_is_in_the_index_left_it_or_is_not_recorded"
       ]
     },
@@ -881,6 +884,7 @@
         "ER-02-AC2",
         "ER-03",
         "ER-03-AC2",
+        "ER-04-AC1",
         "ER-09-AC2",
         "ER-12",
         "ER-12-AC2",
@@ -893,6 +897,7 @@
         "FR-01-AC2",
         "FR-04-AC1",
         "FR-06",
+        "FR-07-AC1",
         "FR-07-AC2",
         "FR-09-AC1",
         "FR-09-AC2",
@@ -953,6 +958,7 @@
         "tests/test_api_predictions.py::test_the_outcome_class_rule_is_the_analysis_rule",
         "tests/test_api_predictions.py::test_three_features_largest_first_and_the_evidence_base_of_the_model",
         "tests/test_api_ratelimit.py::test_a_range_over_ten_years_is_refused_and_ten_years_is_allowed",
+        "tests/test_gap_closure.py::test_a_failed_refresh_puts_the_warning_in_the_prediction_response",
         "tests/test_gap_closure.py::test_a_request_makes_no_model_call_even_if_every_model_package_is_unimportable",
         "tests/test_gap_closure.py::test_a_ticker_with_no_transcript_or_not_in_the_universe_is_logged_and_stores_nothing",
         "tests/test_gap_closure.py::test_each_prediction_endpoint_returns_the_envelope_and_the_as_of_times",
@@ -5117,7 +5123,8 @@
           "fingerprint": "e9eebe03f4e9",
           "ref": "ER-04-AC1",
           "tests": [
-            "tests/test_dashboard.py::test_er_04_a_failed_refresh_is_noted_beside_the_stored_result"
+            "tests/test_dashboard.py::test_er_04_a_failed_refresh_is_noted_beside_the_stored_result",
+            "tests/test_gap_closure.py::test_a_failed_refresh_puts_the_warning_in_the_prediction_response"
           ],
           "text": "User sees \"Data refresh failed on <date>. Showing the last stored result.\" beside the stored prediction."
         },
@@ -6414,7 +6421,7 @@
           "fingerprint": "df9202cb3ac2",
           "ref": "FR-07-AC1",
           "tests": [
-            "tests/test_req_product.py::test_fr_07_ac1_given_a_data_source_returns_an_error"
+            "tests/test_gap_closure.py::test_a_failed_refresh_puts_the_warning_in_the_prediction_response"
           ],
           "text": "Given a data source returns an error during ingestion, then the task retries and is then dead-lettered (PL-02), the run record shows the failure (PL-01), no partial event is stored (DB-13), and /health reports the ingestion status without changing its HTTP status. Predictions already stored are still served, with the warning \"Data refresh failed on <date>. Showing the last stored result.\" in the response envelope (API-04)."
         },
@@ -14273,6 +14280,17 @@
         "FE-09-AC1"
       ]
     },
+    "tests/test_gap_closure.py::test_a_failed_refresh_puts_the_warning_in_the_prediction_response": {
+      "code": [
+        "src/earnings/api/repositories.py",
+        "src/earnings/api/services.py"
+      ],
+      "kind": "real check",
+      "requirements": [
+        "ER-04-AC1",
+        "FR-07-AC1"
+      ]
+    },
     "tests/test_gap_closure.py::test_a_planted_style_error_fails_the_command_the_lint_job_runs": {
       "code": [
         ".github/workflows/ci.yml",
@@ -16759,13 +16777,6 @@
       "kind": "not tested (NOT IMPLEMENTED)",
       "requirements": [
         "FR-06-AC2"
-      ]
-    },
-    "tests/test_req_product.py::test_fr_07_ac1_given_a_data_source_returns_an_error": {
-      "code": [],
-      "kind": "not tested (NOT IMPLEMENTED)",
-      "requirements": [
-        "FR-07-AC1"
       ]
     },
     "tests/test_req_product.py::test_fr_10_ac1_given_the_evaluation_page_then_a_calibration": {

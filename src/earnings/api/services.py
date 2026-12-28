@@ -19,6 +19,7 @@ DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE = 20, 100  # Product API-05
 # the test years, fixed by the split (Modelling MD-03); a test keeps this equal to split.PARTS
 TEST_WINDOW = (date(2023, 1, 1), date(2024, 12, 31))
 LABELS = {"T0": "pre-call forecast", "T1": "post-call nowcast"}  # decision C-17
+REFRESH_FAILED = "Data refresh failed on {}. Showing the last stored result."  # ER-04
 STANDING_WARNINGS = ["Sector comparison unavailable."]  # sector features are not built (ER-09)
 
 
@@ -87,6 +88,9 @@ def latest_prediction(conn: Connection, raw_ticker: str, now: date | None = None
             raise ApiError(503, "service_unavailable", "Service temporarily unavailable.",
                            "artefact")  # fmt: skip
     warnings = list(STANDING_WARNINGS)
+    failed_on = repo.refresh_failed_on(conn)
+    if failed_on is not None:  # ER-04: the stored result is still served
+        warnings.append(REFRESH_FAILED.format(failed_on.isoformat()))
     items = []
     for p in sorted(found, key=lambda x: x["prediction_point"]):
         warnings += [w for w in p["input_as_of"].get("warnings", []) if w not in warnings]

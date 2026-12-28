@@ -33,7 +33,7 @@ FinBERT scored 31.6 sentences a second on this CPU (60 transcripts, 889 s). The 
 4. **A token in an evidence file.** gitleaks flagged a one-hour JWT in a command line recorded in a result file. It was removed before the commit was pushed (the commit was amended; it never left this machine).
 
 ## Not done, and why
-- The full 100-company run (about 14.7 h of heavy CPU): waits for John's word. DP-02 stays PARTIAL.
+- The full 100-company run finished on 27 Dec 2026 (4.3 h, resumed after restarts): `scripts/ops_pipeline_run.sh`, exit code 0, no out-of-memory kill, peaks in MiB: api 91.7, dashboard 143.9, db 1016.0, redis 20.7, worker 735.4, worker (run) 1214.5 ([memory-full-run.json](wave-7.3/memory-full-run.json)). Each peak is under the stored limit, and the rule (peak x 1.25, up to the next 128 MiB) gives no new limit. The scratch stack was removed afterwards, so the sentence counts cannot be re-read. The load test on that data answered 100 of 100 with status 200, p95 752.2 ms against the 500 ms target ([load-test-spread-limited-full.json](wave-7.3/load-test-spread-limited-full.json)): that is a miss on NFR-01 on this laptop and is reported as such.
 - The independent DO-01 run: someone other than me must do it.
 - A cold-cache clean build time: not measured.
 - Load test on real predictions and on a deployed (cloud) environment: no promoted model (D-09), no cloud (7.4).

@@ -45,6 +45,17 @@ def index_status(conn: Connection, company_id: str, today: date) -> dict[str, An
     return {"status": "left", "left_on": row[1]}
 
 
+def refresh_failed_on(conn: Connection) -> date | None:
+    """ER-04, FR-07: the day the latest run of a failed job ended, or None when no job's latest run
+    failed. A job that has run well since its failure no longer counts."""
+    row = conn.execute(
+        text("SELECT max(coalesce(ended_at, started_at)) FROM (SELECT DISTINCT ON (job_name) "
+             "status, started_at, ended_at FROM ingestion_run "
+             "ORDER BY job_name, started_at DESC) r WHERE status = 'failed'")
+    ).scalar()  # fmt: skip
+    return None if row is None else row.date()
+
+
 def latest_event(conn: Connection, company_id: str, today: date) -> dict[str, Any] | None:
     """The most recent event of the company whose cutoff has passed and that has a stored T0
     prediction."""

@@ -147,7 +147,7 @@ def show(reply: api.Reply) -> None:
     data = body.get("data", {})
     st.info(DISCLAIMER)
     note = refresh_failure(st.session_state.get("health"))
-    if note:
+    if note and note not in body.get("warnings", []):  # the API may already say it (FR-07-AC1)
         st.warning(note)  # ER-04
     st.header(plain(f"{data.get('ticker', '')}: {data.get('company', '')}"))
     event = data.get("event") or {}

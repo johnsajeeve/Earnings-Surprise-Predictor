@@ -36,6 +36,7 @@ A licence class records what the source's pages said when checked. It is not leg
 - h11 0.16.0 (python-package): MIT
 - httptools 0.9.0 (python-package): MIT
 - idna 3.20 (python-package): BSD-3-Clause
+- kernels 0.19.1 (python-package): Apache-2.0
 - kombu 5.7.0 (python-package): BSD-3-Clause
 - lxml 6.1.3 (python-package): BSD-3-Clause
 - Mako 1.4.3 (python-package): MIT
@@ -66,6 +67,7 @@ A licence class records what the source's pages said when checked. It is not leg
 - soupsieve 4.1.3 (python-package): MIT
 - SQLAlchemy 2.1.9 (python-package): MIT
 - starlette 1.10.0 (python-package): BSD-3-Clause
+- tomlkit 0.15.3 (python-package): MIT
 - typing-inspection 0.4.5 (python-package): MIT
 - typing_extensions 4.16.0 (python-package): PSF-2.0
 - tzlocal 5.4.5 (python-package): MIT
@@ -113,7 +115,7 @@ A licence class records what the source's pages said when checked. It is not leg
 - tokenizers 0.23.3 (python-package): Apache-2.0
 - torch 2.15.0+cpu (python-package): Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib
 - tqdm 4.70.1 (python-package): MPL-2.0 AND MIT
-- transformers 5.24.1 (python-package): Apache-2.0
+- transformers 5.25.0 (python-package): Apache-2.0
 - truststore 0.10.5 (python-package): MIT
 - typer 0.29.3 (python-package): MIT
 - wasabi 1.1.3 (python-package): MIT

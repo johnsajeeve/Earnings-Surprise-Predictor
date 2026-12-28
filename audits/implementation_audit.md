@@ -216,7 +216,7 @@ One row per wave in the plan. The checker fails if a wave is missing, if a statu
 | W7.2 | Security and supply chain | PARTIAL | audits/evidence/wave-7.2.md |
 | W7.3 | Operations and performance | PARTIAL | audits/evidence/wave-7.3.md |
 | W7.4 | Optional cloud | PARTIAL | audits/evidence/wave-7.4-task-brief.md |
-| W8.1 | Evidence closure | NOT STARTED | - |
+| W8.1 | Evidence closure | PARTIAL | audits/evidence/wave-8.1-gap-closure.md |
 | W8.2 | Usability study | NOT STARTED | - |
 | W8.3 | Dissertation | NOT STARTED | - |
 | W8.4 | Buffer and polish | NOT STARTED | - |

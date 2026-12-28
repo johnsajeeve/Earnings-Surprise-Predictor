@@ -2,6 +2,7 @@
 # on 27 November 2026 under requirements.lock as a constraint: no shared version changed.
 # 30 November 2026: the model packages (decision C-73) added the same way: no shared version changed.
 # Regenerate when requirements-worker.txt or requirements.lock changes.
+# 28 December 2026: transformers 5.25.0 (CVE-2026-145808). It needs kernels 0.19.1, which needs tomlkit 0.15.3. No other version changed.
 blis==1.3.4
 catalogue==2.0.10
 cloudpathlib==0.26.0
@@ -18,6 +19,7 @@ httpx==0.29.0
 huggingface_hub==2.5.0
 Jinja2==3.1.6
 joblib==1.6.0
+kernels==0.19.1
 markdown-it-py==4.3.0
 mdurl==0.1.2
 mpmath==1.3.0
@@ -42,9 +44,10 @@ sympy==1.14.0
 thinc==8.3.14
 threadpoolctl==3.8.0
 tokenizers==0.23.3
+tomlkit==0.15.3
 torch==2.15.0+cpu
 tqdm==4.70.1
-transformers==5.24.1
+transformers==5.25.0
 truststore==0.10.5
 typer==0.29.3
 wasabi==1.1.3
