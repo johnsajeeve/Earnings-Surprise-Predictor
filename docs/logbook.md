@@ -946,3 +946,7 @@ A run killed by a restart stays "running" in the run records (DR-41). The stored
 - transformers 5.24.1 to 5.25.0 (fixes CVE-2026-145808). It needs `kernels` 0.19.1 and `tomlkit` 0.15.3, both added to the lock and the licence register. I scored 419 stored sentences with the old and the new version in the real worker image: identical scores, no label changed. The FinBERT checks in the test suite pass.
 - The API now adds "Data refresh failed on <date>. Showing the last stored result." to a prediction response when the latest run of an ingestion job failed (FR-07-AC1, ER-04-AC1). The stored result is still served, and the dashboard does not show the line twice.
 - Waves still open: W7.4 (the recording needs you; cloud is not used), W8.1 (367 requirements still have no assessment row), W8.2 (needs ethics approval), W8.3 and W8.4 (yours and later).
+
+### 28 Dec 2026 (later): fresh hand-check sheets drawn, independent audit started
+- Three sheets are in `audits/evidence/wave-8.1/` (read its README): 100 events for VL-09, 50 calls for the boundary check (IG-18, TX-03; the sheet with excerpts stays local), and 10 events with six features each for FR-24-AC2. All events are announced up to 2021. They need you; I score what you return.
+- An independent audit of the whole repository is running. Its report will be `audits/audit_2026-12-28.md`.
