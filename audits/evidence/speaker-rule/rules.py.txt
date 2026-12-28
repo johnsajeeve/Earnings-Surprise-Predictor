@@ -1,0 +1,97 @@
+HANDOVER = re.compile(r"\bline of\b|\bquestion[^.]{0,60}\b(?:comes?|is|will be) from\b|\b(?:next|first)[^.]{0,40}\bcomes? from\b", re.I)
+def surname(n):
+    p = name_parts(n); return p[-1] if p and len(p[-1]) > 2 else None
+def boundary_handover(turns):
+    others = 0
+    for i, u in enumerate(turns):
+        if tr.is_participant_list(u["speaker"]): continue
+        if tr.is_operator(u["speaker"]):
+            b = u["text"]
+            if (others >= 2 and (re.search("question", b, re.I) or "[operator instructions]" in b.lower())) or (others >= 1 and HANDOVER.search(b)): return i
+        else: others += 1
+    return None
+def boundary_ask(turns):
+    """handover, and failing that or earlier than it: the operator turn after which a speaker it names asks a question."""
+    best = boundary_handover(turns)
+    for i, u in enumerate(turns[:-1]):
+        if best is not None and i >= best: break
+        if i >= 1 and tr.is_operator(u["speaker"]):
+            v = turns[i + 1]
+            s = surname(person(v["speaker"]))
+            if s and "?" in v["text"] and re.search(rf"\b{s}\b", plain(u["text"])): return i
+    return best
+def blocks_of(turns, b):
+    blocks, cur = [], []
+    for i in range(b, len(turns)):
+        if tr.is_operator(turns[i]["speaker"]):
+            if cur: blocks.append(cur)
+            cur = []
+        elif not tr.is_participant_list(turns[i]["speaker"]): cur.append(i)
+    if cur: blocks.append(cur)
+    return blocks
+def roles_current(turns, b):
+    return [u["role"] for u in turns]
+def label(turns, b, decide):
+    out = []
+    for i, u in enumerate(turns):
+        if tr.is_operator(u["speaker"]): out.append("operator")
+        elif b is None: out.append("unknown")
+        else: out.append(decide(i, person(u["speaker"])))
+    return out
+def roles_old(turns, b):
+    before = {person(u["speaker"]) for u in turns[: b or 0] if not tr.is_operator(u["speaker"])}
+    return label(turns, b, lambda i, n: "management" if i < b or n in before else "analyst")
+def facts(turns, b):
+    before = {person(u["speaker"]) for u in turns[: b or 0] if not tr.is_operator(u["speaker"]) and not tr.is_participant_list(u["speaker"])}
+    ops = " ".join(plain(u["text"]) for u in turns[b or 0 :] if tr.is_operator(u["speaker"]))
+    blocks = blocks_of(turns, b) if b is not None else []
+    count = collections.Counter(); first = collections.Counter(); asks = collections.Counter(); said = collections.Counter()
+    for blk in blocks:
+        seen = set()
+        for k, i in enumerate(blk):
+            n = person(turns[i]["speaker"])
+            said[n] += 1; asks[n] += "?" in turns[i]["text"]
+            if n not in seen: count[n] += 1; seen.add(n)
+            if k == 0: first[n] += 1
+    def named(n):
+        s = surname(n); return bool(s) and re.search(rf"\b{s}\b", ops) is not None
+    return before, named, count, first, asks, said, len(blocks)
+def roles_draft(turns, b, earlier):
+    before, named, count, first, asks, said, nb = facts(turns, b) if b is not None else (set(), None, {}, {}, {}, {}, 0)
+    any_named = b is not None and any(named(n) for n in count)
+    def decide(i, n):
+        if i < b or n in before: return "management"
+        if named(n): return "analyst"
+        return "management" if any_named and n in earlier else "analyst"
+    return label(turns, b, decide)
+def roles_blocks(turns, b, earlier):
+    """introduced by the operator: analyst. Spoke before the Q&A: management. Otherwise by how the
+    person takes part: in three or more of the blocks between operator turns: management; usually
+    opens a block: analyst; asks in under a quarter of their turns: management."""
+    if b is None: return label(turns, b, lambda i, n: "unknown")
+    before, named, count, first, asks, said, nb = facts(turns, b)
+    def decide(i, n):
+        if i < b or n in before: return "management"
+        if named(n): return "analyst"
+        share = asks[n] / said[n] if said[n] else 1
+        if nb >= 4:
+            if count[n] >= max(3, 0.25 * nb): return "management"
+            if first[n] >= 0.5 * count[n]: return "analyst"
+        if share < 0.25 and said[n] >= 2: return "management"
+        if n in earlier: return "management"
+        return "analyst"
+    return label(turns, b, decide)
+def predict_all(ts):
+    earlier = collections.defaultdict(set)
+    res = {k: {} for k in ("current (stored)", "draft shown to you", "A handover start + blocks roles", "B asks start + blocks roles", "current start + blocks roles")}
+    for t in ts:
+        T = t.turns; e = frozenset(earlier[t.company_id])
+        bo, bh, ba = t.boundary_turn, boundary_handover(T), boundary_ask(T)
+        res["current (stored)"][t.transcript_id] = (bo, roles_current(T, bo))
+        res["draft shown to you"][t.transcript_id] = (bh, roles_draft(T, bh, e))
+        res["A handover start + blocks roles"][t.transcript_id] = (bh, roles_blocks(T, bh, e))
+        res["B asks start + blocks roles"][t.transcript_id] = (ba, roles_blocks(T, ba, e))
+        res["current start + blocks roles"][t.transcript_id] = (bo, roles_blocks(T, bo, e))
+        if bh is not None:
+            earlier[t.company_id] |= {person(u["speaker"]) for u in T[:bh] if not tr.is_operator(u["speaker"]) and not tr.is_participant_list(u["speaker"]) and "?" not in u["text"] and len(u["text"].split()) >= 100}
+    return res

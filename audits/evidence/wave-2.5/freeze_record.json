@@ -1,0 +1,12 @@
+{
+ "low": -0.25,
+ "high": 0.25,
+ "clip_low": -10.247285669999998,
+ "clip_high": 6.637624109999999,
+ "window_from": "2015-01-01",
+ "window_to": "2021-12-31",
+ "events": 1768,
+ "code_version": "e55b28dcafd2f520",
+ "record": "Decision C-73 (John, 30 November 2026): miss below -0.25, beat above +0.25. Supervisor agreement to the label route (D-01) is outstanding.",
+ "frozen_at": "2026-11-30 20:44:34.814320+00:00"
+}

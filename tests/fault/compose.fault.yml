@@ -1,0 +1,22 @@
+# Override for the fault-injection stack (Project-Wide EQ-06). Used with
+#   docker compose -p earnings-fault -f docker-compose.yml -f tests/fault/compose.fault.yml ...
+# by scripts/fault_injection.py only. No host ports, no scheduler, and a test-only probe task.
+# The images of the running stack are reused (nothing is built again): run `docker compose build` first.
+services:
+  migrate:
+    build: !reset null
+    image: earnings-surprise-predictor-migrate:latest
+    pull_policy: never
+  db:
+    ports: !reset []
+  redis:
+    ports: !reset []
+  worker:
+    build: !reset null
+    image: earnings-surprise-predictor-worker:latest
+    pull_policy: never
+    command: celery -A earnings.celery_app worker -I fault_tasks --loglevel=info --concurrency=2
+    environment:
+      PYTHONPATH: /fault:/app/src
+    volumes:
+      - ./tests/fault_tasks.py:/fault/fault_tasks.py:ro

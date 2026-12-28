@@ -1,0 +1,265 @@
+{
+ "origin": "SYNTHETIC: written by hand for the wording scan (AG-12-AC1). No company, no real transcript text.",
+ "outputs": [
+  {
+   "claims": [
+    {
+     "feature": "call_finbert_positive",
+     "direction": "toward miss",
+     "statement": "The model gave weight to a high share of positive sentences in this call.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. Negative sentences were frequent, and the model weighed that against a beat."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_uncertainty_score",
+     "direction": "toward miss",
+     "statement": "A high hedge-word rate was one of the inputs that pushed the prediction toward miss.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. The model used the forward-looking share of the prepared remarks."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_question_count",
+     "direction": "toward miss",
+     "statement": "The number of analyst questions counted in the call was an input to the prediction.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. Sentiment in the answers was lower than in the questions, which the model used."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_finbert_positive",
+     "direction": "toward miss",
+     "statement": "Negative sentences were frequent, and the model weighed that against a beat.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. The model weighed the count of negations in management's remarks."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_uncertainty_score",
+     "direction": "toward miss",
+     "statement": "The model used the forward-looking share of the prepared remarks.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. A low uncertainty score moved the prediction away from miss."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_question_count",
+     "direction": "toward miss",
+     "statement": "Sentiment in the answers was lower than in the questions, which the model used.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. The earlier call had many neutral sentences, and the model gave that little weight."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_finbert_positive",
+     "direction": "toward miss",
+     "statement": "The model weighed the count of negations in management's remarks.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. Revenue growth over the latest quarter was an input to the prediction."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_uncertainty_score",
+     "direction": "toward miss",
+     "statement": "A low uncertainty score moved the prediction away from miss.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. The model gave weight to a high share of positive sentences in this call."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_question_count",
+     "direction": "toward miss",
+     "statement": "The earlier call had many neutral sentences, and the model gave that little weight.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. A high hedge-word rate was one of the inputs that pushed the prediction toward miss."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_finbert_positive",
+     "direction": "toward miss",
+     "statement": "Revenue growth over the latest quarter was an input to the prediction.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. The number of analyst questions counted in the call was an input to the prediction."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_uncertainty_score",
+     "direction": "toward miss",
+     "statement": "The model gave weight to a high share of positive sentences in this call.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. Negative sentences were frequent, and the model weighed that against a beat."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_question_count",
+     "direction": "toward miss",
+     "statement": "A high hedge-word rate was one of the inputs that pushed the prediction toward miss.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. The model used the forward-looking share of the prepared remarks."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_finbert_positive",
+     "direction": "toward miss",
+     "statement": "The number of analyst questions counted in the call was an input to the prediction.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. Sentiment in the answers was lower than in the questions, which the model used."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_uncertainty_score",
+     "direction": "toward miss",
+     "statement": "Negative sentences were frequent, and the model weighed that against a beat.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. The model weighed the count of negations in management's remarks."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_question_count",
+     "direction": "toward miss",
+     "statement": "The model used the forward-looking share of the prepared remarks.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. A low uncertainty score moved the prediction away from miss."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_finbert_positive",
+     "direction": "toward miss",
+     "statement": "Sentiment in the answers was lower than in the questions, which the model used.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. The earlier call had many neutral sentences, and the model gave that little weight."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_uncertainty_score",
+     "direction": "toward miss",
+     "statement": "The model weighed the count of negations in management's remarks.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. Revenue growth over the latest quarter was an input to the prediction."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_question_count",
+     "direction": "toward miss",
+     "statement": "A low uncertainty score moved the prediction away from miss.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. The model gave weight to a high share of positive sentences in this call."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_finbert_positive",
+     "direction": "toward miss",
+     "statement": "The earlier call had many neutral sentences, and the model gave that little weight.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. A high hedge-word rate was one of the inputs that pushed the prediction toward miss."
+  },
+  {
+   "claims": [
+    {
+     "feature": "call_uncertainty_score",
+     "direction": "toward miss",
+     "statement": "Revenue growth over the latest quarter was an input to the prediction.",
+     "evidence_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": "The prediction rests on the features above. The number of analyst questions counted in the call was an input to the prediction."
+  }
+ ]
+}

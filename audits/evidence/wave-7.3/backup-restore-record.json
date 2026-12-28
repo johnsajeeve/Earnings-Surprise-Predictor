@@ -1,0 +1,9 @@
+{
+ "dump": "earnings-20261209-195819.dump",
+ "date_utc": "2026-12-09 20:09:25",
+ "tables": 26,
+ "rows": 2085044,
+ "differences": {},
+ "scratch_database_dropped": true,
+ "match": true
+}

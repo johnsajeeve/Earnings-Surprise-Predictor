@@ -1,0 +1,33 @@
+import sys, collections, re
+sys.path.insert(0, "/out")
+from common import *
+sys.argv += [] 
+exec(open("/out/rules.py").read())
+ts = load()
+listed_calls = [(t, g) for t in ts if (g := gold(t.turns))]
+dev = [x for x in listed_calls if x[0].transcript_id % 2 == 0]; held = [x for x in listed_calls if x[0].transcript_id % 2 == 1]
+n_turns = sum(sum(not tr.is_operator(u["speaker"]) and not tr.is_participant_list(u["speaker"]) for u in t.turns) for t, _ in listed_calls)
+print(f"calls with both lists {len(listed_calls)} (dev {len(dev)}, held out {len(held)}); speaking turns {n_turns}, with a list label {sum(len(g) for _, g in listed_calls)}")
+which = sys.argv[1]
+part = dev if which == "dev" else held
+results = predict_all(ts)   # {name: {transcript_id: (boundary, roles)}}
+for name, res in results.items():
+    conf = collections.Counter(); late = early = ok = none = 0; qa_gold = qa_hit = 0
+    for t, g in part:
+        b, roles = res[t.transcript_id]
+        for i, truth in g.items():
+            conf[(truth, roles[i])] += 1
+        first = next((i for i in sorted(g) if g[i] == "analyst"), None)
+        if first is None: continue
+        if b is None: none += 1
+        elif b > first: late += 1
+        elif all(tr.is_operator(u["speaker"]) or g.get(j) != "analyst" for j, u in enumerate(t.turns[:b])) and first - b <= 3: ok += 1
+        else: early += 1
+        for i, truth in g.items():
+            if i >= first: qa_gold += 1; qa_hit += b is not None and i >= b
+    def rate(role):
+        total = sum(v for (a, _), v in conf.items() if a == role); right = conf[(role, role)]
+        return right / total if total else 0, total
+    (ra, na), (rm, nm) = rate("analyst"), rate("management")
+    acc = (conf[("analyst","analyst")] + conf[("management","management")]) / sum(conf.values())
+    print(f"{name:34} turn accuracy {acc:.4f} | analyst turns right {ra:.4f} of {na} | management turns right {rm:.4f} of {nm} | Q&A start: right {ok} late {late} early {early} none {none} | Q&A turns kept in Q&A {qa_hit/qa_gold:.4f}")

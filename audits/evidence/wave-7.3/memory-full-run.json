@@ -1,0 +1,21 @@
+{
+ "project": "earnings-ops",
+ "command": [
+  "bash",
+  "scripts/ops_pipeline_run.sh"
+ ],
+ "started": "2026-12-27T08:32:29.796785+00:00",
+ "seconds": 15353.7,
+ "samples": 2177,
+ "interval_seconds": 5.0,
+ "exit_code": 0,
+ "oom_killed": [],
+ "peak_mib": {
+  "api": 91.7,
+  "dashboard": 143.9,
+  "db": 1016.0,
+  "redis": 20.7,
+  "worker": 735.4,
+  "worker (run)": 1214.5
+ }
+}

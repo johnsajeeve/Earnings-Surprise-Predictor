@@ -1,0 +1,21 @@
+{
+ "project": "earnings-ops",
+ "command": [
+  "sh",
+  "-c",
+  "docker compose -p earnings-ops -f docker-compose.yml -f ops/compose.ops.yml exec -T -e TICKER=IBM -e MODE=spread api python - < scripts/load_test.py > audits/evidence/wave-7.3/load-test-spread.json"
+ ],
+ "started": "2026-12-09T19:08:34.972482+00:00",
+ "seconds": 1.8,
+ "samples": 1,
+ "interval_seconds": 1.0,
+ "exit_code": 0,
+ "oom_killed": [],
+ "peak_mib": {
+  "api": 83.5,
+  "dashboard": 59.0,
+  "db": 1239.0,
+  "redis": 8.9,
+  "worker": 118.3
+ }
+}

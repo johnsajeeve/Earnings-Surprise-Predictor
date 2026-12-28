@@ -1,0 +1,55 @@
+{
+ "database": "earnings-surprise-predictor-db-1",
+ "drawn_at": "2026-12-28T12:59:28.306808+00:00",
+ "sentences": 1675517,
+ "revision_sampled": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+ "queries": {
+  "ticker as of a date": {
+   "sql": "SELECT company_id FROM ticker_history WHERE ticker = 'A' AND valid_from <= current_date AND (valid_to IS NULL OR valid_to > current_date)",
+   "nodes": [
+    "Seq Scan on ticker_history"
+   ],
+   "nodes_with_seq_scan_off": [
+    "Index Scan on ticker_history"
+   ],
+   "rows_in_table": 110
+  },
+  "event by company and fiscal period": {
+   "sql": "SELECT event_id FROM earnings_event WHERE company_id = '0001090872' AND period_end = (SELECT max(period_end) FROM earnings_event WHERE company_id = '0001090872')",
+   "nodes": [
+    "Index Scan on earnings_event",
+    "Result",
+    "Limit",
+    "Index Only Scan on earnings_event"
+   ]
+  },
+  "sentences by transcript and position": {
+   "sql": "SELECT sentence_id FROM transcript_sentence WHERE transcript_id = 9804 ORDER BY position",
+   "nodes": [
+    "Sort",
+    "Index Scan on transcript_sentence"
+   ]
+  },
+  "sentences by transcript ordered by a feature score": {
+   "sql": "SELECT sentence_id FROM transcript_sentence WHERE transcript_id = 9804 AND analytic ORDER BY finbert_negative DESC LIMIT 5",
+   "nodes": [
+    "Limit",
+    "Sort",
+    "Index Scan on transcript_sentence"
+   ]
+  },
+  "features by event and feature-set version": {
+   "sql": "SELECT features FROM feature_vector WHERE event_id = 64753 AND feature_set_version = '90c4e907d62f52ef'",
+   "nodes": [
+    "Bitmap Heap Scan on feature_vector",
+    "Bitmap Index Scan"
+   ]
+  },
+  "predictions by event": {
+   "sql": "SELECT prediction_id FROM prediction WHERE event_id = 64753",
+   "nodes": [
+    "Index Scan on prediction"
+   ]
+  }
+ }
+}

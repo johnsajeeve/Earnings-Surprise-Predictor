@@ -1,8 +1,13 @@
 # Test, lint, type and security tools. Not installed in the application image.
 # Exact pins (Project-Wide EQ-04). Versions are the ones the audit of 17 Nov 2026 ran with.
 pytest==9.2.0
+streamlit==1.67.0   # the dashboard tests use its AppTest (decision C-84); the image pins it too
 httpx==0.28.1        # needed by FastAPI's TestClient (moved out of runtime, audit finding F-02)
 ruff==0.17.5
 mypy==2.4.1
 pip-audit==2.10.1
 coverage==7.17.4     # per-test coverage contexts for scripts/test_matrix.py (Project-Wide DO-03)
+# The EDA notebook of Feature Engineering FE-32 is built and run with these (decision C-73)
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0

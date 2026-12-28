@@ -1,0 +1,35 @@
+{
+ "project": "earnings-ops",
+ "command": [
+  "docker",
+  "compose",
+  "-p",
+  "earnings-ops",
+  "-f",
+  "docker-compose.yml",
+  "-f",
+  "ops/compose.ops.yml",
+  "exec",
+  "-T",
+  "-e",
+  "API_BASE_URL=http://api:8000",
+  "-e",
+  "API_TOKEN=<token removed>",
+  "dashboard",
+  "python",
+  "/tmp/dash_drive.py"
+ ],
+ "started": "2026-12-09T19:09:31.998645+00:00",
+ "seconds": 5.8,
+ "samples": 2,
+ "interval_seconds": 1.0,
+ "exit_code": 0,
+ "oom_killed": [],
+ "peak_mib": {
+  "api": 82.7,
+  "dashboard": 184.9,
+  "db": 1239.0,
+  "redis": 9.5,
+  "worker": 118.3
+ }
+}

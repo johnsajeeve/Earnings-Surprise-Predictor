@@ -24,6 +24,7 @@ KINDS = (
     "NEEDS PERSON",  # a sign-off, approval or review by a person
     "NEEDS MEASUREMENT",  # a measured run on real data or hardware
     "NEEDS REPO",  # a file that exists in a full checkout but not in this environment
+    "NEEDS ENVIRONMENT",  # a package or downloaded file that only another image or a setup has
 )
 
 
@@ -43,3 +44,12 @@ def repo_path(relative: str) -> Path:
     if not path.exists():
         not_tested("NEEDS REPO", f"{relative} is not in this environment")
     return path
+
+
+def source_register() -> list[dict[str, str]]:
+    """The rows of the source register (Data SR-01), read from the file in the application image."""
+    import csv
+
+    path = ROOT / "src" / "earnings" / "source_register.csv"
+    with path.open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))

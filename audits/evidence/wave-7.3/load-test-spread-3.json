@@ -1,0 +1,21 @@
+{
+ "mode": "spread",
+ "ticker": "IBM",
+ "requests": 100,
+ "completed": 100,
+ "warm_up_status": 200,
+ "statuses": {
+  "200": 100
+ },
+ "all_ms": {
+  "p50": 306.3,
+  "p95": 381.9,
+  "max": 385.8
+ },
+ "status_200_ms": {
+  "p50": 306.3,
+  "p95": 381.9,
+  "max": 385.8
+ },
+ "target_p95_ms": 500
+}
